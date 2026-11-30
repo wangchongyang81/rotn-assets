@@ -2,6 +2,22 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 [ -s "${PROBE:-pod-probe.json}" ] || { echo NOPROBE >&2; exit 1; }
+ex=$(runpodctl pod list -o json 2>/dev/null | python3 -c '
+import json,sys
+try: P=json.load(sys.stdin)
+except Exception: sys.exit(0)
+P=P if isinstance(P,list) else P.get("pods",[])
+for x in P:
+    if x.get("name","").startswith("rotn") and x.get("desiredStatus") in ("RUNNING","EXITED"):
+        print("%s %s %s" % (x.get("id"), x.get("desiredStatus"), x.get("name")))
+' 2>/dev/null)
+if [[ -n $ex && ${FORCE:-0} != 1 ]]; then
+  echo 'POD ALREADY EXISTS - not creating' >&2
+  printf '  %s\n' "$ex" >&2
+  echo 'connect: up-connect.sh   teardown: depart.sh   override: FORCE=1' >&2
+  exit 2
+fi
+[[ -n $ex ]] && echo "FORCE=1, ignoring: $ex"
 N=${TRIES:-4}; S=${SLEEP:-30}
 mapfile -d '' A < <(python3 - <<'PY'
 import json,os
