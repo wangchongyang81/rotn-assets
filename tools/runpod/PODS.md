@@ -276,3 +276,14 @@ rotn-bin/close/, both exit 0. Pod 36zq9jmhz7ru4t STOPPED (EXITED, runtime
 stopped) at 16:05, no burn; volume 39dhm3ia6u intact at 150 GB in EU-RO-1.
 Eyeball pass on rotn-src docs/review/sheet-2026-11-28.png is OUTSTANDING and is
 the first task on resume.
+
+## M stance 2026-11-30
+Skel `'m'` entry added, all 33 STANCE keys set to it, feet clear at bot 50, w 535.
+Four sweeps today (m, m2, m3, m4). m4 sheet 14 usable of 33 — hands clasped over
+crotch 11, halo or veil over face 6, back view 4, crop 2. Fixed prompt-side at
+cddfdbc: palms on thighs, hands resting on knees, bare head, full body head to
+feet; neg (halo:1.6) plus named crown/tiara/circlet/veil/headdress/head ornament,
+(hands over crotch:1.5), close-up, cropped head, cropped feet. Anchors now
+consistent 33/33, no render since. Next: full 33 re-render, then judge hands,
+halo and back view. Halo survived a 1.4 weight the round before — if 1.6 plus
+names fails too, strip `radiant` and `crown` from the positives.
