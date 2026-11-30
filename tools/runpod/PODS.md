@@ -274,5 +274,5 @@ Sheet re-rendered on the rewritten table, 33/33 pass, MANIFEST true. Pins and
 both manifests committed at 79d3a7c and pushed. Tarball and sheet mirrored to
 rotn-bin/close/, both exit 0. Pod 36zq9jmhz7ru4t STOPPED (EXITED, runtime
 stopped) at 16:05, no burn; volume 39dhm3ia6u intact at 150 GB in EU-RO-1.
-Eyeball pass on review/sheet-2026-11-28.png is OUTSTANDING and is the first
-task on resume.
+Eyeball pass on rotn-src docs/review/sheet-2026-11-28.png is OUTSTANDING and is
+the first task on resume.
