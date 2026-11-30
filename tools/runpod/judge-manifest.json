@@ -11,7 +11,7 @@
   "clean background"
  ],
  "gates": {
-  "edge": 4.0,
+  "edge": 3.5,
   "dark": 4.0,
   "bot": [
    1100,
@@ -27,7 +27,7 @@
   ],
   "dark_max": 50,
   "realm": {
-   "edge": 4.0,
+   "edge": 3.5,
    "dark": 4.0,
    "dark_max": 95,
    "bot": [

@@ -29,7 +29,7 @@ def metrics(p):
          "bottom": round((h - 1 - ys.max()) / h, 4), "left": round(xs.min() / w, 4),
          "right": round((w - 1 - xs.max()) / w, 4), "area": round(float(m.mean()), 4),
          "lap": round(lap, 1), "hands": 0, "fingers": []}
-    if mp:
+    if mp and hasattr(mp,"solutions"):
         r = mp.solutions.hands.Hands(static_image_mode=True, max_num_hands=2).process(a)
         hl = r.multi_hand_landmarks or []
         o["hands"] = len(hl)
