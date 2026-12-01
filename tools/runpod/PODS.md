@@ -43,6 +43,47 @@ retry, or recreate on a stocked card. Stop after three failed creates.
 39dhm3ia6u at /workspace, EU-RO-1, disk 50-60. Checkpoints, mirror, LoRAs,
 ComfyUI, outputs, images. Never delete.
 
+## Quick path - one message, top to bottom
+
+Corrected 2026-12-01. Scripts by path from the repo root. Nothing hand-edited.
+
+1. `TRIES=1 bash tools/runpod/create.sh` -> id in /tmp/pod.id
+2. `bash tools/runpod/up-connect.sh` -> polls for SSH, prints host:port
+3. `export R=$(cut -d: -f1 /tmp/pod.id) P=$(cut -d: -f2 /tmp/pod.id)`
+4. `C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }`
+5. `S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }`
+
+Provision once per pod. Tuna apt and pip, hf-mirror, xet off.
+
+S 'bash -s' <<'EOS'
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive HF_ENDPOINT=https://hf-mirror.com HF_HOME=/workspace/hf
+export HF_HUB_ENABLE_HF_TRANSFER=1 HF_HUB_DISABLE_XET=1
+export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+sed -i 's|http://archive.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list
+sed -i 's|http://security.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list
+apt-get update -qq; apt-get install -y -qq git curl ffmpeg libgl1 libglib2.0-0
+mkdir -p /workspace/hf /workspace/logs /workspace/comfy/input /workspace/comfy/output
+[ -d /workspace/ComfyUI ] || git clone --depth 1 https://github.com/comfyanonymous/ComfyUI /workspace/ComfyUI
+cd /workspace/ComfyUI; pip install -q --upgrade pip
+pip install -q torch==2.8.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+pip install -q -r requirements.txt runpod "huggingface_hub[hf_transfer]"
+ln -sfn /workspace/comfy/output /opt/ComfyUI/output; echo provision-ok
+EOS
+
+Verify both models before any render. Missing means download first.
+
+S 'ls -l /workspace/ComfyUI/models/checkpoints /workspace/ComfyUI/models/controlnet'
+
+Start with --fp16-unet, sync inputs, smoke at the pins.
+
+S 'cd /workspace/ComfyUI && nohup python main.py --listen 0.0.0.0 --port 8188 --fp16-unet >/workspace/logs/c.log 2>&1 &'
+S 'sleep 8; curl -sf localhost:8188/system_stats | head -c 200; echo'
+C /tmp/skels/skel-gauri.png /workspace/comfy/input/
+CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1 bash tools/runpod/loop.sh $R $P gauri smoke 7
+
+Teardown bills while idle. `runpodctl get pod`, then `runpodctl remove pod <id>`.
+
 ## Last known good - restore before any render
 /workspace/images/comfy-app-LATEST.tar.gz into /opt (pod-runbook step 1).
 Then: five readlink -f /opt/ComfyUI links all /workspace/comfy;
