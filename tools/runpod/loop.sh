@@ -21,7 +21,7 @@ for i in $(seq 1 "$MAX"); do
   cfg=4.0;smp=dpmpp_2m
   [ "$CFGPIN" != "0" ] && cfg=$CFGPIN
   [ "$SMPIN" != "0" ] && smp=$SMPIN
-  X="STP=${STP:-40} CFG=$cfg SMP=$smp SCH=${SCH:-normal} CNS=${CNS:-0.97} W=${RW:-832} H=${RH:-1216} bash /workspace/gen.sh $POSE"
+  X="STP=${STP:-40} CFG=$cfg SMP=$smp SCH=${SCH:-normal} CNS=${CNS:-0.97} W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE"
   T="$TAG-a$i"; echo "--- a$i cfg=$cfg smp=$smp"
 awk '/^P: /{sub(/^P: /,"");print;exit}/^positive:/{f=1;next}/^negative:/{f=0}f' "$B" > /tmp/anc/p.txt
 awk '/^N: /{sub(/^N: /,"");print;exit}/^negative:/{f=1;next}f' "$B" > /tmp/anc/n.txt
