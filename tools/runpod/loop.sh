@@ -23,8 +23,10 @@ for i in $(seq 1 "$MAX"); do
   [ "$SMPIN" != "0" ] && smp=$SMPIN
   X="STP=${STP:-40} CFG=$cfg SMP=$smp SCH=${SCH:-normal} CNS=${CNS:-0.97} W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE"
   T="$TAG-a$i"; echo "--- a$i cfg=$cfg smp=$smp"
-awk '/^P: /{sub(/^P: /,"");print;exit}/^positive:/{f=1;next}/^negative:/{f=0}f' "$B" > /tmp/anc/p.txt
-awk '/^N: /{sub(/^N: /,"");print;exit}/^negative:/{f=1;next}f' "$B" > /tmp/anc/n.txt
+python3 tools/extract.py "$B" p > /tmp/anc/p.txt
+python3 tools/extract.py "$B" n > /tmp/anc/n.txt
+[ -s /tmp/anc/n.txt ] || echo "a$i NEG EMPTY"
+[ -s /tmp/anc/p.txt ] || echo "a$i POS EMPTY"
   if [ "$DRY" = "1" ]; then FN=/tmp/anc/b.png; python3 -c "from PIL import Image; Image.new('RGB',(832,1216),(60,60,60)).save('/tmp/anc/b.png')" 2>/dev/null; else
     C /tmp/anc/p.txt "$R":/workspace/comfy/input/prompt-$POSE.txt >/dev/null 2>&1
     C /tmp/anc/n.txt "$R":/workspace/comfy/input/neg-$POSE.txt >/dev/null 2>&1
