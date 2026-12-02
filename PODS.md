@@ -25,7 +25,13 @@ export PODNAME=rotn
 export K=$HOME/.ssh/id_ed25519
 C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }
 S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
-rotnid() { runpodctl pod list | awk -v n="$PODNAME" 'NR>1{for(i=1;i<=NF;i++) if($i==n){print $1; exit}}'; }
+rotnid() { runpodctl pod list -o json 2>/dev/null | python3 -c '
+import json,sys
+try: P=json.load(sys.stdin)
+except Exception: sys.exit(0)
+P=P if isinstance(P,list) else P.get("pods",[])
+print(next((x["id"] for x in P if x.get("name","").startswith("rotn")
+            and x.get("desiredStatus") in ("RUNNING","EXITED")),""))'; }
 
 ## Quick path
 Top to bottom. Do not skip a verify line.
