@@ -1,15 +1,4 @@
 {
- "name": "rotn-judge",
- "model": "Qwen/Qwen2.5-VL-7B-Instruct",
- "pixels": 1024,
- "criteria": [
-  "full figure",
-  "both feet",
-  "head level",
-  "arms correct",
-  "no extra limbs",
-  "clean background"
- ],
  "gates": {
   "edge": 3.5,
   "dark": 4.0,
@@ -55,7 +44,5 @@
   "p8",
   "ppose",
   "apose-wide"
- ],
- "in": "/workspace/judge/in",
- "out": "/workspace/judge/verdicts.jsonl"
+ ]
 }
