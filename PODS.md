@@ -63,9 +63,17 @@ mkdir -p /workspace/comfy/input /workspace/comfy/output
 [ -d /workspace/ComfyUI ] || git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI /workspace/ComfyUI
 cd /workspace/ComfyUI
 pip install -q --upgrade pip
-pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -q -r requirements.txt
+# torch trio LAST so ComfyUI's own requirements cannot leave a different build behind. Upstream now
+# states cu130 for 20-series and up and torch 2.7 minimum, so the 4090 is inside that floor; cu128
+# is below it but is the only recipe that has ever passed. Do not move the torch version and the
+# cuda index in the same step. The trio is pinned because unpinned torchvision/torchaudio resolve
+# to suit the newest torch and drag the build off 2.8.0. typing_extensions is pinned with it: 4.12
+# lacks TypeIs and broke the import proof on 11-30.
+pip install -q "typing_extensions>=4.13"
+pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -q runpod "huggingface_hub[hf_transfer]"
+python -c 'import torch,torchvision; assert torch.__version__.startswith("2.8.0"),torch.__version__; assert torchvision.__version__.startswith("0.23"),torchvision.__version__; assert torch.cuda.is_available(); print("TORCH",torch.__version__,torchvision.__version__)'
 mkdir -p /opt/ComfyUI && ln -sfn /workspace/comfy/output /opt/ComfyUI/output
 ln -sfn /workspace/comfy/output /workspace/ComfyUI/output
 echo provision-ok
