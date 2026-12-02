@@ -21,7 +21,7 @@ export CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97
 `P` is read from live pod output. Nothing below needs an edit.
 
 export VOL=39dhm3ia6u REGION=EU-RO-1 GPU="NVIDIA GeForce RTX 4090"
-export PODNAME=rotn
+export PODNAME=rotn-pilot
 export K=$HOME/.ssh/id_ed25519
 C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }
 S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
