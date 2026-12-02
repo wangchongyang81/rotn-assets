@@ -74,7 +74,7 @@ pip install -q "typing_extensions>=4.13"
 pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -q runpod "huggingface_hub[hf_transfer]"
 python -c 'import torch,torchvision; assert torch.__version__.startswith("2.8.0"),torch.__version__; assert torchvision.__version__.startswith("0.23"),torchvision.__version__; assert torch.cuda.is_available(); print("TORCH",torch.__version__,torchvision.__version__)'
-mkdir -p /opt/ComfyUI && ln -sfn /workspace/comfy/output /opt/ComfyUI/output
+ln -sfnT /workspace/ComfyUI /opt/ComfyUI
 ln -sfn /workspace/comfy/output /workspace/ComfyUI/output
 echo provision-ok
 EOS
