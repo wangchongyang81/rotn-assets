@@ -48,6 +48,12 @@ except Exception: sys.exit(0)
 P=P if isinstance(P,list) else P.get("pods",[])
 print(next((x.get("desiredStatus","") for x in P if x.get("id")==sys.argv[1]),""))' "$1"; }
 
+## Volume
+`rotn-vol`, id `39dhm3ia6u`, 150 GB, EU-RO-1. Mount is `/workspace` and nowhere else.
+The volume outlives pods: teardown deletes pods, never the volume. Never recreate it.
+A pod created outside EU-RO-1 cannot mount it — the create fails or comes up empty.
+Models live at `comfy/models/checkpoints` and `comfy/models/controlnet` on the volume.
+
 ## Access
 `sshinfo.sh ID` prints `IP PUBLIC`, read from `runtime.ports` private 22. Runtime is null while
 EXITED, so resolve only after RUNNING — the start step below does that.
