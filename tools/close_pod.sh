@@ -2,8 +2,11 @@
 set -euo pipefail
 B=hf://buckets/wangchongyang81/rotn-bin
 cd /workspace
-NEW=$(ls -1 images/comfy-app-2*.tar.gz | sort | tail -1)
-ln -sf "$NEW" images/comfy-app-LATEST.tar.gz
+mkdir -p images
+[ -d comfy-app ] || { echo "no comfy-app on the volume, nothing to snapshot"; exit 1; }
+NEW=images/comfy-app-$(date +%F-%H%M).tar.gz
+tar czf "$NEW" -C /workspace comfy-app
+ln -sfn "$(basename "$NEW")" images/comfy-app-LATEST.tar.gz
 echo "latest -> $NEW"
 hf buckets sync comfy/models "$B/models" --include '*.safetensors' --plan /root/m.plan
 hf buckets sync --apply /root/m.plan
