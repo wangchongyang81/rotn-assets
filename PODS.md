@@ -148,6 +148,7 @@ export CKPT_FILE=lustify_v9_finalsdxl_.safetensors
 export CN_REPO=Fannovel16/comfyui_controlnet_aux CN_FILE=openpose-xinsir-sdxl.safetensors
 export HF_TOKEN=$(cat /workspace/hf/token 2>/dev/null || echo "")
 [ -n "$HF_TOKEN" ] || { printf 'token EMPTY, bucket copy will 401\n'; exit 1; }
+# HF_TOKEN is an OAuth token, expires 2026-12-19. Re-set from `hf auth token` before then.
 
 S "BUCKET=$BUCKET CKPT_SRC=$CKPT_SRC CKPT_FILE=$CKPT_FILE CN_REPO=$CN_REPO CN_FILE=$CN_FILE HF_TOKEN=$HF_TOKEN bash -s" <<'EOS'
 set -euo pipefail
