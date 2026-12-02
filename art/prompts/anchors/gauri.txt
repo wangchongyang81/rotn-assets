@@ -1,12 +1,9 @@
 positive:
-clear exposure, masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, (balanced jewels:1.1), bleached lit flank, hard terminator, detailed face, (feminine face:1.45), oval face, soft jawline, slender neck, (arched thin brows:1.3), (glossy full lips:1.3), small straight nose, eyeliner, mascara, large dark eyes, thick lashes, eye contact, (looking at the camera:1.4), (silver earrings:1.15), (silver anklets:1.3), (seed pouch at the hip:1.3), hips forward, M-spread, hands between the thighs, labia parted, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, natural light, soft key, low frontal fill under the hips, crotch lit, rim light on the inner thighs, sharp focus, real skin texture, visible pores, sheen of sweat, (pink pussy:1.5), (lips separated:1.6), (fingertips on the labia:1.7), (terracotta skin:1.7), (leaf diadem:1.4), (long straight black hair framing the face:1.9), (visible hairline:1.4), (normal head proportions:1.4), (dark slate wall:1.6), (deep shadow behind her:1.4), (matte skin:1.5), (thin silver bangles both wrists:1.8), (terracotta garden drape:1.3), (soft light on the crotch:1.5), (low key lighting:1.2), (moderate breasts:1.2), (muted midtones:1.3), (upright front view:1.7), (cool grey shadow on the wall:1.4), (black gaps between the stones:1.3), (feet fully in frame:1.3), (rim light on the shoulders and thighs:1.3), (eyes wide open:1.2), (full figure head to feet:1.5), (whole body in frame:1.4), (camera pulled back:1.3), (wide framing:1.2), exposure held, (kneeling upright knees wide:1.5), (stone floor in the foreground:1.3), natural nails, (night:1.2), (vulva in full view:1.3), wet black stone ground, moonlit ground texture, reflection under the feet, (clitoris visible:1.2), (hairless:1.4), (waxed:1.3), vagina spread and clearly visible, pulling them apart, hands on the inner thighs, face clearly visible, breasts in view, crotch in view, feet in frame
+clear exposure, masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, (balanced jewels:1.1), bleached lit flank, hard terminator, detailed face, (feminine face:1.45), oval face, soft jawline, slender neck, (arched thin brows:1.3), (glossy full lips:1.3), small straight nose, eyeliner, mascara, large dark eyes, thick lashes, eye contact, (looking at the camera:1.4), (silver earrings:1.15), (silver anklets:1.3), (seed pouch at the hip:1.3), hips forward, M-spread, knees splayed wide, feet planted wide, sitting low, hands pulling the outer lips apart, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, natural light, soft key, low frontal fill under the hips, crotch lit, rim light on the inner thighs, sharp focus, real skin texture, visible pores, sheen of sweat, (pink pussy:1.5), (lips separated:1.6), (fingertips on the labia:1.7), (terracotta skin:1.7), (leaf diadem:1.4), (long straight black hair framing the face:1.9), (visible hairline:1.4), (normal head proportions:1.4), (dark slate wall:1.6), (deep shadow behind her:1.4), (matte skin:1.5), (thin silver bangles both wrists:1.8), (terracotta garden drape:1.3), (soft light on the crotch:1.5), (low key lighting:1.2), (moderate breasts:1.2), (muted midtones:1.3), (upright front view:1.7), (cool grey shadow on the wall:1.4), (black gaps between the stones:1.3), (feet fully in frame:1.3), (rim light on the shoulders and thighs:1.3), (eyes wide open:1.2), (full figure head to feet:1.5), (whole body in frame:1.4), (camera pulled back:1.3), (wide framing:1.2), exposure held, (kneeling upright knees wide:1.5), (stone floor in the foreground:1.3), natural nails, (night:1.2), (vulva in full view:1.3), wet black stone ground, moonlit ground texture, reflection under the feet, (clitoris visible:1.2), (hairless:1.4), (waxed:1.3), vagina spread and clearly visible, hands on the inner thighs, face clearly visible, breasts in view, crotch in view, feet in frame
 negative:
-eyes closed
+hidden labia
 (halo:1.8)
 halo ring floating above the head
-circular halo
-(disc behind head:1.3)
-(ring behind head:1.3)
 worst quality
 crown
 tiara
@@ -18,11 +15,6 @@ cropped feet
 (standing:1.3)
 cropped legs
 waist-up
-back view
-standing
-full-length standing
-dark
-underexposed
 orange cast
 bad quality
 low quality
@@ -60,9 +52,7 @@ blurry
 soft focus
 oversaturated
 vignette
-heavy shading
 purple shadow
-low contrast
 mannequin
 faceless
 four arms
@@ -83,12 +73,10 @@ mosaic censoring
 pixelated
 censored
 light censor
-warm tone
 soft curve
 green skin
 cyan cast
 purple wireframe
-small figure in wide empty frame
 no face detail
 blurred face
 featureless face
@@ -107,8 +95,6 @@ mouth open
 (gold bangles:1.4)
 gold jewellery
 blown highlights
-stringy labia
-long inner labia
 straight legs
 flat black background
 plain background
@@ -119,7 +105,6 @@ top down
 overhead view
 lying on back
 aerial view
-(headband:1.3)
 closed eyes
 (white dots on the forehead:1.4)
 dot cluster
@@ -182,11 +167,9 @@ white disc on the forehead
 asymmetric bracelets
 one bracelet
 red thread
-dark underexposed
-crushed blacks
 black background
 oversized head
-(chrome cuffs:1.8)
+(chrome cuffs:1.5)
 wide silver cuff
 pale skin
 white skin
@@ -197,17 +180,11 @@ overlapping fingers
 inverted figure
 head at the bottom
 feet at the top
-orange monochrome
-all orange
 brick pile
-loose bricks
-two bindi dots
-white patch on the forehead
 clasped hands at the chest
 hands under the chin
-cut off feet
 bleached orange
-(hands on the head:1.9)
+(hands on the head:1.5)
 hands covering the face
 arms raised
 hands in the hair
@@ -217,8 +194,6 @@ bead necklace
 berries
 red dots on the chest
 necklace
-high key lighting
-bright orange wall
 wet stringy hair
 single hair strand
 blonde hair
@@ -233,8 +208,6 @@ armbands
 bicep bands
 upper arm bracelets
 huge breasts
-crotch in shadow
-(hood:1.8)
 lens flare
 rainbow flare
 light streaks across the body
@@ -242,7 +215,6 @@ spectral bands
 glossy plastic skin
 skin fold over the pubis
 beaded bracelets
-reflection in the floor
 bald head
 cone head
 egg shaped head
@@ -252,10 +224,6 @@ bright background
 shiny wall
 pale pink skin
 rosette vulva
-red flower vulva
 folded ribbon vulva
 white beaded bracelets
-ribbon vulva
-petal vulva
 origami vulva
-folded vulva
