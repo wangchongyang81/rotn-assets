@@ -1,4 +1,114 @@
 positive:
-masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, wax-seal diadem, looping black hair, warm brown skin, heavy breasts, elegant collarbone, half-lidded eyes, detailed face, large dark eyes, thick lashes, defined brows, straight nose, full lips, visible ears, sharp cheekbones, hair catching light, eye contact, (silver jhumka earrings:1.4), (silver bangles:1.4), (silver anklets:1.3), kneeling in the water, thighs apart, water at the hips, full figure, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, labia, natural light, soft key, low frontal fill under the hips, crotch lit, rim light on the inner thighs, sharp focus, real skin texture, visible pores, sheen of sweat, dry grassland ground, dust, high warm sun, heat haze, (kneeling, M-spread:1.5), knees splayed wide, feet planted wide, sitting low, (spread labia:1.4), (pussy:1.3), (mound in shadow:1.2), exposure held, (labia parted and open:1.6), (inner labia visible:1.4), (clitoris visible:1.2), pink inner lips, (hairless:1.4), (waxed:1.3), glistening wet pussy, inner labia visible, swollen labia, clitoris visible, vagina spread and clearly visible, (front view:1.5), (hands pulling the outer lips apart:1.5), pulling them apart, hands on the inner thighs, face clearly visible, eyes visible, breasts in view, crotch in view, bright even light, feet in frame, full body head to feet
+masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, wax-seal diadem, looping black hair, warm brown skin, heavy breasts, elegant collarbone, half-lidded eyes, detailed face, large dark eyes, thick lashes, defined brows, straight nose, full lips, visible ears, sharp cheekbones, hair catching light, eye contact, (silver jhumka earrings:1.4), (silver bangles:1.4), (silver anklets:1.3), in the water, thighs apart, water at the hips, full figure, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, labia, natural light, soft key, low frontal fill under the hips, crotch lit, rim light on the inner thighs, sharp focus, real skin texture, visible pores, sheen of sweat, dry grassland ground, dust, high warm sun, heat haze, (kneeling, M-spread:1.5), knees splayed wide, feet planted wide, sitting low, (spread labia:1.4), (pussy:1.3), (mound in shadow:1.2), exposure held, (labia parted and open:1.6), (inner labia visible:1.4), (clitoris visible:1.2), pink inner lips, (hairless:1.4), (waxed:1.3), glistening wet pussy, inner labia visible, swollen labia, clitoris visible, vagina spread and clearly visible, (front view:1.5), (hands pulling the outer lips apart:1.5), pulling them apart, hands on the inner thighs, face clearly visible, eyes visible, breasts in view, crotch in view, bright even light, feet in frame, full body head to feet
 negative:
-negative: ether, knees closed, hands on thighs, palms on thighs, closed legs, hidden labia, worst quality, (halo:1.6), crown, tiara, veil, close-up, cropped head, cropped feet, (disc behind head:1.3), (ring behind head:1.3), (back view:1.4), (standing:1.3), cropped legs, waist-up, circular halo, disc behind head, ring behind head, back view, standing, full-length standing, dark, underexposed, orange cast, bad quality, low quality, lowres, bad anatomy, bad hands, extra digits, fewer digits, scan artifacts, jpeg artifacts, signature, twitter username, guro, illustration, anime, cel shading, flat colour, flat shading, painting, cgi, 3d render, plastic skin, doll skin, waxy skin, defined outline, comic, multiple views, 2koma, 4koma, split screen, reference sheet, character sheet, gradient background, blurry, soft focus, oversaturated, (blue background:1.3), (blue tint:1.3), vignette, heavy shading, purple shadow, low contrast, mannequin, faceless, four arms, extra arms, malformed hands, extra fingers, distorted face, small head, long torso, profile view, oversized breasts, kitten, cat, watermark, out of frame, bar censor, mosaic censoring, pixelated, censored, light censor, pale skin, slender frame, no face detail, blurred face, featureless face, tiny face, dark crotch, shadowed crotch, closed labia, soft focus crotch, knees together, stockings, (pubic hair:1.4), bush, stubble, happy trail, (hair:1.5), pubic shadow, dark mound, (teeth:1.3), bared teeth, gritted teeth, mouth open, (gold bangles:1.4), gold jewellery,
+(halo:1.8)
+halo ring floating above the head
+circular halo
+(disc behind head:1.3)
+(ring behind head:1.3)
+knees closed
+closed legs
+hidden labia
+worst quality
+crown
+tiara
+veil
+close-up
+cropped head
+cropped feet
+(back view:1.4)
+(standing:1.3)
+cropped legs
+waist-up
+back view
+standing
+full-length standing
+dark
+underexposed
+orange cast
+bad quality
+low quality
+lowres
+bad anatomy
+bad hands
+extra digits
+fewer digits
+scan artifacts
+jpeg artifacts
+signature
+twitter username
+guro
+illustration
+anime
+cel shading
+flat colour
+flat shading
+painting
+cgi
+3d render
+plastic skin
+doll skin
+waxy skin
+defined outline
+comic
+multiple views
+2koma
+4koma
+split screen
+reference sheet
+character sheet
+gradient background
+blurry
+soft focus
+oversaturated
+(blue background:1.3)
+(blue tint:1.3)
+vignette
+heavy shading
+purple shadow
+low contrast
+mannequin
+faceless
+four arms
+extra arms
+malformed hands
+extra fingers
+distorted face
+small head
+long torso
+profile view
+oversized breasts
+kitten
+cat
+watermark
+out of frame
+bar censor
+mosaic censoring
+pixelated
+censored
+light censor
+pale skin
+slender frame
+no face detail
+blurred face
+featureless face
+tiny face
+dark crotch
+shadowed crotch
+closed labia
+soft focus crotch
+knees together
+stockings
+(pubic hair:1.4)
+bush
+stubble
+happy trail
+(hair:1.5)
+pubic shadow
+dark mound
+(teeth:1.3)
+bared teeth
+gritted teeth
+mouth open
+(gold bangles:1.4)
+gold jewellery

@@ -1,4 +1,6 @@
 # Resume point — no live pod, create fresh
+status: live
+dated: 2026-12-02
 bash tools/runpod/create.sh  -> id in /tmp/pod.id
 Poll: runpodctl pod get <id> -o json
 runpodctl reads the key from ~/.runpod/config.toml. GraphQL x-api-key returns myself:null and 401s mutations.

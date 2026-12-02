@@ -1,4 +1,95 @@
 positive:
-masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, thunder crown, lightning-white hair, roc mantle, sun-bleach, narrow eye, sunburn blush, regal stance, heavy breasts, hard shadow, detailed face, large dark eyes, thick lashes, defined brows, straight nose, full lips, visible ears, sharp cheekbones, hair catching light, eye contact, gold sun-disc earrings, gold bangles, gold anklet, on, on  among the roots, head low, hips high, full figure, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, labia, natural light, soft key, sharp focus, real skin texture, visible pores, sheen of sweat, sun-bleached stone, white-gold glare, hard shadow at the feet, (kneeling, M-spread:1.5), knees splayed wide, feet planted wide, sitting low, (spread labia:1.4), labia parted and open, vagina spread and clearly visible, (front view:1.5), face clearly visible, eyes visible, breasts in view, crotch in view, bright even light, feet in frame, hands between the thighs, fingers parting the labia, full body head to feet
+masterpiece, best quality, absurdres, photorealistic, raw photo, subsurface scattering, natural lens, 35mm, true-to-life colour, 1girl, solo, adult woman mid-twenties, medium build, head to body ratio 1 to 7, thunder crown, lightning-white hair, roc mantle, sun-bleach, narrow eye, sunburn blush, regal stance, heavy breasts, hard shadow, detailed face, large dark eyes, thick lashes, defined brows, straight nose, full lips, visible ears, sharp cheekbones, hair catching light, eye contact, gold sun-disc earrings, gold bangles, gold anklet, on, on  among the roots, head low, hips high, full figure, completely nude, uncensored, hardcore, breasts, nipples, navel, vagina, labia, natural light, soft key, sharp focus, real skin texture, visible pores, sheen of sweat, sun-bleached stone, white-gold glare, hard shadow at the feet, (kneeling, M-spread:1.5), knees splayed wide, feet planted wide, sitting low, (spread labia:1.4), labia parted and open, vagina spread and clearly visible, (front view:1.5), face clearly visible, eyes visible, breasts in view, crotch in view, bright even light, feet in frame, hands between the thighs, fingers parting the labia, full body head to feet, crown
 negative:
-closed legs, hands on thighs, knees closed, knees together, worst quality, (halo:1.6), crown, tiara, veil, close-up, cropped head, cropped feet, (disc behind head:1.3), (ring behind head:1.3), (back view:1.4), (standing:1.3), cropped legs, waist-up, circular halo, disc behind head, ring behind head, back view, standing, full-length standing, dark, underexposed, orange cast, bad quality, low quality, lowres, bad anatomy, bad hands, extra digits, fewer digits, scan artifacts, jpeg artifacts, signature, twitter username, guro, illustration, anime, cel shading, flat colour, flat shading, painting, cgi, 3d render, plastic skin, doll skin, waxy skin, defined outline, comic, multiple views, 2koma, 4koma, split screen, reference sheet, character sheet, gradient background, blurry, soft focus, oversaturated, (blue background:1.3), (blue tint:1.3), vignette, heavy shading, purple shadow, low contrast, mannequin, faceless, four arms, extra arms, malformed hands, extra fingers, distorted face, small head, long torso, profile view, oversized breasts, kitten, cat, watermark, out of frame, bar censor, mosaic censoring, pixelated, censored, light censor, cool shadow, matte skin, no face detail, blurred face, featureless face, tiny face,
+(halo:1.8)
+halo ring floating above the head
+circular halo
+(disc behind head:1.3)
+(ring behind head:1.3)
+closed legs
+hands on thighs
+knees closed
+knees together
+worst quality
+tiara
+veil
+close-up
+cropped head
+cropped feet
+(back view:1.4)
+(standing:1.3)
+cropped legs
+waist-up
+back view
+standing
+full-length standing
+dark
+underexposed
+orange cast
+bad quality
+low quality
+lowres
+bad anatomy
+bad hands
+extra digits
+fewer digits
+scan artifacts
+jpeg artifacts
+signature
+twitter username
+guro
+illustration
+anime
+cel shading
+flat colour
+flat shading
+painting
+cgi
+3d render
+plastic skin
+doll skin
+waxy skin
+defined outline
+comic
+multiple views
+2koma
+4koma
+split screen
+reference sheet
+character sheet
+gradient background
+blurry
+soft focus
+oversaturated
+(blue background:1.3)
+(blue tint:1.3)
+vignette
+heavy shading
+purple shadow
+low contrast
+mannequin
+faceless
+four arms
+extra arms
+malformed hands
+extra fingers
+distorted face
+small head
+long torso
+profile view
+oversized breasts
+kitten
+cat
+watermark
+out of frame
+bar censor
+mosaic censoring
+pixelated
+censored
+light censor
+cool shadow
+matte skin
+no face detail
+blurred face
+featureless face
+tiny face

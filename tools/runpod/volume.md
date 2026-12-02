@@ -1,4 +1,6 @@
 # Network volume
+status: superseded -> PODS.md
+dated: 2026-11-20
 
 | field | value |
 |---|---|

@@ -1,4 +1,4 @@
-# contradiction sweep, 33 anchors (tpose superseded)
+# contradiction sweep, 33 anchors (tpose is the shared reference body, not a realm)
 
 ## arya
 - changed: pose, posdrop:film grain, posdrop:contract stole, posdrop:bare head, dup:(spread labia:1.4), dup:labia parted and open, dup:vagina spread and clearly visible, negdrop:circlet, negdrop:headdress, negdrop:head ornament, negdrop:(hands over crotch:1.5), negdrop:clasped hands, negdrop:hands covering crotch, negdrop:(halo:1.4), negdrop:halo, negdrop:anime style, negdrop:lineart, negdrop:sketch, negdrop:ink linework, negdrop:halo, dup:close-up, dup:cropped feet

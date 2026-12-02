@@ -11,7 +11,8 @@ G(){ ssh $S -p "$P" "$R" "$@"; }
 C(){ scp -q $S -P "$P" "$@"; }
 B=/tmp/anc/base.txt
   cat $SRC/$POSE.txt > "$B" || { echo NOBASE; exit 1; }
-best=0; keep=""
+  [ -s "$B" ] || { echo "NOBASE empty: $SRC/$POSE.txt"; exit 1; }
+keep=""
 [ "$DRY" = "1" ] || G "rm -f /workspace/comfy/output/$TAG-a*" >/dev/null 2>&1
 best=0;bestmn=999
 GS=""
@@ -21,7 +22,7 @@ for i in $(seq 1 "$MAX"); do
   cfg=4.0;smp=dpmpp_2m
   [ "$CFGPIN" != "0" ] && cfg=$CFGPIN
   [ "$SMPIN" != "0" ] && smp=$SMPIN
-  X="STP=${STP:-40} CFG=$cfg SMP=$smp SCH=${SCH:-normal} CNS=${CNS:-0.97} W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE"
+  X="STP=${STP:-40} CFG=$cfg SMP=$smp W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE"
   T="$TAG-a$i"; echo "--- a$i cfg=$cfg smp=$smp"
 python3 tools/extract.py "$B" p > /tmp/anc/p.txt
 python3 tools/extract.py "$B" n > /tmp/anc/n.txt

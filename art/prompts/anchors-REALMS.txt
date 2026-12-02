@@ -1,0 +1,10 @@
+# Anchor to realm slug — the only collisions
+# anchor and realm share a slug; 26 other anchors have no realm, 27 other realms no anchor
+# unverified whether a colliding pair is one character or two
+chandini -> realm-13.json
+diva -> realm-18.json
+jvala -> realm-28.json
+mitali -> realm-03.json
+nila -> realm-08.json
+ushasvi -> realm-33.json
+vayuni -> realm-23.json

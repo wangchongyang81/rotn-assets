@@ -1,4 +1,6 @@
 # PODS - one pod, one volume
+status: live
+dated: 2026-12-02
 
 One pod only: rotn-pilot. No judge pod, no render-env split. Gate and judge
 run on the same host as the render. depart.sh filters names starting rotn,
@@ -87,8 +89,15 @@ Teardown bills while idle. `runpodctl get pod`, then `runpodctl remove pod <id>`
 ## Last known good - restore before any render
 /workspace/images/comfy-app-LATEST.tar.gz into /opt (pod-runbook step 1).
 Then: five readlink -f /opt/ComfyUI links all /workspace/comfy;
-grep -c 'CFG=\|SMP=' /workspace/gen.sh prints 2;
-git show HEAD:tools/runpod/prompt-tpose.txt > /workspace/prompt-tpose.txt;
+`grep -c 'CFG=' /workspace/gen.sh` and `grep -c 'SMP=' /workspace/gen.sh` must each print 1
+(both share line 4 with SCH and STP). `grep -c 'SCH=' /workspace/gen.sh` must print 1.
+loop.sh L19 sets `cfg=4.0;smp=dpmpp_2m` per iteration and L24 prefixes `STP=40`; CFG, SMP and
+STP come from the loop. SCH and CNS prefixes were dropped 2026-12-02, so `SCH=karras` and
+`CNS=0.9` come from gen.sh. gen.sh's CFG=5.0, SMP=euler_ancestral and STP=28 still never run.
+`CNS` is 0.9 from gen.sh, the 2026-11-20 success value; the 0.97 loop override sat above the
+0.95 that produced the four failures and is dropped. `DEN` defaults 1.0 and `IMG` empty, so
+img2img is wired and undocumented. Neither has a gate.
+git show HEAD:tools/parked-anime/prompt-tpose.txt > /workspace/prompt-tpose.txt;
 skel-tpose.png into input/, sha256 equals sha-tpose.txt; bash
 /workspace/boot.sh, poll http 200. Seed 7, strength 0.9, steps 28:
 MAX=4 bash tools/runpod/loop.sh H P tpose o1 7
@@ -318,13 +327,45 @@ stopped) at 16:05, no burn; volume 39dhm3ia6u intact at 150 GB in EU-RO-1.
 Eyeball pass on rotn-src docs/review/sheet-2026-11-28.png is OUTSTANDING and is
 the first task on resume.
 
-## M stance 2026-11-30
-Skel `'m'` entry added, all 33 STANCE keys set to it, feet clear at bot 50, w 535.
-Four sweeps today (m, m2, m3, m4). m4 sheet 14 usable of 33 — hands clasped over
-crotch 11, halo or veil over face 6, back view 4, crop 2. Fixed prompt-side at
-cddfdbc: palms on thighs, hands resting on knees, bare head, full body head to
-feet; neg (halo:1.6) plus named crown/tiara/circlet/veil/headdress/head ornament,
-(hands over crotch:1.5), close-up, cropped head, cropped feet. Anchors now
-consistent 33/33, no render since. Next: full 33 re-render, then judge hands,
-halo and back view. Halo survived a 1.4 weight the round before — if 1.6 plus
-names fails too, strip `radiant` and `crown` from the positives.
+## Stance — M-spread live, M position retained
+M-spread takes over all 33 realms; per-realm poses are NOT deleted and resume when it is
+complete across 33. Frames are review/spread-trial-2026-12-01, gauri as `NN-gauri-<step>.png`
+— `gauri-sp26` is step 26, not a realm or a sheet frame.
+M-spread tail: `(kneeling, M-spread:1.5), knees wide, feet apart, hands between the thighs,
+fingers parting the labia, bare head, full body head to feet, feet in frame, full figure,
+wide shot`. Judge the crop, not the frame — the gate cannot see the crotch.
+Retained M position tail: `palms on thighs, hands resting on knees`, same shared tail.
+Every realm is on skel `'m'`, feet clear at bot 50, w 535. Cause of the 11 hands faults is
+f3ca7e0: skels moved to `'m'` at 171px splay, text left behind, text drags the skeleton back.
+`(hands over crotch:1.5)` is dropped — on M-spread the hands belong between the thighs.
+Halo: one weight only. The sweep drops halo on diva and gauri; unresolved against 1.6.
+Labia stack: three near-duplicates `(spread labia:1.4)`, `labia parted and open`, `vagina
+spread and clearly visible` are marked dup — collapse to one before the next render.
+`ash` is flagged on 30 of 33 realms; it is dry-grassland tail bleeding into water and snow.
+## Scorer contract (from tools/runpod/WORKPLAN.md, 2026-12-02)
+- Score: `tools/score.py IMG MASK` -> `edge dark bot fill mean`
+- Gate:  `tools/runpod/gate.py IMG MASK` -> realm block, `GATE PASS` / `GATE FAIL`
+- MASK is required for realm work.
+- Without a mask score.py falls back to the `<120` bbox, which is degenerate on
+  dark grounds (fill 99.8, bot 1215 constant) and measures the ground, not the
+  figure.
+- Do NOT invent a scorer mid-session. /tmp/s6.py was one; the repo runs score.py.
+
+## Fault inventory (m4, 2026-11-30)
+Stance faults, measured on the m4 sheet: hands over crotch 11 (nila, chandini, diva,
+raudri, bhavani, rutu, arya, vrata, takshi, vamika, prakriti), halo/veil 6, back view
+4, crop 2. Fixed prompt-side at cddfdbc, no render since. If 1.6 plus names fails,
+strip `radiant` and `crown`.
+Carried from the 11-28 sheet, NOT re-checked on m4 — re-check, do not inherit:
+skin cast 16 green, 23 cyan, 30 purple; halo also seen 3,7,15,17,25,27,32,33; back
+view also 7,19,21,26,27; one-prop 3,11,25; fold 0.63; jvala smoke edge 4.9.
+Realm 30 appears in three carried classes and no measured one.
+LoRA pass is after the M sheet is clean.
+
+## Duplicate skeleton pins (2026-12-02)
+11 of 33 skels are md5 duplicates; six share one hash: arya, bhavani, chandini, mitali,
+pushpa, raudri. Five of the hands-fault realms sit in a pair (arya, bhavani, raudri,
+diva, vrata, takshi, nila). Where the pin is identical the failure is prompt-side only,
+and two realms on one pin cannot be told apart — a per-pose scan across them measures one
+pose. Do not treat duplicate pins as separate evidence.
+No `skel-tpose.png` exists, so `POSE=tpose` resolves the prompt and dies at NOSKEL.

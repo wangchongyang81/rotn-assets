@@ -1,4 +1,6 @@
 # Secrets
+status: live
+dated: 2026-12-02
 
 | secret | lives | never |
 |---|---|---|

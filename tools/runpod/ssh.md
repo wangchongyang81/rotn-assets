@@ -1,4 +1,6 @@
 # Pod access
+status: superseded -> PODS.md
+dated: 2026-11-20
 
 The exec API is 403 with this key: "cannot run commands on pods".
 SSH is the route. One pod only: rotn-pilot.

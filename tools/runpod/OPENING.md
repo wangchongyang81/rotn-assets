@@ -1,13 +1,12 @@
 # Next session, first box
-No live pod; id, ip and SSH port change each start.
-1. bash tools/runpod/create.sh then cat /tmp/pod.id
-2. Poll runpodctl pod get <id> -o json
-   until an ip and a 22xx public port print.
-3. Verify before any render:
-   readlink -f all five /opt/ComfyUI links, must be /workspace/comfy
-   grep -c 'CFG=\|SMP=' /workspace/gen.sh, must be 2
-   git show HEAD:tools/runpod/prompt-tpose.txt > /workspace/prompt-tpose.txt
-   skel-tpose.png goes in input/, sha256 must equal sha-tpose.txt
-   bash /workspace/boot.sh, poll http 200
-4. MAX=4 bash tools/runpod/loop.sh H P tpose o1 7 — seed 7, strength 0.9, steps 28.
-   CFGPIN 5.0 was the failing end; sweep the band.
+status: live
+dated: 2026-12-02
+
+Print this first. PODS.md owns every step; this file only gates arrival.
+No live pod is assumed; id, ip and port change every start.
+Verify before any render: `readlink -f` all five /opt/ComfyUI links must read /workspace/comfy;
+`grep -c 'CFG=' /workspace/gen.sh` and `grep -c 'SMP=' /workspace/gen.sh` must each print 1
+(both sit on line 4 with SCH and STP);
+`git show HEAD:tools/parked-anime/prompt-tpose.txt > /workspace/prompt-tpose.txt` then sha256
+must equal sha-tpose.txt; `bash /workspace/boot.sh` then poll http 200.
+Then PODS: TRIES=1 create, up-connect, provision, render at the P0 pins. Seed 7 is not project-wide.
