@@ -30,8 +30,22 @@ import json,sys
 try: P=json.load(sys.stdin)
 except Exception: sys.exit(0)
 P=P if isinstance(P,list) else P.get("pods",[])
-print(next((x["id"] for x in P if x.get("name","").startswith("rotn")
-            and x.get("desiredStatus") in ("RUNNING","EXITED")),""))'; }
+m=[x for x in P if x.get("name","").startswith("rotn")
+   and x.get("desiredStatus") in ("RUNNING","EXITED")]
+m.sort(key=lambda x: x.get("desiredStatus")!="RUNNING")
+print(m[0]["id"] if m else "")'; }
+rotnstat() { runpodctl pod list -o json 2>/dev/null | python3 -c '
+import json,sys
+try: P=json.load(sys.stdin)
+except Exception: sys.exit(0)
+P=P if isinstance(P,list) else P.get("pods",[])
+print(next((x.get("desiredStatus","") for x in P if x.get("id")==sys.argv[1]),""))' "$1"; }
+
+## Access
+`sshinfo.sh ID` prints `IP PUBLIC`, read from `runtime.ports` private 22. Runtime is null while
+EXITED, so resolve only after RUNNING — the start step below does that.
+`100.65.x` addresses are pod-internal and do not route. `ssh.runpod.io` rejects this key.
+Key is `$K`. The exec API is 403 with it; ssh is the only route.
 
 ## Quick path
 Top to bottom. Do not skip a verify line.
@@ -43,8 +57,23 @@ runpodctl create pod --name "$PODNAME" --gpuType "$GPU" --gpuCount 1 --region "$
   --containerDiskSize 40 --volumeSize 0 --volumeMountPath /workspace \
   --networkVolumeId "$VOL" --ports "8188/http,22/tcp"
 runpodctl pod list
-export PID=$(rotnid)
-[ -n "$PID" ] || { echo "no pod named rotn"; exit 1; }
+for _ in $(seq 1 12); do
+  PID=$(rotnid)
+  if [ -n "$PID" ]; then break; fi
+  sleep 5
+done
+[ -n "$PID" ] || { echo "pod never appeared in the pod list"; exit 1; }
+export PID
+st=$(rotnstat "$PID")
+if [ "$st" = EXITED ]; then
+  echo "pod $PID is EXITED, starting"
+  runpodctl pod start "$PID"
+fi
+for _ in $(seq 1 60); do
+  if [ "$(rotnstat "$PID")" = RUNNING ]; then break; fi
+  sleep 5
+done
+[ "$(rotnstat "$PID")" = RUNNING ] || { echo "pod $PID still $(rotnstat "$PID") after 300s"; exit 1; }
 export R=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f1)
 export P=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f2)
 [ -n "$R" ] && [ -n "$P" ] || { echo "sshinfo empty for $PID"; exit 1; }
