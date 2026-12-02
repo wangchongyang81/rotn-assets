@@ -22,25 +22,26 @@ export CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97
 
 export VOL=39dhm3ia6u REGION=EU-RO-1 GPU="NVIDIA GeForce RTX 4090"
 export K=$HOME/.ssh/id_ed25519
-export PID=$(runpodctl pod list | awk 'NR==2{print $1}')
-export R=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f1)
-export P=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f2)
 C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }
 S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
+rotnid() { runpodctl pod list | awk 'NR>1{for(i=1;i<=NF;i++) if($i=="rotn"){print $1; exit}}'; }
 
 ## Quick path
 Top to bottom. Do not skip a verify line.
 
 set -euo pipefail
-[ -n "$(runpodctl pod list | awk 'NR==2{print $1}')" ] && echo "pod up, skip create" || \
+[ -n "$(rotnid)" ] && echo "pod up, skip create" || \
 runpodctl create pod --name rotn --gpuType "$GPU" --gpuCount 1 --region "$REGION" \
   --imageName runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04 \
   --containerDiskSize 40 --volumeSize 0 --volumeMountPath /workspace \
   --networkVolumeId "$VOL" --ports "8188/http,22/tcp"
 runpodctl pod list
+export PID=$(rotnid)
+[ -n "$PID" ] || { echo "no pod named rotn"; exit 1; }
 export R=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f1)
 export P=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f2)
-printf 'port %s\n' "$P"
+[ -n "$R" ] && [ -n "$P" ] || { echo "sshinfo empty for $PID"; exit 1; }
+printf 'pod %s port %s\n' "$PID" "$P"
 S 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader'
 
 ## Provision — mirrors and dependencies
@@ -135,7 +136,8 @@ printf 'smoke %s\n' "$(ls review/smoke-* 2>/dev/null | wc -l) files"
 ## Teardown
 Bills while idle. Remove the pod the moment the run ends.
 
-export PID=$(runpodctl pod list | awk 'NR==2{print $1}')
+export PID=$(rotnid)
+[ -n "$PID" ] || { echo "no pod named rotn"; exit 1; }
 printf 'pod %s\n' "$PID"
 runpodctl remove pod "$PID"
 
