@@ -191,6 +191,14 @@ One image, seed 7, before any queue run. `FAIL` or no `kept` means stop.
 MAX=1 bash tools/runpod/loop.sh "$R" "$P" gauri smoke 7 2>&1 | grep -E '^a1 |EMPTY|kept'
 printf 'smoke %s\n' "$(ls review/smoke-* 2>/dev/null | wc -l) files"
 
+## Close — snapshot before teardown
+Run the moment renders stop, before Teardown. `close_pod.sh` tars the app to the
+volume, points `comfy-app-LATEST` at the newest, syncs models and snapshots to
+`rotn-bin`, then size-verifies. It prints `MIRROR VERIFIED - safe to terminate`;
+anything else stops the departure.
+
+bash tools/close_session.sh "$PID"
+
 ## Teardown
 Bills while idle. Remove the pod the moment the run ends.
 
