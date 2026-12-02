@@ -34,6 +34,13 @@ m=[x for x in P if x.get("name","").startswith("rotn")
    and x.get("desiredStatus") in ("RUNNING","EXITED")]
 m.sort(key=lambda x: x.get("desiredStatus")!="RUNNING")
 print(m[0]["id"] if m else "")'; }
+rotnall() { runpodctl pod list -o json 2>/dev/null | python3 -c '
+import json,sys
+try: P=json.load(sys.stdin)
+except Exception: sys.exit(0)
+P=P if isinstance(P,list) else P.get("pods",[])
+for x in P:
+    if x.get("name","").startswith("rotn"): print(x["id"])'; }
 rotnstat() { runpodctl pod list -o json 2>/dev/null | python3 -c '
 import json,sys
 try: P=json.load(sys.stdin)
@@ -173,10 +180,13 @@ printf 'smoke %s\n' "$(ls review/smoke-* 2>/dev/null | wc -l) files"
 ## Teardown
 Bills while idle. Remove the pod the moment the run ends.
 
-export PID=$(rotnid)
-[ -n "$PID" ] || { echo "no pod named rotn"; exit 1; }
-printf 'pod %s\n' "$PID"
-runpodctl remove pod "$PID"
+ids=$(rotnall)
+[ -n "$ids" ] || { echo "no pod named rotn"; exit 1; }
+printf 'deleting %s\n' $ids
+for id in $ids; do runpodctl pod delete "$id"; done
+left=$(rotnall)
+[ -z "$left" ] || { echo "still alive: $left"; exit 1; }
+echo teardown-ok
 
 ## Do not
 Do not use GraphQL, `runpodctl` only.
