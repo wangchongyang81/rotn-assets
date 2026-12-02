@@ -42,3 +42,4 @@ Rules only. The dated sweeps behind them are in the session log.
 ## Appearance isolation (RESUME, 2026-11-20)
 Hold the skeleton, swap appearance only, read the arm: green corners 111/150/64, arm 126,
 arm 262 file 668k. No arm => appearance fully negative. Target skin 150/105/85, w 810.
+Skeletons are NOT the variable - they were held constant across every arm.
