@@ -110,6 +110,13 @@ apt-get update -qq
 apt-get install -y -qq git curl ffmpeg libgl1 libglib2.0-0
 mkdir -p /workspace/hf /workspace/logs
 mkdir -p /workspace/comfy/input /workspace/comfy/output
+# restore-first: the 11-21/11-30 snapshots are the proven app, git is the fallback (pod-runbook 1)
+if [ -s /workspace/images/comfy-app-LATEST.tar.gz ]; then
+  tar xzf /workspace/images/comfy-app-LATEST.tar.gz -C /workspace
+  if [ -d /workspace/comfy-app ] && [ ! -e /workspace/ComfyUI ]; then
+    ln -sfnT /workspace/comfy-app /workspace/ComfyUI
+  fi
+fi
 [ -d /workspace/ComfyUI ] || git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI /workspace/ComfyUI
 cd /workspace/ComfyUI
 pip install -q --upgrade pip
