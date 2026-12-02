@@ -10,7 +10,8 @@ def get(k):
 C=json.loads((A/"art/prompts/base/companions.json").read_text())
 N=json.loads((A/"ref/NAMES.json").read_text())
 o=A/"art/prompts/anchors"; o.mkdir(parents=True,exist_ok=True)
-for f in o.glob("*.txt"): f.unlink()
+before={f.name for f in o.glob("*.txt")}
+written=set()
 NK=["artifact.neg","style.neg","layout.neg","bg.neg","shade.neg","body.neg","fit.neg","censor.neg"]
 ok=0
 for ch,e in sorted(C.items(),key=lambda x:int(x[0])):
@@ -21,5 +22,8 @@ for ch,e in sorted(C.items(),key=lambda x:int(x[0])):
         get("body.nude"),", ".join(e["add"]),get("light"),env] if x)
     neg=", ".join(get(k) for k in NK if get(k))+", "+", ".join(e["neg"])
     (o/f"{s}.txt").write_text("positive:\n"+pos+"\nnegative:\n"+neg+"\n")
+    written.add(s+".txt")
     ok+=1
-print("written",ok)
+gone=before-written-{"tpose.txt"}
+for n in sorted(gone): (o/n).unlink()
+print("written",ok,"removed",len(gone),"kept",len(before&written))
