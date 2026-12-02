@@ -6,6 +6,7 @@ CFGPIN=${CFGPIN:-0};SMPIN=${SMPIN:-0};MAX=${MAX:-8};SS=${SS:-17}
 MODEL=${MODEL:-lustify};SKIN=${SKIN:-brown};HAIR=${HAIR:-off}
 SRC=${SRC:-art/prompts/anchors}
 STP=${STP:-28}
+CNS=${CNS:-0.9}; SCH=${SCH:-karras}
 TAGB=$TAG; mkdir -p /tmp/anc
 S="-i $HOME/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
 R=root@"$H";E=/workspace/err-${POSE}.log
@@ -28,10 +29,10 @@ for i in $(seq 1 "$MAX"); do
   cfg=4.0;smp=dpmpp_2m
   [ "$CFGPIN" != "0" ] && cfg=$CFGPIN
   [ "$SMPIN" != "0" ] && smp=$SMPIN
-  printf 'recipe pose=%s seed=%s steps=%s cfg=%s smp=%s tag=%s\n' \
-    "$POSE" "$SD" "$STP" "$cfg" "$smp" "$T" | tee /tmp/anc/recipe.txt
+  printf 'recipe pose=%s seed=%s steps=%s cfg=%s smp=%s cns=%s sch=%s tag=%s\n' \
+    "$POSE" "$SD" "$STP" "$cfg" "$smp" "$CNS" "$SCH" "$T" | tee /tmp/anc/recipe.txt
   [ "${RECIPE_ONLY:-0}" = "1" ] && exit 0
-  X="STP=$STP CFG=$cfg SMP=$smp W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE $T $SD"
+  X="STP=$STP CFG=$cfg SMP=$smp CNS=$CNS SCH=$SCH W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE $T $SD"
   echo "--- a$i cfg=$cfg smp=$smp"
 python3 tools/extract.py "$B" p > /tmp/anc/p.txt
 python3 tools/extract.py "$B" n > /tmp/anc/n.txt
@@ -51,7 +52,7 @@ python3 tools/extract.py "$B" n > /tmp/anc/n.txt
   if [ "$em" = "0" ]; then
     echo "a$i WASH retry"
     SD=$((SEED+1000+i)); TAG="$TAGB-c0.9-s${STP}-$SD"; T="$TAG-a$i"
-    X="STP=$STP CFG=$cfg SMP=$smp W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE $T $SD"
+    X="STP=$STP CFG=$cfg SMP=$smp CNS=$CNS SCH=$SCH W=${RW:-832} H=${RH:-1216} ${IMG:+IMG=$IMG} ${DEN:+DEN=$DEN} bash /workspace/gen.sh $POSE $T $SD"
     printf 'rescue seed=%s tag=%s\n' "$SD" "$TAG" >> /tmp/anc/recipe.txt
     G ": > $E; $X" >/dev/null 2>&1
     FN=""; for t in $(seq 1 15); do
