@@ -5,7 +5,7 @@ H=${1:?};P=${2:?};POSE=${3:?};TAG=${4:-${TAG:-tst}};SEED=${5:-8};DRY=${DRY:-0}
 CFGPIN=${CFGPIN:-0};SMPIN=${SMPIN:-0};MAX=${MAX:-8};SS=${SS:-17}
 MODEL=${MODEL:-lustify};SKIN=${SKIN:-brown};HAIR=${HAIR:-off}
 SRC=${SRC:-art/prompts/anchors}
-STP=${STP:-40}
+STP=${STP:-28}
 TAGB=$TAG; mkdir -p /tmp/anc
 S="-i $HOME/.ssh/id_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
 R=root@"$H";E=/workspace/err-${POSE}.log

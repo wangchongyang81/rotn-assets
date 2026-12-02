@@ -55,10 +55,10 @@ apt-get update -qq
 apt-get install -y -qq git curl ffmpeg libgl1 libglib2.0-0
 mkdir -p /workspace/hf /workspace/logs
 mkdir -p /workspace/comfy/input /workspace/comfy/output
-[ -d /workspace/ComfyUI ] || git clone --depth 1 https://github.com/comfyanonymous/ComfyUI /workspace/ComfyUI
+[ -d /workspace/ComfyUI ] || git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI /workspace/ComfyUI
 cd /workspace/ComfyUI
 pip install -q --upgrade pip
-pip install -q torch==2.8.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -q -r requirements.txt
 pip install -q runpod "huggingface_hub[hf_transfer]"
 mkdir -p /opt/ComfyUI && ln -sfn /workspace/comfy/output /opt/ComfyUI/output
@@ -73,18 +73,21 @@ S 'ls -l /workspace/ComfyUI/models/checkpoints /workspace/ComfyUI/models/control
 
 Expect one SDXL checkpoint and openpose-xinsir-sdxl.safetensors. If either is missing:
 
-export CKPT_REPO=<org>/<sdxl-repo> CKPT_FILE=<sdxl.safetensors>
+export BUCKET=wangchongyang81/rotn-bin CKPT_SRC=models/lustify_v9_finalsdxl_.safetensors
+export CKPT_FILE=lustify_v9_finalsdxl_.safetensors
 export CN_REPO=Fannovel16/comfyui_controlnet_aux CN_FILE=openpose-xinsir-sdxl.safetensors
 export HF_TOKEN=$(cat /workspace/hf/token 2>/dev/null || echo "")
-[ -n "$HF_TOKEN" ] && printf 'token loaded\n' || printf 'token EMPTY, gated repos will 401\n'
+[ -n "$HF_TOKEN" ] || { printf 'token EMPTY, bucket copy will 401\n'; exit 1; }
 
-S "CKPT_REPO=$CKPT_REPO CKPT_FILE=$CKPT_FILE CN_REPO=$CN_REPO CN_FILE=$CN_FILE bash -s" <<'EOS'
+S "BUCKET=$BUCKET CKPT_SRC=$CKPT_SRC CKPT_FILE=$CKPT_FILE CN_REPO=$CN_REPO CN_FILE=$CN_FILE HF_TOKEN=$HF_TOKEN bash -s" <<'EOS'
 set -euo pipefail
 export HF_ENDPOINT=https://hf-mirror.com HF_HOME=/workspace/hf HF_HUB_ENABLE_HF_TRANSFER=1
 export HF_HUB_DISABLE_XET=1
-if [ -n "${HF_TOKEN:-}" ]; then export HF_TOKEN; fi
+[ -n "${HF_TOKEN:-}" ] || { echo "HF_TOKEN empty, bucket read will 401"; exit 1; }
 mkdir -p /workspace/ComfyUI/models/checkpoints /workspace/ComfyUI/models/controlnet
-hf download "$CKPT_REPO" "$CKPT_FILE" --local-dir /workspace/ComfyUI/models/checkpoints
+hf buckets ls "$BUCKET/models" | grep -q "$CKPT_FILE" || { echo "checkpoint not in bucket"; exit 1; }
+hf buckets cp "hf://buckets/$BUCKET/$CKPT_SRC" "/workspace/ComfyUI/models/checkpoints/$CKPT_FILE"
+[ -s "/workspace/ComfyUI/models/checkpoints/$CKPT_FILE" ] || { echo "checkpoint copy failed"; exit 1; }
 hf download "$CN_REPO" "$CN_FILE" --local-dir /workspace/ComfyUI/models/controlnet
 echo ckpt-ok
 EOS
@@ -96,9 +99,19 @@ S 'cd /workspace/ComfyUI && nohup python main.py --listen 0.0.0.0 --port 8188 --
 S 'sleep 8; curl -sf localhost:8188/system_stats | head -c 200; echo'
 
 ## Sync inputs
-C /tmp/skels/skel-gauri.png /workspace/comfy/input/
-C /tmp/skels/skel-arya.png /workspace/comfy/input/
-S 'ls -l /workspace/comfy/input'
+Every character uses pose `m`. The filename is `skel-<character>.png`, one file per character, pose
+implied. A second pose exists only where a stance overrides `m`, as `skel-<character>-<pose>.png`.
+`MANIFEST.txt` holds one md5 per file; 13 files are byte-identical twins on purpose, so a
+per-character edit cannot reach its twin. Source is `art/skeletons/`, never `/tmp`.
+
+export SKEL_CHARS="gauri arya"
+for c in $SKEL_CHARS; do
+  f=art/skeletons/skel-$c.png
+  [ -s "$f" ] || { printf "missing %s\n" "$f"; exit 1; }
+  C "$f" /workspace/comfy/input/skel-$c.png
+  S "test -s /workspace/comfy/input/skel-$c.png" || { echo "copy failed $c"; exit 1; }
+done
+echo skels-ok
 
 ## Smoke test
 One image, seed 7, before any queue run. `FAIL` or no `kept` means stop.

@@ -1,3 +1,8 @@
+# Skeletons — one file per character, pose `m` implied.
+# Path: art/skeletons/skel-<character>.png
+# A second pose is skel-<character>-<pose>.png, only where a stance overrides `m`.
+# md5 per file. Identical hashes are deliberate twins, so an edit cannot reach the twin.
+# tpose has no character and never renders alone (D26).
 mitali 9ff5c0f8e560195fe323da87f86497ab
 nila 30e58548aea4c7388f274f5992a58579
 chandini 9ff5c0f8e560195fe323da87f86497ab
