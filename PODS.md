@@ -16,8 +16,10 @@ CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1, 832x1216, seed 7.
 `P` is read from live pod output. Nothing below needs an edit.
 
 export VOL=39dhm3ia6u REGION=EU-RO-1 GPU="NVIDIA GeForce RTX 4090"
-export R=213.173.108.232 K=$HOME/.ssh/id_ed25519
-export P=$(runpodctl get pod | grep -oE '213\.173\.108\.232:[0-9]+' | cut -d: -f2 | head -1)
+export K=$HOME/.ssh/id_ed25519
+export PID=$(runpodctl pod list | awk 'NR==2{print $1}')
+export R=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f1)
+export P=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f2)
 C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }
 S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
 
@@ -25,13 +27,14 @@ S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
 Top to bottom. Do not skip a verify line.
 
 set -euo pipefail
-runpodctl get pod | grep -q . && echo "pod up, skip create" || \
+[ -n "$(runpodctl pod list | awk 'NR==2{print $1}')" ] && echo "pod up, skip create" || \
 runpodctl create pod --name rotn --gpuType "$GPU" --gpuCount 1 --region "$REGION" \
   --imageName runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04 \
   --containerDiskSize 40 --volumeSize 0 --volumeMountPath /workspace \
   --networkVolumeId "$VOL" --ports "8188/http,22/tcp"
-runpodctl get pod
-export P=$(runpodctl get pod | grep -oE '213\.173\.108\.232:[0-9]+' | cut -d: -f2 | head -1)
+runpodctl pod list
+export R=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f1)
+export P=$(bash tools/runpod/sshinfo.sh "$PID" | cut -d" " -f2)
 printf 'port %s\n' "$P"
 S 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader'
 
@@ -58,7 +61,7 @@ pip install -q --upgrade pip
 pip install -q torch==2.8.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
 pip install -q -r requirements.txt
 pip install -q runpod "huggingface_hub[hf_transfer]"
-ln -sfn /workspace/comfy/output /opt/ComfyUI/output
+mkdir -p /opt/ComfyUI && ln -sfn /workspace/comfy/output /opt/ComfyUI/output
 ln -sfn /workspace/comfy/output /workspace/ComfyUI/output
 echo provision-ok
 EOS
@@ -79,7 +82,7 @@ S "CKPT_REPO=$CKPT_REPO CKPT_FILE=$CKPT_FILE CN_REPO=$CN_REPO CN_FILE=$CN_FILE b
 set -euo pipefail
 export HF_ENDPOINT=https://hf-mirror.com HF_HOME=/workspace/hf HF_HUB_ENABLE_HF_TRANSFER=1
 export HF_HUB_DISABLE_XET=1
-[ -n "${HF_TOKEN:-}" ] && export HF_TOKEN
+if [ -n "${HF_TOKEN:-}" ]; then export HF_TOKEN; fi
 mkdir -p /workspace/ComfyUI/models/checkpoints /workspace/ComfyUI/models/controlnet
 hf download "$CKPT_REPO" "$CKPT_FILE" --local-dir /workspace/ComfyUI/models/checkpoints
 hf download "$CN_REPO" "$CN_FILE" --local-dir /workspace/ComfyUI/models/controlnet
@@ -101,13 +104,13 @@ S 'ls -l /workspace/comfy/input'
 One image, seed 7, before any queue run. `FAIL` or no `kept` means stop.
 
 CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1 \
-  bash tools/runpod/loop.sh 213.173.108.232 19538 gauri smoke 7 2>&1 | grep -E '^a1 |EMPTY|kept'
+  bash tools/runpod/loop.sh "$R" "$P" gauri smoke 7 2>&1 | grep -E '^a1 |EMPTY|kept'
 printf 'smoke %s\n' "$(ls review/smoke-* 2>/dev/null | wc -l) files"
 
 ## Teardown
 Bills while idle. Remove the pod the moment the run ends.
 
-export PID=$(runpodctl get pod | awk 'NR==2{print $1}')
+export PID=$(runpodctl pod list | awk 'NR==2{print $1}')
 printf 'pod %s\n' "$PID"
 runpodctl remove pod "$PID"
 
