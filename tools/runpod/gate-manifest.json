@@ -2,36 +2,19 @@
  "gates": {
   "edge": 3.5,
   "dark": 4.0,
+  "dark_max": 95,
   "bot": [
-   1100,
+   980,
    1216
   ],
   "fill": [
-   75,
+   20,
    null
   ],
   "mean": [
-   150,
+   30,
    235
-  ],
-  "dark_max": 50,
-  "realm": {
-   "edge": 3.5,
-   "dark": 4.0,
-   "dark_max": 95,
-   "bot": [
-    980,
-    1216
-   ],
-   "fill": [
-    20,
-    null
-   ],
-   "mean": [
-    30,
-    235
-   ]
-  }
+  ]
  },
  "poses": [
   "tpose",

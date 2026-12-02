@@ -5,7 +5,7 @@ R = subprocess.run(["git","-C",D,"rev-parse","--show-toplevel"],capture_output=T
 if len(sys.argv) not in (2,3): sys.exit("usage: gate.py IMAGE [MASK]")
 M = sys.argv[2] if len(sys.argv)==3 else None
 G = json.load(open(os.path.join(D,"gate-manifest.json")))["gates"]
-g = G["realm"] if M else G
+g = G
 a = [sys.executable, os.path.join(R,"tools","score.py"), sys.argv[1]] + ([M] if M else [])
 p = subprocess.run(a, capture_output=True, text=True)
 if p.returncode or not p.stdout.strip(): sys.exit("score failed: " + p.stderr[:200])
