@@ -1,7 +1,7 @@
 # PODS
 
 Bring-up runbook. Fastest correct path first, long form after.
-Region EU-RO-1 only. RTX 4090 @ $0.89/hr. A100-SXM4-80GB @ $2.19/hr for batch.
+Region EU-RO-1 only. RTX 4090 @ $0.89/hr. One pod, one name, `PODNAME`.
 
 ## Pins — canonical, do not drift
 CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1, 832x1216, seed 7.
@@ -21,17 +21,18 @@ export CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97
 `P` is read from live pod output. Nothing below needs an edit.
 
 export VOL=39dhm3ia6u REGION=EU-RO-1 GPU="NVIDIA GeForce RTX 4090"
+export PODNAME=rotn
 export K=$HOME/.ssh/id_ed25519
 C() { scp -q -o StrictHostKeyChecking=no -i $K -P $P "$1" root@$R:"$2"; }
 S() { ssh -o StrictHostKeyChecking=no -i $K -p $P root@$R "$1"; }
-rotnid() { runpodctl pod list | awk 'NR>1{for(i=1;i<=NF;i++) if($i=="rotn"){print $1; exit}}'; }
+rotnid() { runpodctl pod list | awk -v n="$PODNAME" 'NR>1{for(i=1;i<=NF;i++) if($i==n){print $1; exit}}'; }
 
 ## Quick path
 Top to bottom. Do not skip a verify line.
 
 set -euo pipefail
 [ -n "$(rotnid)" ] && echo "pod up, skip create" || \
-runpodctl create pod --name rotn --gpuType "$GPU" --gpuCount 1 --region "$REGION" \
+runpodctl create pod --name "$PODNAME" --gpuType "$GPU" --gpuCount 1 --region "$REGION" \
   --imageName runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04 \
   --containerDiskSize 40 --volumeSize 0 --volumeMountPath /workspace \
   --networkVolumeId "$VOL" --ports "8188/http,22/tcp"
@@ -107,7 +108,8 @@ echo ckpt-ok
 EOS
 
 ## Start ComfyUI
-`--fp16-unet` is required on a 4090. `--highvram` only on A100.
+`--fp16-unet` is required. The README's troubleshooting says to drop all command-line flags, but that
+advice targets the perf flags; `--fp16-unet` is a memory flag and is the documented OOM fix, so it stays.
 
 S 'cd /workspace/ComfyUI && nohup python main.py --listen 0.0.0.0 --port 8188 --fp16-unet >/workspace/logs/c.log 2>&1 &'
 S 'sleep 8; curl -sf localhost:8188/system_stats | head -c 200; echo'
