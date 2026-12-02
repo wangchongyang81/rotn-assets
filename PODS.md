@@ -7,8 +7,9 @@ Region EU-RO-1 only. RTX 4090 @ $0.89/hr. A100-SXM4-80GB @ $2.19/hr for batch.
 CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1, 832x1216, seed 7.
 Export these once before any loop.sh call; the smoke call and every queue run inherit them.
 Seed is the fourth positional to loop.sh, not an env var.
+`MAX` is per-run, not exported: the smoke sets 1, a queue run takes loop.sh's 8.
 
-export CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97 MAX=1
+export CFGPIN=5.0 SMPIN=dpmpp_2m SCH=karras STP=40 CNS=0.97
 
 ## Directories — fixed
 `/workspace` is the volume mount. Never mount at `/workspace/ComfyUI`.
@@ -120,7 +121,7 @@ echo skels-ok
 ## Smoke test
 One image, seed 7, before any queue run. `FAIL` or no `kept` means stop.
 
-bash tools/runpod/loop.sh "$R" "$P" gauri smoke 7 2>&1 | grep -E '^a1 |EMPTY|kept'
+MAX=1 bash tools/runpod/loop.sh "$R" "$P" gauri smoke 7 2>&1 | grep -E '^a1 |EMPTY|kept'
 printf 'smoke %s\n' "$(ls review/smoke-* 2>/dev/null | wc -l) files"
 
 ## Teardown
