@@ -1,2 +1,0 @@
-noobaiXL.safetensors
-lora/
