@@ -338,10 +338,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** dawn backlight through voile, dew on bare shoulders, the
   breath before a note.
 - **Habits & quirks:** hums; talks to trees; collects fallen petals.
-- **Anchor tokens:** + `Georgian woman, warm fair freckled skin, petal pink wavy
-  hair, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over
-  apricot silk, rose-gold dawn forest` / − `South Asian features, dark tone, heavy
-  build`.
+- **Anchor tokens:** + `Georgian woman, adult woman age 24, pastel pink dyed wavy
+  hair, warm fair freckled skin, rose-dawn halo, subtle bark texture at elbows, hazel
+  eyes, blush voile over apricot silk, rose-gold dawn forest` / − `South Asian
+  features, dark tone, heavy build, red hair, auburn hair, ginger hair, teenager`.
 
 ---
 

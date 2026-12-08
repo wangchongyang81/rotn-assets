@@ -222,8 +222,8 @@
   "age": 24,
   "trigger": "rotn07",
   "heritage": "Georgian",
-  "pos": "Georgian woman, warm fair freckled skin, petal pink wavy hair, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over apricot silk, rose-gold dawn forest",
-  "neg": "South Asian features, dark tone, heavy build",
+  "pos": "Georgian woman, adult woman age 24, pastel pink dyed wavy hair, warm fair freckled skin, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over apricot silk, rose-gold dawn forest",
+  "neg": "South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, teenager",
   "signature": "sheer blush voile layered over opaque apricot silk, pleated and wrapped, flower garlands, bare feet on moss.",
   "evening": "an apricot silk slip dress under a sheer gold wrap, hymn-roses woven into her hair.",
   "land": "rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark.",
@@ -236,6 +236,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with pastel pink hair",
+    "a woman with red or auburn hair"
    ]
   ]
  },
