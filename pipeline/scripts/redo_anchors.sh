@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Re-render one character's anchor set with the current anchors.py, sharing the two GPU slots and
+# the character lock with run.sh, then re-export. The old set is kept in anchors/v-<time>/.
+# Usage on the pod: nohup bash redo_anchors.sh 33 >> /workspace/rotn/logs/redo.log 2>&1 &
+set -uo pipefail
+R=/workspace/rotn; ID=$1; PY=$R/venv/bin/python
+export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+cd $R/rotn-assets/pipeline/scripts
+W=$(ls -d $R/work/${ID}-*)
+exec 7>$R/logs/id-$ID.lock; flock 7
+while :; do
+  for s in 1 2; do
+    exec 6>$R/logs/gpu-$s.lock
+    if flock -n 6; then
+      echo "[$(date -u +%FT%TZ)] $ID anchors redo (slot $s)"
+      old=$W/anchors/v-$(date -u +%H%M); mkdir -p $old
+      for k in face-front face-34 face-profile body-front body-34 body-back evening $(ls $W/anchors | grep '^class-' | sed 's/.png$//'); do
+        [ -f $W/anchors/$k.png ] && mv $W/anchors/$k.png $old/
+      done
+      [ -f $W/anchors/anchors.json ] && mv $W/anchors/anchors.json $old/
+      $PY anchors.py $ID && exec 6>&- && $PY export.py $ID && echo "[$(date -u +%FT%TZ)] $ID redo done"
+      exit
+    fi
+    exec 6>&-
+  done
+  sleep 20
+done
