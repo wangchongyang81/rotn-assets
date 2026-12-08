@@ -18,7 +18,7 @@ for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors")):
     pipe = load_sdxl(lora, 0.85); arcs = []; files = []
     for i, pick in enumerate(tests):
         img = pipe(caption(c, pick) + f", {HOUSE_POS}",
-                   negative_prompt=negative(c), width=896, height=1152, num_inference_steps=30, guidance_scale=5.0,
+                   negative_prompt=f"{negative(c)}, {LOOK_NEG}", width=896, height=1152, num_inference_steps=30, guidance_scale=5.0,
                    generator=torch.Generator("cuda").manual_seed(9000 + i)).images[0]
         ok, g = gate.check(img); e = face.embed(img)
         arcs.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))

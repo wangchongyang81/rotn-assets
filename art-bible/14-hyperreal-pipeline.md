@@ -45,7 +45,7 @@ finished steps. No real-person image is used anywhere: identities come from the 
 4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65) from the hero renders 40
    images, each a random draw of framing, pose, place (own realm and others), prop,
    light, wardrobe and expression (`config/variations.json`), so the lock holds in
-   any pose, environment or prop. Kept when ArcFace to the hero ≥ 0.50; up to 1/8 may
+   any pose, environment or prop. Kept when ArcFace to the hero ≥ 0.55; up to 1/8 may
    be faceless full-body or back views. Captions omit identity, so the trigger carries it.
 5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.

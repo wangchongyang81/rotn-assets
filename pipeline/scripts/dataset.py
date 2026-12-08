@@ -5,7 +5,7 @@ import json, random, sys, torch
 from common import *
 
 c = character(sys.argv[1]); N = int(sys.argv[2]) if len(sys.argv) > 2 else 40
-THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.50"))
+THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.55"))   # 0.50 let lookalikes dilute the lock
 out = cdir(c, "dataset", f"10_{c['trigger']}"); hero = Image.open(cdir(c, "anchors") / "hero.png").convert("RGB")
 face, gate = Face(), Gate(); hero_emb = face.embed(hero)[0]
 pipe = load_sdxl()
@@ -18,7 +18,7 @@ sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 while kept < N and tries < N * 5:
     tries += 1; pick = sample_variation(c, rng); w, h = rng.choice(sizes)
     prompt = variation_prompt(c, pick)
-    img = pipe(prompt, negative_prompt=negative(c), ip_adapter_image=hero, width=w, height=h,
+    img = pipe(prompt, negative_prompt=f"{negative(c)}, {LOOK_NEG}", ip_adapter_image=hero, width=w, height=h,
                num_inference_steps=30, guidance_scale=5.0,
                generator=torch.Generator("cuda").manual_seed(50000 + tries)).images[0]
     ok, g = gate.check(img)

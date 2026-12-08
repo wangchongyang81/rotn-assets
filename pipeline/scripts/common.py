@@ -58,7 +58,11 @@ def cdir(c, *parts):
 
 def subject(c):
     who = "man" if c["kind"] == "player" else "woman"
-    return f"adult {c['heritage']} {who} age {c['age']} with {c['heritage']} facial features"   # heritage governs the face
+    a = c["age"]; part = "early" if a % 10 < 4 else "mid" if a % 10 < 7 else "late"
+    pron = "his" if c["kind"] == "player" else "her"
+    # The bare age number drifted older (a 31-year-old read 45); the decade phrase holds it.
+    return (f"adult {c['heritage']} {who} age {a}, in {pron} {part} {a // 10 * 10}s, "
+            f"with {c['heritage']} facial features")   # heritage governs the face
 
 def identity_tokens(c):
     return c["pos"]
@@ -109,7 +113,7 @@ def variation_prompt(c, pick, with_identity=True):
     ident = f", {c['pos']}" if with_identity else ""
     return (f"{c['trigger']}, {pick['framing']} photograph of {subject(c)}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
             f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}{ident}, "
-            f"{c['heritage']} face, {HOUSE_POS}")
+            f"{LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def caption(c, pick):
     # Identity tokens are left out on purpose: the trigger must carry face, hair and body.
