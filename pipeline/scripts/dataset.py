@@ -12,11 +12,17 @@ pipe = load_sdxl()
 pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
                      weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors",
                      image_encoder_folder="models/image_encoder")
-pipe.set_ip_adapter_scale(0.65)
+scale = 0.65; pipe.set_ip_adapter_scale(scale)
+arcs_seen = []   # every scored face, for the log: a failed set must say how far off it was
 rng = random.Random(int(c["id"]) * 7919); kept = len(list(out.glob("*.png"))); tries = 0; meta = []
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 while kept < N and tries < N * 5:
     tries += 1; pick = sample_variation(c, rng); w, h = rng.choice(sizes)
+    # Some faces carry weakly at 0.65 (Mitali v3 kept 0 of ~190 faces). Every 30 tries, if fewer
+    # than a quarter were kept, push the face adapter up a step (max 0.85).
+    if tries % 30 == 1 and tries > 1 and kept < (tries - 1) / 4 and scale < 0.85:
+        scale = round(scale + 0.1, 2); pipe.set_ip_adapter_scale(scale)
+        log(c, f"dataset: yield {kept}/{tries - 1}, face adapter -> {scale}")
     prompt = variation_prompt(c, pick)
     img = pipe(prompt, negative_prompt=f"{negative(c)}, {LOOK_NEG}", ip_adapter_image=hero, width=w, height=h,
                num_inference_steps=30, guidance_scale=5.0,
@@ -33,15 +39,17 @@ while kept < N and tries < N * 5:
         if sum(1 for m in meta if m["arc"] is None) >= N // 8:
             continue
     else:
-        arc = cos(hero_emb, e[0])
+        arc = cos(hero_emb, e[0]); arcs_seen.append(round(arc, 3))
         if arc < THRESH:
             continue
     kept += 1; name = f"{c['id']}-{kept:03d}"
     img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
-    meta.append({"file": name, "arc": None if arc is None else round(arc, 3), "try": tries, **pick})
-(cdir(c, "dataset") / "dataset.json").write_text(json.dumps({"tries": tries, "kept": kept, "items": meta}, indent=1))
+    meta.append({"file": name, "arc": None if arc is None else round(arc, 3), "try": tries, "ip_scale": scale, **pick})
+(cdir(c, "dataset") / "dataset.json").write_text(json.dumps({"tries": tries, "kept": kept, "ip_scale": scale,
+                                                                   "arcs_seen": arcs_seen, "items": meta}, indent=1))
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
-log(c, f"dataset: kept {kept}/{N} after {tries} tries")
+top = sorted(arcs_seen)[-5:]
+log(c, f"dataset: kept {kept}/{N} after {tries} tries (face adapter {scale}; best arcs {top})")
 if kept < N * 0.75:
     (cdir(c, "dataset") / "dataset.json").rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     sys.exit(f"dataset too small ({kept}); lower ROTN_DATASET_MIN_ARC or re-pick the hero")
