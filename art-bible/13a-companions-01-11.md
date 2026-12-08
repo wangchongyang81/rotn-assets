@@ -241,10 +241,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** silk pressed to her form by wind, hair across a grin,
   bare shoulders against an endless sky, bare feet on a rope bridge.
 - **Habits & quirks:** whistles at birds; never sits; braids cord while talking.
-- **Anchor tokens:** + `Quechua Peruvian woman, bronze weathered skin, chapped lip,
-  petite wiry adult, wild black hair knotted with feathers and red cord, heron
-  feather crown, streaming white and sky silk, woven belt, drifting sky islands` / −
-  `South Asian features, heavy build, static pose, childlike`.
+- **Anchor tokens:** + `Quechua Peruvian woman, sun-bronzed skin, petite wiry
+  adult, wild black hair knotted with feathers and red cord, a few white heron
+  feathers tucked into her hair, streaming white and sky silk, woven belt, drifting sky islands` / −
+  `South Asian features, heavy build, static pose, childlike, Plains war bonnet,
+  feathered headdress, Native American warbonnet`.
 
 ---
 
