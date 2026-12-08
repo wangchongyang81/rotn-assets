@@ -43,4 +43,5 @@ while kept < N and tries < N * 5:
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 log(c, f"dataset: kept {kept}/{N} after {tries} tries")
 if kept < N * 0.75:
+    (cdir(c, "dataset") / "dataset.json").rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     sys.exit(f"dataset too small ({kept}); lower ROTN_DATASET_MIN_ARC or re-pick the hero")

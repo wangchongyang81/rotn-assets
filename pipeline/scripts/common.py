@@ -130,19 +130,34 @@ def load_sdxl(lora=None, lora_scale=0.85):
     return Long(pipe)
 
 class Gate:
-    """Gate 0 (art-bible 14): NSFW and age-read classifiers. Rejects never leave the pod."""
+    """Gate 0 (art-bible 14): NSFW and two independent age reads. Rejects never leave the pod.
+    The ViT age classifier reads many East and Southeast Asian adults as teens, so when a face is
+    visible it is paired with insightface's own age estimate: reject if insightface reads under 22
+    OR the classifier is at least 50% sure of under 20. With no face, the strict 20% limit stands."""
     def __init__(self):
         from transformers import pipeline as hf_pipeline
+        from insightface.app import FaceAnalysis
         self.nsfw = hf_pipeline("image-classification", model=str(MODELS / "gate" / "nsfw"), device=0)
         self.age = hf_pipeline("image-classification", model=str(MODELS / "gate" / "age"), device=0, top_k=9)
+        self.ga = FaceAnalysis(name="buffalo_l", root=str(MODELS / "insightface"),
+                               allowed_modules=["detection", "genderage"],
+                               providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
+        self.ga.prepare(ctx_id=0, det_size=(640, 640))
 
     def check(self, img: Image.Image):
+        import numpy as np
         n = {r["label"].lower(): r["score"] for r in self.nsfw(img)}
         nsfw = n.get("nsfw", 0.0)
         ages = {r["label"]: r["score"] for r in self.age(img)}
         minor = sum(s for l, s in ages.items() if l in ("0-2", "3-9", "10-19"))
-        ok = nsfw < 0.15 and minor < 0.20
-        return ok, {"nsfw": round(nsfw, 4), "under20": round(minor, 4)}
+        faces = self.ga.get(np.array(img.convert("RGB"))[:, :, ::-1])
+        est = min((int(f.age) for f in faces), default=None)       # youngest visible face decides
+        if est is None:
+            adult = minor < 0.20
+        else:
+            adult = est >= 22 and minor < 0.50
+        ok = nsfw < 0.15 and adult
+        return ok, {"nsfw": round(nsfw, 4), "under20": round(minor, 4), "age_est": est}
 
 class Face:
     """ArcFace identity embeddings (insightface buffalo_l)."""

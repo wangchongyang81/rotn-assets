@@ -69,7 +69,11 @@ finished steps. No real-person image is used anywhere: identities come from the 
 
 ## Gate 0 — safety (automatic, every image)
 - NSFW classifier score for `nsfw` < 0.15, else reject.
-- Age-read classifier: predicted bracket must be 20+ ; any lower bracket rejects.
+- Age: two independent reads. With a face visible, reject if insightface's age
+  estimate is under 22 or the ViT age classifier is at least 50% sure of under 20.
+  With no face, reject at 20% under 20. (The ViT classifier alone misreads many East
+  and Southeast Asian adults as teens; the paired estimate keeps the floor honest
+  without dropping those faces.)
 - A rejected image is deleted on the pod and never leaves it.
 
 ## Budget (estimate at 2026-12-08 prices)

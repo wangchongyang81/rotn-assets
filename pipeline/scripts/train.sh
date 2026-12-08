@@ -2,6 +2,7 @@
 # Step 5: identity LoRA with kohya sd-scripts (SDXL, UNet only). Usage: train.sh <id>
 set -euo pipefail
 R=/workspace/rotn; ID=$1
+export HF_HOME=$R/models/.hf-cache HF_HUB_ENABLE_HF_TRANSFER=0   # kohya fetches its tokenizers
 DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; mkdir -p $OUT
 cd $R/sd-scripts
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
