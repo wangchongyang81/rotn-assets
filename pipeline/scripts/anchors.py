@@ -18,10 +18,10 @@ place = c["land"] or "a nexus stone circle at dusk"; light = c["light"] or "warm
 shots = {
     "face-front": f"close-up portrait, facing camera, neutral expression, wearing {base_ward}, plain dark background, soft key light",
     "face-34": f"close-up portrait, three-quarter view, soft smile, wearing {base_ward}, plain dark background, soft key light",
-    "face-profile": f"close-up portrait, side profile, neutral expression, wearing {base_ward}, plain dark background, soft key light",
+    "face-profile": f"close-up portrait, strict side profile, head turned ninety degrees, nose toward the frame edge, one eye visible, neutral expression, wearing {base_ward}, plain dark background, soft key light",
     "body-front": f"full body, standing facing camera, arms relaxed, wearing {base_ward}, in {place}, {light}",
     "body-34": f"full body, three-quarter view, standing, wearing {base_ward}, in {place}, {light}",
-    "body-back": f"full body from behind, back to camera, head turned slightly away, wearing {base_ward}, in {place}, {light}",
+    "body-back": f"full body seen from behind, her back fully to the camera, face hidden, looking away into the distance, wearing {base_ward}, in {place}, {light}",
 }
 deliver = {}
 if c["kind"] == "player":
@@ -47,7 +47,11 @@ for i, (name, desc) in enumerate(shots.items()):
     if not only and name in rows and (out / f"{name}.png").exists():
         continue                         # done before a crash
     scene = name.startswith(("class-", "evening"))
-    neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}"
+    neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}, {HAIR_NEG}"
+    if name == "face-profile":
+        neg += ", looking at camera, frontal view, three-quarter view"
+    if name == "body-back":
+        neg += ", face, looking at camera, front view, facing the viewer"
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
     # lead with the setting, so place, wardrobe and props survive while the face still matches.
     pipe.set_adapters(["id"], adapter_weights=[0.65 if scene else 0.85])
@@ -65,6 +69,16 @@ for i, (name, desc) in enumerate(shots.items()):
         img = refine(text, negative_prompt=neg, image=img.resize((W * 3 // 2, H * 3 // 2), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
         ok, gr = gate.check(img); e = face.embed(img)
+        if name == "face-profile" and e is not None:
+            import numpy as np
+            fs = face.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
+            yaw = abs(float(fs[0].pose[1])) if len(fs) == 1 and getattr(fs[0], "pose", None) is not None else 0
+            if yaw < 50:                 # Nila v1's "profile" was a three-quarter view
+                if ok and best is None:
+                    best = (img, cos(hero_emb, e[0]) - 1, seed, gr)   # fallback only, ranked below real profiles
+                continue
+            if ok and cos(hero_emb, e[0]) >= 0.40:
+                best = (img, cos(hero_emb, e[0]), seed, gr); break
         arc = cos(hero_emb, e[0]) if e is not None else (0.5 if name == "body-back" else 0)
         if ok and (best is None or arc > best[1]) and name != "body-back":
             best = (img, arc, seed, gr)
