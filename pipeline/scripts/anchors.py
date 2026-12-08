@@ -21,7 +21,7 @@ shots = {
     "face-profile": f"close-up portrait, side profile, neutral expression, wearing {base_ward}, plain dark background, soft key light",
     "body-front": f"full body, standing facing camera, arms relaxed, wearing {base_ward}, in {place}, {light}",
     "body-34": f"full body, three-quarter view, standing, wearing {base_ward}, in {place}, {light}",
-    "body-back": f"full body from behind, looking over shoulder, wearing {base_ward}, in {place}, {light}",
+    "body-back": f"full body from behind, back to camera, head turned slightly away, wearing {base_ward}, in {place}, {light}",
 }
 deliver = {}
 if c["kind"] == "player":
@@ -45,19 +45,29 @@ for i, (name, desc) in enumerate(shots.items()):
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
     # lead with the setting, so place, wardrobe and props survive while the face still matches.
     pipe.set_adapters(["id"], adapter_weights=[0.65 if scene else 0.85])
-    text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}" if scene
-            else f"{who}, {desc}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
+    close = name.startswith("face-")
+    if close:   # the lock learned three-quarter framing; lead with the crop and forbid the body
+        neg += ", full body, wide shot, three-quarter body, legs, feet, waist, hips"
+    # Framing leads every prompt: after the trigger and subject it was ignored (Mitali v1 face shots were full body).
+    text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
+    W, H = (1024, 1280) if close else (1024, 1536)
     best = None
     for seed in range(7000 + 10 * i, 7000 + 10 * i + 6):       # up to six tries per shot
         g = torch.Generator("cuda").manual_seed(seed)
-        img = pipe(text, negative_prompt=neg, width=1024, height=1536,
+        img = pipe(text, negative_prompt=neg, width=W, height=H,
                    num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
-        img = refine(text, negative_prompt=neg, image=img.resize((1536, 2304), Image.LANCZOS),
+        img = refine(text, negative_prompt=neg, image=img.resize((W * 3 // 2, H * 3 // 2), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
         ok, gr = gate.check(img); e = face.embed(img)
         arc = cos(hero_emb, e[0]) if e is not None else (0.5 if name == "body-back" else 0)
-        if ok and (best is None or arc > best[1]):
+        if ok and (best is None or arc > best[1]) and name != "body-back":
             best = (img, arc, seed, gr)
+        if name == "body-back" and ok and best is None:
+            best = (img, arc, seed, gr)      # fallback if every try shows a face
+        if name == "body-back":          # from behind: take the first clean image with no frontal face
+            if ok and e is None:
+                best = (img, arc, seed, gr); break
+            continue
         if ok and arc >= 0.55:           # first good match wins: max-ArcFace alone favours close-ups
             break
     if best is None:
