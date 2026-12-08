@@ -36,17 +36,25 @@ else:
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
 out = cdir(c, "anchors"); dl = cdir(c, "deliver")
 rows = json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists() else {}
-SCENE_NEG = "plain studio backdrop, plain grey wall, seamless background, headshot, close-up"
+SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless background, headshot, close-up"
+LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
+LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
 for i, (name, desc) in enumerate(shots.items()):
     if only and not name.startswith(only):
         continue
-    neg = negative(c) + (f", {SCENE_NEG}" if name.startswith(("class-", "evening", "body-")) else "")
+    scene = name.startswith(("class-", "evening"))
+    neg = negative(c) + (f", {SCENE_NEG}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}"
+    # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
+    # lead with the setting, so place, wardrobe and props survive while the face still matches.
+    pipe.set_adapters(["id"], adapter_weights=[0.65 if scene else 0.85])
+    text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}" if scene
+            else f"{who}, {desc}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
     best = None
     for seed in range(7000 + 10 * i, 7000 + 10 * i + 6):       # up to six tries per shot
         g = torch.Generator("cuda").manual_seed(seed)
-        img = pipe(f"{who}, {desc}, {c['heritage']} face, {HOUSE_POS}", negative_prompt=neg, width=1024, height=1536,
+        img = pipe(text, negative_prompt=neg, width=1024, height=1536,
                    num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
-        img = refine(f"{who}, {desc}, {c['heritage']} face, {HOUSE_POS}", negative_prompt=neg, image=img.resize((1536, 2304), Image.LANCZOS),
+        img = refine(text, negative_prompt=neg, image=img.resize((1536, 2304), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
         ok, gr = gate.check(img); e = face.embed(img)
         arc = cos(hero_emb, e[0]) if e is not None else (0.5 if name == "body-back" else 0)
