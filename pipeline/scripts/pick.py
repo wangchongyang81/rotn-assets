@@ -20,21 +20,34 @@ def heritage_prob(img):
                     pixel_values=inp["pixel_values"].half())
     return out.logits_per_image.softmax(-1)[0, 0].item()
 
+prefer = [proc(text=pair, return_tensors="pt", padding=True).to("cuda") for pair in c.get("pick_prefer", [])]
+
+def prefer_prob(img):
+    """CLIP zero-shot on the dossier's hero checks (e.g. hair and beard): mean P(first label)."""
+    if not prefer:
+        return 1.0
+    inp = proc(images=img, return_tensors="pt").to("cuda"); ps = []
+    with torch.no_grad():
+        for t in prefer:
+            o = model(input_ids=t["input_ids"], attention_mask=t["attention_mask"], pixel_values=inp["pixel_values"].half())
+            ps.append(o.logits_per_image.softmax(-1)[0, 0].item())
+    return sum(ps) / len(ps)
+
 scores = []; skipped = 0
 for p in sorted(d.glob("cand-*.png")):
     img = Image.open(p).convert("RGB"); e = face.embed(img)
     if e is None:
         continue
-    hp = heritage_prob(img)
-    if hp < 0.5:
+    hp, pp = heritage_prob(img), prefer_prob(img)
+    if hp < 0.5 or pp < 0.5:
         skipped += 1; continue
     inp = proc(text=[text], images=img, return_tensors="pt", padding=True, truncation=True).to("cuda")
     with torch.no_grad():
         s = model(**{k: (v.half() if v.dtype == torch.float32 else v) for k, v in inp.items()}).logits_per_image.item()
-    scores.append({"file": p.name, "clip": round(s, 3), "det": round(e[1], 3), "heritage": round(hp, 3),
-                   "score": round(s + 10 * e[1] + 10 * hp, 3)})
+    scores.append({"file": p.name, "clip": round(s, 3), "det": round(e[1], 3), "heritage": round(hp, 3), "prefer": round(pp, 3),
+                   "score": round(s + 10 * e[1] + 10 * hp + 10 * pp, 3)})
 if not scores:
-    sys.exit(f"no candidate reads as {c['heritage']} ({skipped} read South Asian); rerun candidates")
+    sys.exit(f"no candidate passed the heritage and dossier checks ({skipped} skipped); rerun candidates")
 scores.sort(key=lambda r: -r["score"])
 force = sys.argv[2] if len(sys.argv) > 2 else None
 best = next((r for r in scores if force and r["file"] == f"cand-{force}.png"), scores[0])
@@ -42,4 +55,4 @@ hero = cdir(c, "anchors") / "hero.png"; shutil.copy(d / best["file"], hero)
 contact_sheet([d / r["file"] for r in scores], cdir(c, "review") / "candidates-sheet.jpg")
 (cdir(c, "anchors") / "pick.json").write_text(json.dumps({"hero": best, "ranked": scores, "forced": bool(force)}, indent=1))
 log(c, f"hero: {best['file']} score {best['score']} heritage {best['heritage']} "
-       f"({len(scores)} eligible, {skipped} skipped as South Asian)")
+       f"({len(scores)} eligible, {skipped} skipped by heritage or dossier checks)")

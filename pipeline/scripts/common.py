@@ -38,6 +38,10 @@ def _neutralise(c):
             cl[k] = neutral(cl[k])
     return c
 
+SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless background"
+LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
+LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
+
 def characters():
     return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
 
@@ -62,9 +66,10 @@ def identity_tokens(c):
 def hero_prompt(c):
     if c["kind"] == "player":
         cl = c["classes"]["sage"]
-        return f"{subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, {cl['setting']}, three-quarter body, {HOUSE_POS}"
+        return (f"environmental portrait in {cl['setting']}, {subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, "
+                f"three-quarter body, {LOOK_POS}, {HOUSE_POS}")
     return (f"{subject(c)}, {c['pos']}, wearing {c['signature']}, standing in {c['land']}, "
-            f"{c['light']}, three-quarter body, {c['heritage']} face, {HOUSE_POS}")
+            f"{c['light']}, three-quarter body, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
     return f"{HOUSE_NEG}, {c['neg']}"

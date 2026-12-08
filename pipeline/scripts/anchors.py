@@ -36,14 +36,12 @@ else:
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
 out = cdir(c, "anchors"); dl = cdir(c, "deliver")
 rows = json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists() else {}
-SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless background, headshot, close-up"
-LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
-LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
+SCENE_NEG_CLOSE = SCENE_NEG + ", headshot, close-up"
 for i, (name, desc) in enumerate(shots.items()):
     if only and not name.startswith(only):
         continue
     scene = name.startswith(("class-", "evening"))
-    neg = negative(c) + (f", {SCENE_NEG}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}"
+    neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}"
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
     # lead with the setting, so place, wardrobe and props survive while the face still matches.
     pipe.set_adapters(["id"], adapter_weights=[0.65 if scene else 0.85])

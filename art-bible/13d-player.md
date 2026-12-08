@@ -22,7 +22,8 @@ hair.
 
 ## Appearance
 Warm light-golden skin; thick black hair with a slight wave, collar length,
-usually pushed back; a short, well-kept beard along the jaw; dark brown eyes
+usually swept back off the forehead; a short, full, well-kept beard covering
+jaw and chin; dark brown eyes
 under straight strong brows; monolid-leaning eyes with a calm, level gaze; a
 defined jaw and high cheekbones; a small scar through the right side of the
 upper lip; a leather cord at the throat with a single Earth coin (a worn
@@ -52,9 +53,14 @@ eye-level, 2048 master, delivered 1024 and 512 webp.
 | rogue | charcoal hooded wrap-jacket over a dark fitted tunic, soft boots, many small pouches, a scarf pulled down from the face | twin curved daggers, a coil of rope, lockpicks in a fold | low cool moonlight, warm lamp spill from a window; a rooftop above a sleeping city |
 
 ## Anchor tokens
-+ `rotn00, Chinese man, adult man age 31, warm light-golden skin, thick black
-slightly wavy collar-length hair pushed back, short well-kept beard along the jaw,
-dark brown eyes, straight strong brows, high cheekbones, defined jaw, small scar
-right upper lip, leather cord with a worn coin, lean athletic build`
-− `South Asian features, teenager, boy, youthful face, bodybuilder, clean-shaven,
-blond, blue eyes, real person likeness`
++ `rotn00, Chinese man, thick black collar-length wavy hair swept back off the
+forehead, short full beard covering jaw and chin, adult man age 31, warm
+light-golden skin, dark brown eyes, straight strong brows, high cheekbones,
+defined jaw, small scar right upper lip, leather cord with a worn coin, lean
+athletic build`
+− `South Asian features, short spiky hair, buzz cut, crew cut, thin moustache,
+goatee, gaunt, teenager, boy, youthful face, bodybuilder, clean-shaven, blond,
+blue eyes, real person likeness`
+
+Hero checks (pick.py): the hero must read as "collar-length wavy hair swept back
+and a short full beard", not "short spiky hair and a thin moustache".

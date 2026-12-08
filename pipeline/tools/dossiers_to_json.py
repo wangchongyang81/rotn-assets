@@ -57,6 +57,8 @@ chars.insert(0, {
     "trigger": "rotn00", "heritage": pher, "pos": ppos.replace("rotn00, ", ""), "neg": pneg,
     "signature": classes["sage"]["wardrobe"], "evening": "", "land": "", "light": "",
     "classes": classes, "portrait_slugs": [f"portraits/player-{c}" for c in classes],
+    "pick_prefer": [["a man with collar-length wavy hair swept back and a short full beard",
+                     "a man with short spiky hair and a thin moustache"]],
 })
 
 out = ROOT / "pipeline" / "config" / "characters.json"
