@@ -3,7 +3,7 @@ import json, sys, torch
 from common import *
 
 c = character(sys.argv[1]); out = cdir(c, "candidates"); gate = Gate(); pipe = load_sdxl()
-prompt, neg, rows = hero_prompt(c), f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}", []
+prompt, neg, rows = hero_prompt(c), f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}", []
 for seed in range(1000, 1048):
     p = out / f"cand-{seed}.png"
     if not p.exists():

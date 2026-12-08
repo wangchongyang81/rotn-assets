@@ -40,7 +40,8 @@ finished steps. No real-person image is used anywhere: identities come from the 
 3. **Pick** (`pick.py`). Automatic: CLIP prompt score plus face-detection confidence.
    Candidates that CLIP reads as South Asian, or that fail a dossier's hero checks
    (`pick_prefer`, e.g. the player's hair and beard), are skipped. Heroes are framed
-   in their setting, not on a studio wall, so the lock does not learn a backdrop.
+   in their setting, not on a studio wall, so the lock does not learn a backdrop, and
+   show the hair (no raised hood or covering scarf), so the lock does not learn the cover.
    The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.
 4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65) from the hero renders 40
    images, each a random draw of framing, pose, place (own realm and others), prop,

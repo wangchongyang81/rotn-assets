@@ -41,6 +41,8 @@ def _neutralise(c):
 SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless background"
 LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
 LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
+# Heroes show the hair: a raised hood became part of Nila's identity and every image copied it.
+HAIR_NEG = "hood up, hooded, headscarf covering hair, hat covering hair"
 
 def characters():
     return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
