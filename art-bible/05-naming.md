@@ -4,7 +4,8 @@ Grammar for every asset id. The registry indexes by these.
 
 ## Pattern
 `<class>-<subject>-<variant>.<ext>` — lowercase, hyphen-separated, ASCII only.
-Existing files already follow it (`cg-12-dark.webp`, `npc-4-nude.webp`).
+Existing files already follow it (`cg-12-dark.webp`). The `nude` variant is
+retired by D57: no new `-nude` file is made; existing ones are listed in 09.
 New assets extend it; no asset is renamed without a registry migration.
 
 ## Classes
@@ -24,7 +25,7 @@ realm number and the fixed word `boss`, so `boss-07` is one per realm.
 `anchor` is one-off and named in full: `anchor-<variant>-<sex>-<pose>`.
 
 ## Variants
-`holy`, `dark`, `nude`, `expr-<name>`, `size-<width>`, `layer-<fg|mg|bg>`.
+`holy`, `dark`, `evening`, `expr-<name>`, `size-<width>`, `layer-<fg|mg|bg>`.
 Order fixed: variant before size, size last.
 
 ## Sizes

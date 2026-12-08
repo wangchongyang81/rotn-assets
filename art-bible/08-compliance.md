@@ -38,6 +38,6 @@ Measured 2026-11-18 against 00-07. Numbers, not impressions.
 - 3:2 to 16:9 is a re-frame, not a resize. Every CG is recomposed, not cropped.
 
 ## Needs human input
-- Which of the 33 nude portraits survive the rebuild.
+- Resolved by D57: legacy nude portraits are retired, not rebuilt.
 - Realm 34 (Haven) has no CG at all. Its key prop is unwritten.
 - Explicitness per realm is a lore call per realm, not one global setting.
