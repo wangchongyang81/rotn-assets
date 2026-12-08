@@ -193,8 +193,8 @@
   "age": 25,
   "trigger": "rotn06",
   "heritage": "Javanese Indonesian",
-  "pos": "Javanese Indonesian woman, golden-brown skin ash-grey undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut hair, amber eyes, flame mark on brow, gold torque, raw silk wrap, volcanic caldera fire temple",
-  "neg": "South Asian features, pale clean skin, slim arms",
+  "pos": "Javanese Indonesian woman, golden-brown skin ash-grey undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut hair, amber eyes, flame mark on brow, gold torque, bare head, raw silk wrap dress, volcanic caldera fire temple",
+  "neg": "South Asian features, pale clean skin, slim arms, headwrap, turban, headscarf",
   "signature": "raw silk wrap top in burnt orange, leather work apron, hearth-gold torque, short sleeves, a sweat-dark headwrap.",
   "evening": "a burnt-orange silk halter gown that leaves her scarred arms bare on purpose, gold torque, ember-red hair loose.",
   "land": "calderas, lava tubes, obsidian slopes, permanent ember-glow at night.",
@@ -207,6 +207,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with short red undercut hair",
+    "a woman with her hair wrapped in a cloth headwrap"
    ]
   ]
  },
@@ -743,8 +747,8 @@
   "age": 24,
   "trigger": "rotn28",
   "heritage": "Maya Mexican",
-  "pos": "Maya Mexican woman, red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life threads at wrists, marigold and vermilion silk, sun temple steps",
-  "neg": "South Asian features, pale, grey",
+  "pos": "Maya Mexican woman, Indigenous Yucatec Maya features, deep red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life threads at wrists, marigold and vermilion silk, sun temple steps",
+  "neg": "South Asian features, pale, grey, light skin, European features",
   "signature": "marigold and vermilion silk sari, life-thread sash, sun crown.",
   "evening": "a vermilion silk gown with gold embroidery, bare arms, marigolds.",
   "land": "temple steps descending from a sun that gives life to all it touches; marigold terraces, water stepping down tank to tank, orchards that fruit year-round.",
@@ -757,6 +761,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "an Indigenous Maya woman with deep brown skin",
+    "a light-skinned European woman"
    ]
   ]
  },

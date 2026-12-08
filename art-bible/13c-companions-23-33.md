@@ -255,9 +255,10 @@ See 13-companions.md for rules and the field guide.
 - **Realm relations:** sister to Ushasvi (7); healer-bond with Vama (18).
 - **Sensual register:** warm sun on bare arms, marigolds against red silk.
 - **Habits & quirks:** counts life-threads.
-- **Anchor tokens:** + `Maya Mexican woman, red-brown sunlit skin, marigold-orange
-  coiled hair, marigold sun-thread crown, life threads at wrists, marigold and
-  vermilion silk, sun temple steps` / − `South Asian features, pale, grey`.
+- **Anchor tokens:** + `Maya Mexican woman, Indigenous Yucatec Maya features, deep
+  red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life
+  threads at wrists, marigold and vermilion silk, sun temple steps` / − `South Asian
+  features, pale, grey, light skin, European features`.
 
 ---
 

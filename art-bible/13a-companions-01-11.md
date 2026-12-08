@@ -295,8 +295,9 @@ See 13-companions.md for rules and the field guide.
   facing a flame.
 - **Anchor tokens:** + `Javanese Indonesian woman, golden-brown skin ash-grey
   undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut
-  hair, amber eyes, flame mark on brow, gold torque, raw silk wrap, volcanic caldera
-  fire temple` / − `South Asian features, pale clean skin, slim arms`.
+  hair, amber eyes, flame mark on brow, gold torque, bare head, raw silk wrap dress,
+  volcanic caldera fire temple` / − `South Asian features, pale clean skin, slim arms,
+  headwrap, turban, headscarf`.
 
 ---
 

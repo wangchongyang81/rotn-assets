@@ -8,7 +8,11 @@ import json, re, pathlib
 # Per-companion hero checks where the dossier's hair is distinctive and SDXL drifts from it.
 HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a woman with long hair"]],
                # Vamika v1's hero grinned with open mouth; IP-Adapter carried it poorly (best ArcFace 0.48).
-               31: [["a woman with a calm closed-mouth expression", "a woman with a wide open-mouthed smile"]]}
+               31: [["a woman with a calm closed-mouth expression", "a woman with a wide open-mouthed smile"]],
+               # Jvala v1: every candidate wore a silk headwrap ("raw silk wrap") over the undercut.
+               6: [["a woman with short red undercut hair", "a woman with her hair wrapped in a cloth headwrap"]],
+               # Savitri v1 read pale and European against a red-brown Maya dossier.
+               28: [["an Indigenous Maya woman with deep brown skin", "a light-skinned European woman"]]}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BIBLE = ROOT / "art-bible"
