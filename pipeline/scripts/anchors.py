@@ -10,7 +10,7 @@ c = character(sys.argv[1]); lora = cdir(c, "lora") / f"{c['trigger']}.safetensor
 if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
 pipe = load_sdxl(lora, 0.85); gate, face = Gate(), Face()
-refine = StableDiffusionXLImg2ImgPipeline(**pipe.components)
+refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(Image.open(cdir(c, "anchors") / "hero.png").convert("RGB"))[0]
 who = f"{c['trigger']}, {subject(c)}"
 base_ward = c["classes"]["sage"]["wardrobe"] if c["kind"] == "player" else c["signature"]

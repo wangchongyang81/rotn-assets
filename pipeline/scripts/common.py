@@ -82,6 +82,38 @@ def caption(c, pick):
     # Identity tokens are left out on purpose: the trigger must carry face, hair and body.
     return variation_prompt(c, pick, with_identity=False).replace(f", {HOUSE_POS}", "")
 
+class Long:
+    """SDXL prompts past CLIP's 77 tokens: encode in 75-token chunks and concatenate (both encoders),
+    so wardrobe, place and house style are never cut. Forwards everything else to the pipeline."""
+    def __init__(self, pipe):
+        self.__dict__["pipe"] = pipe
+
+    def __getattr__(self, k):
+        return getattr(self.pipe, k)
+
+    @torch.no_grad()
+    def _encode(self, text, n):
+        p = self.pipe; hidden = []; pooled = None
+        for tok, enc in ((p.tokenizer, p.text_encoder), (p.tokenizer_2, p.text_encoder_2)):
+            ids = tok(text, add_special_tokens=False).input_ids
+            outs = []
+            for i in range(n):
+                ch = [tok.bos_token_id] + ids[75 * i:75 * (i + 1)] + [tok.eos_token_id]
+                ch += [tok.pad_token_id] * (77 - len(ch))
+                o = enc(torch.tensor([ch], device=enc.device), output_hidden_states=True)
+                outs.append(o.hidden_states[-2])
+                if enc is p.text_encoder_2 and i == 0:
+                    pooled = o[0]
+            hidden.append(torch.cat(outs, 1))
+        return torch.cat(hidden, -1), pooled
+
+    def __call__(self, prompt, negative_prompt="", **kw):
+        n = max(1, *(-(-len(self.pipe.tokenizer(t, add_special_tokens=False).input_ids) // 75)
+                     for t in (prompt, negative_prompt)))
+        pe, pp = self._encode(prompt, n); ne, npool = self._encode(negative_prompt, n)
+        return self.pipe(prompt_embeds=pe, pooled_prompt_embeds=pp, negative_prompt_embeds=ne,
+                         negative_pooled_prompt_embeds=npool, **kw)
+
 def load_sdxl(lora=None, lora_scale=0.85):
     from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler, AutoencoderKL
     vae = AutoencoderKL.from_pretrained(MODELS / "vae-fp16-fix", torch_dtype=torch.float16)  # no NaN/black frames in fp16
@@ -92,7 +124,7 @@ def load_sdxl(lora=None, lora_scale=0.85):
         pipe.load_lora_weights(str(lora), adapter_name="id")
         pipe.set_adapters(["id"], adapter_weights=[lora_scale])
     pipe.set_progress_bar_config(disable=True)
-    return pipe
+    return Long(pipe)
 
 class Gate:
     """Gate 0 (art-bible 14): NSFW and age-read classifiers. Rejects never leave the pod."""

@@ -6,7 +6,7 @@ DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; mkdir -p $OUT
 cd $R/sd-scripts
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
   --pretrained_model_name_or_path $R/models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors \
-  --train_data_dir $DIR/dataset --caption_extension .txt --resolution 1024,1024 \
+  --train_data_dir $DIR/dataset --caption_extension .txt --max_token_length 225 --resolution 1024,1024 \
   --enable_bucket --min_bucket_reso 640 --max_bucket_reso 1536 --bucket_no_upscale \
   --network_module networks.lora --network_dim 32 --network_alpha 16 --network_train_unet_only \
   --optimizer_type AdamW8bit --learning_rate 1e-4 --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
