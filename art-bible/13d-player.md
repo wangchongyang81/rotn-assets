@@ -25,8 +25,7 @@ Warm light-golden skin; thick black hair with a slight wave, collar length,
 usually swept back off the forehead; clean-shaven (owner, 2026-12-08: no
 beard); dark brown eyes
 under straight strong brows; monolid-leaning eyes with a calm, level gaze; a
-defined jaw and high cheekbones; a small scar through the right side of the
-upper lip; a leather cord at the throat with a single Earth coin (a worn
+defined jaw and high cheekbones; unscarred (owner, 2026-12-08); a leather cord at the throat with a single Earth coin (a worn
 one-yuan piece) — his only object from home.
 
 ## Stature & demeanor
@@ -56,11 +55,11 @@ eye-level, 2048 master, delivered 1024 and 512 webp.
 + `rotn00, clean-shaven Chinese man, thick black collar-length wavy hair swept
 back off the forehead, adult man age 25, warm
 light-golden skin, dark brown eyes, straight strong brows, high cheekbones,
-defined jaw, small scar right upper lip, leather cord with a worn coin, lean
+defined jaw, leather cord with a worn coin, lean
 athletic build`
 − `South Asian features, short spiky hair, buzz cut, crew cut, beard, moustache,
 goatee, stubble, long straight hair, shoulder-length hair, centre parting,
-weathered, older, wrinkles, gaunt, teenager, boy, bodybuilder, blond,
+weathered, older, wrinkles, scar, gaunt, teenager, boy, bodybuilder, blond,
 blue eyes, real person likeness`
 
 Hero checks (pick.py): the hero must read as "short wavy hair swept back off his
