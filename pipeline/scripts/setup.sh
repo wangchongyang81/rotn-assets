@@ -10,7 +10,7 @@ if [ ! -x $R/venv/bin/python ]; then
   python3 -m venv --system-site-packages $R/venv
 fi
 $R/venv/bin/pip install -q --upgrade pip
-$R/venv/bin/pip install -q "diffusers==0.35.*" "transformers==4.5*" accelerate safetensors "peft>=0.13" \
+$R/venv/bin/pip install -q "diffusers==0.35.*" "transformers>=4.51,<4.57" accelerate safetensors "peft>=0.13" \
   "huggingface_hub[hf_transfer]" insightface onnxruntime-gpu opencv-python-headless pillow numpy
 
 if [ ! -d $R/sd-scripts ]; then
