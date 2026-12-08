@@ -83,8 +83,10 @@ def caption(c, pick):
     return variation_prompt(c, pick, with_identity=False).replace(f", {HOUSE_POS}", "")
 
 def load_sdxl(lora=None, lora_scale=0.85):
-    from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler
-    pipe = StableDiffusionXLPipeline.from_pretrained(CHECKPOINT, torch_dtype=torch.float16).to("cuda")
+    from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler, AutoencoderKL
+    vae = AutoencoderKL.from_pretrained(MODELS / "vae-fp16-fix", torch_dtype=torch.float16)  # no NaN/black frames in fp16
+    pipe = StableDiffusionXLPipeline.from_pretrained(CHECKPOINT, vae=vae, torch_dtype=torch.float16,
+                                                     variant="fp16").to("cuda")
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
     if lora:
         pipe.load_lora_weights(str(lora), adapter_name="id")

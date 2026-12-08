@@ -13,6 +13,11 @@ $R/venv/bin/pip install -q --upgrade pip
 $R/venv/bin/pip install -q "diffusers==0.35.*" "transformers>=4.51,<4.57" accelerate safetensors "peft>=0.13" \
   "huggingface_hub[hf_transfer]" insightface onnxruntime-gpu opencv-python-headless pillow numpy
 
+# insightface pulls CPU onnxruntime, which shadows the GPU build; keep only onnxruntime-gpu
+if $R/venv/bin/pip show onnxruntime >/dev/null 2>&1; then
+  $R/venv/bin/pip uninstall -q -y onnxruntime onnxruntime-gpu
+  $R/venv/bin/pip install -q onnxruntime-gpu
+fi
 if [ ! -d $R/sd-scripts ]; then
   git clone -q https://github.com/kohya-ss/sd-scripts $R/sd-scripts
   git -C $R/sd-scripts checkout -q v0.9.1
@@ -34,6 +39,8 @@ get("Falconsai/nsfw_image_detection", local_dir=f"{M}/gate/nsfw",
     allow_patterns=["config.json", "preprocessor_config.json", "model.safetensors"])
 get("nateraw/vit-age-classifier", local_dir=f"{M}/gate/age",
     allow_patterns=["config.json", "preprocessor_config.json", "model.safetensors"])
+get("madebyollin/sdxl-vae-fp16-fix", local_dir=f"{M}/vae-fp16-fix",
+    allow_patterns=["config.json", "diffusion_pytorch_model.safetensors"])
 get("openai/clip-vit-large-patch14", local_dir=f"{M}/clip",
     allow_patterns=["*.json", "*.txt", "model.safetensors"])
 print("models ok")
