@@ -8,14 +8,14 @@ No pack starts until its anchor is approved (07). The pack cites the anchor id
 and cannot be built from a different body.
 
 ## Required
-- `anchor` — the approved anchor id, both poses.
+- `anchor` — the approved anchor set id (07) and `lora-NN` (14).
 - `face` — front, side, three-quarter. Fixed eye design, brow, nose, jaw.
 - `hair` — mass, strand groups, highlight placement, colour ramp.
 - `palette` — six swatches, named, with the grade locked.
 - `body` — proportion sheet against the anchor, silhouette callouts.
 - `costume` — full front and back, every layer, seams and closure detail.
 - `accessory` — worn, held and laid out, one per item.
-- `expression` — eight frames, `neutral` and `ahegao` among them.
+- `expression` — eight frames, `neutral`, `sultry` and `tender` among them.
 
 ## Rules
 - Face is drawn before hair. Hair before costume.

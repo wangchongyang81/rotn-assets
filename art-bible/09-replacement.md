@@ -21,7 +21,8 @@ Dark differ, one where they do not. Built around the realm's prop. Realm 34's
 set follows its prop.
 
 ## 4 — Portraits (70)
-Re-derived from anchors at 2048. 33 nude kept unless refused. Four role NPCs
+Re-derived from anchors at 2048. The 33 legacy `-nude` portraits are retired by D57 and replaced by
+`-evening` portraits from the locked LoRAs. Four role NPCs
 share one anchor with class carried in cloth and FX.
 
 ## 5 — Expressions
