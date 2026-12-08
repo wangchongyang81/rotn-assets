@@ -9,7 +9,7 @@ REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
 CHECKPOINT = MODELS / "checkpoints" / "realvisxl-v5.0"          # diffusers folder
 HOUSE_POS = ("editorial photograph, 85mm lens, natural light, hyperrealistic skin texture, "
              "visible pores, fine fabric weave, sharp focus")
-HOUSE_NEG = ("South Asian features, nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
+HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
              "child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, "
              "plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, "
              "celebrity, real person likeness")

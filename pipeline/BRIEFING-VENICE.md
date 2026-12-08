@@ -41,7 +41,7 @@ lora       : characters/NN-name/lora/rotnNN.safetensors   weight 0.75–0.90 (0.
 prompt     : rotnNN, <framing> photograph of adult <heritage> woman age A, <pose>, wearing <wardrobe>, in <place>, <prop>,
              <expression> expression, <light>, editorial photograph, 85mm lens, natural light,
              hyperrealistic skin texture, visible pores, fine fabric weave, sharp focus
-negative   : South Asian features, nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear,
+negative   : South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear,
              child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi,
              plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo,
              celebrity, real person likeness, <character negative from card.md>
