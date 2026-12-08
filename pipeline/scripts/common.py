@@ -163,6 +163,7 @@ def load_sdxl(lora=None, lora_scale=0.85):
         pipe.load_lora_weights(str(lora), adapter_name="id")
         pipe.set_adapters(["id"], adapter_weights=[lora_scale])
     pipe.set_progress_bar_config(disable=True)
+    pipe.vae.enable_tiling()     # two lanes share 32 GB: tiled decode keeps the 1.5x hires pass small
     return Long(pipe)
 
 class Gate:

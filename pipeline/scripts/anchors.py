@@ -35,11 +35,17 @@ else:
     deliver["evening"] = (f"portraits/npc-{int(c['id'])}-evening.webp", (800, 1200))
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
 out = cdir(c, "anchors"); dl = cdir(c, "deliver")
-rows = json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists() else {}
+# anchors.json marks the set complete (run.sh); progress is kept in anchors-partial.json so a crash
+# (e.g. out of memory beside the other lane) resumes at the first missing shot.
+part = out / "anchors-partial.json"
+rows = (json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists()
+        else json.loads(part.read_text()) if part.exists() else {})
 SCENE_NEG_CLOSE = SCENE_NEG + ", headshot, close-up"
 for i, (name, desc) in enumerate(shots.items()):
     if only and not name.startswith(only):
         continue
+    if not only and name in rows and (out / f"{name}.png").exists():
+        continue                         # done before a crash
     scene = name.startswith(("class-", "evening"))
     neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}"
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
@@ -77,6 +83,7 @@ for i, (name, desc) in enumerate(shots.items()):
     if name in deliver:
         rel, size = deliver[name]; p = dl / rel; p.parent.mkdir(parents=True, exist_ok=True)
         img.resize(size, Image.LANCZOS).save(p, "WEBP", quality=90, method=6)
-(out / "anchors.json").write_text(json.dumps(rows, indent=1))
+    part.write_text(json.dumps(rows, indent=1))
+(out / "anchors.json").write_text(json.dumps(rows, indent=1)); part.unlink(missing_ok=True)
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "anchors-sheet.jpg", cols=6)
 log(c, f"anchors: {len(rows)}/{len(shots)} " + ", ".join(f"{k} {v['arc']}" for k, v in rows.items()))
