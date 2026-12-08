@@ -5,7 +5,7 @@ import json, random, shutil, sys, torch
 from common import *
 
 c = character(sys.argv[1]); face, gate = Face(), Gate()
-hero_emb = face.embed(Image.open(cdir(c, "anchors") / "hero.png").convert("RGB"))[0]
+hero_emb = face.embed(hero_face(c, face))[0]
 others = [x for x in characters() if x["id"] not in (c["id"], "00")]
 rng = random.Random(4242); tests = []
 for i in range(12):

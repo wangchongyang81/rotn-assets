@@ -6,8 +6,8 @@ from common import *
 
 c = character(sys.argv[1]); N = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.55"))   # 0.50 let lookalikes dilute the lock
-out = cdir(c, "dataset", f"10_{c['trigger']}"); hero = Image.open(cdir(c, "anchors") / "hero.png").convert("RGB")
-face, gate = Face(), Gate(); hero_emb = face.embed(hero)[0]
+out = cdir(c, "dataset", f"10_{c['trigger']}")
+face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
 pipe = load_sdxl()
 pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
                      weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors",

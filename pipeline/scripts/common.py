@@ -212,8 +212,29 @@ def cos(a, b):
     import numpy as np
     return float(np.dot(a, b))
 
+def hero_face(c, face):
+    """Tight, upscaled face crop of the hero (anchors/hero-face.png). Heroes are framed in their setting,
+    but IP-Adapter Plus Face and ArcFace need the face itself: a small face in a scene gave 0/200 matches."""
+    p = cdir(c, "anchors") / "hero-face.png"
+    if p.exists():
+        return Image.open(p).convert("RGB")
+    import numpy as np
+    hero = Image.open(cdir(c, "anchors") / "hero.png").convert("RGB")
+    faces = face.app.get(np.array(hero)[:, :, ::-1])
+    if not faces:
+        return hero
+    x0, y0, x1, y1 = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])).bbox
+    cx, cy, side = (x0 + x1) / 2, (y0 + y1) / 2 - 0.08 * (y1 - y0), 2.2 * max(x1 - x0, y1 - y0)
+    side = min(side, hero.width, hero.height)
+    left = min(max(cx - side / 2, 0), hero.width - side); top = min(max(cy - side / 2, 0), hero.height - side)
+    crop = hero.crop((int(left), int(top), int(left + side), int(top + side))).resize((1024, 1024), Image.LANCZOS)
+    crop.save(p)
+    return crop
+
 def contact_sheet(paths, out, cols=8, cell=256):
     ims = [Image.open(p).convert("RGB") for p in paths]
+    if not ims:
+        return
     rows = (len(ims) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * cell, rows * int(cell * 1.5)), "black")
     for i, im in enumerate(ims):

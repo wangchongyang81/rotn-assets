@@ -11,7 +11,7 @@ if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
 pipe = load_sdxl(lora, 0.85); gate, face = Gate(), Face()
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
-hero_emb = face.embed(Image.open(cdir(c, "anchors") / "hero.png").convert("RGB"))[0]
+hero_emb = face.embed(hero_face(c, face))[0]
 who = f"{c['trigger']}, {subject(c)}"
 base_ward = c["classes"]["sage"]["wardrobe"] if c["kind"] == "player" else c["signature"]
 place = c["land"] or "a nexus stone circle at dusk"; light = c["light"] or "warm key light, cool rim"
