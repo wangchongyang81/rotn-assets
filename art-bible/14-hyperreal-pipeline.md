@@ -42,6 +42,8 @@ finished steps. No real-person image is used anywhere: identities come from the 
    (`pick_prefer`, e.g. the player's hair, clean-shaven), are skipped. Heroes are framed
    in their setting, not on a studio wall, so the lock does not learn a backdrop, and
    show the hair (no raised hood or covering scarf), so the lock does not learn the cover.
+   Lock prompts keep the face open and human: slit pupils are dropped and veils are worn back
+   off the face. Naga eyes and veils return in scene CGs, on top of the lock.
    The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.
 4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65) from the hero renders 40
    images, each a random draw of framing, pose, place (own realm and others), prop,

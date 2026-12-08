@@ -23,7 +23,10 @@ NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "draped silk wrap gown"), (r"\bcholi\b", 
            (r"\bsherwani\b", "long fitted coat"), (r"\bpheran\b", "long wool robe"), (r"\bkohl\b", "dark eyeliner"),
            (r"\bblock[- ]print(ed)?\b", "hand-printed"), (r"\brudraksha\b", "seed"), (r"\bmala\b", "beads"),
            (r"\bhenna\b|\bmehndi\b", "painted"), (r"\bnose (chain|ring)\b", "ear chain"),
-           (r"\bbindi\b|\btilaka\b", "mark"), (r"\bmaang tikka\b|\btikka\b", "hair jewel")]
+           (r"\bbindi\b|\btilaka\b", "mark"), (r"\bmaang tikka\b|\btikka\b", "hair jewel"),
+           # The identity lock needs an open, human face: slit pupils and face veils move ArcFace off
+           # the hero (Chandini v1 best 0.595). Naga eyes and veils belong to scene CGs, not the lock.
+           (r"\bslit[- ]pupil(led|ed)?\s*", ""), (r"\bveil\b(?! worn back)", "veil worn back off the face")]
 
 def neutral(text):
     for pat, rep in NEUTRAL:
