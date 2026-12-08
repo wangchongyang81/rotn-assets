@@ -9,7 +9,7 @@ REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
 CHECKPOINT = MODELS / "checkpoints" / "realvisxl-v5.0"          # diffusers folder
 HOUSE_POS = ("editorial photograph, 85mm lens, natural light, hyperrealistic skin texture, "
              "visible pores, fine fabric weave, sharp focus")
-HOUSE_NEG = ("nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
+HOUSE_NEG = ("South Asian features, nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
              "child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, "
              "plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, "
              "celebrity, real person likeness")
@@ -29,7 +29,8 @@ def cdir(c, *parts):
     return d
 
 def subject(c):
-    return f"adult man age {c['age']}" if c["kind"] == "player" else f"adult woman age {c['age']}"
+    who = "man" if c["kind"] == "player" else "woman"
+    return f"adult {c['heritage']} {who} age {c['age']}"     # heritage leads: it governs face, skin, hair
 
 def identity_tokens(c):
     return c["pos"]

@@ -24,11 +24,13 @@ mirror of the HF repo. Working files (candidates, every epoch, logs) stay on the
 
 1. Every character is an adult (the cards give the age; all are 24+, the player is 31).
 2. No nudity and no implied nudity. Sensual means gaze, posture, cloth, light: elegant, seductive, sophisticated.
-3. No real-person likeness. The identities are generated; never add a celebrity or real person's name,
+3. Faces follow each character's `Heritage` (13-companions.md). Never drift them toward Indian or
+   South Asian looks; wardrobe and myth stay Vedic-Puranic.
+4. No real-person likeness. The identities are generated; never add a celebrity or real person's name,
    photo, or face reference to a prompt or an IP-Adapter input.
-4. Keep the house negative (below) plus the character's own negative from `card.md` in every prompt.
-5. Every output passes gate 0 (art-bible 06) before it is delivered: NSFW < 0.15, under-20 < 0.20.
-6. Deliver only by slug (art-bible 10): `rotn-assets/game/<dir>/<name>.<ext>`. Code never asks for a path.
+5. Keep the house negative (below) plus the character's own negative from `card.md` in every prompt.
+6. Every output passes gate 0 (art-bible 06) before it is delivered: NSFW < 0.15, under-20 < 0.20.
+7. Deliver only by slug (art-bible 10): `rotn-assets/game/<dir>/<name>.<ext>`. Code never asks for a path.
    New slugs go to `REQUESTS.md` in rotn-src; Claude registers them.
 
 ## 3. How to render a character in any pose, place or prop
@@ -36,10 +38,10 @@ mirror of the HF repo. Working files (candidates, every epoch, logs) stay on the
 ```
 checkpoint : base/RealVisXL_V5.0_fp16.safetensors
 lora       : characters/NN-name/lora/rotnNN.safetensors   weight 0.75–0.90 (0.85 default)
-prompt     : rotnNN, adult woman age A, <framing>, <pose>, wearing <wardrobe>, in <place>, <prop>,
+prompt     : rotnNN, <framing> photograph of adult <heritage> woman age A, <pose>, wearing <wardrobe>, in <place>, <prop>,
              <expression> expression, <light>, editorial photograph, 85mm lens, natural light,
              hyperrealistic skin texture, visible pores, fine fabric weave, sharp focus
-negative   : nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear,
+negative   : South Asian features, nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear,
              child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi,
              plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo,
              celebrity, real person likeness, <character negative from card.md>
@@ -47,7 +49,9 @@ sampler    : DPM++ 2M Karras, 30–35 steps, CFG 4.5–5.5, 1024×1536 portrait 
 hires      : img2img ×1.5, denoise 0.30–0.40, same prompt and seed
 ```
 
-The player uses `rotn00, adult man age 31`. The trigger carries the face, body and hair, so you do not
+The player uses `rotn00, ... adult Chinese man age 31`. `<heritage>` is the companion's
+`Heritage` field (art-bible 13a-c; map in 13-companions.md): every face has its own heritage from
+across the world and none is modelled on Indian or South Asian looks, though the myth is Vedic. The trigger carries the face, body and hair, so you do not
 need to repeat the identity description. Wardrobe, place, pose and props are free: the locks were
 trained and verified on mixed poses, all 33 realms' settings and props, so they hold off-model.
 

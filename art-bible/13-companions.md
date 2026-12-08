@@ -17,6 +17,12 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   and eras a character is built from. No companion is modelled on, or trained
   from photographs of, an identifiable real person. Reference boards use
   licensed or public-domain photography of places, dress and craft.
+- **One world, many faces.** The game draws on Vedic and Puranic myth, but its
+  people are not modelled on Indian or other South Asian looks. Each companion's
+  `Heritage` field gives her look; the 33 heritages span every inhabited
+  continent (table below) and no two repeat. Wardrobe, names and myth stay as
+  designed; the heritage governs face, skin and hair. The player is Chinese
+  (13d). Anchor negatives carry `South Asian features` to keep the model honest.
 - **Non-human traits** (naga scales, dryad bark, crystal facets, clay skin,
   moth wings) are rendered as hyperreal practical effects — the standard is a
   prestige-film prosthetic, not a costume-shop one. The face stays human and
@@ -28,7 +34,8 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 ## Field guide
 | field | what it fixes |
 | Snapshot | age read, height, build, anchor variant, combat role, gift |
-| Persona | real-world cultures, trades, eras behind her |
+| Persona | real-world cultures, trades, eras behind her (craft, not ethnicity) |
+| Heritage | the look of face, skin and hair; the first anchor token |
 | Appearance | skin, face, eyes, hair, distinguishing marks |
 | Stature & demeanor | how she stands, moves, occupies a room |
 | Wardrobe | signature look, evening look, materials, palette hexes |
@@ -43,5 +50,42 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 | Sensual register | how the camera finds her allure, within the floor |
 | Habits & quirks | small business for animation and prose |
 | Anchor tokens | prompt tokens for 14-hyperreal-pipeline (pos / neg) |
+
+## Heritage map
+| # | companion | realm | heritage | look |
+| 0 | Player | — | Chinese | East Asian, Han Chinese look |
+| 1 | Mitali | Dhara | Filipina | Ifugao highland look |
+| 2 | Nila | Dhruva | Sámi Norwegian | Arctic Nordic look |
+| 3 | Chandini | Soma | Persian | Iranian look |
+| 4 | Diva | Ahas | Kazakh | Central Asian steppe look |
+| 5 | Vayuni | Anila | Quechua Peruvian | Andean look |
+| 6 | Jvala | Anala | Javanese Indonesian | Javanese look |
+| 7 | Ushasvi | Pratyusha | Georgian | Caucasus look |
+| 8 | Prabha | Prabhasa | Czech | Central European look |
+| 9 | Raudri | Manyu | Zulu South African | Southern African look |
+| 10 | Vidhi | Manu | Italian | Roman Mediterranean look |
+| 11 | Nishitha | Mahinasa | Vietnamese | Hội An look |
+| 12 | Mahati | Mahan | Tuareg Amazigh | Saharan North African look |
+| 13 | Gauri | Shiva | Japanese | Japanese look |
+| 14 | Rutu | Rtudhvaja | Korean | Korean look |
+| 15 | Ugra | Ugraretas | Yoruba Nigerian | West African look |
+| 16 | Bhavani | Bhava | Indigenous Amazonian Brazilian | Amazon rainforest look |
+| 17 | Kalyani | Kala | English | British look |
+| 18 | Vama | Vamadeva | Turkish | Anatolian look |
+| 19 | Vrata | Dhrtavrata | Greek | Aegean look |
+| 20 | Dhata | Dhatr | Dutch | Low Countries look |
+| 21 | Arya | Aryaman | Lebanese | Levantine look |
+| 22 | Maitri | Mitra | Bosnian | Balkan look |
+| 23 | Varuni | Varuna | Tongan | Polynesian look |
+| 24 | Sachi | Indra | Irish | Celtic look |
+| 25 | Bhagya | Bhaga | Cantonese Chinese | Macau look |
+| 26 | Varchas | Vivasvan | Egyptian | Nile look |
+| 27 | Pushpa | Pushan | Uzbek | Samarkand look |
+| 28 | Savitri | Savitr | Maya Mexican | Yucatec look |
+| 29 | Takshi | Tvashtr | Ethiopian Habesha | East African highland look |
+| 30 | Vaishnavi | Vishnu | Khmer Cambodian | Khmer look |
+| 31 | Vamika | Vamana | Afro-Caribbean Jamaican | Caribbean look |
+| 32 | Prakriti | Prajapati | Pueblo Native American | Acoma potter's look |
+| 33 | Vasha | Vashatkara | Inuit Greenlandic | Arctic look, keeper of the qulliq lamp |
 
 Big Five scale: 1 low, 3 middling, 5 high.

@@ -26,7 +26,7 @@ def card(c, rep):
              f"Adult ({c['age']}). Fictional, generated identity: no real person is depicted or referenced.", "",
              "## Use", "",
              f"- Base: `base/RealVisXL_V5.0_fp16.safetensors` (SDXL). LoRA: `lora/{c['trigger']}.safetensors` at 0.75–0.9.",
-             f"- Prompt starts: `{c['trigger']}, {subject(c)}, …` then framing, pose, wardrobe, place, light.",
+             f"- Prompt starts: `{c['trigger']}, <framing> photograph of {subject(c)}, …` then pose, wardrobe, place, light.",
              f"- Always add the house negative plus: `{c['neg']}`.",
              "- Identity holds in any pose, place, prop or wardrobe; reference images in `anchors/`.", "",
              "## Lock report", "", "```json", json.dumps(rep, indent=1), "```"]

@@ -10,11 +10,12 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** a Rajasthani seed-saver and terrace farmer from a women's
   cooperative; the competence of a Yemeni highland qahwa grower; the patience of
   an Ifugao terrace keeper who knows every wall by hand.
+- **Heritage:** `Filipina` — Ifugao highland look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** warm brown skin with a sun-deepened neck and forearms; broad
   cheekbones, a soft full mouth, a small scar through the left eyebrow from a
-  falling stone. Dark brown eyes with amber at the rim. Heavy dark-brown braid
-  to the waist, a few strands always loose. Calloused palms; soil under one
-  thumbnail she never quite gets out.
+  falling stone. Dark brown eyes with amber at the rim. Heavy dark-brown braid to
+  the waist, a few strands always loose. Calloused palms; soil under one thumbnail
+  she never quite gets out.
 - **Stature & demeanor:** stands with weight low and feet apart, like someone
   used to slopes. Moves unhurried. Kneels to talk to plants and to people she
   likes. Holds eye contact longer than is polite.
@@ -52,10 +53,10 @@ See 13-companions.md for rules and the field guide.
   look up from the terrace.
 - **Habits & quirks:** tests soil by taste; ties knots in her odhni to remember
   things; hums the same four-note work song.
-- **Anchor tokens:** + `warm brown skin, full figure, strong arms, heavy dark
-  brown braid, small scar left eyebrow, amber-rimmed brown eyes, madder and
-  indigo block print, brass leaf diadem, silver anklets, terraced red canyon`
-  / − `pale skin, thin frame, glamour makeup, studio backdrop`.
+- **Anchor tokens:** + `Filipina woman, warm brown skin, full figure, strong arms,
+  heavy dark brown braid, small scar left eyebrow, amber-rimmed brown eyes, madder
+  and indigo block print, brass leaf diadem, silver anklets, terraced red canyon` /
+  − `South Asian features, pale skin, thin frame, glamour makeup, studio backdrop`.
 
 ---
 
@@ -65,10 +66,11 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** a Ladakhi monastic astronomer crossed with a Sámi navigator and a
   1920s women's observatory "computer" — exact, cold-weather competent, privately
   lyrical.
+- **Heritage:** `Sámi Norwegian` — Arctic Nordic look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** fair-cool skin with windburn on the cheeks; long face, high
-  forehead, thin straight nose, pale grey-blue eyes. Platinum-white chin-length
-  bob cut blunt as a ruler. Silver star tilaka between the brows. Ink smudges on
-  the side of her right hand.
+  forehead, thin straight nose, pale grey-blue eyes. Platinum-white chin-length bob
+  cut blunt as a ruler. A silver star mark between the brows. Ink smudges on the
+  side of her right hand.
 - **Stature & demeanor:** very upright; hands clasped behind her back; turns her
   head before her body; stillness that unnerves people.
 - **Wardrobe:** Signature — navy quilted silk astronomer's robe over slate wool,
@@ -99,9 +101,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** starlight rim on a long neck, the open back of the
   velvet dress, breath fog between two faces, gloves pulled off finger by finger.
 - **Habits & quirks:** counts under her breath; corrects maps; sleeps in the day.
-- **Anchor tokens:** + `cool fair skin, windburnt cheeks, tall lean, platinum
-  blunt bob, grey-blue eyes, silver star tilaka, navy quilted astronomer robe,
-  fur cuffs, ice tundra under fixed star` / − `warm skin, curvy, smiling broadly`.
+- **Anchor tokens:** + `Sámi Norwegian woman, cool fair skin, windburnt cheeks, tall
+  lean, platinum blunt bob, grey-blue eyes, silver star mark on brow, navy quilted
+  astronomer robe, fur cuffs, ice tundra under fixed star` / − `South Asian
+  features, warm skin, curvy, smiling broadly`.
 
 ---
 
@@ -111,10 +114,11 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** a Kashmiri houseboat perfumer and a Kashan rosewater distiller,
   with the glamour of a 1950s Bombay screen star; naga heritage from the lake
   legends.
-- **Appearance:** teal-green undertone to brown skin that reads human in warm
-  light and naga in moonlight; silver scales along the hips, spine and outer
-  thigh (practical-effect quality). Slit-pupilled silver-green eyes, heavy lids,
-  a sly smile. Long black hair with a silver sheen. Triple-moon pearl strands.
+- **Heritage:** `Persian` — Iranian look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** teal-green undertone to olive skin that reads human in warm light
+  and naga in moonlight; silver scales along the hips, spine and outer thigh
+  (practical-effect quality). Slit-pupilled silver-green eyes, heavy lids, a sly
+  smile. Long black hair with a silver sheen. Triple-moon pearl strands.
 - **Stature & demeanor:** sinuous; leans on things; moves like water; laughs
   with her eyes before her mouth.
 - **Wardrobe:** Signature — moon-grey pheran of fine pashmina open at the throat,
@@ -143,10 +147,10 @@ See 13-companions.md for rules and the field guide.
   shoulder, steam from an alembic between her and the lens, lips at a cup's rim.
 - **Habits & quirks:** tastes everything; hums lake songs; scales shimmer when
   she lies.
-- **Anchor tokens:** + `teal-green undertone brown skin, silver scales on hips
-  and spine, slit-pupil silver-green eyes, long black hair, triple moon pearls,
-  moon-grey pashmina pheran, silver lake under three moons` / − `cartoon snake,
-  green body paint, horns`.
+- **Anchor tokens:** + `Persian woman, olive skin with teal-green undertone, silver
+  scales on hips and spine, slit-pupil silver-green eyes, long black hair, triple
+  moon pearls, moon-grey wool robe, silver lake under three moons` / − `South Asian
+  features, cartoon snake, green body paint, horns`.
 
 ---
 
@@ -155,6 +159,7 @@ See 13-companions.md for rules and the field guide.
   Focused attack (Dawn-Rider's Challenge) · gift: flower.
 - **Persona:** a Kazakh eagle huntress and Mongolian Naadam rider, with the swagger
   of a modern rally driver.
+- **Heritage:** `Kazakh` — Central Asian steppe look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** golden-tan skin, sunburn blush on the nose, freckles on the
   shoulders. Wide grin, square jaw, hazel eyes. Wind-blown auburn hair in a loose
   half-braid. Dawn-rider circlet with a sun disc.
@@ -182,9 +187,9 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sweat sheen on a bare midriff in golden backlight, hair
   whipping, a grin over the shoulder at gallop.
 - **Habits & quirks:** whistles for horses; braids grass while waiting.
-- **Anchor tokens:** + `golden tan, freckled shoulders, athletic, auburn windblown
-  half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe
-  sunrise` / − `pale, slender, delicate`.
+- **Anchor tokens:** + `Kazakh woman, golden tan, freckled shoulders, athletic, dark
+  auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers,
+  golden steppe sunrise` / − `South Asian features, pale, slender, delicate`.
 
 ---
 
@@ -195,11 +200,12 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** an Andean Quechua backstrap weaver who reads messages in cloth; a
   Gujarati Uttarayan kite-fighter with glass-cut fingers; the nerve of a
   Polynesian wayfinder who steers by swell and star.
-- **Appearance:** bronze skin weathered at the cheeks, chapped lower lip she
-  bites; high cheekbones, wide mouth, quick black eyes with crow's-feet from
-  squinting into wind. Thick black hair that never lies flat, knotted with
-  feathers and red cord. Fine white scars across the fingers from kite string.
-  Gale-feather crown of grey heron and white egret.
+- **Heritage:** `Quechua Peruvian` — Andean look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** bronze skin weathered at the cheeks, chapped lower lip she bites;
+  high cheekbones, wide mouth, quick black eyes with crow's-feet from squinting into
+  wind. Thick black hair that never lies flat, knotted with feathers and red cord.
+  Fine white scars across the fingers from kite string. Gale-feather crown of grey
+  heron and white egret.
 - **Stature & demeanor:** perches on rails and edges instead of chairs; light on
   her feet; leans into wind with her whole body; can't stand still in a doorway.
 - **Wardrobe:** Signature — layered silks in white and sky that stream behind her,
@@ -235,10 +241,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** silk pressed to her form by wind, hair across a grin,
   bare shoulders against an endless sky, bare feet on a rope bridge.
 - **Habits & quirks:** whistles at birds; never sits; braids cord while talking.
-- **Anchor tokens:** + `bronze weathered skin, chapped lip, petite wiry adult,
-  wild black hair knotted with feathers and red cord, heron feather crown,
-  streaming white and sky silk, woven belt, drifting sky islands` / − `heavy
-  build, static pose, childlike`.
+- **Anchor tokens:** + `Quechua Peruvian woman, bronze weathered skin, chapped lip,
+  petite wiry adult, wild black hair knotted with feathers and red cord, heron
+  feather crown, streaming white and sky silk, woven belt, drifting sky islands` / −
+  `South Asian features, heavy build, static pose, childlike`.
 
 ---
 
@@ -247,9 +253,10 @@ See 13-companions.md for rules and the field guide.
   full bust · V6 kiln · Focused attack (Hearthflame Rebuke) · gift: gem.
 - **Persona:** a hereditary keeper of a Yazdi fire temple; the endurance of an
   Ijen sulphur porter; the showmanship of a Balinese fire-dancer.
-- **Appearance:** deep brown skin with an ash-grey undertone; soot on one
-  cheekbone; flame tilaka in vermilion and gold; ember-red hair cropped close at
-  the sides and long on top, tied back. Amber eyes that catch firelight. Burn
+- **Heritage:** `Javanese Indonesian` — Javanese look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** golden-brown skin with an ash-grey undertone; soot on one
+  cheekbone; flame mark on brow in vermilion and gold; ember-red hair cropped close
+  at the sides and long on top, tied back. Amber eyes that catch firelight. Burn
   scars across both hands and one forearm, healed glossy.
 - **Stature & demeanor:** square stance, chin up, arms crossed; occupies space
   without apology; touches people's shoulders when talking.
@@ -285,10 +292,10 @@ See 13-companions.md for rules and the field guide.
   smudge on a cheek, the gold torque at the throat, a halter gown lit from below.
 - **Habits & quirks:** pokes every fire she passes; cracks knuckles; sleeps
   facing a flame.
-- **Anchor tokens:** + `deep brown skin ash-grey undertone, sinewy strong arms,
-  glossy burn scars on hands, ember-red undercut hair, amber eyes, flame tilaka,
-  gold torque, raw silk wrap, volcanic caldera fire temple` / − `pale clean skin,
-  slim arms`.
+- **Anchor tokens:** + `Javanese Indonesian woman, golden-brown skin ash-grey
+  undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut
+  hair, amber eyes, flame mark on brow, gold torque, raw silk wrap, volcanic caldera
+  fire temple` / − `South Asian features, pale clean skin, slim arms`.
 
 ---
 
@@ -297,10 +304,11 @@ See 13-companions.md for rules and the field guide.
   dryad · Healing (First-Light Refrain) · gift: flower.
 - **Persona:** a Georgian polyphonic soloist; a Kodagu forest-shrine priestess;
   a Bengali singer of dawn ragas.
+- **Heritage:** `Georgian` — Caucasus look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** warm-fair skin dusted with freckles; soft bark texture at the
-  elbows, knees and along the spine (subtle prosthetic quality); rose-dawn halo
-  of fine light; petal-pink hair falling in soft waves; gentle hazel eyes;
-  dewdrops on her shoulders that never dry.
+  elbows, knees and along the spine (subtle prosthetic quality); rose-dawn halo of
+  fine light; petal-pink hair falling in soft waves; gentle hazel eyes; dewdrops on
+  her shoulders that never dry.
 - **Stature & demeanor:** graceful, open palms, head tilted as if listening; sings
   under her breath; slow to sit, quick to kneel.
 - **Wardrobe:** Signature — sheer blush voile layered over opaque apricot silk,
@@ -328,9 +336,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** dawn backlight through voile, dew on bare shoulders, the
   breath before a note.
 - **Habits & quirks:** hums; talks to trees; collects fallen petals.
-- **Anchor tokens:** + `warm fair freckled skin, petal pink wavy hair, rose-dawn
-  halo, subtle bark texture at elbows, hazel eyes, blush voile over apricot silk,
-  rose-gold dawn forest` / − `dark tone, heavy build`.
+- **Anchor tokens:** + `Georgian woman, warm fair freckled skin, petal pink wavy
+  hair, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over
+  apricot silk, rose-gold dawn forest` / − `South Asian features, dark tone, heavy
+  build`.
 
 ---
 
@@ -339,10 +348,11 @@ See 13-companions.md for rules and the field guide.
   Attack & guard break (Mirror-Warden's Truth) · gift: gem.
 - **Persona:** a restorer of Jaipur's Sheesh Mahal; a Bohemian crystal cutter; a
   forensic archivist who can tell a forged document by touch.
+- **Heritage:** `Czech` — Central European look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** lavender-grey skin with faceted highlights at the cheekbones,
-  collarbones and shoulders, as if light catches cut glass under the skin;
-  geometric silver-lilac hair in a sharp asymmetric bob; violet eyes; a wry
-  half-smile on one side only.
+  collarbones and shoulders, as if light catches cut glass under the skin; geometric
+  silver-lilac hair in a sharp asymmetric bob; violet eyes; a wry half-smile on one
+  side only.
 - **Stature & demeanor:** upright, still, economical; looks you in the eye and
   waits for the truth.
 - **Wardrobe:** Signature — structured ivory long coat with shisha mirror-work,
@@ -370,9 +380,9 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** caustic light across her collarbone, a mirror showing her
   bare back, a gloved hand on glass.
 - **Habits & quirks:** polishes things; never lies, not even politely.
-- **Anchor tokens:** + `lavender-grey skin with faceted highlights, geometric
-  silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains` /
-  − `warm skin, soft features`.
+- **Anchor tokens:** + `Czech woman, lavender-grey skin with faceted highlights,
+  geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains` /
+  − `South Asian features, warm skin, soft features`.
 
 ---
 
@@ -381,9 +391,10 @@ See 13-companions.md for rules and the field guide.
   · Focused attack (Just War's Measure) · gift: silk · succubus lineage.
 - **Persona:** a Rajput commander; a Nihang gatka master; a Maratha cavalry
   captain who wrote her own rules of engagement.
-- **Appearance:** bronze skin with an ash undertone; a pale scar from left
-  temple to jaw; black hair in a high topknot; command band across the brow;
-  wary dark eyes ringed with kohl; memorial sword-tattoos on her forearms.
+- **Heritage:** `Zulu South African` — Southern African look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** deep brown skin with an ash undertone; a pale scar from left
+  temple to jaw; black hair in a high topknot; command band across the brow; wary
+  dark eyes ringed with kohl; memorial sword-tattoos on her forearms.
 - **Stature & demeanor:** military posture; economical movement; stands with her
   back to walls; still until she isn't.
 - **Wardrobe:** Signature — lamellar over saffron quilted cotton, rust sash,
@@ -410,9 +421,9 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** smoke-lit scarred arms, silk tied at the waist, a
   topknot loosened after a fight.
 - **Habits & quirks:** sharpens blades while listening; counts exits.
-- **Anchor tokens:** + `bronze skin ash undertone, scar temple to jaw, black
-  topknot, kohl, athletic broad shoulders, lamellar over saffron quilt, ash
-  battlefield` / − `soft, delicate`.
+- **Anchor tokens:** + `Zulu South African woman, deep brown skin ash undertone,
+  scar temple to jaw, black topknot, athletic broad shoulders, lamellar over saffron
+  quilt, ash battlefield` / − `South Asian features, soft, delicate`.
 
 ---
 
@@ -422,11 +433,12 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** a Mughal court scribe who drafted farmans; a Roman jurist of the
   Digest; an Ashokan edict-carver who chose each word because stone is costly.
   Modern echo: a constitutional-court clerk who has read every footnote.
-- **Appearance:** blue-grey undertone to light-brown skin with faint cloud
-  banding at the shoulders, like veined marble; marble-white hair worn in a
-  tight low bun skewered with a brass stylus; a line of first-law script inked
-  across the brow; ink-stained right middle finger; storm-grey eyes behind
-  half-moon reading spectacles on a silver chain; a beauty mark at the jaw.
+- **Heritage:** `Italian` — Roman Mediterranean look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** blue-grey undertone to light-olive skin with faint cloud banding
+  at the shoulders, like veined marble; marble-white hair worn in a tight low bun
+  skewered with a brass stylus; a line of first-law script inked across the brow;
+  ink-stained right middle finger; storm-grey eyes behind half-moon reading
+  spectacles on a silver chain; a beauty mark at the jaw.
 - **Stature & demeanor:** precise, straight-backed, still; looks over her
   spectacles before she answers; walks the exact centre of corridors; when moved,
   her hands are the first thing to give her away.
@@ -463,10 +475,10 @@ See 13-companions.md for rules and the field guide.
   undone strand by strand, spectacles removed and folded.
 - **Habits & quirks:** writes everything down; aligns objects on tables; signs her
   name with a flourish she pretends not to enjoy.
-- **Anchor tokens:** + `light brown skin with blue-grey undertone, faint marble
-  banding at shoulders, marble-white low bun with brass stylus, ink script on
-  brow, half-moon spectacles on chain, cream silk and ink-black stole, white
-  marble law city` / − `slender, warm saturated tone`.
+- **Anchor tokens:** + `Italian woman, light olive skin with blue-grey undertone,
+  faint marble banding at shoulders, marble-white low bun with brass stylus, ink
+  script on brow, half-moon spectacles on chain, cream silk and ink-black stole,
+  white marble law city` / − `South Asian features, slender, warm saturated tone`.
 
 ---
 
@@ -477,10 +489,11 @@ See 13-companions.md for rules and the field guide.
 - **Persona:** a Varanasi boatwoman who rows mourners to the burning ghats; a
   Venetian gondoliera in winter fog; a Hội An lantern-maker whose lamps carry
   the names of the dead.
-- **Appearance:** brown skin with a spectral blue-grey undertone that deepens in
-  shadow; wet black hair to the shoulders, never quite dry; a fine silver nose
-  ring with a chain to the ear; tired, kind, dark eyes with heavy lashes;
-  callused palms from the oar; a small burn on one wrist from lamp oil.
+- **Heritage:** `Vietnamese` — Hội An look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** light golden skin with a spectral blue-grey undertone that deepens
+  in shadow; wet black hair to the shoulders, never quite dry; a fine silver ear
+  cuff with a chain to the ear; tired, kind, dark eyes with heavy lashes; callused
+  palms from the oar; a small burn on one wrist from lamp oil.
 - **Stature & demeanor:** stands easily in a moving boat; slow, deliberate;
   listens with her whole face; melancholic but quick to a crooked smile.
 - **Wardrobe:** Signature — petrol-blue hooded canal cloak of oiled cotton over a
@@ -514,6 +527,7 @@ See 13-companions.md for rules and the field guide.
   hood lowered slowly, an oar pressed to the hip.
 - **Habits & quirks:** trims wicks without looking; counts lamps; leaves one lit
   for whoever is late.
-- **Anchor tokens:** + `brown skin blue-grey undertone, wet black shoulder hair,
-  silver nose chain, kind tired eyes, petrol-blue hooded canal cloak, brass twin
-  lamps, drowned city canals at night` / − `dry, sunny`.
+- **Anchor tokens:** + `Vietnamese woman, light golden skin blue-grey undertone, wet
+  black shoulder hair, silver ear chain, kind tired eyes, petrol-blue hooded canal
+  cloak, brass twin lamps, drowned city canals at night` / − `South Asian features,
+  dry, sunny`.
