@@ -5,7 +5,11 @@ import json, random, sys, torch
 from common import *
 
 c = character(sys.argv[1]); N = int(sys.argv[2]) if len(sys.argv) > 2 else 40
-THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.55"))   # 0.50 let lookalikes dilute the lock
+# 0.55 starved half the cast (29, 30, 32 peaked at 0.53-0.56 over 200 tries at adapter 0.85, while 05/06
+# cleared 0.62). Since verify.py now locks on the dataset centroid (mean >= 0.55) plus a hero floor, a
+# 0.50 entry bar no longer lets lookalikes through unchecked.
+THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.50"))
+FLOOR = 0.6   # a set of 24 of 40 trains a usable lock; verify decides
 out = cdir(c, "dataset", f"10_{c['trigger']}")
 face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
 pipe = load_sdxl()
@@ -16,7 +20,7 @@ scale = 0.65; pipe.set_ip_adapter_scale(scale)
 arcs_seen = []   # every scored face, for the log: a failed set must say how far off it was
 rng = random.Random(int(c["id"]) * 7919); kept = len(list(out.glob("*.png"))); tries = 0; meta = []
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
-while kept < N and tries < N * 5:
+while kept < N and tries < N * 8:
     tries += 1; pick = sample_variation(c, rng); w, h = rng.choice(sizes)
     # Some faces carry weakly at 0.65 (Mitali v3 kept 0 of ~190 faces). Every 30 tries, if fewer
     # than a quarter were kept, push the face adapter up a step (max 0.85).
@@ -50,6 +54,6 @@ while kept < N and tries < N * 5:
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 top = sorted(arcs_seen)[-5:]
 log(c, f"dataset: kept {kept}/{N} after {tries} tries (face adapter {scale}; best arcs {top})")
-if kept < N * 0.75:
+if kept < N * FLOOR:
     (cdir(c, "dataset") / "dataset.json").rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     sys.exit(f"dataset too small ({kept}); lower ROTN_DATASET_MIN_ARC or re-pick the hero")
