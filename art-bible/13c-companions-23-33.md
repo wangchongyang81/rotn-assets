@@ -388,7 +388,7 @@ See 13-companions.md for rules and the field guide.
   glasses, flowers in an elegant updo.
 - **Habits & quirks:** counts strides.
 - **Anchor tokens:** + `Afro-Caribbean Jamaican woman, petite adult woman age 25,
-  mature face with laugh lines, strong jaw, deep brown skin, flower-studded dark
+  defined adult face, strong jaw, deep brown skin, flower-studded dark
   updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom
   garden` / − `South Asian features, child, childlike, teen, chibi, round baby face,
   oversized eyes`.

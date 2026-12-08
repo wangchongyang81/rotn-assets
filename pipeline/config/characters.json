@@ -818,7 +818,7 @@
   "age": 25,
   "trigger": "rotn31",
   "heritage": "Afro-Caribbean Jamaican",
-  "pos": "Afro-Caribbean Jamaican woman, petite adult woman age 25, mature face with laugh lines, strong jaw, deep brown skin, flower-studded dark updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom garden",
+  "pos": "Afro-Caribbean Jamaican woman, petite adult woman age 25, defined adult face, strong jaw, deep brown skin, flower-studded dark updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom garden",
   "neg": "South Asian features, child, childlike, teen, chibi, round baby face, oversized eyes",
   "signature": "a garden-silk sari in leaf-green and buttercup, an embroidered bolero, sturdy striding boots, a flower crown.",
   "evening": "a fitted emerald silk cheongsam-style gown with a high slit and floral embroidery, hair up, pearl earrings.",
@@ -832,6 +832,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with a calm closed-mouth expression",
+    "a woman with a wide open-mouthed smile"
    ]
   ]
  },

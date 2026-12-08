@@ -6,7 +6,9 @@ The JSON is what the pod scripts read; the markdown stays the source of truth.
 import json, re, pathlib
 
 # Per-companion hero checks where the dossier's hair is distinctive and SDXL drifts from it.
-HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a woman with long hair"]]}
+HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a woman with long hair"]],
+               # Vamika v1's hero grinned with open mouth; IP-Adapter carried it poorly (best ArcFace 0.48).
+               31: [["a woman with a calm closed-mouth expression", "a woman with a wide open-mouthed smile"]]}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BIBLE = ROOT / "art-bible"
