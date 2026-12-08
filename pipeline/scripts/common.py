@@ -14,8 +14,32 @@ HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless,
              "plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, "
              "celebrity, real person likeness")
 
+# Prompt-only translation of South Asian garment and ornament words (art-bible 13: heritage governs
+# the face). Those words pull SDXL toward South Asian faces whatever the heritage token says; the
+# dossiers keep the design language, prompts describe the same cut and drape neutrally.
+NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "draped silk wrap gown"), (r"\bcholi\b", "fitted cropped bodice"),
+           (r"\blehenga\b|\bghagra\b", "full flared skirt"), (r"\bodhni\b|\bdupatta\b", "long gauze shawl"),
+           (r"\bpallu\b", "shawl end"), (r"\bkurta\b", "long tunic"), (r"\bsalwar\b", "loose trousers"),
+           (r"\bsherwani\b", "long fitted coat"), (r"\bpheran\b", "long wool robe"), (r"\bkohl\b", "dark eyeliner"),
+           (r"\bblock[- ]print(ed)?\b", "hand-printed"), (r"\brudraksha\b", "seed"), (r"\bmala\b", "beads"),
+           (r"\bhenna\b|\bmehndi\b", "painted"), (r"\bnose (chain|ring)\b", "ear chain"),
+           (r"\bbindi\b|\btilaka\b", "mark"), (r"\bmaang tikka\b|\btikka\b", "hair jewel")]
+
+def neutral(text):
+    for pat, rep in NEUTRAL:
+        text = re.sub(pat, rep, text, flags=re.I)
+    return text
+
+def _neutralise(c):
+    for k in ("pos", "signature", "evening"):
+        c[k] = neutral(c[k])
+    for cl in c.get("classes", {}).values():
+        for k in cl:
+            cl[k] = neutral(cl[k])
+    return c
+
 def characters():
-    return json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())
+    return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
 
 def character(cid):
     return next(c for c in characters() if c["id"] == cid)
@@ -30,7 +54,7 @@ def cdir(c, *parts):
 
 def subject(c):
     who = "man" if c["kind"] == "player" else "woman"
-    return f"adult {c['heritage']} {who} age {c['age']}"     # heritage leads: it governs face, skin, hair
+    return f"adult {c['heritage']} {who} age {c['age']} with {c['heritage']} facial features"   # heritage governs the face
 
 def identity_tokens(c):
     return c["pos"]
@@ -40,7 +64,7 @@ def hero_prompt(c):
         cl = c["classes"]["sage"]
         return f"{subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, {cl['setting']}, three-quarter body, {HOUSE_POS}"
     return (f"{subject(c)}, {c['pos']}, wearing {c['signature']}, standing in {c['land']}, "
-            f"{c['light']}, three-quarter body, {HOUSE_POS}")
+            f"{c['light']}, three-quarter body, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
     return f"{HOUSE_NEG}, {c['neg']}"
@@ -79,7 +103,8 @@ def variation_prompt(c, pick, with_identity=True):
     # (long) identity description follows. Otherwise every image collapses to a head-and-shoulders shot.
     ident = f", {c['pos']}" if with_identity else ""
     return (f"{c['trigger']}, {pick['framing']} photograph of {subject(c)}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
-            f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}{ident}, {HOUSE_POS}")
+            f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}{ident}, "
+            f"{c['heritage']} face, {HOUSE_POS}")
 
 def caption(c, pick):
     # Identity tokens are left out on purpose: the trigger must carry face, hair and body.

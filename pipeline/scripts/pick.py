@@ -8,19 +8,38 @@ c = character(sys.argv[1]); d = cdir(c, "candidates"); face = Face()
 model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to("cuda")
 proc = CLIPProcessor.from_pretrained(MODELS / "clip")
 text = f"photo of {subject(c)}, {c['pos']}"[:300]
-scores = []
+who = "man" if c["kind"] == "player" else "woman"
+labels = [f"a photo of a {c['heritage']} {who}", f"a photo of an Indian {who}", f"a photo of a South Asian {who}"]
+lab = proc(text=labels, return_tensors="pt", padding=True).to("cuda")
+
+def heritage_prob(img):
+    """CLIP zero-shot: probability the face reads as the dossier heritage rather than South Asian."""
+    inp = proc(images=img, return_tensors="pt").to("cuda")
+    with torch.no_grad():
+        out = model(input_ids=lab["input_ids"], attention_mask=lab["attention_mask"],
+                    pixel_values=inp["pixel_values"].half())
+    return out.logits_per_image.softmax(-1)[0, 0].item()
+
+scores = []; skipped = 0
 for p in sorted(d.glob("cand-*.png")):
     img = Image.open(p).convert("RGB"); e = face.embed(img)
     if e is None:
         continue
+    hp = heritage_prob(img)
+    if hp < 0.5:
+        skipped += 1; continue
     inp = proc(text=[text], images=img, return_tensors="pt", padding=True, truncation=True).to("cuda")
     with torch.no_grad():
         s = model(**{k: (v.half() if v.dtype == torch.float32 else v) for k, v in inp.items()}).logits_per_image.item()
-    scores.append({"file": p.name, "clip": round(s, 3), "det": round(e[1], 3), "score": round(s + 10 * e[1], 3)})
+    scores.append({"file": p.name, "clip": round(s, 3), "det": round(e[1], 3), "heritage": round(hp, 3),
+                   "score": round(s + 10 * e[1] + 10 * hp, 3)})
+if not scores:
+    sys.exit(f"no candidate reads as {c['heritage']} ({skipped} read South Asian); rerun candidates")
 scores.sort(key=lambda r: -r["score"])
 force = sys.argv[2] if len(sys.argv) > 2 else None
 best = next((r for r in scores if force and r["file"] == f"cand-{force}.png"), scores[0])
 hero = cdir(c, "anchors") / "hero.png"; shutil.copy(d / best["file"], hero)
 contact_sheet([d / r["file"] for r in scores], cdir(c, "review") / "candidates-sheet.jpg")
 (cdir(c, "anchors") / "pick.json").write_text(json.dumps({"hero": best, "ranked": scores, "forced": bool(force)}, indent=1))
-log(c, f"hero: {best['file']} score {best['score']} ({len(scores)} with one face)")
+log(c, f"hero: {best['file']} score {best['score']} heritage {best['heritage']} "
+       f"({len(scores)} eligible, {skipped} skipped as South Asian)")

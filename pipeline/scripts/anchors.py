@@ -26,26 +26,33 @@ shots = {
 deliver = {}
 if c["kind"] == "player":
     for k, cl in c["classes"].items():
-        shots[f"class-{k}"] = (f"three-quarter body, head to mid-thigh, eye level, wearing {cl['wardrobe']}, "
-                               f"holding {cl['props']}, {cl['setting']}")
+        shots[f"class-{k}"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in "
+                               f"{cl['setting']}, wearing {cl['wardrobe']}, holding {cl['props']}, eye level")
         deliver[f"class-{k}"] = (f"portraits/player-{k}.webp", (683, 1024))
 else:
-    shots["evening"] = f"three-quarter body, wearing {c['evening']}, elegant evening light, in {place}, sultry half-lidded gaze"
+    shots["evening"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in {place}, "
+                        f"wearing {c['evening']}, elegant evening light, sultry half-lidded gaze")
     deliver["evening"] = (f"portraits/npc-{int(c['id'])}-evening.webp", (800, 1200))
-out = cdir(c, "anchors"); dl = cdir(c, "deliver"); rows = {}
+only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
+out = cdir(c, "anchors"); dl = cdir(c, "deliver")
+rows = json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists() else {}
+SCENE_NEG = "plain studio backdrop, plain grey wall, seamless background, headshot, close-up"
 for i, (name, desc) in enumerate(shots.items()):
+    if only and not name.startswith(only):
+        continue
+    neg = negative(c) + (f", {SCENE_NEG}" if name.startswith(("class-", "evening", "body-")) else "")
     best = None
     for seed in range(7000 + 10 * i, 7000 + 10 * i + 6):       # up to six tries per shot
         g = torch.Generator("cuda").manual_seed(seed)
-        img = pipe(f"{who}, {desc}, {HOUSE_POS}", negative_prompt=negative(c), width=1024, height=1536,
+        img = pipe(f"{who}, {desc}, {c['heritage']} face, {HOUSE_POS}", negative_prompt=neg, width=1024, height=1536,
                    num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
-        img = refine(f"{who}, {desc}, {HOUSE_POS}", negative_prompt=negative(c), image=img.resize((1536, 2304), Image.LANCZOS),
+        img = refine(f"{who}, {desc}, {c['heritage']} face, {HOUSE_POS}", negative_prompt=neg, image=img.resize((1536, 2304), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
         ok, gr = gate.check(img); e = face.embed(img)
         arc = cos(hero_emb, e[0]) if e is not None else (0.5 if name == "body-back" else 0)
         if ok and (best is None or arc > best[1]):
             best = (img, arc, seed, gr)
-        if ok and arc >= 0.6:
+        if ok and arc >= 0.55:           # first good match wins: max-ArcFace alone favours close-ups
             break
     if best is None:
         log(c, f"anchor {name}: no image passed gate 0"); continue
