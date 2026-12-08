@@ -52,8 +52,10 @@ finished steps. No real-person image is used anywhere: identities come from the 
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
 6. **Verify** (`verify.py`). Each saved epoch renders a 12-cell matrix of unseen
    pose/place/prop combinations, a third in other realms. The best epoch locks when
-   mean ArcFace ≥ 0.55, min ≥ 0.40 and ≥ 9 faces pass gate 0. It is copied to
-   `rotnNN.safetensors`.
+   mean ArcFace ≥ 0.55 and min ≥ 0.40 against the dataset's identity (the mean embedding of
+   its 40 images), mean ≥ 0.50 against the hero itself, and ≥ 9 faces pass gate 0. It is
+   copied to `rotnNN.safetensors`. (Scoring against the hero alone capped at ~0.53: the
+   dataset itself only averages ~0.59 to the hero.)
 7. **Anchors** (`anchors.py`). LoRA at 0.85 plus a 1.5x img2img hires pass: face front,
    three-quarter, profile; body front, three-quarter, back; companions add `evening`
    (delivered as `portraits/npc-N-evening`), the player adds four class portraits

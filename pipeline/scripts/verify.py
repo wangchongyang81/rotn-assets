@@ -1,11 +1,19 @@
 """Step 6: lock test. Each saved epoch renders a 12-cell matrix of poses, places (including other
 realms) and props the LoRA never saw together; ArcFace vs hero, gate 0. Best epoch becomes the lock
-if mean >= 0.55 and min >= 0.40. Usage: verify.py <id>"""
+if, against the identity the dataset defines (mean ArcFace of its images), mean >= 0.55 and
+min >= 0.40, and the mean against the hero itself stays >= 0.50 so the lock cannot drift from the
+hero. Usage: verify.py <id>"""
 import json, random, shutil, sys, torch
 from common import *
 
 c = character(sys.argv[1]); face, gate = Face(), Gate()
 hero_emb = face.embed(hero_face(c, face))[0]
+# Dataset images sit only >= 0.55 from the hero (mean ~0.59), so a LoRA that copies them perfectly
+# still scores ~0.53 against the hero. Score identity against the dataset centroid instead.
+import numpy as np
+embs = [e[0] for p in sorted(cdir(c, "dataset").glob("*/*")) if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
+        for e in [face.embed(Image.open(p))] if e is not None]
+ident = np.mean(embs, axis=0); ident = ident / np.linalg.norm(ident)
 others = [x for x in characters() if x["id"] not in (c["id"], "00")]
 rng = random.Random(4242); tests = []
 for i in range(12):
@@ -15,24 +23,27 @@ for i in range(12):
     tests.append(pick)
 report = {"tests": tests, "epochs": []}
 for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors")):
-    pipe = load_sdxl(lora, 0.85); arcs = []; files = []
+    pipe = load_sdxl(lora, 0.85); arcs = []; heros = []; files = []
     for i, pick in enumerate(tests):
         img = pipe(caption(c, pick) + f", {HOUSE_POS}",
                    negative_prompt=f"{negative(c)}, {LOOK_NEG}", width=896, height=1152, num_inference_steps=30, guidance_scale=5.0,
                    generator=torch.Generator("cuda").manual_seed(9000 + i)).images[0]
         ok, g = gate.check(img); e = face.embed(img)
-        arcs.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))
+        arcs.append(None if (e is None or not ok) else round(cos(ident, e[0]), 3))
+        heros.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))
         f = cdir(c, "verify", lora.stem) / f"t{i:02d}.png"; img.save(f); files.append(f)
-    got = [a for a in arcs if a is not None]
+    got = [a for a in arcs if a is not None]; gh = [a for a in heros if a is not None]
     row = {"lora": lora.name, "arcs": arcs, "mean": round(sum(got) / max(1, len(got)), 3),
+           "hero_mean": round(sum(gh) / max(1, len(gh)), 3),
            "min": min(got) if got else 0, "faces": len(got)}
     report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"verify-{lora.stem}.jpg", cols=6)
     del pipe; torch.cuda.empty_cache()
 best = max(report["epochs"], key=lambda r: (r["faces"] >= 9, r["mean"]))
-report["best"] = best; report["locked"] = best["mean"] >= 0.55 and best["min"] >= 0.40 and best["faces"] >= 9
+report["best"] = best; report["dataset_faces"] = len(embs)
+report["locked"] = best["mean"] >= 0.55 and best["min"] >= 0.40 and best["faces"] >= 9 and best["hero_mean"] >= 0.50
 (cdir(c, "verify") / "report.json").write_text(json.dumps(report, indent=1))
 if report["locked"]:
     shutil.copy(cdir(c, "lora") / best["lora"], cdir(c, "lora") / f"{c['trigger']}.safetensors")
-log(c, f"verify: best {best['lora']} mean {best['mean']} min {best['min']} faces {best['faces']} locked {report['locked']}")
+log(c, f"verify: best {best['lora']} mean {best['mean']} min {best['min']} hero {best['hero_mean']} faces {best['faces']} locked {report['locked']}")
 if not report["locked"]:
     sys.exit("not locked")
