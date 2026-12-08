@@ -5,6 +5,9 @@ The JSON is what the pod scripts read; the markdown stays the source of truth.
 """
 import json, re, pathlib
 
+# Per-companion hero checks where the dossier's hair is distinctive and SDXL drifts from it.
+HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a woman with long hair"]]}
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BIBLE = ROOT / "art-bible"
 
@@ -44,6 +47,9 @@ for f in sorted(BIBLE.glob("13[abc]-*.md")):
             "signature": sig.group(1).strip() if sig else "", "evening": eve.group(1).strip() if eve else "",
             "land": atlas.get(n, {}).get("land", ""), "light": atlas.get(n, {}).get("light", ""),
             "portrait_slugs": [f"portraits/npc-{n}", f"portraits/npc-{n}-evening"],
+            # Every hero shows the hair (Nila v4's hero wore a fur hood and the lock learned it).
+            "pick_prefer": [["a woman with her hair uncovered", "a woman wearing a hood or headscarf"]]
+                           + HAIR_CHECKS.get(n, []),
         })
 
 p = (BIBLE / "13d-player.md").read_text()

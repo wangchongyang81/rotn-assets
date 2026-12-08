@@ -73,6 +73,12 @@
   "portrait_slugs": [
    "portraits/npc-1",
    "portraits/npc-1-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -92,6 +98,16 @@
   "portrait_slugs": [
    "portraits/npc-2",
    "portraits/npc-2-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with a short platinum blonde blunt bob haircut",
+    "a woman with long hair"
+   ]
   ]
  },
  {
@@ -111,6 +127,12 @@
   "portrait_slugs": [
    "portraits/npc-3",
    "portraits/npc-3-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -130,6 +152,12 @@
   "portrait_slugs": [
    "portraits/npc-4",
    "portraits/npc-4-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -149,6 +177,12 @@
   "portrait_slugs": [
    "portraits/npc-5",
    "portraits/npc-5-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -168,6 +202,12 @@
   "portrait_slugs": [
    "portraits/npc-6",
    "portraits/npc-6-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -187,6 +227,12 @@
   "portrait_slugs": [
    "portraits/npc-7",
    "portraits/npc-7-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -206,6 +252,12 @@
   "portrait_slugs": [
    "portraits/npc-8",
    "portraits/npc-8-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -225,6 +277,12 @@
   "portrait_slugs": [
    "portraits/npc-9",
    "portraits/npc-9-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -244,6 +302,12 @@
   "portrait_slugs": [
    "portraits/npc-10",
    "portraits/npc-10-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -263,6 +327,12 @@
   "portrait_slugs": [
    "portraits/npc-11",
    "portraits/npc-11-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -282,6 +352,12 @@
   "portrait_slugs": [
    "portraits/npc-12",
    "portraits/npc-12-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -301,6 +377,12 @@
   "portrait_slugs": [
    "portraits/npc-13",
    "portraits/npc-13-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -320,6 +402,12 @@
   "portrait_slugs": [
    "portraits/npc-14",
    "portraits/npc-14-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -339,6 +427,12 @@
   "portrait_slugs": [
    "portraits/npc-15",
    "portraits/npc-15-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -358,6 +452,12 @@
   "portrait_slugs": [
    "portraits/npc-16",
    "portraits/npc-16-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -377,6 +477,12 @@
   "portrait_slugs": [
    "portraits/npc-17",
    "portraits/npc-17-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -396,6 +502,12 @@
   "portrait_slugs": [
    "portraits/npc-18",
    "portraits/npc-18-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -415,6 +527,12 @@
   "portrait_slugs": [
    "portraits/npc-19",
    "portraits/npc-19-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -434,6 +552,12 @@
   "portrait_slugs": [
    "portraits/npc-20",
    "portraits/npc-20-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -453,6 +577,12 @@
   "portrait_slugs": [
    "portraits/npc-21",
    "portraits/npc-21-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -472,6 +602,12 @@
   "portrait_slugs": [
    "portraits/npc-22",
    "portraits/npc-22-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -491,6 +627,12 @@
   "portrait_slugs": [
    "portraits/npc-23",
    "portraits/npc-23-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -510,6 +652,12 @@
   "portrait_slugs": [
    "portraits/npc-24",
    "portraits/npc-24-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -529,6 +677,12 @@
   "portrait_slugs": [
    "portraits/npc-25",
    "portraits/npc-25-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -548,6 +702,12 @@
   "portrait_slugs": [
    "portraits/npc-26",
    "portraits/npc-26-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -567,6 +727,12 @@
   "portrait_slugs": [
    "portraits/npc-27",
    "portraits/npc-27-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -586,6 +752,12 @@
   "portrait_slugs": [
    "portraits/npc-28",
    "portraits/npc-28-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -605,6 +777,12 @@
   "portrait_slugs": [
    "portraits/npc-29",
    "portraits/npc-29-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -624,6 +802,12 @@
   "portrait_slugs": [
    "portraits/npc-30",
    "portraits/npc-30-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -643,6 +827,12 @@
   "portrait_slugs": [
    "portraits/npc-31",
    "portraits/npc-31-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -662,6 +852,12 @@
   "portrait_slugs": [
    "portraits/npc-32",
    "portraits/npc-32-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  },
  {
@@ -681,6 +877,12 @@
   "portrait_slugs": [
    "portraits/npc-33",
    "portraits/npc-33-evening"
+  ],
+  "pick_prefer": [
+   [
+    "a woman with her hair uncovered",
+    "a woman wearing a hood or headscarf"
+   ]
   ]
  }
 ]
