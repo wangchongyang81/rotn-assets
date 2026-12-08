@@ -54,7 +54,9 @@ for i, (name, desc) in enumerate(shots.items()):
         neg += ", face, looking at camera, front view, facing the viewer"
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
     # lead with the setting, so place, wardrobe and props survive while the face still matches.
-    pipe.set_adapters(["id"], adapter_weights=[0.65 if scene else 0.85])
+    # The full-strength lock also pins the training set's head turn: profile and back shots run it
+    # lighter, like scene portraits (Nila's redo still gave a three-quarter "profile" and a front "back").
+    pipe.set_adapters(["id"], adapter_weights=[0.65 if scene or name in ("face-profile", "body-back") else 0.85])
     close = name.startswith("face-")
     if close:   # the lock learned three-quarter framing; lead with the crop and forbid the body
         neg += ", full body, wide shot, three-quarter body, legs, feet, waist, hips"
