@@ -6,7 +6,7 @@ consistent with them. They extend the facts already in src/game/realms.ts
 (name, title, disposition, favourite gift) and companions.ts (combat skill);
 where a dossier and the code disagree, the code wins and the dossier is fixed.
 
-Files: 13a (realms 1-11), 13b (12-22), 13c (23-33).
+Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 
 ## Rules that bind every dossier
 - **Adults.** Every companion is an adult woman. The age read is stated and

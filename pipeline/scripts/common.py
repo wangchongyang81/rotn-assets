@@ -1,0 +1,143 @@
+"""Shared pieces for the rotn anchor pipeline (art-bible 14). Runs on the pod."""
+import json, os, random, re, pathlib
+import torch
+from PIL import Image
+
+ROOT = pathlib.Path(os.environ.get("ROTN_ROOT", "/workspace/rotn"))
+MODELS = ROOT / "models"
+REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
+CHECKPOINT = MODELS / "checkpoints" / "realvisxl-v5.0"          # diffusers folder
+HOUSE_POS = ("editorial photograph, 85mm lens, natural light, hyperrealistic skin texture, "
+             "visible pores, fine fabric weave, sharp focus")
+HOUSE_NEG = ("nude, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
+             "child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, "
+             "plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, "
+             "celebrity, real person likeness")
+
+def characters():
+    return json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())
+
+def character(cid):
+    return next(c for c in characters() if c["id"] == cid)
+
+def variations():
+    return json.loads((REPO / "pipeline" / "config" / "variations.json").read_text())
+
+def cdir(c, *parts):
+    d = ROOT / "work" / f"{c['id']}-{c['name'].lower()}" / pathlib.Path(*parts)
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+def subject(c):
+    return f"adult man age {c['age']}" if c["kind"] == "player" else f"adult woman age {c['age']}"
+
+def identity_tokens(c):
+    return c["pos"]
+
+def hero_prompt(c):
+    if c["kind"] == "player":
+        cl = c["classes"]["sage"]
+        return f"{subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, {cl['setting']}, three-quarter body, {HOUSE_POS}"
+    return (f"{subject(c)}, {c['pos']}, wearing {c['signature']}, standing in {c['land']}, "
+            f"{c['light']}, three-quarter body, {HOUSE_POS}")
+
+def negative(c):
+    return f"{HOUSE_NEG}, {c['neg']}"
+
+def wardrobe_text(c, choice):
+    if c["kind"] == "player":
+        if choice in ("signature", "evening"):
+            k = random.choice(list(c["classes"]))
+            return c["classes"][k]["wardrobe"]
+        if re.search(r"dress|gown|robe tied", choice):
+            return "a simple linen travel outfit"
+        return choice
+    if choice == "signature":
+        return c["signature"]
+    if choice == "evening":
+        return c["evening"] or c["signature"]
+    return choice
+
+def his_her(c, s):
+    return re.sub(r"\bher\b", "his", s) if c["kind"] == "player" else s
+
+def sample_variation(c, rng):
+    v = variations()
+    pick = {k: rng.choice(v[k]) for k in ("framing", "pose", "place", "prop", "light", "wardrobe", "expression")}
+    pick["place"] = pick["place"].replace("%LAND%", c["land"] or "a nexus stone circle")
+    pick["light"] = pick["light"].replace("%LIGHT%", c["light"] or "warm key light")
+    pick["wardrobe_text"] = wardrobe_text(c, pick["wardrobe"])
+    for k in ("pose", "place", "prop"):
+        pick[k] = his_her(c, pick[k])
+    if c["kind"] == "player":
+        pick["pose"] = pick["pose"].replace("skirt in motion", "coat in motion")
+    return pick
+
+def variation_prompt(c, pick, with_identity=True):
+    who = f"{c['trigger']}, {subject(c)}" + (f", {c['pos']}" if with_identity else "")
+    return (f"{who}, {pick['framing']}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
+            f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}, {HOUSE_POS}")
+
+def caption(c, pick):
+    # Identity tokens are left out on purpose: the trigger must carry face, hair and body.
+    return variation_prompt(c, pick, with_identity=False).replace(f", {HOUSE_POS}", "")
+
+def load_sdxl(lora=None, lora_scale=0.85):
+    from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler
+    pipe = StableDiffusionXLPipeline.from_pretrained(CHECKPOINT, torch_dtype=torch.float16).to("cuda")
+    pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
+    if lora:
+        pipe.load_lora_weights(str(lora), adapter_name="id")
+        pipe.set_adapters(["id"], adapter_weights=[lora_scale])
+    pipe.set_progress_bar_config(disable=True)
+    return pipe
+
+class Gate:
+    """Gate 0 (art-bible 14): NSFW and age-read classifiers. Rejects never leave the pod."""
+    def __init__(self):
+        from transformers import pipeline as hf_pipeline
+        self.nsfw = hf_pipeline("image-classification", model=str(MODELS / "gate" / "nsfw"), device=0)
+        self.age = hf_pipeline("image-classification", model=str(MODELS / "gate" / "age"), device=0, top_k=9)
+
+    def check(self, img: Image.Image):
+        n = {r["label"].lower(): r["score"] for r in self.nsfw(img)}
+        nsfw = n.get("nsfw", 0.0)
+        ages = {r["label"]: r["score"] for r in self.age(img)}
+        minor = sum(s for l, s in ages.items() if l in ("0-2", "3-9", "10-19"))
+        ok = nsfw < 0.15 and minor < 0.20
+        return ok, {"nsfw": round(nsfw, 4), "under20": round(minor, 4)}
+
+class Face:
+    """ArcFace identity embeddings (insightface buffalo_l)."""
+    def __init__(self):
+        from insightface.app import FaceAnalysis
+        self.app = FaceAnalysis(name="buffalo_l", root=str(MODELS / "insightface"),
+                                providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
+        self.app.prepare(ctx_id=0, det_size=(640, 640))
+
+    def embed(self, img: Image.Image):
+        import numpy as np
+        faces = self.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
+        if len(faces) != 1:
+            return None
+        return faces[0].normed_embedding, float(faces[0].det_score)
+
+def cos(a, b):
+    import numpy as np
+    return float(np.dot(a, b))
+
+def contact_sheet(paths, out, cols=8, cell=256):
+    ims = [Image.open(p).convert("RGB") for p in paths]
+    rows = (len(ims) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cell, rows * int(cell * 1.5)), "black")
+    for i, im in enumerate(ims):
+        im.thumbnail((cell, int(cell * 1.5)))
+        sheet.paste(im, ((i % cols) * cell, (i // cols) * int(cell * 1.5)))
+    sheet.save(out, quality=88)
+
+def log(c, msg):
+    p = ROOT / "logs" / f"{c['id']}.log"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(msg.rstrip() + "\n")
+    print(msg, flush=True)

@@ -8,7 +8,7 @@ No pack starts until its anchor is approved (07). The pack cites the anchor id
 and cannot be built from a different body.
 
 ## Required
-- `anchor` — the approved anchor set id (07) and `lora-NN` (14).
+- `anchor` — the approved anchor set id (07) and `rotnNN.safetensors` (14).
 - `face` — front, side, three-quarter. Fixed eye design, brow, nose, jaw.
 - `hair` — mass, strand groups, highlight placement, colour ramp.
 - `palette` — six swatches, named, with the grade locked.

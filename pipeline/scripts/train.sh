@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Step 5: identity LoRA with kohya sd-scripts (SDXL, UNet only). Usage: train.sh <id>
+set -euo pipefail
+R=/workspace/rotn; ID=$1
+DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; mkdir -p $OUT
+cd $R/sd-scripts
+$R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
+  --pretrained_model_name_or_path $R/models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors \
+  --train_data_dir $DIR/dataset --caption_extension .txt --resolution 1024,1024 \
+  --enable_bucket --min_bucket_reso 640 --max_bucket_reso 1536 --bucket_no_upscale \
+  --network_module networks.lora --network_dim 32 --network_alpha 16 --network_train_unet_only \
+  --optimizer_type AdamW8bit --learning_rate 1e-4 --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
+  --train_batch_size 2 --max_train_epochs 8 --save_every_n_epochs 2 \
+  --mixed_precision bf16 --save_precision fp16 --gradient_checkpointing --sdpa --cache_latents \
+  --noise_offset 0.03 --min_snr_gamma 5 --seed 42 \
+  --output_dir $OUT --output_name $NAME --save_model_as safetensors --logging_dir $DIR/train-logs
+echo "trained $NAME" | tee -a $R/logs/${ID}.log

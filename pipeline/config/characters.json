@@ -1,0 +1,638 @@
+[
+ {
+  "id": "00",
+  "name": "Player",
+  "title": "the hero from Earth",
+  "kind": "player",
+  "age": 31,
+  "trigger": "rotn00",
+  "pos": "adult man age 31, warm olive-brown skin, dark brown wavy collar-length hair pushed back, short well-kept beard, hazel-green eyes with dark limbal ring, straight strong brows, slight nose bump, small scar right upper lip, leather cord with a worn coin, lean athletic build",
+  "neg": "teenager, boy, youthful face, bodybuilder, clean-shaven, blond, blue eyes, real person likeness",
+  "signature": "layered undyed linen kurta, indigo outer robe with aether-blue embroidery at the hem, rudraksha and quartz mala, bare forearms with faint glowing elemental script",
+  "evening": "",
+  "land": "",
+  "light": "",
+  "classes": {
+   "sage": {
+    "wardrobe": "layered undyed linen kurta, indigo outer robe with aether-blue embroidery at the hem, rudraksha and quartz mala, bare forearms with faint glowing elemental script",
+    "props": "a carved staff of rose-oak with a floating aether shard; a palm-leaf manuscript at the belt",
+    "setting": "cool aether-blue rim light, warm key; a nexus-stone circle at dusk"
+   },
+   "warrior": {
+    "wardrobe": "quilted saffron gambeson under lamellar plates, rust sash, leather bracers, a round shield on his back",
+    "props": "a broad talwar-style blade, war-drum strap across the chest",
+    "setting": "hard warm key, ember particles; an ash-plain fort wall"
+   },
+   "merchant": {
+    "wardrobe": "fitted deep-green brocade sherwani-coat over cream linen, gold buttons, a coin-belt and ledger satchel, rings",
+    "props": "a brass balance scale and a sealed contract scroll",
+    "setting": "lantern-gold interior; a bazaar counter with silks"
+   },
+   "rogue": {
+    "wardrobe": "charcoal hooded wrap-jacket over a dark fitted tunic, soft boots, many small pouches, a scarf pulled down from the face",
+    "props": "twin curved daggers, a coil of rope, lockpicks in a fold",
+    "setting": "low cool moonlight, warm lamp spill from a window; a rooftop above a sleeping city"
+   }
+  },
+  "portrait_slugs": [
+   "portraits/player-sage",
+   "portraits/player-warrior",
+   "portraits/player-merchant",
+   "portraits/player-rogue"
+  ]
+ },
+ {
+  "id": "01",
+  "name": "Mitali",
+  "title": "the terrace gardener",
+  "kind": "companion",
+  "age": 31,
+  "trigger": "rotn01",
+  "pos": "warm brown skin, full figure, strong arms, heavy dark brown braid, small scar left eyebrow, amber-rimmed brown eyes, madder and indigo block print, brass leaf diadem, silver anklets, terraced red canyon",
+  "neg": "pale skin, thin frame, glamour makeup, studio backdrop",
+  "signature": "madder-red and indigo block-printed cotton ghagra tucked up at one hip, fitted short choli, terracotta odhni worn as a sling for seed, silver anklets, leaf diadem of beaten brass.",
+  "evening": "a hand-woven terracotta silk sari draped low on the shoulders, marigold in the braid, kohl.",
+  "land": "terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts.",
+  "light": "Holy — low gold raking across terrace lips. Dark — red dust storm, sun a copper coin, the canyon gone maroon.",
+  "portrait_slugs": [
+   "portraits/npc-1",
+   "portraits/npc-1-evening"
+  ]
+ },
+ {
+  "id": "02",
+  "name": "Nila",
+  "title": "the star-reader",
+  "kind": "companion",
+  "age": 29,
+  "trigger": "rotn02",
+  "pos": "cool fair skin, windburnt cheeks, tall lean, platinum blunt bob, grey-blue eyes, silver star tilaka, navy quilted astronomer robe, fur cuffs, ice tundra under fixed star",
+  "neg": "warm skin, curvy, smiling broadly",
+  "signature": "navy quilted silk astronomer's robe over slate wool, high collar, reindeer-fur cuffs, silver buttons shaped as stars, brass astrolabe on a chain.",
+  "evening": "a midnight-blue velvet column dress, high neck, open back cut to the waist, silver star-chain down the spine.",
+  "land": "blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air.",
+  "light": "Holy — the star a hard white point, everything rimmed cyan-white. Dark — the star smeared into a trail, aurora gone violet and wrong.",
+  "portrait_slugs": [
+   "portraits/npc-2",
+   "portraits/npc-2-evening"
+  ]
+ },
+ {
+  "id": "03",
+  "name": "Chandini",
+  "title": "the soma-distiller",
+  "kind": "companion",
+  "age": 30,
+  "trigger": "rotn03",
+  "pos": "teal-green undertone brown skin, silver scales on hips and spine, slit-pupil silver-green eyes, long black hair, triple moon pearls, moon-grey pashmina pheran, silver lake under three moons",
+  "neg": "cartoon snake, green body paint, horns",
+  "signature": "moon-grey pheran of fine pashmina open at the throat, silver soma veil, pearl strands, silver alembic-shaped hairpins.",
+  "evening": "a liquid silver silk sari, sleeveless blouse, pearls cascading down the back.",
+  "land": "silver lakes beneath three moons; tides with no ocean; mist on still water, reed islands, lotus beds.",
+  "light": "Holy — triple moonlight, three soft shadows per figure. Dark — eclipse: one moon bitten black, red corona on the water.",
+  "portrait_slugs": [
+   "portraits/npc-3",
+   "portraits/npc-3-evening"
+  ]
+ },
+ {
+  "id": "04",
+  "name": "Diva",
+  "title": "the dawn-rider",
+  "kind": "companion",
+  "age": 27,
+  "trigger": "rotn04",
+  "pos": "golden tan, freckled shoulders, athletic, auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe sunrise",
+  "neg": "pale, slender, delicate",
+  "signature": "saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, upturned boots.",
+  "evening": "a sleeveless saffron silk deel dress slit to the hip for movement, gold cuffs.",
+  "land": "endless golden grass under a sun that never quite sets; long shadows, wind rippling the grass in waves.",
+  "light": "Holy — permanent golden hour, warm backlight through grass. Dark — the one shadowed valley: blue-black, cold, wolf-eyes.",
+  "portrait_slugs": [
+   "portraits/npc-4",
+   "portraits/npc-4-evening"
+  ]
+ },
+ {
+  "id": "05",
+  "name": "Vayuni",
+  "title": "the gale-weaver",
+  "kind": "companion",
+  "age": 26,
+  "trigger": "rotn05",
+  "pos": "bronze weathered skin, chapped lip, petite wiry adult, wild black hair knotted with feathers and red cord, heron feather crown, streaming white and sky silk, woven belt, drifting sky islands",
+  "neg": "heavy build, static pose, childlike",
+  "signature": "layered silks in white and sky that stream behind her, a feather mantle across one shoulder, a woven message-belt whose pattern says where she has been, leather wrist-guards, bare midriff and arms.",
+  "evening": "a white silk wrap dress cut to move in any breeze, one shoulder bare, long feather earrings, a red cord at the throat.",
+  "land": "drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing.",
+  "light": "Holy — bright scattered skylight, white clouds as bounce. Dark — dead calm, haze, a sky gone the yellow of no wind.",
+  "portrait_slugs": [
+   "portraits/npc-5",
+   "portraits/npc-5-evening"
+  ]
+ },
+ {
+  "id": "06",
+  "name": "Jvala",
+  "title": "the flame-keeper",
+  "kind": "companion",
+  "age": 33,
+  "trigger": "rotn06",
+  "pos": "deep brown skin ash-grey undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut hair, amber eyes, flame tilaka, gold torque, raw silk wrap, volcanic caldera fire temple",
+  "neg": "pale clean skin, slim arms",
+  "signature": "raw silk wrap top in burnt orange, leather work apron, hearth-gold torque, short sleeves, a sweat-dark headwrap.",
+  "evening": "a burnt-orange silk halter gown that leaves her scarred arms bare on purpose, gold torque, ember-red hair loose.",
+  "land": "calderas, lava tubes, obsidian slopes, permanent ember-glow at night.",
+  "light": "Holy — warm underlight from the hearth, gold on every face. Dark — corpse-fire green-orange, smoke ceilings, light that does not warm.",
+  "portrait_slugs": [
+   "portraits/npc-6",
+   "portraits/npc-6-evening"
+  ]
+ },
+ {
+  "id": "07",
+  "name": "Ushasvi",
+  "title": "the dawn-singer",
+  "kind": "companion",
+  "age": 25,
+  "trigger": "rotn07",
+  "pos": "warm fair freckled skin, petal pink wavy hair, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over apricot silk, rose-gold dawn forest",
+  "neg": "dark tone, heavy build",
+  "signature": "sheer blush voile layered over opaque apricot silk, pleated and wrapped, flower garlands, bare feet on moss.",
+  "evening": "an apricot silk slip dress under a sheer gold wrap, hymn-roses woven into her hair.",
+  "land": "rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark.",
+  "light": "Holy — the sun one degree below the horizon, all light indirect, pink-gold. Dark — dawn refused: stalled blue, unborn grey.",
+  "portrait_slugs": [
+   "portraits/npc-7",
+   "portraits/npc-7-evening"
+  ]
+ },
+ {
+  "id": "08",
+  "name": "Prabha",
+  "title": "the mirror-warden",
+  "kind": "companion",
+  "age": 34,
+  "trigger": "rotn08",
+  "pos": "lavender-grey skin with faceted highlights, geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains",
+  "neg": "warm skin, soft features",
+  "signature": "structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair.",
+  "evening": "a champagne sequin column gown that throws caustics around the room, bare shoulders.",
+  "land": "plains of living crystal that record deeds in light; mirror ground, prismatic flare, cold clear air.",
+  "light": "Holy — clean white key, rainbow caustics. Dark — false facets: light that comes from the wrong side.",
+  "portrait_slugs": [
+   "portraits/npc-8",
+   "portraits/npc-8-evening"
+  ]
+ },
+ {
+  "id": "09",
+  "name": "Raudri",
+  "title": "the war-just",
+  "kind": "companion",
+  "age": 35,
+  "trigger": "rotn09",
+  "pos": "bronze skin ash undertone, scar temple to jaw, black topknot, kohl, athletic broad shoulders, lamellar over saffron quilt, ash battlefield",
+  "neg": "soft, delicate",
+  "signature": "lamellar over saffron quilted cotton, rust sash, memorial swords, bare scarred arms.",
+  "evening": "a rust silk angrakha tied at the side, low at the throat, sword still at her hip.",
+  "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
+  "light": "Holy — dusk through smoke, orange key, hard edges. Dark — red rapture: blood-coloured sky, flicker.",
+  "portrait_slugs": [
+   "portraits/npc-9",
+   "portraits/npc-9-evening"
+  ]
+ },
+ {
+  "id": "10",
+  "name": "Vidhi",
+  "title": "the law-scribe",
+  "kind": "companion",
+  "age": 32,
+  "trigger": "rotn10",
+  "pos": "light brown skin with blue-grey undertone, faint marble banding at shoulders, marble-white low bun with brass stylus, ink script on brow, half-moon spectacles on chain, cream silk and ink-black stole, white marble law city",
+  "neg": "slender, warm saturated tone",
+  "signature": "cream silk shirt buttoned to the throat, charcoal pleated skirt to the ankle, an ink-black stole embroidered with law-script, heavy shoulder mantle.",
+  "evening": "a charcoal silk bias-cut gown with a high slit, the ink stole draped low across bare shoulders, hair loose and surprisingly long.",
+  "land": "a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone.",
+  "light": "Holy — high white noon, marble bounce. Dark — erased walls, blank stone glowing faintly, chisel dust in shafts.",
+  "portrait_slugs": [
+   "portraits/npc-10",
+   "portraits/npc-10-evening"
+  ]
+ },
+ {
+  "id": "11",
+  "name": "Nishitha",
+  "title": "the lamp-keeper",
+  "kind": "companion",
+  "age": 30,
+  "trigger": "rotn11",
+  "pos": "brown skin blue-grey undertone, wet black shoulder hair, silver nose chain, kind tired eyes, petrol-blue hooded canal cloak, brass twin lamps, drowned city canals at night",
+  "neg": "dry, sunny",
+  "signature": "petrol-blue hooded canal cloak of oiled cotton over a damp cotton sari, twin brass lamps on a yoke, silver nose chain.",
+  "evening": "a midnight satin sari with a sleeveless blouse, the pallu over one bare shoulder, a single lamp in her hand.",
+  "land": "a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house.",
+  "light": "Holy — warm lamp pools on black water. Dark — cold blue drowned light from below, faces of the dead in reflections.",
+  "portrait_slugs": [
+   "portraits/npc-11",
+   "portraits/npc-11-evening"
+  ]
+ },
+ {
+  "id": "12",
+  "name": "Mahati",
+  "title": "the ossuary monk",
+  "kind": "companion",
+  "age": 38,
+  "trigger": "rotn12",
+  "pos": "tall broad strong woman, weathered tan with blue-grey undertone, shaved head, bone bead necklace, saffron wrap one shoulder bare, indigo mantle, titan bone desert",
+  "neg": "slender, timid",
+  "signature": "saffron monastic wrap with one shoulder bare, an indigo outer mantle against desert nights, titan-bone mantle-clasp, bone beads.",
+  "evening": "a heavy saffron silk drape caught at one shoulder with a bone brooch, the other shoulder and her strong back bare, indigo silk sash.",
+  "land": "desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory.",
+  "light": "Holy — long dusk, warm ivory. Dark — blue night, bone phosphor.",
+  "portrait_slugs": [
+   "portraits/npc-12",
+   "portraits/npc-12-evening"
+  ]
+ },
+ {
+  "id": "13",
+  "name": "Gauri",
+  "title": "the balance-keeper",
+  "kind": "companion",
+  "age": 33,
+  "trigger": "rotn13",
+  "pos": "grey-brown skin, bleached lit flank, hard terminator, still symmetric face, centre-parted waist-length black hair, crescent bindi, ash-grey drape, snow peak hermitage",
+  "neg": "warm saturated tone",
+  "signature": "undyed wool and ash-grey cotton draped symmetrically, rudraksha mala, silver crescent.",
+  "evening": "an ivory silk drape cut perfectly symmetric, one bare arm and one sleeved — a balance joke she enjoys.",
+  "land": "meditation peaks, snow ridges, waterfalls into fog; still air.",
+  "light": "Holy — snow bounce, soft and even. Dark — split light: one side burning, one frozen.",
+  "portrait_slugs": [
+   "portraits/npc-13",
+   "portraits/npc-13-evening"
+  ]
+ },
+ {
+  "id": "14",
+  "name": "Rutu",
+  "title": "the season-turner",
+  "kind": "companion",
+  "age": 28,
+  "trigger": "rotn14",
+  "pos": "freckled light-olive skin with green undertone, subtle bark texture at wrists, leaf-green layered shag with seasonal tips, hazel eyes, four-season crown, quartered seasonal drape, spiral four-season valley",
+  "neg": "slender, pale, monochrome",
+  "signature": "a quartered drape, each quarter a season's colour and fabric (cotton gauze, linen, wool, quilted silk), a gold obi-sash.",
+  "evening": "a silk kimono-wrap gown dyed in a gradient from spring pink to winter white, worn off one shoulder, obi in gold leaf.",
+  "land": "a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather.",
+  "light": "Holy — each quarter keyed to its season. Dark — the wheel stuck in winter: grey, blue, frozen petals.",
+  "portrait_slugs": [
+   "portraits/npc-14",
+   "portraits/npc-14-evening"
+  ]
+ },
+ {
+  "id": "15",
+  "name": "Ugra",
+  "title": "the spark-smith",
+  "kind": "companion",
+  "age": 31,
+  "trigger": "rotn15",
+  "pos": "deep brown skin ash undertone, soot on collarbones, black braid wrapped in copper coils, scarred knuckles, healed broken nose, leather forge apron, forge canyon sparks",
+  "neg": "clean, delicate",
+  "signature": "heavy leather forge apron over a short undyed linen wrap top, bare arms, copper coil cuffs, leather forearm guard on the left.",
+  "evening": "a copper silk slip dress cinched with a hand-tooled leather corset belt she made herself, copper coils in her loosened braid.",
+  "land": "forge canyons, sparks rising like weather, slag rivers.",
+  "light": "Holy — white-gold forge key. Dark — cold forges, grey cinders.",
+  "portrait_slugs": [
+   "portraits/npc-15",
+   "portraits/npc-15-evening"
+  ]
+ },
+ {
+  "id": "16",
+  "name": "Bhavani",
+  "title": "the becoming-gardener",
+  "kind": "companion",
+  "age": 29,
+  "trigger": "rotn16",
+  "pos": "deep olive skin green undertone, moss at shoulders, practical moth wings dusk brown with gold eye-spots, dark curls with vines and orchids, batik sarong, jungle with root bridges",
+  "neg": "slender, pale, glossy fairy wings",
+  "signature": "a leaf-print batik sarong knotted at one hip, a short moss-green wrap top, a living vine crown, bare shoulders in the humidity.",
+  "evening": "a moss-green silk sheath with a draped back open between her wings, orchids in her hair.",
+  "land": "a jungle in mid-transformation — trees into birds, rivers into song; green light, moths, rain.",
+  "light": "Holy — dappled green-gold. Dark — dead grey stillness, mould.",
+  "portrait_slugs": [
+   "portraits/npc-16",
+   "portraits/npc-16-evening"
+  ]
+ },
+ {
+  "id": "17",
+  "name": "Kalyani",
+  "title": "the hour-keeper",
+  "kind": "companion",
+  "age": 40,
+  "trigger": "rotn17",
+  "pos": "light-brown skin, mature adult woman, fine eye lines, black chignon with single silver streak, brass clock halo, violet velvet high collar coat, time chain, brass clockwork ruins",
+  "neg": "youthful, slouch",
+  "signature": "fitted dark violet velvet coat with a high collar, brass buttons, a time-chain from lapel to waist, slim black trousers.",
+  "evening": "a black velvet gown with a sweetheart neckline and long sleeves, a brass chatelaine at the hip, an hourglass pendant.",
+  "land": "brass-and-bone ruins where time runs in loops; dust that falls up.",
+  "light": "Holy — brass warm. Dark — lavender moonlight, time-frozen motes.",
+  "portrait_slugs": [
+   "portraits/npc-17",
+   "portraits/npc-17-evening"
+  ]
+ },
+ {
+  "id": "18",
+  "name": "Vama",
+  "title": "the spring-sister",
+  "kind": "companion",
+  "age": 34,
+  "trigger": "rotn18",
+  "pos": "warm brown skin with damp sheen, teal-blue heavy wave hair, pearl veil, sage linen healer wrap, frank dark eyes, white travertine hot springs",
+  "neg": "dry skin, narrow hip",
+  "signature": "a sage-green linen healer's wrap, damp at the hem, short sleeves rolled, a pearl veil, wooden geta.",
+  "evening": "a pearl-white silk yukata-wrap gown tied loosely, steam-damp at the collar.",
+  "land": "white travertine terraces of hot springs; steam, mint-green water.",
+  "light": "Holy — soft steam-diffused light. Dark — leech-lords' gilded private baths, green-black water.",
+  "portrait_slugs": [
+   "portraits/npc-18",
+   "portraits/npc-18-evening"
+  ]
+ },
+ {
+  "id": "19",
+  "name": "Vrata",
+  "title": "the vow-keeper",
+  "kind": "companion",
+  "age": 36,
+  "trigger": "rotn19",
+  "pos": "warm brown skin, severe black braid, oath script on forearms, scarred palm, white and umber robes, vow cords, candle-lit monastery spires",
+  "neg": "pale, slender",
+  "signature": "severe white and umber robes, vow cords at the wrists, vow-spire candle crown.",
+  "evening": "an umber silk gown with a high neck and bare back, candle-glow, vow cords still knotted.",
+  "land": "spires built on kept promises; cliffs, candle-lit nights.",
+  "light": "Holy — candlelight, warm. Dark — guttered candles, smoke.",
+  "portrait_slugs": [
+   "portraits/npc-19",
+   "portraits/npc-19-evening"
+  ]
+ },
+ {
+  "id": "20",
+  "name": "Dhata",
+  "title": "the order-warden",
+  "kind": "companion",
+  "age": 34,
+  "trigger": "rotn20",
+  "pos": "warm tan skin, sun-lined eyes, bun bound with brass surveyor chain, wheat kurta indigo salwar, broad hips, golden wheat grid plains",
+  "neg": "pale, slender",
+  "signature": "wheat-coloured kurta and indigo salwar, a wheat-sash with tally-cords, measured mantle over the shoulders.",
+  "evening": "a wheat-gold silk sari with an indigo border, blouse cut low at the back, brass chain belt.",
+  "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
+  "light": "Holy — high harvest sun, white-gold, dust motes over threshing floors. Dark — the locust sky: daylight going brown, a moving ceiling.",
+  "portrait_slugs": [
+   "portraits/npc-20",
+   "portraits/npc-20-evening"
+  ]
+ },
+ {
+  "id": "21",
+  "name": "Arya",
+  "title": "the seal-bearer",
+  "kind": "companion",
+  "age": 33,
+  "trigger": "rotn21",
+  "pos": "warm brown skin, elegant collarbones, looping black low chignon, half-lidded kohl eyes, wax-seal diadem, ivory silk with wax-red contract stole, endless courthouse",
+  "neg": "pale, slouch",
+  "signature": "ivory silk with structured shoulders, a wax-red contract stole embroidered in clause script, seal diadem.",
+  "evening": "a wax-red silk gown with an off-shoulder neckline, a long gold chain down the back, her signet ring.",
+  "land": "one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills.",
+  "light": "Holy — clerestory shafts through jali screens, dust like gold leaf. Dark — candlelit back rooms, small print glowing under a lens.",
+  "portrait_slugs": [
+   "portraits/npc-21",
+   "portraits/npc-21-evening"
+  ]
+ },
+ {
+  "id": "22",
+  "name": "Maitri",
+  "title": "the bridge-keeper",
+  "kind": "companion",
+  "age": 30,
+  "trigger": "rotn22",
+  "pos": "warm tan skin, twin braids with bell ribbons, gap-toothed smile, dimples, two-city rose and white shawl, twin cities bridge at sunset",
+  "neg": "pale, slender, cold expression",
+  "signature": "a two-city shawl woven half rose and half white over a simple cotton dress, bridge-bell earrings.",
+  "evening": "a two-tone silk sari, rose and ivory, the blouse backless with bells at the tie.",
+  "land": "twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, ghats, kites over both banks.",
+  "light": "Holy — sunset laid across the water like a second bridge. Dark — river fog that hides one bank from the other.",
+  "portrait_slugs": [
+   "portraits/npc-22",
+   "portraits/npc-22-evening"
+  ]
+ },
+ {
+  "id": "23",
+  "name": "Varuni",
+  "title": "the tide-judge",
+  "kind": "companion",
+  "age": 37,
+  "trigger": "rotn23",
+  "pos": "tall commanding woman, teal-brown skin, deep blue scales along spine and outer thighs, seafoam white wet wavy hair, slit-pupil sea-green eyes, coral crown, sea-blue linen robe, island lagoon",
+  "neg": "pale, slender, cartoon mermaid",
+  "signature": "salt-stiff sea-blue linen judge's robe open at the throat, coral crown, pearl-and-shell regalia, barefoot.",
+  "evening": "a deep-blue silk gown wet-look at the hem, a plunging back showing scales along her spine, coral necklace.",
+  "land": "island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls.",
+  "light": "Holy — midday turquoise, caustics on every surface. Dark — storm black water, green lightning under the waves.",
+  "portrait_slugs": [
+   "portraits/npc-23",
+   "portraits/npc-23-evening"
+  ]
+ },
+ {
+  "id": "24",
+  "name": "Sachi",
+  "title": "the storm-sovereign",
+  "kind": "companion",
+  "age": 32,
+  "trigger": "rotn24",
+  "pos": "sun-bleached golden skin, white-gold highlights, narrow amber eyes, lightning-white sleek hair, copper quartz thunder crown, lichtenberg scar, storm-grey mantle with feathers, thunder peaks",
+  "neg": "cool shadow, matte skin",
+  "signature": "storm-grey and white-gold mantle with roc feathers, fitted bodice, high boots.",
+  "evening": "a white-gold silk gown with a high slit and one bare shoulder, a copper lightning-bolt necklace.",
+  "land": "peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule.",
+  "light": "Holy — lightning-lit stills, white and hard. Dark — dammed sky, dry yellow haze, storms trapped in glass jars.",
+  "portrait_slugs": [
+   "portraits/npc-24",
+   "portraits/npc-24-evening"
+  ]
+ },
+ {
+  "id": "25",
+  "name": "Bhagya",
+  "title": "the fortune-weigher",
+  "kind": "companion",
+  "age": 35,
+  "trigger": "rotn25",
+  "pos": "warm brown skin, coin-pinned piled curls, kohl, beauty spot, gold rings, henna, gold-shot chiffon veil, coin-work lehenga, lantern-lit bazaar",
+  "neg": "pale, plain",
+  "signature": "a merchant's veil of gold-shot chiffon, a warm brown silk choli and lehenga heavy with coin-work, a coin belt.",
+  "evening": "a gold lamé sari, sleeveless blouse cut low at the back, rubies at the throat.",
+  "land": "a bazaar city where luck itself is weighed at birth; lantern alleys, rooftop terraces, gambling halls.",
+  "light": "Holy — lantern gold. Dark — sickly green casino light, smoke.",
+  "portrait_slugs": [
+   "portraits/npc-25",
+   "portraits/npc-25-evening"
+  ]
+ },
+ {
+  "id": "26",
+  "name": "Varchas",
+  "title": "the sun-witness",
+  "kind": "companion",
+  "age": 30,
+  "trigger": "rotn26",
+  "pos": "sun-bleached golden-brown skin, white-gold highlights, straight golden waist-length hair, kohl, solar halo, pleated linen, gold collar, mirror desert",
+  "neg": "cool shadow, matte",
+  "signature": "radiant pleated linen, gold collar, sun-witness mirror fan.",
+  "evening": "a sheer-sleeved pleated gold linen gown over an opaque sheath, gold collar.",
+  "land": "a mirror desert that reflects truths, not faces; white chalk forms, heat shimmer, salt crusts.",
+  "light": "Holy — overhead sun, no shadows to hide in. Dark — false reflections, gilded haze, flattering soft-focus.",
+  "portrait_slugs": [
+   "portraits/npc-26",
+   "portraits/npc-26-evening"
+  ]
+ },
+ {
+  "id": "27",
+  "name": "Pushpa",
+  "title": "the road-shepherd",
+  "kind": "companion",
+  "age": 31,
+  "trigger": "rotn27",
+  "pos": "warm tan weathered skin, henna map marks on forearms and collarbone, heavy black plait with cowries, Banjara mirror-work skirt, map scarf, guide staff, crossroads caravanserai",
+  "neg": "pale, pristine",
+  "signature": "an indigo and saffron Banjara skirt heavy with mirror and cowrie, a backless embroidered choli, a road-shepherd's map scarf, silver anklets, guide staff.",
+  "evening": "a dusk-blue silk wrap dress, the map scarf draped over bare shoulders, silver cuffs.",
+  "land": "a crossroads-world, every road touching once; dust, milestones, roadside shrines.",
+  "light": "Holy — morning road, long shadows forward. Dark — fog swallowing roads, vanishing travellers.",
+  "portrait_slugs": [
+   "portraits/npc-27",
+   "portraits/npc-27-evening"
+  ]
+ },
+ {
+  "id": "28",
+  "name": "Savitri",
+  "title": "the life-priestess",
+  "kind": "companion",
+  "age": 29,
+  "trigger": "rotn28",
+  "pos": "red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life threads at wrists, marigold and vermilion silk, sun temple steps",
+  "neg": "pale, grey",
+  "signature": "marigold and vermilion silk sari, life-thread sash, sun crown.",
+  "evening": "a vermilion silk gown with gold embroidery, bare arms, marigolds.",
+  "land": "temple steps descending from a sun that gives life to all it touches; marigold terraces, water stepping down tank to tank, orchards that fruit year-round.",
+  "light": "Holy — warm low sun down the steps, every face rim-lit, water throwing gold. Dark — the Withering: bleached white light, cracked tank beds, shadows gone grey and shallow.",
+  "portrait_slugs": [
+   "portraits/npc-28",
+   "portraits/npc-28-evening"
+  ]
+ },
+ {
+  "id": "29",
+  "name": "Takshi",
+  "title": "the master artificer",
+  "kind": "companion",
+  "age": 30,
+  "trigger": "rotn29",
+  "pos": "deep brown skin ash undertone, grease streaks, black braid around brass spine, brass goggles, leather artisan apron over sleeveless linen, foundry city",
+  "neg": "pale clean skin",
+  "signature": "a leather artisan apron over a fitted sleeveless linen shirt, tool belt, brass goggles.",
+  "evening": "a bronze satin corset dress with visible hand-made brass boning, bare arms, goggles swapped for a brass hair-comb she machined herself.",
+  "land": "the foundry where the gods' tools were made; a city of chimneys, molten channels, guild yards and testing grounds.",
+  "light": "Holy — molten gold underlight, sparks as practicals. Dark — slag black, red smoke, arc-light blue from weapon lines.",
+  "portrait_slugs": [
+   "portraits/npc-29",
+   "portraits/npc-29-evening"
+  ]
+ },
+ {
+  "id": "30",
+  "name": "Vaishnavi",
+  "title": "the dream-keeper",
+  "kind": "companion",
+  "age": 33,
+  "trigger": "rotn30",
+  "pos": "cool-toned brown skin, bleached lit flank, cold shadow, starry indigo loose hair, drowsy heavy-lidded eyes, dream-lotus crown, indigo and lotus silk, lotus sea",
+  "neg": "warm saturated tone, tense",
+  "signature": "indigo and lotus-pink silk drapes that pool around her, a starry veil, bare feet.",
+  "evening": "a lotus-pink silk gown that pools at her feet, cut low at the back, a starry veil over indigo hair.",
+  "land": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+  "light": "Holy — soft pearl dream-light from below the water. Dark — nightmare violet, buds swollen black, egg sacs glinting.",
+  "portrait_slugs": [
+   "portraits/npc-30",
+   "portraits/npc-30-evening"
+  ]
+ },
+ {
+  "id": "31",
+  "name": "Vamika",
+  "title": "the stride-keeper",
+  "kind": "companion",
+  "age": 36,
+  "trigger": "rotn31",
+  "pos": "petite adult woman age 36, mature face with laugh lines, strong jaw, golden-brown skin, flower-studded dark updo, small flower crown, leaf-green garden silk sari, miniature kingdom garden",
+  "neg": "child, childlike, teen, chibi, round baby face, oversized eyes",
+  "signature": "a garden-silk sari in leaf-green and buttercup, an embroidered bolero, sturdy striding boots, a flower crown.",
+  "evening": "a fitted emerald silk cheongsam-style gown with a high slit and floral embroidery, hair up, pearl earrings.",
+  "land": "a kingdom small enough to cross in three strides — the land is small, the people are ordinary adult size; hills knee-high, rivers you step across, forests of bonsai.",
+  "light": "Holy — bright garden morning, sharp miniature-painting clarity. Dark — huge throne shadows falling across the whole kingdom at once.",
+  "portrait_slugs": [
+   "portraits/npc-31",
+   "portraits/npc-31-evening"
+  ]
+ },
+ {
+  "id": "32",
+  "name": "Prakriti",
+  "title": "the shape-keeper",
+  "kind": "companion",
+  "age": 38,
+  "trigger": "rotn32",
+  "pos": "statuesque adult woman, blue-grey undertone skin with cloud banding, living clay forearms, clay-coloured sculpted coil hair, fired clay halo, ochre wrap, genesis garden clay pits",
+  "neg": "slender, warm tone",
+  "signature": "clay-stained ochre wrap, sleeves rolled to the shoulder, halo of fired clay.",
+  "evening": "an ochre silk gown, one shoulder bare, clay arms gleaming.",
+  "land": "the garden where every living thing was shaped; clay pits, rivers of slip, half-made creatures wandering through orchards.",
+  "light": "Holy — primordial gold, first morning. Dark — discarded forms piled in shadow, wrong-angled light.",
+  "portrait_slugs": [
+   "portraits/npc-32",
+   "portraits/npc-32-evening"
+  ]
+ },
+ {
+  "id": "33",
+  "name": "Vasha",
+  "title": "the offering-bearer",
+  "kind": "companion",
+  "age": 42,
+  "trigger": "rotn33",
+  "pos": "mature adult woman, deep brown skin ash undertone, long straight white hair, ash on brow, blue-flame offering crown, white and violet layered robes, thirty-three lamps, cosmic nexus throne with Earth below",
+  "neg": "pale clean skin, youthful",
+  "signature": "white and violet offering robes, layered, with a violet sash and silver bangles; thirty-three tiny lamps on a ring at her waist.",
+  "evening": "a violet silk gown with long sleeves and an open back, white hair loose over it, a single blue flame in her palm.",
+  "land": "the nexus-throne where all 33 leylines meet; a platform in space, Earth visible below like a blue lamp; stars, cold, silence.",
+  "light": "Holy — thirty-three lamps, one per realm, each its own colour. Dark — the Void Maw's absence: light that falls in and does not return.",
+  "portrait_slugs": [
+   "portraits/npc-33",
+   "portraits/npc-33-evening"
+  ]
+ }
+]
