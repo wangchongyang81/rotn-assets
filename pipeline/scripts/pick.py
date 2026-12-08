@@ -36,8 +36,8 @@ def prefer_prob(img):
 scores = []; skipped = 0
 for p in sorted(d.glob("cand-*.png")):
     img = Image.open(p).convert("RGB"); e = face.embed(img)
-    if e is None:
-        continue
+    if e is None or e[1] < 0.80:     # Mitali's 0.75 hero gave every later face a noisy target (best 0.41)
+        skipped += e is not None; continue
     hp, pp = heritage_prob(img), prefer_prob(img)
     if hp < 0.5 or pp < 0.5:
         skipped += 1; continue
