@@ -14,6 +14,9 @@ fi
 for ID in "$@"; do
   W=$(ls -d $R/work/${ID}-* 2>/dev/null || echo none)
   step() { echo "[$(date -u +%FT%TZ)] $ID $1"; }
+  # Two lanes (main forward, side backward) meet in the middle: a character is worked by one lane at a time.
+  exec 7>$R/logs/id-$ID.lock
+  flock -n 7 || { step "busy in the other lane; skipped"; continue; }
   [ -f $W/candidates/candidates.json ] || { step candidates; $PY candidates.py $ID || continue; }
   W=$(ls -d $R/work/${ID}-*)
   [ -f $W/anchors/hero.png ] || { step pick; $PY pick.py $ID || continue; }
@@ -23,4 +26,5 @@ for ID in "$@"; do
   [ -f $W/anchors/anchors.json ] || { step anchors; $PY anchors.py $ID || continue; }
   step export; $PY export.py $ID
   step done
+  exec 7>&-
 done
