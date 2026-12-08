@@ -17,7 +17,7 @@ report = {"tests": tests, "epochs": []}
 for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors")):
     pipe = load_sdxl(lora, 0.85); arcs = []; files = []
     for i, pick in enumerate(tests):
-        img = pipe(f"{c['trigger']}, {subject(c)}, " + caption(c, pick).split(", ", 2)[2] + f", {HOUSE_POS}",
+        img = pipe(caption(c, pick) + f", {HOUSE_POS}",
                    negative_prompt=negative(c), width=896, height=1152, num_inference_steps=30, guidance_scale=5.0,
                    generator=torch.Generator("cuda").manual_seed(9000 + i)).images[0]
         ok, g = gate.check(img); e = face.embed(img)

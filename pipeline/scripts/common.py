@@ -74,9 +74,11 @@ def sample_variation(c, rng):
     return pick
 
 def variation_prompt(c, pick, with_identity=True):
-    who = f"{c['trigger']}, {subject(c)}" + (f", {c['pos']}" if with_identity else "")
-    return (f"{who}, {pick['framing']}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
-            f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}, {HOUSE_POS}")
+    # Scene first: SDXL weighs early tokens most, so framing, pose, wardrobe and place lead and the
+    # (long) identity description follows. Otherwise every image collapses to a head-and-shoulders shot.
+    ident = f", {c['pos']}" if with_identity else ""
+    return (f"{c['trigger']}, {pick['framing']} photograph of {subject(c)}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
+            f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}{ident}, {HOUSE_POS}")
 
 def caption(c, pick):
     # Identity tokens are left out on purpose: the trigger must carry face, hair and body.
