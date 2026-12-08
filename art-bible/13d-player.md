@@ -7,7 +7,7 @@ body never changes with class; class reads in wardrobe, props, light and FX
 (rotn-assets/game/portraits/player-<class>.webp), sprites `sprites/hero-<class>`.
 
 ## Snapshot
-Reads 31 · 1.82 m · lean-athletic, long arms, a traveller's build rather than
+Reads 25 · 1.82 m · lean-athletic, long arms, a traveller's build rather than
 a bodybuilder's · adult man · generated identity (no real person's likeness).
 
 ## Persona
@@ -54,13 +54,13 @@ eye-level, 2048 master, delivered 1024 and 512 webp.
 
 ## Anchor tokens
 + `rotn00, Chinese man, thick black collar-length wavy hair swept back off the
-forehead, short full beard covering jaw and chin, adult man age 31, warm
+forehead, short full beard covering jaw and chin, adult man age 25, warm
 light-golden skin, dark brown eyes, straight strong brows, high cheekbones,
 defined jaw, small scar right upper lip, leather cord with a worn coin, lean
 athletic build`
 − `South Asian features, short spiky hair, buzz cut, crew cut, thin moustache,
 goatee, long straight hair, shoulder-length hair, centre parting, stubble, sparse
-beard, wispy moustache, weathered, middle-aged, gaunt, teenager, boy, youthful face, bodybuilder, clean-shaven, blond,
+beard, wispy moustache, weathered, older, wrinkles, gaunt, teenager, boy, bodybuilder, clean-shaven, blond,
 blue eyes, real person likeness`
 
 Hero checks (pick.py): the hero must read as "collar-length wavy hair swept back

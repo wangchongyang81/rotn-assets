@@ -5,7 +5,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 12 Mahati — the ossuary monk · Mahan (aether, Rudra)
-- **Snapshot:** reads 38 · 1.86 m · tall and broad, a muscled back, big hands,
+- **Snapshot:** reads 25 · 1.86 m · tall and broad, a muscled back, big hands,
   full figure · V7 earth · Attack & life transfer (Ossuary Remembrance) · gift: gem.
 - **Persona:** a scholar-nun of the Dunhuang cave libraries; a Tuareg
   caravan-matriarch who reads the desert like scripture; a paleontologist who
@@ -53,7 +53,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 13 Gauri — the balance-keeper · Shiva (holy, Rudra)
-- **Snapshot:** reads 33 · 1.70 m · balanced athletic build, strong core · V8 moon
+- **Snapshot:** reads 25 · 1.70 m · balanced athletic build, strong core · V8 moon
   · Protection (Equal Measure) · gift: flower.
 - **Persona:** a Himalayan yogini; a yamabushi mountain ascetic; a Bhutanese dzong
   scholar — and, in modern terms, a free-solo climber who meditates on the wall.
@@ -95,7 +95,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 14 Rutu — the season-turner · Rtudhvaja (air, Rudra)
-- **Snapshot:** reads 28 · 1.60 m · compact and broad, thick forearms, strong
+- **Snapshot:** reads 24 · 1.60 m · compact and broad, thick forearms, strong
   legs from walking the wheel · V5 forest · All-enemy attack (Turning of
   Seasons) · gift: silk.
 - **Persona:** a Kashmiri gardener who knows each chinar by name; a Kyoto
@@ -149,7 +149,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 15 Ugra — the spark-smith · Ugraretas (fire, Rudra)
-- **Snapshot:** reads 31 · 1.69 m · sinewy, wide shoulders, heavy bust, scarred
+- **Snapshot:** reads 24 · 1.69 m · sinewy, wide shoulders, heavy bust, scarred
   knuckles · V6 kiln · Focused attack (Spark-Smith's Temper) · gift: gem.
 - **Persona:** a Bastar dhokra lost-wax caster; a wootz-steel smith of the old
   Deccan; a Japanese tatara master who sleeps beside the furnace for three days.
@@ -197,7 +197,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 16 Bhavani — the becoming-gardener · Bhava (earth, Rudra)
-- **Snapshot:** reads 29 · 1.62 m · compact, soft-bellied, strong shoulders · V5
+- **Snapshot:** reads 24 · 1.62 m · compact, soft-bellied, strong shoulders · V5
   forest, moth-winged · Healing (Wild Becoming) · gift: flower.
 - **Persona:** a Khasi root-bridge builder who trains living fig roots over
   decades; a Dayak longhouse healer; a botanist who has spent ten years in one
@@ -246,7 +246,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 17 Kalyani — the hour-keeper · Kala (dark, Rudra)
-- **Snapshot:** reads 40 (is far older) · 1.74 m · square-set, thick neck,
+- **Snapshot:** reads 25 (is far older) · 1.74 m · square-set, thick neck,
   planted feet · V10 pole · Attack & control (Stolen Hour) · gift: gem ·
   succubus lineage.
 - **Persona:** a Jantar Mantar astronomer-mathematician; a Prague clockmaker; a
@@ -288,12 +288,12 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `English woman, fair skin, mature adult woman, fine eye
   lines, black chignon with single silver streak, brass clock halo, violet velvet
   high collar coat, time chain, brass clockwork ruins` / − `South Asian features,
-  youthful, slouch`.
+  teenager, slouch`.
 
 ---
 
 ## 18 Vama — the spring-sister · Vamadeva (water, Rudra)
-- **Snapshot:** reads 34 · 1.67 m · soft, generous hips, strong calves from
+- **Snapshot:** reads 25 · 1.67 m · soft, generous hips, strong calves from
   climbing terraces · V4 wet lowland · Healing (Spring-Sister's Balm) · gift: silk.
 - **Persona:** a Japanese onsen okami who runs the inn and knows every guest's
   ache; a Turkish hammam natır; a Kerala Ayurvedic vaidya who prescribes with
@@ -333,7 +333,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 19 Vrata — the vow-keeper · Dhrtavrata (holy, Rudra)
-- **Snapshot:** reads 36 · 1.71 m · straight-shouldered, full-figured · V1 plains
+- **Snapshot:** reads 25 · 1.71 m · straight-shouldered, full-figured · V1 plains
   · Protection (Unbroken Vow) · gift: flower.
 - **Persona:** a Jain sadhvi's discipline (without the renunciation of dress — her
   order keeps vows, not poverty); a Meteora monastery abbess; a Tibetan
@@ -377,7 +377,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 20 Dhata — the order-warden · Dhatr (earth, Aditya)
-- **Snapshot:** reads 34 · 1.68 m · broad-hipped, thick waist, solid · V1 plains ·
+- **Snapshot:** reads 25 · 1.68 m · broad-hipped, thick waist, solid · V1 plains ·
   Attack & guard break (Order-Warden's Mandate) · gift: flower.
 - **Persona:** a Punjabi farm-cooperative manager who runs the granary books; an
   Indus Valley weights-and-measures inspector; a 1930s Dutch polder surveyor.
@@ -417,7 +417,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 21 Arya — the seal-bearer · Aryaman (holy, Aditya)
-- **Snapshot:** reads 33 · 1.72 m · elegant, long collarbones, full figure ·
+- **Snapshot:** reads 25 · 1.72 m · elegant, long collarbones, full figure ·
   V1 plains · Protection (Seal-Bearer's Compact) · gift: gem.
 - **Persona:** a Venetian notary who seals marriages and trade pacts; a Chettinad
   merchant matriarch who negotiates dowries; an Ottoman kadı's clerk; and the
@@ -460,7 +460,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 22 Maitri — the bridge-keeper · Mitra (holy, Aditya)
-- **Snapshot:** reads 30 · 1.66 m · soft-bellied, full-figured, sturdy · V1 plains
+- **Snapshot:** reads 24 · 1.66 m · soft-bellied, full-figured, sturdy · V1 plains
   · Healing (Bridge-Keeper's Refuge) · gift: silk.
 - **Persona:** a Mostar bridge diver who jumps for both banks; a Hyderabad
   street-food matriarch; a Kolkata Howrah flower-seller; a peace-mediator who

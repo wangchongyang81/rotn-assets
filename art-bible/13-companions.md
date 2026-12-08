@@ -10,7 +10,7 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 
 ## Rules that bind every dossier
 - **Adults.** Every companion is an adult woman. The age read is stated and
-  is never under 24. Faces, proportion and bearing are adult in every image.
+  is 24 or 25 (owner, 2026-12-08); it is never under 24. Faces, proportion and bearing are adult in every image.
 - **Clothed.** 00-direction's floor applies: sensual, seductive, elegant and
   sophisticated; never nude, never implied-nude.
 - **Archetypes, not people.** "Persona" names the real-world cultures, trades

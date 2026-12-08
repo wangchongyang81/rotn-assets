@@ -5,7 +5,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 1 Mitali — the terrace gardener · Dhara (earth, Vasu)
-- **Snapshot:** reads 31 · 1.63 m · full-figured, strong hips and shoulders,
+- **Snapshot:** reads 24 · 1.63 m · full-figured, strong hips and shoulders,
   working arms · V1 plains · Attack & guard break (Terrace Roots) · gift: flower.
 - **Persona:** a Rajasthani seed-saver and terrace farmer from a women's
   cooperative; the competence of a Yemeni highland qahwa grower; the patience of
@@ -61,7 +61,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 2 Nila — the star-reader · Dhruva (aether, Vasu)
-- **Snapshot:** reads 29 · 1.76 m · tall, long-limbed, narrow shoulders, lean ·
+- **Snapshot:** reads 24 · 1.76 m · tall, long-limbed, narrow shoulders, lean ·
   V2 plateau · Focused attack (Fixed-Star Conjunction) · gift: gem.
 - **Persona:** a Ladakhi monastic astronomer crossed with a Sámi navigator and a
   1920s women's observatory "computer" — exact, cold-weather competent, privately
@@ -109,7 +109,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 3 Chandini — the soma-distiller · Soma (water, Vasu)
-- **Snapshot:** reads 30 · 1.68 m · soft hourglass, long neck · V1 plains, naga ·
+- **Snapshot:** reads 24 · 1.68 m · soft hourglass, long neck · V1 plains, naga ·
   Healing (Moon-Tide Soma) · gift: silk · succubus lineage.
 - **Persona:** a Kashmiri houseboat perfumer and a Kashan rosewater distiller,
   with the glamour of a 1950s Bombay screen star; naga heritage from the lake
@@ -155,7 +155,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 4 Diva — the dawn-rider · Ahas (air, Vasu)
-- **Snapshot:** reads 27 · 1.72 m · athletic, broad back, strong legs · V1 plains ·
+- **Snapshot:** reads 24 · 1.72 m · athletic, broad back, strong legs · V1 plains ·
   Focused attack (Dawn-Rider's Challenge) · gift: flower.
 - **Persona:** a Kazakh eagle huntress and Mongolian Naadam rider, with the swagger
   of a modern rally driver.
@@ -194,7 +194,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 5 Vayuni — the gale-weaver · Anila (air, Vasu)
-- **Snapshot:** reads 26 · 1.58 m · petite but wiry, deep chest and strong
+- **Snapshot:** reads 24 · 1.58 m · petite but wiry, deep chest and strong
   hands from cord-work at altitude · V3 high cold · All-enemy attack
   (Gale-Weaver's Reel) · gift: silk.
 - **Persona:** an Andean Quechua backstrap weaver who reads messages in cloth; a
@@ -249,7 +249,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 6 Jvala — the flame-keeper · Anala (fire, Vasu)
-- **Snapshot:** reads 33 · 1.70 m · sinewy, powerful forearms and shoulders,
+- **Snapshot:** reads 25 · 1.70 m · sinewy, powerful forearms and shoulders,
   full bust · V6 kiln · Focused attack (Hearthflame Rebuke) · gift: gem.
 - **Persona:** a hereditary keeper of a Yazdi fire temple; the endurance of an
   Ijen sulphur porter; the showmanship of a Balinese fire-dancer.
@@ -300,7 +300,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 7 Ushasvi — the dawn-singer · Pratyusha (holy, Vasu)
-- **Snapshot:** reads 25 · 1.70 m · slim, long-limbed, graceful · V2 plateau,
+- **Snapshot:** reads 24 · 1.70 m · slim, long-limbed, graceful · V2 plateau,
   dryad · Healing (First-Light Refrain) · gift: flower.
 - **Persona:** a Georgian polyphonic soloist; a Kodagu forest-shrine priestess;
   a Bengali singer of dawn ragas.
@@ -344,7 +344,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 8 Prabha — the mirror-warden · Prabhasa (holy, Vasu)
-- **Snapshot:** reads 34 · 1.75 m · lean, angular · V2 plateau, crystal-touched ·
+- **Snapshot:** reads 25 · 1.75 m · lean, angular · V2 plateau, crystal-touched ·
   Attack & guard break (Mirror-Warden's Truth) · gift: gem.
 - **Persona:** a restorer of Jaipur's Sheesh Mahal; a Bohemian crystal cutter; a
   forensic archivist who can tell a forged document by touch.
@@ -387,7 +387,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 9 Raudri — the war-just · Manyu (fire, Rudra)
-- **Snapshot:** reads 35 · 1.78 m · athletic, broad shoulders, heavy bust · V6 kiln
+- **Snapshot:** reads 25 · 1.78 m · athletic, broad shoulders, heavy bust · V6 kiln
   · Focused attack (Just War's Measure) · gift: silk · succubus lineage.
 - **Persona:** a Rajput commander; a Nihang gatka master; a Maratha cavalry
   captain who wrote her own rules of engagement.
@@ -428,7 +428,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 10 Vidhi — the law-scribe · Manu (earth, Rudra)
-- **Snapshot:** reads 32 · 1.73 m · broad-shouldered, solid, long waist · V7 earth
+- **Snapshot:** reads 25 · 1.73 m · broad-shouldered, solid, long waist · V7 earth
   · Attack & control (Law-Scribe's Edict) · gift: flower.
 - **Persona:** a Mughal court scribe who drafted farmans; a Roman jurist of the
   Digest; an Ashokan edict-carver who chose each word because stone is costly.
@@ -483,7 +483,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 11 Nishitha — the lamp-keeper · Mahinasa (water, Rudra)
-- **Snapshot:** reads 30 · 1.65 m · soft and heavy-hipped, strong calves from
+- **Snapshot:** reads 24 · 1.65 m · soft and heavy-hipped, strong calves from
   rowing standing up · V4 wet lowland · Protection (Lamp Against the Long Night)
   · gift: silk.
 - **Persona:** a Varanasi boatwoman who rows mourners to the burning ghats; a

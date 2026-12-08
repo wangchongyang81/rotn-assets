@@ -7,12 +7,12 @@ ROOT = pathlib.Path(os.environ.get("ROTN_ROOT", "/workspace/rotn"))
 MODELS = ROOT / "models"
 REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
 CHECKPOINT = MODELS / "checkpoints" / "realvisxl-v5.0"          # diffusers folder
-HOUSE_POS = ("editorial photograph, 85mm lens, natural light, hyperrealistic skin texture, "
-             "visible pores, fine fabric weave, sharp focus")
+HOUSE_POS = ("editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, "
+             "smooth clear skin with natural texture, fine fabric weave, sharp focus")
 HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, "
              "child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, "
              "plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, "
-             "celebrity, real person likeness")
+             "celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin")
 
 # Prompt-only translation of South Asian garment and ornament words (art-bible 13: heritage governs
 # the face). Those words pull SDXL toward South Asian faces whatever the heritage token says; the

@@ -53,7 +53,7 @@ classes = {}
 for row in re.findall(r"^\| (sage|warrior|merchant|rogue) \| (.*?) \| (.*?) \| (.*?) \|$", p, re.M):
     classes[row[0]] = {"wardrobe": row[1], "props": row[2], "setting": row[3]}
 chars.insert(0, {
-    "id": "00", "name": "Player", "title": "the hero from Earth", "kind": "player", "age": 31,
+    "id": "00", "name": "Player", "title": "the hero from Earth", "kind": "player", "age": 25,
     "trigger": "rotn00", "heritage": pher, "pos": ppos.replace("rotn00, ", ""), "neg": pneg,
     "signature": classes["sage"]["wardrobe"], "evening": "", "land": "", "light": "",
     "classes": classes, "portrait_slugs": [f"portraits/player-{c}" for c in classes],
@@ -62,8 +62,8 @@ chars.insert(0, {
                      "a man with long straight hair hanging past his shoulders"],
                     ["a man with a short dense full beard",
                      "a man with thin stubble and a wispy moustache"],
-                    ["a healthy handsome man in his early thirties",
-                     "a weathered gaunt man in his forties"],
+                    ["a healthy handsome young man in his mid twenties",
+                     "a weathered man in his late thirties or forties"],
                     ["a man with short wavy hair swept back off his forehead",
                      "a man with short spiky hair"]],
 })
@@ -72,4 +72,4 @@ out = ROOT / "pipeline" / "config" / "characters.json"
 out.write_text(json.dumps(chars, indent=1, ensure_ascii=False) + "\n")
 print(f"{len(chars)} characters -> {out.relative_to(ROOT)}")
 for c in chars:
-    assert c["pos"] and c["neg"] and c["heritage"] and c["age"] >= 24, c["id"]
+    assert c["pos"] and c["neg"] and c["heritage"] and 24 <= c["age"] <= 25, c["id"]

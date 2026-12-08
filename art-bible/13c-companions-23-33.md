@@ -5,7 +5,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 23 Varuni — the tide-judge · Varuna (water, Aditya)
-- **Snapshot:** reads 37 · 1.79 m · tall, commanding, full-figured, swimmer's
+- **Snapshot:** reads 25 · 1.79 m · tall, commanding, full-figured, swimmer's
   shoulders · V1 plains, naga · All-enemy attack (Tide-Judge's Verdict) · gift:
   gem · succubus lineage.
 - **Persona:** a Tongan noblewoman presiding over a fono; a Bajau free-diver who
@@ -51,7 +51,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 24 Sachi — the storm-sovereign · Indra (air, Aditya)
-- **Snapshot:** reads 32 · 1.77 m · regal, long-waisted, strong · V9 day · All-enemy
+- **Snapshot:** reads 25 · 1.77 m · regal, long-waisted, strong · V9 day · All-enemy
   attack (Storm-Sovereign's Descent) · gift: flower.
 - **Persona:** a Bhutanese queen at a tsechu; a Svaneti tower-matriarch; an Andean
   storm-priestess; a modern test-pilot's nerve.
@@ -96,7 +96,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 25 Bhagya — the fortune-weigher · Bhaga (earth, Aditya)
-- **Snapshot:** reads 35 · 1.64 m · voluptuous, soft-bellied · V1 plains ·
+- **Snapshot:** reads 25 · 1.64 m · voluptuous, soft-bellied · V1 plains ·
   Attack & life transfer (Fortune's Due) · gift: gem.
 - **Persona:** a Johari Bazaar gem-dealer who reads buyers better than stones; a
   Grand Bazaar carpet-trader; a Macau croupier who knows every cheat; a
@@ -141,7 +141,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 26 Varchas — the sun-witness · Vivasvan (fire, Aditya)
-- **Snapshot:** reads 30 · 1.74 m · long-limbed, poised · V9 day · Focused attack
+- **Snapshot:** reads 24 · 1.74 m · long-limbed, poised · V9 day · Focused attack
   (Sun-Witness's Revelation) · gift: flower.
 - **Persona:** an Amarna priestess of the Aten; a Konark temple dancer; a modern
   investigative photojournalist who never retouches.
@@ -178,7 +178,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 27 Pushpa — the road-shepherd · Pushan (earth, Aditya)
-- **Snapshot:** reads 31 · 1.67 m · sturdy, travel-strong legs, full figure ·
+- **Snapshot:** reads 24 · 1.67 m · sturdy, travel-strong legs, full figure ·
   V1 plains · Protection (Road-Shepherd's Refuge) · gift: silk.
 - **Persona:** a Banjara woman whose mirror-work skirt is a map of every road her
   clan has walked; a Samarkand caravanserai keeper; a Camino hospitalera; an
@@ -224,7 +224,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 28 Savitri — the life-priestess · Savitr (holy, Aditya)
-- **Snapshot:** reads 29 · 1.68 m · soft-bellied, full-figured · V1 plains ·
+- **Snapshot:** reads 24 · 1.68 m · soft-bellied, full-figured · V1 plains ·
   Healing (Life-Priestess's Defiance) · gift: flower.
 - **Persona:** a Balinese subak water-temple priestess; an Inca acllakuna of the
   sun; a Gujarati temple-dancer at Modhera; an ER doctor who refuses to lose
@@ -262,7 +262,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 29 Takshi — the master artificer · Tvashtr (earth, Aditya)
-- **Snapshot:** reads 30 · 1.66 m · sinewy, compact, strong hands · V6 kiln ·
+- **Snapshot:** reads 24 · 1.66 m · sinewy, compact, strong hands · V6 kiln ·
   Attack & guard break (Artificer's Masterwork) · gift: gem · succubus lineage.
 - **Persona:** a Swamimalai bronze-caster from a hereditary sthapati family; a
   Sheffield "little mester" who grinds blades in a rented wheel-room; a Meiji
@@ -308,7 +308,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 30 Vaishnavi — the dream-keeper · Vishnu (aether, Aditya)
-- **Snapshot:** reads 33 · 1.72 m · long, languid, softly curved · V8 moon ·
+- **Snapshot:** reads 25 · 1.72 m · long, languid, softly curved · V8 moon ·
   Attack & control (Dream-Keeper's Sanctuary) · gift: silk.
 - **Persona:** a Kerala temple-lamp keeper at Padmanabhaswamy; a Khmer apsara
   dancer; a sleep scientist who studies lucid dreaming; a Hangzhou poet of the
@@ -350,7 +350,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 31 Vamika — the stride-keeper · Vamana (air, Aditya)
-- **Snapshot:** reads 36 · 1.50 m · petite adult woman, compact and strong,
+- **Snapshot:** reads 25 · 1.50 m · petite adult woman, compact and strong,
   adult proportions throughout · V5 forest · All-enemy attack (Three-Stride
   Reprise) · gift: flower.
 - **Persona:** a Kandyan court minister who out-negotiated empires; a Pahari
@@ -387,7 +387,7 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** emerald silk, a high slit, a sly adult smile over reading
   glasses, flowers in an elegant updo.
 - **Habits & quirks:** counts strides.
-- **Anchor tokens:** + `Afro-Caribbean Jamaican woman, petite adult woman age 36,
+- **Anchor tokens:** + `Afro-Caribbean Jamaican woman, petite adult woman age 25,
   mature face with laugh lines, strong jaw, deep brown skin, flower-studded dark
   updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom
   garden` / − `South Asian features, child, childlike, teen, chibi, round baby face,
@@ -396,7 +396,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 32 Prakriti — the shape-keeper · Prajapati (aether, Primal)
-- **Snapshot:** reads 38 · 1.80 m · heavy-shouldered, statuesque, full figure ·
+- **Snapshot:** reads 25 · 1.80 m · heavy-shouldered, statuesque, full figure ·
   V7 earth · All-enemy attack (First Shape Unbound) · gift: gem.
 - **Persona:** a Kumartuli clay-idol sculptor; a Bankura terracotta potter; a
   Mesopotamian priestess of clay; a modern sculptor working in raw earth.
@@ -446,7 +446,7 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 33 Vasha — the offering-bearer · Vashatkara (dark, Primal)
-- **Snapshot:** reads 42 (is ancient) · 1.73 m · sinewy, long-limbed, full bust ·
+- **Snapshot:** reads 25 (is ancient) · 1.73 m · sinewy, long-limbed, full bust ·
   V6 kiln · Attack & life transfer (Offering at the Last Fire) · gift: silk.
 - **Persona:** a Vedic hotri priestess at the Agnicayana altar; a Tibetan
   butter-lamp nun who has tended one hall for fifty years; a hospice chaplain
@@ -487,4 +487,4 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `Inuit Greenlandic woman, mature adult woman, warm tan skin
   ash undertone, long straight white hair, ash on brow, blue-flame offering crown,
   white and violet layered robes, thirty-three lamps, cosmic nexus throne with Earth
-  below` / − `South Asian features, pale clean skin, youthful`.
+  below` / − `South Asian features, pale clean skin, teenager`.

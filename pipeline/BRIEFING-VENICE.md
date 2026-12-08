@@ -22,7 +22,7 @@ mirror of the HF repo. Working files (candidates, every epoch, logs) stay on the
 
 ## 2. Hard rules (no exceptions)
 
-1. Every character is an adult (the cards give the age; all are 24+, the player is 31).
+1. Every character is an adult (the cards give the age; every companion reads 24 or 25 and the player 25; never write a lower age).
 2. No nudity and no implied nudity. Sensual means gaze, posture, cloth, light: elegant, seductive, sophisticated.
 3. Faces follow each character's `Heritage` (13-companions.md). Never drift them toward Indian or
    South Asian looks; wardrobe and myth stay Vedic-Puranic.
@@ -49,7 +49,7 @@ sampler    : DPM++ 2M Karras, 30–35 steps, CFG 4.5–5.5, 1024×1536 portrait 
 hires      : img2img ×1.5, denoise 0.30–0.40, same prompt and seed
 ```
 
-The player uses `rotn00, ... adult Chinese man age 31`. `<heritage>` is the companion's
+The player uses `rotn00, ... adult Chinese man age 25`. `<heritage>` is the companion's
 `Heritage` field (art-bible 13a-c; map in 13-companions.md): every face has its own heritage from
 across the world and none is modelled on Indian or South Asian looks, though the myth is Vedic. The trigger carries the face, body and hair, so you do not
 need to repeat the identity description. Wardrobe, place, pose and props are free: the locks were
