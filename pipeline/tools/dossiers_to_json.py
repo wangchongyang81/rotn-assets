@@ -57,15 +57,15 @@ chars.insert(0, {
     "trigger": "rotn00", "heritage": pher, "pos": ppos.replace("rotn00, ", ""), "neg": pneg,
     "signature": classes["sage"]["wardrobe"], "evening": "", "land": "", "light": "",
     "classes": classes, "portrait_slugs": [f"portraits/player-{c}" for c in classes],
-    # Each pair must pass on its own (pick.py): the v2 hero passed a mean with long straight hair.
+    # Each pair must pass on its own (pick.py). No CLIP age pair: it failed 45/48 faces that plainly
+    # read mid-twenties; gate 0 and the prompt hold age. The beard pair is against clean-shaven,
+    # which is what the misses were.
     "pick_prefer": [["a man with short wavy hair swept back off his forehead",
                      "a man with long straight hair hanging past his shoulders"],
-                    ["a man with a short dense full beard",
-                     "a man with thin stubble and a wispy moustache"],
-                    ["a healthy handsome young man in his mid twenties",
-                     "a weathered man in his late thirties or forties"],
-                    ["a man with short wavy hair swept back off his forehead",
-                     "a man with short spiky hair"]],
+                    ["a man with a full beard",
+                     "a clean-shaven man"],
+                    ["a man with a full beard",
+                     "a man with light stubble"]],
 })
 
 out = ROOT / "pipeline" / "config" / "characters.json"

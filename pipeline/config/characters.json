@@ -7,7 +7,7 @@
   "age": 25,
   "trigger": "rotn00",
   "heritage": "Chinese",
-  "pos": "Chinese man, thick black collar-length wavy hair swept back off the forehead, short full beard covering jaw and chin, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, small scar right upper lip, leather cord with a worn coin, lean athletic build",
+  "pos": "bearded Chinese man with a short full beard covering jaw and chin, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, small scar right upper lip, leather cord with a worn coin, lean athletic build",
   "neg": "South Asian features, short spiky hair, buzz cut, crew cut, thin moustache, goatee, long straight hair, shoulder-length hair, centre parting, stubble, sparse beard, wispy moustache, weathered, older, wrinkles, gaunt, teenager, boy, bodybuilder, clean-shaven, blond, blue eyes, real person likeness",
   "signature": "layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script",
   "evening": "",
@@ -47,16 +47,12 @@
     "a man with long straight hair hanging past his shoulders"
    ],
    [
-    "a man with a short dense full beard",
-    "a man with thin stubble and a wispy moustache"
+    "a man with a full beard",
+    "a clean-shaven man"
    ],
    [
-    "a healthy handsome young man in his mid twenties",
-    "a weathered man in his late thirties or forties"
-   ],
-   [
-    "a man with short wavy hair swept back off his forehead",
-    "a man with short spiky hair"
+    "a man with a full beard",
+    "a man with light stubble"
    ]
   ]
  },

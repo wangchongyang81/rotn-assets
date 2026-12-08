@@ -53,8 +53,8 @@ eye-level, 2048 master, delivered 1024 and 512 webp.
 | rogue | charcoal hooded wrap-jacket over a dark fitted tunic, soft boots, many small pouches, a scarf pulled down from the face | twin curved daggers, a coil of rope, lockpicks in a fold | low cool moonlight, warm lamp spill from a window; a rooftop above a sleeping city |
 
 ## Anchor tokens
-+ `rotn00, Chinese man, thick black collar-length wavy hair swept back off the
-forehead, short full beard covering jaw and chin, adult man age 25, warm
++ `rotn00, bearded Chinese man with a short full beard covering jaw and chin,
+thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm
 light-golden skin, dark brown eyes, straight strong brows, high cheekbones,
 defined jaw, small scar right upper lip, leather cord with a worn coin, lean
 athletic build`
