@@ -58,14 +58,13 @@ chars.insert(0, {
     "signature": classes["sage"]["wardrobe"], "evening": "", "land": "", "light": "",
     "classes": classes, "portrait_slugs": [f"portraits/player-{c}" for c in classes],
     # Each pair must pass on its own (pick.py). No CLIP age pair: it failed 45/48 faces that plainly
-    # read mid-twenties; gate 0 and the prompt hold age. The beard pair is against clean-shaven,
-    # which is what the misses were.
+    # read mid-twenties; gate 0 and the prompt hold age. Clean-shaven (owner, 2026-12-08).
     "pick_prefer": [["a man with short wavy hair swept back off his forehead",
                      "a man with long straight hair hanging past his shoulders"],
-                    ["a man with a full beard",
-                     "a clean-shaven man"],
-                    ["a man with a full beard",
-                     "a man with light stubble"]],
+                    ["a clean-shaven man",
+                     "a man with a beard"],
+                    ["a clean-shaven man",
+                     "a man with stubble"]],
 })
 
 out = ROOT / "pipeline" / "config" / "characters.json"

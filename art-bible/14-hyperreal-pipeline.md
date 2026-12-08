@@ -39,7 +39,7 @@ finished steps. No real-person image is used anywhere: identities come from the 
    DPM++ 2M Karras, 32 steps. Gate 0 on every image; rejects are never kept.
 3. **Pick** (`pick.py`). Automatic: CLIP prompt score plus face-detection confidence.
    Candidates that CLIP reads as South Asian, or that fail a dossier's hero checks
-   (`pick_prefer`, e.g. the player's hair and beard), are skipped. Heroes are framed
+   (`pick_prefer`, e.g. the player's hair, clean-shaven), are skipped. Heroes are framed
    in their setting, not on a studio wall, so the lock does not learn a backdrop, and
    show the hair (no raised hood or covering scarf), so the lock does not learn the cover.
    The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.

@@ -7,8 +7,8 @@
   "age": 25,
   "trigger": "rotn00",
   "heritage": "Chinese",
-  "pos": "bearded Chinese man with a short full beard covering jaw and chin, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, small scar right upper lip, leather cord with a worn coin, lean athletic build",
-  "neg": "South Asian features, short spiky hair, buzz cut, crew cut, thin moustache, goatee, long straight hair, shoulder-length hair, centre parting, stubble, sparse beard, wispy moustache, weathered, older, wrinkles, gaunt, teenager, boy, bodybuilder, clean-shaven, blond, blue eyes, real person likeness",
+  "pos": "clean-shaven Chinese man, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, small scar right upper lip, leather cord with a worn coin, lean athletic build",
+  "neg": "South Asian features, short spiky hair, buzz cut, crew cut, beard, moustache, goatee, stubble, long straight hair, shoulder-length hair, centre parting, weathered, older, wrinkles, gaunt, teenager, boy, bodybuilder, blond, blue eyes, real person likeness",
   "signature": "layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script",
   "evening": "",
   "land": "",
@@ -47,12 +47,12 @@
     "a man with long straight hair hanging past his shoulders"
    ],
    [
-    "a man with a full beard",
-    "a clean-shaven man"
+    "a clean-shaven man",
+    "a man with a beard"
    ],
    [
-    "a man with a full beard",
-    "a man with light stubble"
+    "a clean-shaven man",
+    "a man with stubble"
    ]
   ]
  },
