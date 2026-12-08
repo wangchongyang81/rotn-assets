@@ -10,7 +10,7 @@ $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_prec
   --train_data_dir $DIR/dataset --caption_extension .txt --max_token_length 225 --resolution 1024,1024 \
   --enable_bucket --min_bucket_reso 640 --max_bucket_reso 1536 --bucket_no_upscale \
   --network_module networks.lora --network_dim 32 --network_alpha 16 --network_train_unet_only \
-  --optimizer_type AdamW8bit --learning_rate 1e-4 --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
+  --optimizer_type AdamW --learning_rate 1e-4 --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
   --train_batch_size 2 --max_train_epochs 8 --save_every_n_epochs 2 \
   --mixed_precision bf16 --save_precision fp16 --gradient_checkpointing --sdpa --cache_latents \
   --noise_offset 0.03 --min_snr_gamma 5 --seed 42 \

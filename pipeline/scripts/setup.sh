@@ -24,7 +24,7 @@ if [ ! -d $R/sd-scripts ]; then
 fi
 if [ ! -x $R/venv-train/bin/python ]; then
   python3 -m venv --system-site-packages $R/venv-train
-  (cd $R/sd-scripts && $R/venv-train/bin/pip install -q -r requirements.txt && $R/venv-train/bin/pip install -q bitsandbytes)
+  (cd $R/sd-scripts && $R/venv-train/bin/pip install -q -r requirements.txt)
 fi
 # sd-scripts pins an OpenCV built for NumPy 1; the image ships NumPy 2
 $R/venv-train/bin/pip uninstall -q -y opencv-python 2>/dev/null || true

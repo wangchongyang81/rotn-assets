@@ -44,7 +44,7 @@ finished steps. No real-person image is used anywhere: identities come from the 
    light, wardrobe and expression (`config/variations.json`), so the lock holds in
    any pose, environment or prop. Kept when ArcFace to the hero ≥ 0.50; up to 1/8 may
    be faceless full-body or back views. Captions omit identity, so the trigger carries it.
-5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW8bit, lr 1e-4,
+5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
 6. **Verify** (`verify.py`). Each saved epoch renders a 12-cell matrix of unseen
    pose/place/prop combinations, a third in other realms. The best epoch locks when
