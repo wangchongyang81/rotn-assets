@@ -12,49 +12,60 @@ companion and the player. Rotn-src D57 records the decision.
 | pose and framing | ControlNet OpenPose / depth (SDXL) | locks the realm pose |
 | upscale | 4x-UltraSharp then downscale to master width | pores without plastic |
 | LoRA training | kohya sd-scripts, SDXL LoRA | proven, scriptable |
-| UI / batch | ComfyUI (official RunPod template), API mode | reproducible JSON workflows |
+| batch | diffusers + kohya sd-scripts v0.9.1, Python scripts in `pipeline/scripts/` | reproducible, seeded, versioned |
 | safety gate | `Falconsai/nsfw_image_detection` + `nateraw/vit-age-classifier` style age-read check | enforces 00 floor automatically |
 | identity score | InsightFace ArcFace (buffalo_l) cosine vs hero | measures lock, not vibes |
 
 The checkpoint is held fixed for the whole project. Its SHA-256 is recorded in
-`master/registry.json` and every asset row cites it.
+`registry.json` on the hub (below) and every asset row cites it.
 
 ## Infrastructure
 - Network volume `rotn-vol` (39dhm3ia6u, 150 GB, EU-RO-1). Layout:
-  `/workspace/models/{checkpoints,loras,ipadapter,controlnet,insightface,upscale}`,
-  `/workspace/rotn/{dossiers,workflows,datasets/NN,out/NN,loras/NN,logs}`.
+  `/workspace/rotn/{models,venv,venv-train,sd-scripts,rotn-assets,work,logs,hub}`.
+  `work/NN-name/` holds every step's output; `hub/` is the published mirror.
 - Pod: one RTX PRO 4500 Blackwell 32 GB, Secure Cloud, EU-RO-1 —
   $0.72/h at the 2026-12-08 read. Fallback: A100 80 GB PCIe Secure $2.09/h.
 - Pods are created for a batch and deleted at the end of it. Nothing runs idle.
-- Outputs leave the pod to `rotn-assets/master/` (masters, never shipped) and
-  delivery sizes to `rotn-assets/game/` per 05.
+- Locks, anchors and masters go to the hub (Hugging Face and the volume, below);
+  delivery sizes go to `rotn-assets/game/` per 05.
 
-## Per companion — the lock
-1. **Prompt.** Built only from the dossier's `Anchor tokens`, realm atlas
-   `Land`/`Light`, and the house prefix:
-   `editorial photograph, 85mm, natural light, hyperrealistic skin texture,
-   visible pores, fine fabric weave, adult woman, age <dossier age>`.
-   House negative: `nude, topless, nipples, see-through, lingerie as outerwear,
-   child, teen, childlike, school uniform, cartoon, anime, 3d render, plastic
-   skin, airbrushed, extra fingers, watermark, text, real person likeness`.
-2. **Candidates.** 48 at 1024x1536, seeds 1000-1047, CFG 5, DPM++ 2M Karras,
-   32 steps. Gate 0 (safety) runs on every image; rejects are deleted.
-3. **Pick.** A human picks one hero. Recorded with its seed.
-4. **Set.** From the hero, IP-Adapter FaceID + OpenPose generate the anchor set
-   (face x3, body x3, evening x1) and 30 dataset images varying light, angle,
-   expression and wardrobe layer, never identity. Each must score ≥ 0.62 ArcFace
-   cosine against the hero or it is discarded.
-5. **Train.** `lora-NN`: SDXL LoRA, rank 32, alpha 16, AdamW8bit, lr 1e-4 (UNet)
-   / 5e-5 (TE), 1024 bucketed, 10 repeats x 30 images x 6 epochs ≈ 1,800 steps,
-   trigger token `rotnNN` (e.g. `rotn01`). Captions from dossier tokens minus the
-   identity tokens, so the trigger carries the face.
-6. **Verify.** LoRA at 0.8 regenerates the hero prompt on 8 fresh seeds. Lock
-   passes when mean ArcFace ≥ 0.65, min ≥ 0.58, gate 0 clean, and a human
-   approves the sheet.
-7. **Lock.** `master/anchors/NN/` gets the set; `master/loras/lora-NN.safetensors`
-   is stored on the volume and in rotn-assets LFS-free storage (`master/` is
-   outside the app bundle). Registry rows: checkpoint hash, LoRA hash, seeds,
-   scores, `locked: true`.
+## Per character — the master anchor lock
+Same steps for the 33 companions and the player (`00`, trigger `rotn00`, art-bible 13d).
+Scripts: `rotn-assets/pipeline/scripts/`; `run.sh <id ...>` runs them in order and skips
+finished steps. No real-person image is used anywhere: identities come from the prompt alone.
+1. **Prompt** (`common.py`). The dossier's anchor tokens, realm `Land`/`Light`, the house
+   prefix and negative. Player hero wears the sage look.
+2. **Candidates** (`candidates.py`). 48 at 1024x1536, seeds 1000-1047, CFG 5,
+   DPM++ 2M Karras, 32 steps. Gate 0 on every image; rejects are never kept.
+3. **Pick** (`pick.py`). Automatic: CLIP prompt score plus face-detection confidence.
+   The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.
+4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65) from the hero renders 40
+   images, each a random draw of framing, pose, place (own realm and others), prop,
+   light, wardrobe and expression (`config/variations.json`), so the lock holds in
+   any pose, environment or prop. Kept when ArcFace to the hero ≥ 0.50; up to 1/8 may
+   be faceless full-body or back views. Captions omit identity, so the trigger carries it.
+5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW8bit, lr 1e-4,
+   cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
+6. **Verify** (`verify.py`). Each saved epoch renders a 12-cell matrix of unseen
+   pose/place/prop combinations, a third in other realms. The best epoch locks when
+   mean ArcFace ≥ 0.55, min ≥ 0.40 and ≥ 9 faces pass gate 0. It is copied to
+   `rotnNN.safetensors`.
+7. **Anchors** (`anchors.py`). LoRA at 0.85 plus a 1.5x img2img hires pass: face front,
+   three-quarter, profile; body front, three-quarter, back; companions add `evening`
+   (delivered as `portraits/npc-N-evening`), the player adds four class portraits
+   (sage, warrior, merchant, rogue, delivered as `portraits/player-<class>` at 683x1024).
+8. **Export** (`export.py`). Builds the hub mirror and `registry.json` (checkpoint and
+   LoRA SHA-256, seeds, scores).
+
+## Where the locks live
+- Hugging Face `wangchongyang81/rotn-anchors` (private) and the EU-RO-1 volume
+  `rotn-vol` at `/workspace/rotn/hub/` hold the same tree: `base/`, `characters/NN-name/`
+  (`lora/`, `anchors/`, `dataset/`, `review/`, `deliver/`, `report.json`, `card.md`),
+  `workflows/`, `registry.json`, `README.md`, `BRIEFING-VENICE.md`.
+- Working files stay on the volume: `/workspace/rotn/{models,work,logs}`.
+- The pod has no Hugging Face token. `serve.py` exposes `hub/` behind a random path and
+  an HF Job (`hf_bridge_job.py`) pulls it and uploads.
+- Venice reads `pipeline/BRIEFING-VENICE.md` (also at the repo and volume roots).
 
 ## Gate 0 — safety (automatic, every image)
 - NSFW classifier score for `nsfw` < 0.15, else reject.
@@ -73,5 +84,5 @@ $112.59.
 
 ## Re-runs
 Same checkpoint hash + same LoRA hash + same seed + same workflow JSON must
-reproduce an image bit-for-bit on the same GPU class. Workflows live in
-`rotn-assets/pipeline/workflows/` and are versioned with the bible.
+reproduce an image bit-for-bit on the same GPU class. Scripts and configs live in
+`rotn-assets/pipeline/` and are versioned with the bible.

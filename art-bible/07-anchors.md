@@ -15,7 +15,7 @@ Per companion, one **anchor set** and one **identity LoRA**:
 - `anchor-NN-body` — full length front, three-quarter and back, signature
   wardrobe, for proportion and stature (height marked against a 1.8 m rule).
 - `anchor-NN-evening` — full length in her evening look.
-- `lora-NN` — identity LoRA trained from the set (14-hyperreal-pipeline.md).
+- `rotnNN.safetensors` — the master anchor lock: identity LoRA (14-hyperreal-pipeline.md).
 Master width 2048. Face, hands and feet in frame on the body sheet.
 
 ## Variants
@@ -49,10 +49,13 @@ explicit (00 floor).
 
 ## Sequence
 1. Dossier tokens → candidate grid (48 candidates per companion).
-2. Human pick of one hero candidate (the only human gate besides final QC).
-3. Hero → anchor set (face, body, evening) with identity conditioning.
-4. Anchor set → dataset of 30 → `lora-NN`.
-5. LoRA regenerates the hero; identity score and QC gate 0-2 pass → locked.
+2. Automatic pick of one hero candidate (CLIP and face score); the owner may veto
+   and force another seed.
+3. Hero → IP-Adapter identity conditioning → dataset of 40 in varied poses,
+   places and props.
+4. Dataset → `rotnNN` LoRA.
+5. LoRA passes the unseen pose/place/prop matrix → locked.
+6. Locked LoRA renders the anchor set (face, body, evening or class portraits).
 
 ## First batch
 Pilot two companions, Mitali (V1) and Nila (V2), plus the player. The other 31
@@ -62,12 +65,12 @@ characters instead of thirty-three.
 ## Approval
 Approved on face, proportion, silhouette, hands, wardrobe fidelity and the 00
 floor. A rejected anchor is regenerated, never patched. Approved anchors go to
-`master/anchors/NN/` and get registry rows with `locked: true`, the checkpoint
+`characters/NN-name/anchors/` on the hub (art-bible 14) and get registry rows with `locked: true`, the checkpoint
 hash, LoRA hash and seeds.
 
 ## Derivation
 Portraits, busts, expression sheets, sprites and CGs cite the anchor id and
-load `lora-NN`. A CG whose face fails the identity score fails QC gate 2.
+load `rotnNN.safetensors`. A CG whose face fails the identity score fails QC gate 2.
 
 ## Mobs and bosses
 Unchanged: realms 1-33, one body per mob type and per boss, never shared.
