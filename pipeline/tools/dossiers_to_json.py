@@ -57,8 +57,15 @@ chars.insert(0, {
     "trigger": "rotn00", "heritage": pher, "pos": ppos.replace("rotn00, ", ""), "neg": pneg,
     "signature": classes["sage"]["wardrobe"], "evening": "", "land": "", "light": "",
     "classes": classes, "portrait_slugs": [f"portraits/player-{c}" for c in classes],
-    "pick_prefer": [["a man with collar-length wavy hair swept back and a short full beard",
-                     "a man with short spiky hair and a thin moustache"]],
+    # Each pair must pass on its own (pick.py): the v2 hero passed a mean with long straight hair.
+    "pick_prefer": [["a man with short wavy hair swept back off his forehead",
+                     "a man with long straight hair hanging past his shoulders"],
+                    ["a man with a short dense full beard",
+                     "a man with thin stubble and a wispy moustache"],
+                    ["a healthy handsome man in his early thirties",
+                     "a weathered gaunt man in his forties"],
+                    ["a man with short wavy hair swept back off his forehead",
+                     "a man with short spiky hair"]],
 })
 
 out = ROOT / "pipeline" / "config" / "characters.json"

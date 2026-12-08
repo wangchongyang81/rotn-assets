@@ -59,7 +59,8 @@ light-golden skin, dark brown eyes, straight strong brows, high cheekbones,
 defined jaw, small scar right upper lip, leather cord with a worn coin, lean
 athletic build`
 − `South Asian features, short spiky hair, buzz cut, crew cut, thin moustache,
-goatee, gaunt, teenager, boy, youthful face, bodybuilder, clean-shaven, blond,
+goatee, long straight hair, shoulder-length hair, centre parting, stubble, sparse
+beard, wispy moustache, weathered, middle-aged, gaunt, teenager, boy, youthful face, bodybuilder, clean-shaven, blond,
 blue eyes, real person likeness`
 
 Hero checks (pick.py): the hero must read as "collar-length wavy hair swept back

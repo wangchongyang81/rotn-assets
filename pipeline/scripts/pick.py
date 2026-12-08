@@ -23,7 +23,7 @@ def heritage_prob(img):
 prefer = [proc(text=pair, return_tensors="pt", padding=True).to("cuda") for pair in c.get("pick_prefer", [])]
 
 def prefer_prob(img):
-    """CLIP zero-shot on the dossier's hero checks (e.g. hair and beard): mean P(first label)."""
+    """CLIP zero-shot on the dossier's hero checks (e.g. hair and beard): the weakest P(first label)."""
     if not prefer:
         return 1.0
     inp = proc(images=img, return_tensors="pt").to("cuda"); ps = []
@@ -31,7 +31,7 @@ def prefer_prob(img):
         for t in prefer:
             o = model(input_ids=t["input_ids"], attention_mask=t["attention_mask"], pixel_values=inp["pixel_values"].half())
             ps.append(o.logits_per_image.softmax(-1)[0, 0].item())
-    return sum(ps) / len(ps)
+    return min(ps)
 
 scores = []; skipped = 0
 for p in sorted(d.glob("cand-*.png")):
