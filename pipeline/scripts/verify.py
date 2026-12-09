@@ -2,10 +2,11 @@
 realms) and props the LoRA never saw together; ArcFace vs hero, gate 0. An epoch locks if, against
 the identity the dataset defines (mean ArcFace of its images), mean >= 0.55 and min >= 0.40 on at
 least 9 faces, and the mean against the hero itself stays >= 0.50 so the lock cannot drift from the
-hero. Epochs are tested last first and the first that locks is taken: on the first seven locks the
-last epoch held in five, so this tests 1.4 epochs on average instead of 4. When the last epoch sits
-more than 0.05 under the hero floor the others are not tested: over 21 failed lock tests no earlier
-epoch scored more than 0.040 above the last one against the hero. Usage: verify.py <id>"""
+hero. Every saved epoch is tested and, of those that lock, the one closest to the hero is taken.
+(With IP-Adapter sets the hero score rose with training, so epochs were tested last first and the
+first lock taken. On the first InstantID set it fell: 0.518, 0.483, 0.495, 0.476 at epochs 2 to 8,
+and only epoch 2 locked, 0.042 above the last one. A rule that skipped the earlier epochs when the
+last sat 0.05 under the floor would have missed such a lock, so it is gone.) Usage: verify.py <id>"""
 import json, random, shutil, sys, torch
 from common import *
 
@@ -51,13 +52,9 @@ for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
            "min": min(got) if got else 0, "faces": len(got)}
     report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"verify-{lora.stem}.jpg", cols=6)
     pipe.unload_lora_weights()
-    if locks(row):
-        break
-    if len(report["epochs"]) == 1 and row["faces"] >= 9 and row["hero_mean"] < HERO - 0.05:
-        log(c, f"verify: last epoch scores {row['hero_mean']} against the hero; earlier epochs cannot reach {HERO}")
-        break
+    log(c, f"verify: {lora.stem} mean {row['mean']} min {row['min']} hero {row['hero_mean']} faces {row['faces']}")
 del pipe; torch.cuda.empty_cache()
-best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["mean"]))
+best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["hero_mean"]))
 report["best"] = best; report["dataset_faces"] = len(embs)
 report["locked"] = locks(best)
 (cdir(c, "verify") / "report.json").write_text(json.dumps(report, indent=1))
