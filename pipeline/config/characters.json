@@ -276,8 +276,8 @@
   "age": 25,
   "trigger": "rotn09",
   "heritage": "Zulu South African",
-  "pos": "Zulu South African woman, deep brown skin ash undertone, scar temple to jaw, black topknot, athletic broad shoulders, lamellar over saffron quilt, ash battlefield",
-  "neg": "South Asian features, soft, delicate",
+  "pos": "Zulu South African woman, bare head, black hair in a high topknot, deep brown skin ash undertone, thin scar from temple to jaw, athletic broad shoulders, lamellar armour over a saffron quilted cotton tunic, ash battlefield",
+  "neg": "South Asian features, soft, delicate, headwrap, turban, headscarf",
   "signature": "lamellar over saffron quilted cotton, rust sash, memorial swords, bare scarred arms.",
   "evening": "a rust silk angrakha tied at the side, low at the throat, sword still at her hip.",
   "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
@@ -290,6 +290,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with her black hair in a high topknot bun",
+    "a woman wearing a cloth headwrap"
    ]
   ]
  },

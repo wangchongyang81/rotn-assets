@@ -11,6 +11,8 @@ HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a
                31: [["a woman with a calm closed-mouth expression", "a woman with a wide open-mouthed smile"]],
                # Jvala v1: every candidate wore a silk headwrap ("raw silk wrap") over the undercut.
                6: [["a woman with short red undercut hair", "a woman with her hair wrapped in a cloth headwrap"]],
+               # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot.
+               9: [["a woman with her black hair in a high topknot bun", "a woman wearing a cloth headwrap"]],
                # Ushasvi v1: SDXL turned "petal pink" into copper-red on every candidate.
                7: [["a woman with pastel pink hair", "a woman with red or auburn hair"]],
                # Varchas v1: "straight golden" hair came out dark brown on the hero.

@@ -423,9 +423,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** smoke-lit scarred arms, silk tied at the waist, a
   topknot loosened after a fight.
 - **Habits & quirks:** sharpens blades while listening; counts exits.
-- **Anchor tokens:** + `Zulu South African woman, deep brown skin ash undertone,
-  scar temple to jaw, black topknot, athletic broad shoulders, lamellar over saffron
-  quilt, ash battlefield` / − `South Asian features, soft, delicate`.
+- **Anchor tokens:** + `Zulu South African woman, bare head, black hair in a high
+  topknot, deep brown skin ash undertone, thin scar from temple to jaw, athletic broad
+  shoulders, lamellar armour over a saffron quilted cotton tunic, ash battlefield` /
+  − `South Asian features, soft, delicate, headwrap, turban, headscarf`.
 
 ---
 
