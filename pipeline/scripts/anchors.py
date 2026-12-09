@@ -41,6 +41,21 @@ part = out / "anchors-partial.json"
 rows = (json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists()
         else json.loads(part.read_text()) if part.exists() else {})
 SCENE_NEG_CLOSE = SCENE_NEG + ", headshot, close-up"
+_clip = {}
+def back_prob(img):
+    """CLIP zero-shot: P(the figure is seen from behind) against facing the camera."""
+    if not _clip:
+        from transformers import CLIPModel, CLIPProcessor
+        _clip["m"] = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to("cuda")
+        _clip["p"] = CLIPProcessor.from_pretrained(MODELS / "clip")
+        who = "man" if c["kind"] == "player" else "woman"
+        _clip["t"] = _clip["p"](text=[f"a photo of a {who} seen from behind, back to the camera, face not visible",
+                                      f"a photo of a {who} facing the camera"], return_tensors="pt", padding=True).to("cuda")
+    m, pr, tx = _clip["m"], _clip["p"], _clip["t"]
+    inp = pr(images=img, return_tensors="pt").to("cuda")
+    with torch.no_grad():
+        o = m(input_ids=tx["input_ids"], attention_mask=tx["attention_mask"], pixel_values=inp["pixel_values"].half())
+    return o.logits_per_image.softmax(-1)[0, 0].item()
 for i, (name, desc) in enumerate(shots.items()):
     if only and not name.startswith(only):
         continue
@@ -64,7 +79,8 @@ for i, (name, desc) in enumerate(shots.items()):
     text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
     W, H = (1024, 1280) if close else (1024, 1536)
     best = None
-    for seed in range(7000 + 10 * i, 7000 + 10 * i + 6):       # up to six tries per shot
+    tries = 10 if name in ("face-profile", "body-back") else 6   # the hard angles get more seeds
+    for seed in range(7000 + 10 * i, 7000 + 10 * i + tries):
         g = torch.Generator("cuda").manual_seed(seed)
         img = pipe(text, negative_prompt=neg, width=W, height=H,
                    num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
@@ -84,11 +100,14 @@ for i, (name, desc) in enumerate(shots.items()):
         arc = cos(hero_emb, e[0]) if e is not None else (0.5 if name == "body-back" else 0)
         if ok and (best is None or arc > best[1]) and name != "body-back":
             best = (img, arc, seed, gr)
-        if name == "body-back" and ok and best is None:
-            best = (img, arc, seed, gr)      # fallback if every try shows a face
-        if name == "body-back":          # from behind: take the first clean image with no frontal face
-            if ok and e is None:
-                best = (img, arc, seed, gr); break
+        if name == "body-back":
+            # "No face detected" also passes a small front-facing figure (Bhagya v1's back shot faced the
+            # camera). CLIP must read the view as from behind; the best-scoring clean image is the fallback.
+            pb = back_prob(img)
+            if ok and (best is None or best[3].get("back", -1) < pb):
+                best = (img, arc, seed, {**gr, "back": round(pb, 3)})
+            if ok and e is None and pb >= 0.7:
+                break
             continue
         if ok and arc >= 0.55:           # first good match wins: max-ArcFace alone favours close-ups
             break
