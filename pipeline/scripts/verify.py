@@ -62,7 +62,10 @@ report["best"] = best; report["dataset_faces"] = len(embs)
 report["locked"] = locks(best)
 (cdir(c, "verify") / "report.json").write_text(json.dumps(report, indent=1))
 if report["locked"]:
-    shutil.copy(cdir(c, "lora") / best["lora"], cdir(c, "lora") / f"{c['trigger']}.safetensors")
+    # Under a new name, then renamed: a copy cut short would leave a broken file that reads as a lock,
+    # and the hub's link to an earlier lock must keep the earlier file.
+    tmp = cdir(c, "lora") / f"{c['trigger']}.safetensors.part"
+    shutil.copy(cdir(c, "lora") / best["lora"], tmp); os.replace(tmp, cdir(c, "lora") / f"{c['trigger']}.safetensors")
 log(c, f"verify: best {best['lora']} mean {best['mean']} min {best['min']} hero {best['hero_mean']} faces {best['faces']} locked {report['locked']}")
 if not report["locked"]:
     print("not locked", file=sys.stderr); sys.exit(3)        # 3: a result, not a crash; run.sh parks the character

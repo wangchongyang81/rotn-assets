@@ -2,7 +2,7 @@
 Companions: face x3, body x3, evening, and portrait npc-NN-evening (800x1200 webp).
 Player: face x3, body x3, and class portraits player-<class> (683x1024 webp).
 Masters are 1.5x hires-fixed PNGs. Usage: anchors.py <id>"""
-import json, re, sys, torch
+import json, pathlib, re, shutil, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
 
@@ -25,7 +25,7 @@ shots = {
     "face-profile": f"close-up portrait, strict side profile, head turned ninety degrees, nose toward the frame edge, one eye visible, neutral expression, wearing {base_ward}, plain dark background, soft key light",
     "body-front": f"full body, standing facing camera, arms relaxed, wearing {base_ward}, in {place}, {light}",
     "body-34": f"full body, three-quarter view, standing, wearing {base_ward}, in {place}, {light}",
-    "body-back": f"full body seen from behind, her back fully to the camera, face hidden, looking away into the distance, wearing {base_ward}, in {place}, {light}",
+    "body-back": his_her(c, f"full body seen from behind, her back fully to the camera, face hidden, looking away into the distance, wearing {base_ward}, in {place}, {light}"),
 }
 deliver = {}
 if c["kind"] == "player":
@@ -44,6 +44,11 @@ out = cdir(c, "anchors"); dl = cdir(c, "deliver")
 part = out / "anchors-partial.json"
 rows = (json.loads((out / "anchors.json").read_text()) if only and (out / "anchors.json").exists()
         else json.loads(part.read_text()) if part.exists() else {})
+# A redo (redo_anchors.sh) sets the earlier files aside in ROTN_ANCHOR_OLD. A shot it cannot replace
+# keeps its earlier row here, and the script puts its file back.
+OLD = pathlib.Path(os.environ["ROTN_ANCHOR_OLD"]) if os.environ.get("ROTN_ANCHOR_OLD") else None
+prior = json.loads((OLD / "anchors.json").read_text()) if OLD and (OLD / "anchors.json").exists() else {}
+failed = []
 SCENE_NEG_CLOSE = SCENE_NEG + ", headshot, close-up, crowd, bystanders, other people in the background"
 _clip = {}
 def back_prob(img):
@@ -139,7 +144,12 @@ for i, (name, desc) in enumerate(shots.items()):
         if arc >= 0.55 and fine:         # first good match wins: max-ArcFace alone favours close-ups
             break
     if best is None:
-        log(c, f"anchor {name}: no image passed gate 0"); continue
+        log(c, f"anchor {name}: no image passed gate 0"); failed.append(name)
+        if name in prior and (OLD / f"{name}.png").exists():
+            rows[name] = prior[name]
+        else:
+            rows.pop(name, None)
+        continue
     img, arc, seed, gr, _, fine = best; img.save(out / f"{name}.png")
     rows[name] = {"seed": seed, "arc": round(arc, 3), **gr}
     if not fine:
@@ -148,6 +158,20 @@ for i, (name, desc) in enumerate(shots.items()):
         rel, size = deliver[name]; p = dl / rel; p.parent.mkdir(parents=True, exist_ok=True)
         img.resize(size, Image.LANCZOS).save(p, "WEBP", quality=90, method=6)
     part.write_text(json.dumps(rows, indent=1))
+# anchors.json says the set is complete, and run.sh marks the character done on it. A shot with no
+# clean image used to be skipped while the file was written all the same, so a set could ship
+# without its portrait. Exit 3 is a result, not a crash: the lane parks the character.
+absent = [n for n in shots if n not in rows]
+if absent:
+    part.write_text(json.dumps(rows, indent=1))
+    log(c, f"anchors: incomplete, no clean image for {', '.join(absent)}; render them with redo_anchors.sh {c['id']} <shot>")
+    sys.exit(3)
 (out / "anchors.json").write_text(json.dumps(rows, indent=1)); part.unlink(missing_ok=True)
+for p in ([OLD / f"{n}.png" for n in failed] if OLD else []):      # the sheet shows the set as it will stand
+    if p.exists() and not (out / p.name).exists():
+        shutil.move(str(p), out / p.name)
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "anchors-sheet.jpg", cols=6)
 log(c, f"anchors: {len(rows)}/{len(shots)} " + ", ".join(f"{k} {v['arc']}" for k, v in rows.items()))
+if failed:
+    log(c, f"anchors: the redo found no clean image for {', '.join(failed)}; the earlier one stands")
+    sys.exit(3)
