@@ -89,8 +89,12 @@ HERO_NEG = ("wide open mouth, laughing, toothy grin, face paint, face markings, 
 # 100 px), so the hero prompt leaves it out. The dataset and the anchors keep the whole signature.
 FEET = re.compile(r"\b(boots?|sandals?|shoes?|slippers?|bare feet|barefoot|anklets?)\b", re.I)
 
+# Things held in the hand leave the hero prompt too: Varchas's "round polished mirror fan in her hand"
+# came out held across her face. The anchors still show them.
+HELD = re.compile(r"\bin (her|his) hands?\b|\bfans?\b", re.I)
+
 def waist_up(wear):
-    return ", ".join(p for p in wear.split(", ") if not FEET.search(p))
+    return ", ".join(p for p in wear.split(", ") if not FEET.search(p) and not HELD.search(p))
 
 def characters():
     return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
