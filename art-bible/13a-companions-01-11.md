@@ -104,12 +104,12 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** starlight rim on a long neck, the open back of the
   velvet dress, breath fog between two faces, gloves pulled off finger by finger.
 - **Habits & quirks:** counts under her breath; corrects maps; sleeps in the day.
-- **Anchor tokens:** + `chin-length platinum blonde hair in a blunt bob, cool fair skin, long face,
-  high forehead, straight nose, pale grey-blue eyes, tall lean long-limbed build` / − `South Asian
-  features, warm skin, curvy, long hair, fur hood, fur hat` / signature `a long navy silk
-  astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass
-  astrolabe on a neck chain` / evening `a midnight-blue velvet column dress with a high neck and
-  long sleeves, open at the back, a silver star-chain down her spine`.
+- **Anchor tokens:** + `chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes,
+  tall lean long-limbed build` / − `South Asian features, warm skin, curvy, long hair, fur hood, fur
+  hat, close-up, headshot, face only` / signature `a long navy silk astronomer's coat with a high
+  collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain` /
+  evening `a midnight-blue velvet column dress with a high neck and long sleeves, open at the back,
+  a silver star-chain down her spine`.
 
 ---
 

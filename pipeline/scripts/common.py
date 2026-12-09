@@ -353,10 +353,13 @@ def hero_face(c, face):
     if not faces:
         return hero
     x0, y0, x1, y1 = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])).bbox
-    cx, cy, side = (x0 + x1) / 2, (y0 + y1) / 2 - 0.08 * (y1 - y0), 2.2 * max(x1 - x0, y1 - y0)
-    # A close head shot has a face taller than the frame allows for 2.2x (Nila: 825 px in 1536): the
-    # crop is padded with the image's mean colour rather than clamped, else the face fills it and the
-    # detector finds nothing in the crop.
+    size = max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.08 * (y1 - y0)
+    # 2.2x the face where the frame allows it. A close head shot has a face too large for that (Nila:
+    # 825 px tall in a 1024 px wide frame): clamped to the frame, the face filled the crop and the
+    # detector missed it; padded out to 2.2x, the face sat small in a flat frame and carried weakly
+    # (her lock drifted to 0.42 from the hero). So the crop is the frame, widened only as far as 1.5x
+    # the face, and padded with the image's mean colour for the rest.
+    side = max(min(2.2 * size, hero.width, hero.height), 1.5 * size)
     left, top = int(cx - side / 2), int(cy - side / 2); side = int(side)
     canvas = Image.new("RGB", (side, side), tuple(int(v) for v in np.array(hero).reshape(-1, 3).mean(0)))
     canvas.paste(hero, (-left, -top))
