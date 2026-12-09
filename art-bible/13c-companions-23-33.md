@@ -267,14 +267,15 @@ See 13-companions.md for rules and the field guide.
 - **Realm relations:** sister to Ushasvi (7); healer-bond with Vama (18).
 - **Sensual register:** warm sun on bare arms, marigolds against red silk.
 - **Habits & quirks:** counts life-threads.
-- **Anchor tokens:** + `deep reddish-brown skin, Indigenous Yucatec Maya features, dark eyes, bright
-  orange hair in a thick braid pinned up around her head, soft full figure` / − `South Asian
-  features, pale, grey, light skin, European features, black hair, dark brown hair, feather
-  headdress, flower crown, flowers in her hair, fair skin` / signature `a saffron-orange and
-  vermilion layered silk gown with short sleeves and a round neckline, a red thread sash, knotted
-  red threads at her wrists, a slim gold sun-ray circlet` / evening `a sleeveless vermilion silk
-  gown with gold embroidery and a round neckline, gold bangles` / place `wide stone temple steps
-  among marigold terraces and stepped pools, fruit orchards`.
+- **Anchor tokens:** + `deep reddish-brown skin, Indigenous Yucatec Maya features with a broad face
+  and high cheekbones, dark eyes, her hair dyed vivid tangerine orange from root to tip in a thick
+  braid pinned up around her head, soft full figure` / − `South Asian features, pale, grey, light
+  skin, European features, black hair, dark brown hair, feather headdress, flower crown, flowers in
+  her hair, fair skin, brown hair, natural hair colour, dark roots, ginger, freckles, marigolds` /
+  signature `a saffron-orange and vermilion layered silk gown with short sleeves and a round
+  neckline, a red thread sash, knotted red threads at her wrists, a slim gold sun-ray circlet` /
+  evening `a sleeveless vermilion silk gown with gold embroidery and a round neckline, gold bangles`
+  / place `wide grey stone temple steps among green fruit orchards and stepped turquoise pools`.
 
 ---
 
