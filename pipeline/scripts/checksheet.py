@@ -27,8 +27,9 @@ for cid in sys.argv[1].split(","):
             f = fs[0]; crop = head_crop(img, f.bbox); ps = checks.probs(crop); cell.paste(crop.resize((CROP, CROP)), (0, H))
             yaw, pitch, px = abs(float(f.pose[1])), abs(float(f.pose[0])), int(f.bbox[2] - f.bbox[0])
             row.update(det=round(float(f.det_score), 2), yaw=round(yaw), pitch=round(pitch), face_px=px, checks=dict(zip(names, ps)))
-            row["pass"] = f.det_score >= 0.80 and px >= 120 and yaw <= 30 and pitch <= 30 and all(q >= 0.5 for q in ps)
-            lines.append((f"det {f.det_score:.2f} px {px} yaw {yaw:.0f} pitch {pitch:.0f}", f.det_score >= 0.80 and px >= 120 and yaw <= 30 and pitch <= 30))
+            framed = bool(f.det_score >= 0.80 and px >= 120 and yaw <= 30 and pitch <= 30)
+            row["pass"] = framed and all(q >= 0.5 for q in ps)
+            lines.append((f"det {f.det_score:.2f} px {px} yaw {yaw:.0f} pitch {pitch:.0f}", framed))
             lines += [(f"{n} {q:.2f}", q >= 0.5) for n, q in zip(names, ps)]
         else:
             row["pass"] = False; lines.append((f"{len(fs)} faces", False))
