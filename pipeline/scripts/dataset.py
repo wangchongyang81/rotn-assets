@@ -26,12 +26,32 @@ def mean_arc(items):
     a = [m["arc"] for m in items if m.get("arc") is not None]
     return sum(a) / len(a) if a else 0.0
 
+# The lock copies the set's average face, not the hero: verify's hero score ran at ~0.8 of the
+# set centroid's ArcFace to the hero. Locks held from centroids at 0.622-0.645 (02, 13, 15, 30);
+# 26 (0.532) and 31 (0.600) trained 45 min each and missed the 0.50 hero floor. A topped-up set whose
+# centroid sits under CARRY is parked before training, so the hero is re-picked instead. A stricter
+# pre-check; no gate moves.
+CARRY = float(os.environ.get("ROTN_DATASET_CARRY", "0.61"))
+
+def check_carry(face, hero_emb):
+    import numpy as np
+    embs = [e[0] for p in sorted(cdir(c, "dataset", f"10_{c['trigger']}").glob("*.png"))
+            for e in [face.embed(Image.open(p))] if e is not None]
+    if not embs:
+        return
+    m = np.mean(embs, axis=0); m = m / np.linalg.norm(m); got = cos(m, hero_emb)
+    log(c, f"dataset: set centroid to hero {got:.3f} (needs {CARRY})")
+    if got < CARRY:
+        log(c, f"dataset: set does not carry the hero (centroid {got:.3f} < {CARRY}); re-pick the hero")
+        print("set does not carry the hero", file=sys.stderr); sys.exit(3)
+
 dj = cdir(c, "dataset") / "dataset.json"
 if TOPUP:
     if not dj.exists():
         sys.exit(0)
     prev = json.loads(dj.read_text())
     if prev.get("topup") or mean_arc(prev["items"]) >= TARGET:
+        face = Face(); check_carry(face, face.embed(hero_face(c, face))[0])
         sys.exit(0)                      # already done, or close enough
 
 out = cdir(c, "dataset", f"10_{c['trigger']}")
@@ -90,6 +110,7 @@ if TOPUP:
                                         "swaps": swaps, "ip_scale": scale}}, indent=1))
     contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
     log(c, f"dataset top-up: mean ArcFace {before:.3f} -> {mean_arc(meta):.3f} ({swaps} swaps, face adapter {scale})")
+    del pipe; torch.cuda.empty_cache(); check_carry(face, hero_emb)
     sys.exit(0)
 
 scale = 0.65; pipe.set_ip_adapter_scale(scale)
