@@ -56,9 +56,12 @@ for p in sorted(d.glob("cand-*.png")):
                    "face_px": int(width), "bbox": [int(v) for v in f.bbox], "under20": g["under20"], "age_est": g["age_est"],
                    # The reads weigh most, then a frontal, larger face. A hero the age classifier half
                    # doubts hands that doubt to every image of its set and lock test (Varuni: 4 of 6
-                   # candidates rejected), so a clearly adult read ranks first.
+                   # candidates rejected), so a clearly adult read ranks first. The cast reads 24-25:
+                   # an age estimate past 28 costs half a point a year (Prakriti's first proposal was
+                   # estimated 35 and read near 30; the face estimated 24 was the better hero).
                    "score": round(s + 10 * det + 10 * hp + 10 * low + 5 * mean - 10 * g["under20"]
-                                  + 0.2 * min((g["age_est"] or 22) - 22, 6) - 0.1 * yaw - 0.05 * pitch
+                                  + 0.2 * min((g["age_est"] or 22) - 22, 6)
+                                  - 0.5 * min(max((g["age_est"] or 22) - 28, 0), 10) - 0.1 * yaw - 0.05 * pitch
                                   + min(width, 300) / 60, 3)})
 fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "gate", "heritage")}
 if not scores:
@@ -78,6 +81,8 @@ else:
 warn = [f"{n} {q}" for n, q in best["checks"].items() if q < 0.5]
 if best["under20"] >= 0.3:
     warn.append(f"under-20 read {best['under20']}")
+if (best["age_est"] or 0) >= 31:
+    warn.append(f"age estimate {best['age_est']}: check that the face reads 24-25")
 pool = {n: sum(1 for r in scores if r["checks"][n] >= 0.5) for n in checks.names}
 warn += [f"pool: {n} holds on {k} of {len(scores)}" for n, k in pool.items() if k < len(scores) / 4]
 
