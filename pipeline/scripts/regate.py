@@ -11,7 +11,7 @@ repaired or parked:
                     hero.sh repick NN proposes another from the pool
 Usage: regate.py <id ...>|all [--dry]     a character a lane is working on is skipped
        regate.py --tree DIR [--dry]       any folder of images (the hub, a probe): delete what fails"""
-import fcntl, json, subprocess, sys
+import fcntl, json, shutil, subprocess, sys
 from common import *
 
 DRY = "--dry" in sys.argv
@@ -120,13 +120,14 @@ for cid in ([c["id"] for c in characters()] if args == ["all"] else args):
             p.unlink()
         (W / "review" / "hero-card.jpg").unlink(missing_ok=True)
         (LANE / f"blocked-{cid}").write_text("hero\n"); (W / "done").unlink(missing_ok=True)
+        shutil.rmtree(ROOT / "hub" / "characters" / W.name, ignore_errors=True)    # a lock built on that hero is not published
         notes.append(f"hero fails: hero.sh repick {cid}")
     elif shots:
         rows_path.write_text(json.dumps(rows, indent=1))
         contact_sheet(sorted((W / "anchors").glob("*.png")), cdir(c, "review") / "anchors-sheet.jpg", cols=6)
         (LANE / f"blocked-{cid}").write_text("anchors\n"); (W / "done").unlink(missing_ok=True)
         notes.append("render again: " + "; ".join(f"redo_anchors.sh {cid} {n}" for n in sorted(shots)) + f"; then hero.sh unblock {cid}")
-    if any(kinds.values()) and (W / "lora" / f"{c['trigger']}.safetensors").exists():
+    if any(kinds.values()) and not kinds["hero"] and (W / "lora" / f"{c['trigger']}.safetensors").exists():
         subprocess.run([sys.executable, "export.py", cid], cwd=REPO / "pipeline" / "scripts", stdout=subprocess.DEVNULL)
     line = f"regate: {sum(len(v) for v in kinds.values())} images fail gate 0 (" + ", ".join(f"{k} {len(v)}" for k, v in kinds.items() if v) + ")"
     if any(kinds.values()):
