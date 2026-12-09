@@ -8,8 +8,8 @@
 # when none is waiting it renders candidates and proposes the hero of the next character. With
 # nothing to do it waits for approvals. A step that crashes twice, or reports a result that a rerun
 # cannot change (exit 3: no usable candidate, a hero that does not carry, a lock that failed), parks
-# the character under logs/lane/blocked-NN until hero.sh clears it. The lane ends when every
-# character is done.
+# the character under logs/lane/blocked-NN until hero.sh clears it. A character the lead holds
+# (hero.sh hold NN) is left alone from its next step on. The lane ends when every character is done.
 set -uo pipefail
 R=/workspace/rotn; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/bin/python; L=$R/logs/lane
 # Pods share the volume. Each pod has its own card, so the GPU slots, the training lock and the main
@@ -36,12 +36,14 @@ gpu() {
     sleep 20
   done
 }
-# try <id> <step> <command...>
+# try <id> <step> <command...>: 0 done, 1 failed or held, 2 deferred (the step asked to be run later)
 try() {
   local id=$1 name=$2; shift 2
+  [ -f $L/blocked-$id ] && { say "$id held before $name"; return 1; }
   say "$id $name"
   "$@"; local rc=$?
   [ $rc -eq 0 ] && { rm -f $L/fail-$id-$name; return 0; }
+  [ $rc -eq 75 ] && { say "$id $name deferred"; return 2; }
   if [ $rc -eq 3 ] || [ -f $L/fail-$id-$name ]; then
     echo "$name" > $L/blocked-$id; rm -f $L/fail-$id-$name; say "$id BLOCKED at $name (exit $rc)"
   else
@@ -70,7 +72,7 @@ finish() {    # everything after an approved hero; returns 2 when its training m
   [ -f $W/dataset/dataset.json ] || try $ID dataset gpu $PY dataset.py $ID || return 1
   if [ ! -f $W/lora/lora-${ID}.safetensors ]; then
     train_busy && return 2            # do other work meanwhile instead of holding a GPU slot idle
-    try $ID train gpu bash train.sh $ID || return 1
+    try $ID train gpu bash train.sh $ID || return $?    # 2: the other lane took the training lock first
   fi
   [ -f $W/lora/rotn${ID}.safetensors ] || try $ID verify gpu $PY verify.py $ID || return 1
   [ -f $W/anchors/anchors.json ] || try $ID anchors gpu $PY anchors.py $ID || return 1
