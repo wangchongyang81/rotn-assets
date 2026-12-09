@@ -33,23 +33,30 @@ The checkpoint is held fixed for the whole project. Its SHA-256 is recorded in
 Same steps for the 33 companions and the player (`00`, trigger `rotn00`, art-bible 13d).
 Scripts: `rotn-assets/pipeline/scripts/`; `run.sh <id ...>` runs them in order and skips
 finished steps. No real-person image is used anywhere: identities come from the prompt alone.
-1. **Prompt** (`common.py`). The dossier's anchor tokens, realm `Land`/`Light`, the house
-   prefix and negative. Player hero wears the sage look.
+1. **Prompt** (`common.py`). The dossier's anchor tokens (the look: hair, skin, eyes, build),
+   its signature wardrobe, the realm `Land` and Holy `Light`, the house prefix and negative. The
+   Dark light variant never enters a lock prompt. Player hero wears the sage look.
 2. **Candidates** (`candidates.py`). 48 at 1024x1536, seeds 1000-1047, CFG 5,
-   DPM++ 2M Karras, 32 steps. Gate 0 on every image; rejects are never kept.
-3. **Pick** (`pick.py`). Automatic: CLIP prompt score plus face-detection confidence.
-   Candidates that CLIP reads as South Asian, or that fail a dossier's hero checks
-   (`pick_prefer`, e.g. the player's hair, clean-shaven), are skipped. Heroes are framed
-   in their setting, not on a studio wall, so the lock does not learn a backdrop, and
-   show the hair (no raised hood or covering scarf), so the lock does not learn the cover.
-   Lock prompts keep the face open and human: slit pupils are dropped and veils are worn back
-   off the face. Naga eyes and veils return in scene CGs, on top of the lock.
+   DPM++ 2M Karras, 32 steps. The hero is asked for a calm, closed-mouth face looking into the
+   camera, and every head covering, face paint and eyewear is in the negative. Gate 0 on every
+   image; rejects are never kept. `candidates.py <ids> 6` is a prompt preflight and
+   `checksheet.py <ids>` draws the check results on a sheet: run both when tokens change.
+3. **Pick** (`pick.py`). Automatic. A candidate needs one face at least 120 px wide, detected at
+   0.80 or better and turned no more than 30 degrees from the camera; CLIP must read the dossier
+   heritage rather than South Asian; and every hero check must pass on the head crop
+   (`pick_prefer`): head uncovered, clean face, calm mouth, plus the dossier's own hair or skin
+   check where SDXL drifts (pink, white, gold, green, teal, blue or orange hair, a shaved head, a
+   topknot). Each check has several labels and passes when the wanted ones hold half the
+   probability. The best prompt score among the survivors wins, frontal and larger faces first.
+   Heroes are framed in their setting, not on a studio wall, so the lock does not learn a backdrop.
    The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.
-4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65) from the hero renders 40
-   images, each a random draw of framing, pose, place (own realm and others), prop,
-   light, wardrobe and expression (`config/variations.json`), so the lock holds in
-   any pose, environment or prop. Kept when ArcFace to the hero ≥ 0.55; up to 1/8 may
-   be faceless full-body or back views. Captions omit identity, so the trigger carries it.
+4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65, raised to 0.85 on low yield) from
+   the hero renders 40 images, each a random draw of framing, pose, place (own realm and others),
+   prop, light, wardrobe and expression (`config/variations.json`), so the lock holds in any pose,
+   environment or prop. Close framings are kept at ArcFace 0.50 to the hero, body framings at 0.40
+   and for at most half the set; 24 images are enough to train. It stops after 60 tries when the
+   median is under 0.42, because that hero does not carry and must be re-picked. Captions omit
+   identity, so the trigger carries it.
 5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
 6. **Verify** (`verify.py`). Each saved epoch renders a 12-cell matrix of unseen

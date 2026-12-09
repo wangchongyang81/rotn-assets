@@ -27,6 +27,14 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   moth wings) are rendered as hyperreal practical effects — the standard is a
   prestige-film prosthetic, not a costume-shop one. The face stays human and
   readable.
+- **Lock tokens state the look, plainly.** Anchor tokens feed the identity lock (14), not scenes.
+  They give hair first, in plain colour and style words, then skin, eyes and build. They never name
+  a head covering, a face-worn item (spectacles, goggles, veil), a mark, paint, soot or clay on the
+  face, an age or expression word, or lighting: each of those was copied into a lock or broke one
+  (Mahati's headwrap, Prakriti's clay mask, Vamika's grin, Pushpa's weathering). Fantasy skin
+  undertones, brow marks, halos and scales near the face are added in scene CGs, on top of the lock.
+  Where a dossier's Wardrobe or the atlas Land would trigger one of these, the token line carries
+  prompt wording for `signature`, `evening` or `place`; the design text stays as written.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and
   light, never as horns-and-latex cliché.
@@ -49,7 +57,7 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 | Realm relations | standing with other realms and their companions |
 | Sensual register | how the camera finds her allure, within the floor |
 | Habits & quirks | small business for animation and prose |
-| Anchor tokens | prompt tokens for 14-hyperreal-pipeline (pos / neg) |
+| Anchor tokens | prompt tokens for 14-hyperreal-pipeline: + look / − negative, optional signature / evening / place wording |
 
 ## Heritage map
 | # | companion | realm | heritage | look |
