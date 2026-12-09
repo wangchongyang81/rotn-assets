@@ -4,6 +4,8 @@ set -euo pipefail
 R=/workspace/rotn; ID=$1
 export HF_HOME=$R/models/.hf-cache HF_HUB_ENABLE_HF_TRANSFER=0   # kohya fetches its tokenizers
 DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; mkdir -p $OUT
+# The approved hero's face joins the set (hero_set.py), so the lock cannot drift to its lookalikes.
+(cd $R/rotn-assets/pipeline/scripts && $R/venv/bin/python hero_set.py $ID)
 cd $R/sd-scripts
 exec 8>$R/logs/train${ROTN_POD:-}.lock; flock 8   # one training at a time per pod (one card each)
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
