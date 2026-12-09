@@ -354,9 +354,15 @@ def hero_face(c, face):
         return hero
     x0, y0, x1, y1 = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])).bbox
     cx, cy, side = (x0 + x1) / 2, (y0 + y1) / 2 - 0.08 * (y1 - y0), 2.2 * max(x1 - x0, y1 - y0)
-    side = min(side, hero.width, hero.height)
-    left = min(max(cx - side / 2, 0), hero.width - side); top = min(max(cy - side / 2, 0), hero.height - side)
-    crop = hero.crop((int(left), int(top), int(left + side), int(top + side))).resize((1024, 1024), Image.LANCZOS)
+    # A close head shot has a face taller than the frame allows for 2.2x (Nila: 825 px in 1536): the
+    # crop is padded with the image's mean colour rather than clamped, else the face fills it and the
+    # detector finds nothing in the crop.
+    left, top = int(cx - side / 2), int(cy - side / 2); side = int(side)
+    canvas = Image.new("RGB", (side, side), tuple(int(v) for v in np.array(hero).reshape(-1, 3).mean(0)))
+    canvas.paste(hero, (-left, -top))
+    crop = canvas.resize((1024, 1024), Image.LANCZOS)
+    if face.embed(crop) is None:
+        raise RuntimeError(f"no face in the hero crop {p}; check anchors/hero.png")
     crop.save(p)
     return crop
 
