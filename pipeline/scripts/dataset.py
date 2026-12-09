@@ -1,25 +1,37 @@
-"""Step 4: identity-locked training set. IP-Adapter Plus Face (SDXL) carries the hero's face into
-varied poses, framings, places, props, light, wardrobe and expression (config/variations.json).
-Each kept image must match the hero by ArcFace and pass gate 0.
+"""Step 4: identity-locked training set. An engine carries the hero's face into varied poses,
+framings, places, props, light, wardrobe and expression (config/variations.json): InstantID
+(instantid.py), or IP-Adapter Plus Face with ROTN_SET_ENGINE=ipadapter. Each kept image must match
+the hero by ArcFace and pass gate 0.
 Usage: dataset.py <id> [N=40]          build the set
        dataset.py <id> --topup         raise a built set's mean ArcFace to the hero (train.sh runs it)"""
-import json, random, sys, torch
+import json, random, sys, time, torch
 from common import *
 
 TOPUP = "--topup" in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 c = character(args[0]); N = int(args[1]) if len(args) > 1 else 40
-# 0.55 starved half the cast (29, 30, 32 peaked at 0.53-0.56 over 200 tries at adapter 0.85, while 05/06
-# cleared 0.62). Since verify.py now locks on the dataset centroid (mean >= 0.55) plus a hero floor, a
-# 0.50 entry bar no longer lets lookalikes through unchecked.
-THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.50"))
+dj = cdir(c, "dataset") / "dataset.json"
+prev = json.loads(dj.read_text()) if TOPUP and dj.exists() else None
+if TOPUP and prev is None:
+    sys.exit(0)
+# A set is topped up by the engine that built it. Sets from before the InstantID engine name none.
+ENGINE = prev.get("engine", "ipadapter") if prev else os.environ.get("ROTN_SET_ENGINE", "instantid")
+# Per engine: the ArcFace bars a kept image must clear against the hero (close framings, body
+# framings), the mean the top-up raises a set to, the set centroid a set must reach before it is
+# trained on, and the adapter strength the engine starts at and may rise to.
+BARS = {
+    # 0.55 starved half the cast (29, 30, 32 peaked at 0.53-0.56 over 200 tries at adapter 0.85, while
+    # 05/06 cleared 0.62), so the bar sat at 0.50 and verify.py's hero floor caught what it let through.
+    # Every lock that held trained on a set whose mean was >= 0.536 (most ~0.58), hence the 0.56 target.
+    "ipadapter": dict(close=0.50, far=0.40, target=0.56, carry=0.61, start=0.65, top=0.85),
+    "instantid": dict(close=0.60, far=0.45, target=0.65, carry=0.75, start=0.8, top=1.0),
+}[ENGINE]
+THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", BARS["close"]))
 FLOOR = 0.6   # a set of 24 of 40 trains a usable lock; verify decides
-FAR_THRESH = float(os.environ.get("ROTN_DATASET_FAR_ARC", "0.40"))
-# A set's mean ArcFace to the hero predicts the lock's hero score: every lock that held trained on a
-# set at >= 0.536 (most ~0.58); 03, 06, 27, 31 failed the 0.50 hero floor from sets at 0.47-0.51.
+FAR_THRESH = float(os.environ.get("ROTN_DATASET_FAR_ARC", BARS["far"]))
 # The top-up keeps rendering and swaps the weakest kept image for a closer one until the set reaches
 # this mean or TOPUP_TRIES run out. No entry bar moves; the set only gets closer to the hero.
-TARGET = float(os.environ.get("ROTN_DATASET_TARGET_MEAN", "0.56"))
+TARGET = float(os.environ.get("ROTN_DATASET_TARGET_MEAN", BARS["target"]))
 TOPUP_TRIES = int(os.environ.get("ROTN_TOPUP_TRIES", N * 2))
 
 def mean_arc(items):
@@ -31,7 +43,7 @@ def mean_arc(items):
 # 26 (0.532) and 31 (0.600) trained 45 min each and missed the 0.50 hero floor. A topped-up set whose
 # centroid sits under CARRY is parked before training, so the hero is re-picked instead. A stricter
 # pre-check; no gate moves.
-CARRY = float(os.environ.get("ROTN_DATASET_CARRY", "0.61"))
+CARRY = float(os.environ.get("ROTN_DATASET_CARRY", BARS["carry"]))
 
 def check_carry(face, hero_emb):
     import numpy as np
@@ -45,32 +57,45 @@ def check_carry(face, hero_emb):
         log(c, f"dataset: set does not carry the hero (centroid {got:.3f} < {CARRY}); re-pick the hero")
         print("set does not carry the hero", file=sys.stderr); sys.exit(3)
 
-dj = cdir(c, "dataset") / "dataset.json"
-if TOPUP:
-    if not dj.exists():
-        sys.exit(0)
-    prev = json.loads(dj.read_text())
-    if prev.get("topup") or mean_arc(prev["items"]) >= TARGET:
-        face = Face(); check_carry(face, face.embed(hero_face(c, face))[0])
-        sys.exit(0)                      # already done, or close enough
+if TOPUP and (prev.get("topup") or mean_arc(prev["items"]) >= TARGET):
+    face = Face(); check_carry(face, face.embed(hero_face(c, face))[0])
+    sys.exit(0)                          # already done, or close enough
 
 out = cdir(c, "dataset", f"10_{c['trigger']}")
 if not TOPUP:
     for stale in out.glob("*"):           # a run that was cut short restarts clean: the tries replay the same seeds
         stale.unlink()
 face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
-pipe = load_sdxl()
-pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
-                     weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors",
-                     image_encoder_folder="models/image_encoder")
+t0 = time.time()
+
+class IPAdapterPlusFace:
+    """The hero's face crop as a CLIP image prompt. Per image it sat at 0.50-0.60 to the hero and
+    the sets' centroids at 0.53-0.68, too loose for 18 of the 34 faces to lock from."""
+    def __init__(self, hero):
+        self.pipe = load_sdxl(); self.hero = hero
+        self.pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
+                                  weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors",
+                                  image_encoder_folder="models/image_encoder")
+
+    def render(self, prompt, negative_prompt, width, height, seed, scale):
+        self.pipe.set_ip_adapter_scale(scale)
+        return self.pipe(prompt, negative_prompt=negative_prompt, ip_adapter_image=self.hero, width=width,
+                         height=height, num_inference_steps=30, guidance_scale=5.0,
+                         generator=torch.Generator("cuda").manual_seed(seed)).images[0]
+
+if ENGINE == "instantid":
+    from instantid import InstantID
+    engine = InstantID(hero)
+else:
+    engine = IPAdapterPlusFace(hero)
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 
 def render(tries, rng):
-    """One try: (img, pick, arc, close), or None for a gate-0 reject or a close shot without a face."""
+    """One try: (img, pick, arc, close), or None for no image, a gate-0 reject or a close shot without a face."""
     pick = sample_variation(c, rng); w, h = rng.choice(sizes)
-    img = pipe(variation_prompt(c, pick), negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", ip_adapter_image=hero,
-               width=w, height=h, num_inference_steps=30, guidance_scale=5.0,
-               generator=torch.Generator("cuda").manual_seed(50000 + tries)).images[0]
+    img = engine.render(variation_prompt(c, pick), f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", w, h, 50000 + tries, scale)
+    if img is None:
+        return None
     ok, g = gate.check(img)
     if not ok:
         log(c, f"dataset gate0 reject try {tries} {g}"); return None
@@ -89,7 +114,7 @@ if TOPUP:
     meta, tries, arcs_seen = prev["items"], prev["tries"], prev["arcs_seen"]
     before = mean_arc(meta)
     # A step more face adapter than the set was built with: the replacements must beat the weakest.
-    scale = min(0.85, round(prev["ip_scale"] + 0.1, 2)); pipe.set_ip_adapter_scale(scale)
+    scale = min(BARS["top"], round(prev["ip_scale"] + 0.1, 2))
     rng = random.Random(int(c["id"]) * 7919 + 1); swaps = 0
     for _ in range(TOPUP_TRIES):
         if mean_arc(meta) >= TARGET:
@@ -110,18 +135,18 @@ if TOPUP:
                                         "swaps": swaps, "ip_scale": scale}}, indent=1))
     contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
     log(c, f"dataset top-up: mean ArcFace {before:.3f} -> {mean_arc(meta):.3f} ({swaps} swaps, face adapter {scale})")
-    del pipe; torch.cuda.empty_cache(); check_carry(face, hero_emb)
+    del engine; torch.cuda.empty_cache(); check_carry(face, hero_emb)
     sys.exit(0)
 
-scale = 0.65; pipe.set_ip_adapter_scale(scale)
+scale = BARS["start"]
 arcs_seen = []   # every scored face, for the log: a failed set must say how far off it was
 rng = random.Random(int(c["id"]) * 7919); kept = 0; tries = 0; meta = []
 while kept < N and tries < N * 8:
     tries += 1
-    # Some faces carry weakly at 0.65 (Mitali v3 kept 0 of ~190 faces). Every 30 tries, if fewer
-    # than a quarter were kept, push the face adapter up a step (max 0.85).
-    if tries % 30 == 1 and tries > 1 and kept < (tries - 1) / 4 and scale < 0.85:
-        scale = round(scale + 0.1, 2); pipe.set_ip_adapter_scale(scale)
+    # Some faces carry weakly at the starting strength (Mitali v3 kept 0 of ~190 faces at IP-Adapter
+    # 0.65). Every 30 tries, if fewer than a quarter were kept, push the face adapter up a step.
+    if tries % 30 == 1 and tries > 1 and kept < (tries - 1) / 4 and scale < BARS["top"]:
+        scale = round(scale + 0.1, 2)
         log(c, f"dataset: yield {kept}/{tries - 1}, face adapter -> {scale}")
     # A hero that does not carry never fills the set: Pushpa's ran 320 tries (1.8 h) at a median of
     # 0.40. Stop after 60 and say so, so the hero is re-picked instead.
@@ -146,10 +171,11 @@ while kept < N and tries < N * 8:
             continue
     kept += 1
     meta.append(save(f"{c['id']}-{kept:03d}", img, pick, arc, close, tries, scale))
-dj.write_text(json.dumps({"tries": tries, "kept": kept, "ip_scale": scale, "arcs_seen": arcs_seen, "items": meta}, indent=1))
+dj.write_text(json.dumps({"engine": ENGINE, "tries": tries, "kept": kept, "ip_scale": scale, "arcs_seen": arcs_seen,
+                          "minutes": round((time.time() - t0) / 60, 1), "items": meta}, indent=1))
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 top = sorted(arcs_seen)[-5:]
-log(c, f"dataset: kept {kept}/{N} after {tries} tries (face adapter {scale}; best arcs {top}; mean {mean_arc(meta):.3f})")
+log(c, f"dataset: kept {kept}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min ({ENGINE} {scale}; best arcs {top}; mean {mean_arc(meta):.3f})")
 if kept < N * FLOOR:
     dj.rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     print(f"dataset too small ({kept}); re-pick the hero", file=sys.stderr)

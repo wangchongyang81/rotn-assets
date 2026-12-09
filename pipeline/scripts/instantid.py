@@ -4,7 +4,7 @@ more tightly than IP-Adapter Plus Face, which only sees a CLIP view of the crop.
 A try is two passes on the same weights and seed: a short plain-SDXL draft of the prompt gives the
 composition and the face keypoints, then InstantID renders the prompt with the hero's face there.
 The draft is never saved. Models: setup.sh (InstantX/InstantID, insightface antelopev2)."""
-import importlib.util
+import importlib.util, os
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -12,6 +12,9 @@ from common import MODELS, ROOT, Long, load_sdxl
 
 VENDOR = ROOT / "vendor" / "pipeline_stable_diffusion_xl_instantid.py"   # diffusers community pipeline, pinned in setup.sh
 DRAFT_STEPS = 14
+# The face tokens' strength as a share of the IdentityNet's, and the face pass's guidance.
+ADAPTER = float(os.environ.get("ROTN_IID_ADAPTER", "1.0"))
+GUIDANCE = float(os.environ.get("ROTN_IID_CFG", "5.0"))
 _spec = importlib.util.spec_from_file_location("rotn_instantid_vendor", VENDOR)
 vendor = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(vendor)
 
@@ -83,17 +86,17 @@ class InstantID:
 
     def render(self, prompt, negative_prompt, width, height, seed, scale=0.8, steps=30):
         """One image, or None when the draft shows no face or more than one."""
-        kw = dict(negative_prompt=negative_prompt, width=width, height=height, guidance_scale=5.0)
+        kw = dict(negative_prompt=negative_prompt, width=width, height=height)
         self.state["on"] = False
-        draft = self.draft(prompt, num_inference_steps=DRAFT_STEPS,
+        draft = self.draft(prompt, num_inference_steps=DRAFT_STEPS, guidance_scale=5.0,
                            generator=torch.Generator("cuda").manual_seed(seed), **kw).images[0]
         kps = self.keypoints(draft)
         if kps is None:
             return None
-        self.state.update(on=True, scale=scale)
+        self.state.update(on=True, scale=scale * ADAPTER)
         try:
             return self.pipe(prompt, image=vendor.draw_kps(draft, kps), image_embeds=self.emb,
-                             controlnet_conditioning_scale=scale, num_inference_steps=steps,
+                             controlnet_conditioning_scale=scale, num_inference_steps=steps, guidance_scale=GUIDANCE,
                              generator=torch.Generator("cuda").manual_seed(seed), **kw).images[0]
         finally:
             self.state["on"] = False
