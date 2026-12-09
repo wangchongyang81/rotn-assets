@@ -57,8 +57,9 @@ for p in sorted(d.glob("cand-*.png")):
                    # The reads weigh most, then a frontal, larger face. A hero the age classifier half
                    # doubts hands that doubt to every image of its set and lock test (Varuni: 4 of 6
                    # candidates rejected), so a clearly adult read ranks first.
-                   "score": round(s + 10 * det + 10 * hp + 10 * low + 5 * mean - 10 * g["under20"] - 0.1 * yaw
-                                  - 0.05 * pitch + min(width, 300) / 60, 3)})
+                   "score": round(s + 10 * det + 10 * hp + 10 * low + 5 * mean - 10 * g["under20"]
+                                  + 0.2 * min((g["age_est"] or 22) - 22, 6) - 0.1 * yaw - 0.05 * pitch
+                                  + min(width, 300) / 60, 3)})
 fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "gate", "heritage")}
 if not scores:
     log(c, f"pick: no candidate has a usable face; skipped {fails}")

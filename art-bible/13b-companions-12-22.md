@@ -45,11 +45,13 @@ See 13-companions.md for rules and the field guide.
   shoulder, a bone bead rolled between fingers, laughter close to the lens.
 - **Habits & quirks:** reads bones aloud; hums through her nose; laughs at her own
   punchlines.
-- **Anchor tokens:** + `shaved head with fine dark stubble, bald buzz cut, brown skin, strong dark
-  brows, brown eyes, very tall broad-shouldered muscular full figure` / − `South Asian features,
-  slender, timid, long hair, curly hair, braids, dreadlocks` / signature `a saffron draped dress
-  leaving one shoulder bare, an indigo sash at the waist, a necklace of large polished bone beads,
-  bone bead wrist wraps`.
+- **Anchor tokens:** + `completely shaved bald head with fine dark stubble on her bare scalp, brown
+  skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure` / − `South
+  Asian features, slender, timid, long hair, curly hair, braids, dreadlocks, hair bun, tagelmust,
+  head wrap, cloth on her head` / signature `a sleeveless saffron dress with a high round neckline,
+  an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps` /
+  evening `a floor-length saffron silk gown with a high halter neckline, a bone brooch at the
+  collar, an indigo silk sash at the waist`.
 
 ---
 
@@ -88,11 +90,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** split light on a calm face, wet hair after a waterfall
   bath, silk falling symmetrical over the shoulders.
 - **Habits & quirks:** stands on one leg when thinking.
-- **Anchor tokens:** + `waist-length straight black hair with a centre parting, pale skin, dark
-  eyes, balanced athletic build` / − `South Asian features, shaved head, nun, short hair` /
-  signature `layered ash-grey cotton and undyed wool robes draped evenly, a long necklace of dark
-  wooden beads, a small silver crescent pendant` / evening `an ivory silk draped gown with one arm
-  bare and one sleeved`.
+- **Anchor tokens:** + `very long straight black hair worn loose down to her waist with a centre
+  parting, pale skin, dark eyes, balanced athletic build` / − `South Asian features, shaved head,
+  nun, short hair, bob haircut, hair bun, updo, ponytail` / signature `layered ash-grey cotton and
+  undyed wool robes draped evenly, a long necklace of dark wooden beads, a small silver crescent
+  pendant` / evening `an ivory silk gown with a high neckline, one long sleeve and one bare arm`.
 
 ---
 
@@ -143,11 +145,13 @@ See 13-companions.md for rules and the field guide.
   slipping in autumn light, frost on her lashes, breath warm in winter.
 - **Habits & quirks:** changes clothes several times a day; keeps a seed in her
   pocket; counts days in blossoms.
-- **Anchor tokens:** + `leaf-green hair in a layered shag cut, light freckled skin, bright hazel
-  eyes, compact sturdy build with strong legs, subtle bark texture at her wrists` / − `South Asian
-  features, slender, black hair, dark brown hair, teenager` / signature `a draped robe in four
-  colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a
-  small crown of plum blossom, oak leaves, red maple and pine`.
+- **Anchor tokens:** + `vivid leaf-green hair in a layered shag cut, light freckled skin, bright
+  hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists` / − `South
+  Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair`
+  / signature `a draped robe in four colour panels of blossom pink, summer green, autumn rust and
+  winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine` /
+  evening `a silk kimono-style gown dyed in a gradient from spring pink to winter white, closed at
+  the collar, a wide gold leaf obi`.
 
 ---
 
@@ -194,10 +198,10 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** taps metal to hear it; carries a tiny hammer.
 - **Anchor tokens:** + `long black hair in one heavy braid wound with copper wire, deep brown skin,
   bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles` / −
-  `South Asian features, delicate, gele, shaved head` / signature `a heavy leather forge apron over
-  a sleeveless undyed linen top, bare arms, copper coil cuffs, a leather forearm guard` / evening `a
-  copper silk slip dress cinched with a tooled leather corset belt, copper coils in her loosened
-  braid`.
+  `South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides` /
+  signature `a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest
+  laced over it, copper coil cuffs, a leather forearm guard` / evening `a copper silk dress with
+  wide straps cinched with a tooled leather corset belt, copper coils in her loosened braid`.
 
 ---
 
@@ -247,9 +251,11 @@ See 13-companions.md for rules and the field guide.
   copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft
   figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders` / −
   `South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings,
-  feather headdress, feathers` / signature `a moss-green sleeveless cotton top and a leaf-print
-  sarong skirt knotted at one hip, a crown of living vines` / place `a lush rainforest of giant root
-  bridges, pale moths in the air, soft warm rain`.
+  feather headdress, feathers, bandeau, strapless, bikini top` / signature `a moss-green sleeveless
+  cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living
+  vines, large soft dusk-brown moth wings folded behind her back` / evening `a moss-green silk
+  sheath dress with a high neckline, open at the back between her moth wings, orchids in her hair` /
+  place `a lush rainforest of giant root bridges, pale moths in the air, soft warm rain`.
 
 ---
 
@@ -335,12 +341,13 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** steam, damp silk at the collarbone, wet hair over a
   shoulder, hands working oil into a stranger's knot.
 - **Habits & quirks:** checks pulses; hums while bathing.
-- **Anchor tokens:** + `long heavy wavy teal-blue hair, warm olive skin, dark eyes, full mouth, soft
-  figure with generous hips` / − `South Asian features, narrow hip, black hair, dark brown hair,
-  towel, swimsuit, bikini, bathing` / signature `a sage-green linen healer's dress with short rolled
-  sleeves tied at the waist, strands of small pearls woven into her hair, wooden sandals` / evening
-  `a pearl-white silk wrap gown tied at the waist` / place `white travertine terraces with pools of
-  mint-green water and drifting steam`.
+- **Anchor tokens:** + `long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full
+  mouth, soft figure with generous hips` / − `South Asian features, narrow hip, black hair, dark
+  brown hair, towel, swimsuit, bikini, bathing, brown hair` / signature `a sage-green linen healer's
+  dress with short rolled sleeves tied at the waist, strands of small pearls woven into her hair,
+  wooden sandals` / evening `a pearl-white silk gown with long sleeves and a crossover neckline, a
+  wide sash at the waist` / place `white travertine terraces with pools of mint-green water and
+  drifting steam`.
 
 ---
 
@@ -384,8 +391,9 @@ See 13-companions.md for rules and the field guide.
   when it's kept.
 - **Anchor tokens:** + `long black hair in one tight severe braid, olive skin, dark steady eyes,
   straight-shouldered full figure, lines of small black script tattooed along her forearms` / −
-  `South Asian features, pale, slender, nun, wimple` / signature `layered white and umber robes with
-  a high neck, knotted cords at her wrists, a slim crown of small lit candles`.
+  `South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder` /
+  signature `a long white linen dress with a high neck and long sleeves under an umber sleeveless
+  overdress, knotted cords at her wrists, a slim crown of small lit candles`.
 
 ---
 
@@ -424,7 +432,9 @@ See 13-companions.md for rules and the field guide.
   forearm.
 - **Habits & quirks:** counts things; carries seeds.
 - **Anchor tokens:** + `hair in a practical bun bound with a fine brass chain, sun-tanned fair skin,
-  dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`.
+  dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`
+  / signature `a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with
+  knotted tally cords, a light mantle over her shoulders`.
 
 ---
 
@@ -466,8 +476,10 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** reads everything twice; twists her signet ring.
 - **Anchor tokens:** + `glossy black hair in an elaborate looped low chignon, warm olive skin, dark
   eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure` / − `South Asian
-  features, pale, slouch, veil` / signature `an ivory silk gown with structured shoulders, a wax-red
-  embroidered stole over one shoulder, a slim red and gold diadem`.
+  features, pale, slouch, veil, strapless, bare shoulders, off-shoulder` / signature `an ivory silk
+  gown with a high neckline and structured shoulders, a wax-red embroidered stole over one shoulder,
+  a slim red and gold diadem` / evening `a wax-red silk gown with a high boat neckline and long
+  sleeves, a long gold chain down her back, a signet ring`.
 
 ---
 
@@ -510,4 +522,5 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `hair in two long braids tied with ribbons and tiny brass bells, light tan
   skin, kind brown eyes, soft sturdy full-figured build` / − `South Asian features, pale, slender,
   teenager, schoolgirl` / signature `a simple cotton dress, a rose and white woven shawl draped
-  around her shoulders, small bell earrings`.
+  around her shoulders, small bell earrings` / evening `a two-tone rose and ivory silk sari over a
+  sleeveless fitted blouse tied with small bells at the back`.

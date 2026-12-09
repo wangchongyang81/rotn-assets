@@ -43,12 +43,12 @@ See 13-companions.md for rules and the field guide.
   caustics, damp seafoam hair across a shoulder.
 - **Habits & quirks:** licks salt from her lip; taps the coral crown when she
   rules.
-- **Anchor tokens:** + `long heavy wavy white hair, warm brown skin, sea-green eyes, tall commanding
-  full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender, cartoon
-  mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini` /
-  signature `a sea-blue linen judge's robe closed at the chest, a crown of red branching coral,
-  pearl and shell necklaces, bare feet` / evening `a deep-blue silk gown with a low back showing
-  deep blue scales along her spine, a coral necklace`.
+- **Anchor tokens:** + `long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall
+  commanding full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender,
+  cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini,
+  blonde hair, golden hair, brown hair` / signature `a sea-blue linen judge's robe closed at the
+  chest, a crown of red branching coral, pearl and shell necklaces, bare feet` / evening `a
+  deep-blue silk gown with a low back showing deep blue scales along her spine, a coral necklace`.
 
 ---
 
@@ -90,10 +90,12 @@ See 13-companions.md for rules and the field guide.
   flaring on bleached skin, a crown set aside.
 - **Habits & quirks:** counts seconds between flash and thunder; never carries an
   umbrella.
-- **Anchor tokens:** + `Irish woman, sun-kissed fair skin, white-gold highlights,
-  narrow amber eyes, lightning-white sleek hair, copper quartz thunder crown,
-  lichtenberg scar, storm-grey mantle with feathers, thunder peaks` / − `South Asian
-  features, cool shadow, matte skin`.
+- **Anchor tokens:** + `long sleek straight snow-white hair, sun-kissed fair skin, narrow amber
+  eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build` / − `South
+  Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman` / signature
+  `a storm-grey fitted bodice and long skirt, a white-gold mantle trimmed with large grey feathers
+  over her shoulders, a slim crown of copper and quartz, high boots` / evening `a white-gold silk
+  gown with a high neckline, long sleeves and a high slit, a copper lightning-bolt necklace`.
 
 ---
 
@@ -173,11 +175,13 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sunlight through pleated linen, gold collar on bare
   collarbones.
 - **Habits & quirks:** faces the sun.
-- **Anchor tokens:** + `waist-length straight golden blonde hair, sun-bronzed golden-brown skin,
-  dark eyes lined with black eyeliner, gold freckles on her shoulders, long-limbed poised build` / −
-  `South Asian features, cool shadow, matte, dark brown hair, black hair, black wig, pharaoh
-  headdress` / signature `a white pleated linen dress, a broad gold collar necklace, a round
-  polished mirror fan in her hand`.
+- **Anchor tokens:** + `deep bronze golden-brown skin, Egyptian features, dark brown eyes lined with
+  black eyeliner, waist-length straight golden blonde hair, gold freckles on her shoulders,
+  long-limbed poised build` / − `South Asian features, cool shadow, matte, dark brown hair, black
+  hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes` /
+  signature `a white pleated linen dress, a broad gold collar necklace, a round polished mirror fan
+  in her hand` / evening `a long pleated gold linen gown with elbow-length sleeves, a broad gold
+  collar necklace`.
 
 ---
 
@@ -224,8 +228,8 @@ See 13-companions.md for rules and the field guide.
   warm tan skin, warm brown eyes, sturdy full figure` / − `South Asian features, pale, skullcap` /
   signature `an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a
   fitted embroidered cropped bodice, a map-printed sash at her waist, silver anklets, a wooden
-  walking staff` / evening `a dusk-blue silk wrap dress, a map-printed silk shawl draped over her
-  bare shoulders, silver cuffs`.
+  walking staff` / evening `a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl
+  around her shoulders, silver cuffs`.
 
 ---
 
@@ -261,12 +265,14 @@ See 13-companions.md for rules and the field guide.
 - **Realm relations:** sister to Ushasvi (7); healer-bond with Vama (18).
 - **Sensual register:** warm sun on bare arms, marigolds against red silk.
 - **Habits & quirks:** counts life-threads.
-- **Anchor tokens:** + `bright marigold-orange hair coiled up in a braided crown, deep red-brown
-  skin, dark eyes, Indigenous Yucatec Maya features, soft full figure` / − `South Asian features,
-  pale, grey, light skin, European features, black hair, dark brown hair, feather headdress` /
-  signature `a marigold and vermilion draped silk gown, a red thread sash, knotted red threads at
-  her wrists, a slim gold sun-ray circlet` / place `wide stone temple steps among marigold terraces
-  and stepped pools, fruit orchards`.
+- **Anchor tokens:** + `deep reddish-brown skin, Indigenous Yucatec Maya features, dark eyes, bright
+  orange hair in a thick braid pinned up around her head, soft full figure` / − `South Asian
+  features, pale, grey, light skin, European features, black hair, dark brown hair, feather
+  headdress, flower crown, flowers in her hair, fair skin` / signature `a saffron-orange and
+  vermilion layered silk gown with short sleeves, a red thread sash, knotted red threads at her
+  wrists, a slim gold sun-ray circlet` / evening `a sleeveless vermilion silk gown with gold
+  embroidery and a round neckline, gold bangles` / place `wide stone temple steps among marigold
+  terraces and stepped pools, fruit orchards`.
 
 ---
 
@@ -311,9 +317,10 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** takes things apart; hums to machines.
 - **Anchor tokens:** + `long black hair in one thick braid woven around a slim brass spine, deep
   brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers` / − `South
-  Asian features, pale skin, netela, shaved head` / signature `a leather artisan apron over a fitted
-  sleeveless linen shirt, a tool belt, brass goggles hanging around her neck` / evening `a bronze
-  satin corset dress with brass boning, bare arms, a brass comb in her hair`.
+  Asian features, pale skin, netela, shaved head, apron over bare skin, bare back` / signature `a
+  leather artisan apron over a fitted sleeveless linen shirt, a tool belt, brass goggles hanging
+  around her neck` / evening `a bronze satin dress with a structured bodice, wide straps and brass
+  boning, a brass comb in her hair`.
 
 ---
 
@@ -353,10 +360,10 @@ See 13-companions.md for rules and the field guide.
   bare back, starry veil.
 - **Habits & quirks:** naps anywhere.
 - **Anchor tokens:** + `very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid
-  softly curved figure` / − `South Asian features, tense, black hair, dark brown hair` / signature
-  `indigo and lotus-pink draped silk robes, a crown of pale lotus buds, bare feet` / evening `a
-  lotus-pink silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo
-  hair`.
+  softly curved figure` / − `South Asian features, tense, black hair, dark brown hair, strapless,
+  teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves, a lotus-pink
+  silk sash draped over one shoulder, a crown of pale lotus buds, bare feet` / evening `a lotus-pink
+  silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo hair`.
 
 ---
 
@@ -448,12 +455,13 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** wet clay sliding on bare forearms, ochre silk off one
   shoulder, primordial gold light on a statuesque silhouette.
 - **Habits & quirks:** shapes clay while talking; leaves tiny figures everywhere.
-- **Anchor tokens:** + `clay-brown hair in a heavy sculpted coil at the back of her head,
-  copper-brown skin, dark eyes, statuesque heavy-shouldered full figure, forearms and hands coated
-  in wet grey clay` / − `South Asian features, slender, war bonnet, feather headdress, feathers,
-  headband, clay on the face` / signature `an ochre cotton wrap dress with the sleeves rolled to the
-  shoulders, clay stains on the skirt` / place `a walled orchard garden with clay pits, potter's
-  wheels and streams of pale clay slip`.
+- **Anchor tokens:** + `copper-brown skin, Pueblo features, dark eyes, clay-brown hair twisted into
+  a heavy low coil at the nape, tall statuesque woman with broad strong shoulders and a full figure,
+  forearms and hands coated in wet grey clay` / − `South Asian features, slender, war bonnet,
+  feather headdress, feathers, headband, clay on the face, pale skin, fair skin` / signature `an
+  ochre cotton wrap dress with the sleeves rolled to the shoulders, clay stains on the skirt` /
+  evening `a sleeveless ochre silk gown with a high neckline, her clay-coated forearms gleaming` /
+  place `a walled orchard garden with clay pits, potter's wheels and streams of pale clay slip`.
 
 ---
 
@@ -496,7 +504,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** blue flame on deep skin, white hair across a bare back,
   violet silk, the stillness of someone fully present.
 - **Habits & quirks:** lights lamps; counts realms.
-- **Anchor tokens:** + `Inuit Greenlandic woman, mature adult woman, warm tan skin
-  ash undertone, long straight white hair, ash on brow, blue-flame offering crown,
-  white and violet layered robes, thirty-three lamps, cosmic nexus throne with Earth
-  below` / − `South Asian features, pale clean skin, teenager`.
+- **Anchor tokens:** + `long straight snow-white hair worn loose, warm tan skin, dark eyes, broad
+  cheekbones, tall full figure with a calm regal bearing` / − `South Asian features, teenager, black
+  hair, dark hair, braids, grey hair, elderly, old woman, fur hood` / signature `layered white and
+  violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her
+  waist, a slim silver crown set with blue stones` / evening `a violet silk gown with long sleeves
+  and an open back, a single small blue flame in her palm` / place `a stone platform among the stars
+  with the blue Earth far below, ringed by small coloured lamps`.

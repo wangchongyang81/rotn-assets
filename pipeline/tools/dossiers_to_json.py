@@ -38,9 +38,8 @@ HERO_CHECKS = {
     # Ushasvi v1: SDXL turned "petal pink" into copper-red on every candidate.
     7: [chk("pink hair", "a woman with pastel pink hair", ["a woman with red or auburn hair", "a woman with brown hair",
                                                            "a woman with blonde hair"])],
-    # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot.
-    9: [chk("topknot", "a woman with her hair tied up in a topknot or bun",
-            ["a woman with a shaved head or very short cropped hair", "a woman with long loose hair"])],
+    # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot. A topknot read was
+    # dropped: it failed both true topknots of the preflight (0.24, 0.08); the head read covers her.
     10: [WHITE],
     # Mahati v1: a Tuareg headwrap over curls where the dossier has a shaved head.
     12: [chk("shaved head", "a woman with a shaved head",
@@ -49,12 +48,19 @@ HERO_CHECKS = {
     18: [chk("teal hair", "a woman with teal blue hair", DARK)],
     # Varuni v1: dark curls where the dossier has seafoam-white hair.
     23: [WHITE],
-    # Varchas v1: "straight golden" hair came out dark brown on the hero.
-    26: [chk("golden hair", "a woman with long golden blonde hair", DARK)],
+    # Sachi v1 locked golden blonde and Vasha v1 black braids; both dossiers have white hair.
+    24: [WHITE],
+    33: [WHITE],
+    # Varchas v1: "straight golden" hair came out dark brown on the hero. With the hair fixed, all six
+    # preflight candidates were fair Northern Europeans in front of pyramids: blonde pulled the face.
+    26: [chk("golden hair", "a woman with long golden blonde hair", DARK),
+         chk("bronze skin", "an Egyptian woman with bronze brown skin", ["a fair-skinned Northern European woman"])],
     # Savitri v1 read pale and European against a red-brown Maya dossier.
     28: [chk("maya skin", "an Indigenous Maya woman with deep brown skin", "a light-skinned European woman"),
          chk("orange hair", "a woman with bright orange hair", DARK)],
     30: [chk("blue hair", "a woman with dark blue hair", DARK)],
+    # Prakriti: with the face paint and feathers gone, the preflight faces read light-skinned and mixed.
+    32: [chk("copper skin", "a Native American woman with copper-brown skin", ["a fair-skinned European woman"])],
 }
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

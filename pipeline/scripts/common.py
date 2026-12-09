@@ -80,7 +80,7 @@ HAIR_NEG = "hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat,
 # The hero is the identity source. A calm, closed-mouth, camera-facing face with nothing on it carries
 # through IP-Adapter and scores on ArcFace; grins (Vamika v1), paint, clay (Prakriti v1-v2), goggles
 # and glasses do not.
-HERO_FACE = "calm confident expression with lips closed, looking into the camera, face clean and fully visible"
+HERO_FACE = "calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered"
 HERO_NEG = ("wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, "
             "mask, sunglasses, eyeglasses, goggles")
 
@@ -114,8 +114,10 @@ def hero_prompt(c):
         cl = c["classes"]["sage"]
         return (f"environmental portrait in {cl['setting']}, {subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, "
                 f"three-quarter body, {LOOK_POS}, {HOUSE_POS}")
-    return (f"{subject(c)}, {c['pos']}, {HERO_FACE}, wearing {c['signature']}, standing in {c['land']}, "
-            f"{c['light']}, three-quarter body, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
+    # The framing leads: after a long face description it was ignored, and whole pools came out as
+    # tight head shots that hide the build and the clothing (Nila, Varuni, Gauri in the preflight).
+    return (f"three-quarter body portrait from head to mid-thigh of {subject(c)}, {c['pos']}, {HERO_FACE}, "
+            f"wearing {c['signature']}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
     return f"{HOUSE_NEG}, {c['neg']}"
@@ -233,7 +235,7 @@ class Bare:
                     for d in self.det.detect(np.ascontiguousarray(np.array(v)[:, :, ::-1])) if d["class"] in self.PARTS),
                    default=0.0)
 
-BARE_MAX = 0.30
+BARE_MAX = 0.40      # 900 clothed images peaked at 0.37; the bare breast read 0.77, a bib apron over bare skin 0.44
 
 class Gate:
     """Gate 0 (art-bible 14): NSFW, exposed body parts and two independent age reads. Rejects never

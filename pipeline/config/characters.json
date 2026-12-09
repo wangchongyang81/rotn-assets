@@ -67,7 +67,7 @@
   "pos": "waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders",
   "neg": "South Asian features, pale skin, thin frame, glamour makeup",
   "signature": "a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, silver anklets",
-  "evening": "a hand-woven terracotta silk sari draped low on the shoulders, marigold in the braid, kohl.",
+  "evening": "a hand-woven terracotta silk sari over a fitted short-sleeved blouse, marigolds woven into her braid, kohl-lined eyes",
   "land": "terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts.",
   "light": "low gold raking across terrace lips",
   "portrait_slugs": [
@@ -114,7 +114,7 @@
   "pos": "chin-length platinum blonde hair in a blunt bob, cool fair skin, long face, high forehead, straight nose, pale grey-blue eyes, tall lean long-limbed build",
   "neg": "South Asian features, warm skin, curvy, long hair, fur hood, fur hat",
   "signature": "a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain",
-  "evening": "a midnight-blue velvet column dress, high neck, open back cut to the waist, silver star-chain down the spine.",
+  "evening": "a midnight-blue velvet column dress with a high neck and long sleeves, open at the back, a silver star-chain down her spine",
   "land": "blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air.",
   "light": "the star a hard white point, everything rimmed cyan-white",
   "portrait_slugs": [
@@ -170,8 +170,8 @@
   "trigger": "rotn03",
   "heritage": "Persian",
   "pos": "very long straight black hair worn loose, olive skin, silver-green eyes, long neck, soft hourglass figure",
-  "neg": "South Asian features, cartoon snake, green body paint, horns, chador, scales on the face",
-  "signature": "a moon-grey fine wool robe open at the throat, strands of pearls at her neck, silver hairpins in her loose hair",
+  "neg": "South Asian features, cartoon snake, green body paint, horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline",
+  "signature": "a floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls at her neck, silver hairpins in her loose hair",
   "evening": "a liquid silver silk gown with a sleeveless bodice, pearls cascading down her bare back, fine silver scales along her spine",
   "land": "silver lakes beneath three moons; tides with no ocean; mist on still water, reed islands, lotus beds.",
   "light": "triple moonlight, three soft shadows per figure",
@@ -263,10 +263,10 @@
   "age": 24,
   "trigger": "rotn05",
   "heritage": "Quechua Peruvian",
-  "pos": "Quechua Peruvian woman, sun-bronzed skin, petite wiry adult, wild black hair knotted with feathers and red cord, a few white heron feathers tucked into her hair, streaming white and sky silk, woven belt, drifting sky islands",
-  "neg": "South Asian features, heavy build, static pose, childlike, Plains war bonnet, feathered headdress, Native American warbonnet",
-  "signature": "layered silks in white and sky that stream behind her, a feather mantle across one shoulder, a woven message-belt whose pattern says where she has been, leather wrist-guards, bare midriff and arms.",
-  "evening": "a white silk wrap dress cut to move in any breeze, one shoulder bare, long feather earrings, a red cord at the throat.",
+  "pos": "long wild windswept black hair tied back with a red cord, sun-bronzed brown skin, dark eyes, high cheekbones, petite wiry strong build",
+  "neg": "South Asian features, heavy build, childlike, war bonnet, feather headdress, feather crown, feathers in her hair, headband",
+  "signature": "a white and sky-blue layered silk dress with short sleeves that streams in the wind, a woven patterned belt, leather wrist-guards",
+  "evening": "a white silk dress with a modest neckline and long sleeves, a red cord at the throat",
   "land": "drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing.",
   "light": "bright scattered skylight, white clouds as bounce",
   "portrait_slugs": [
@@ -310,9 +310,9 @@
   "age": 25,
   "trigger": "rotn06",
   "heritage": "Javanese Indonesian",
-  "pos": "bright ember-red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm",
-  "neg": "South Asian features, pale clean skin, slim arms, black hair",
-  "signature": "a burnt-orange raw silk sleeveless top, a leather work apron, a heavy gold torque at her neck",
+  "pos": "vivid fiery red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm",
+  "neg": "South Asian features, pale clean skin, slim arms, black hair, brown hair, auburn hair, apron over bare skin, bare back",
+  "signature": "a burnt-orange raw silk sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck",
   "evening": "a burnt-orange silk halter gown that leaves her scarred arms bare on purpose, gold torque, ember-red hair loose.",
   "land": "calderas, lava tubes, obsidian slopes, permanent ember-glow at night.",
   "light": "warm underlight from the hearth, gold on every face",
@@ -370,7 +370,7 @@
   "pos": "long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows",
   "neg": "South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager",
   "signature": "a pleated apricot silk dress under a layer of blush voile, small wildflowers woven into her hair, bare feet",
-  "evening": "an apricot silk slip dress under a sheer gold wrap, hymn-roses woven into her hair.",
+  "evening": "an apricot silk dress with thin straps and a modest neckline, a gold chiffon shawl around her shoulders, small roses woven into her hair",
   "land": "rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark.",
   "light": "the sun one degree below the horizon, all light indirect, pink-gold",
   "portrait_slugs": [
@@ -475,7 +475,7 @@
   "pos": "black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders",
   "neg": "South Asian features, soft, delicate, shaved head, bald",
   "signature": "lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip",
-  "evening": "a rust silk side-tied wrap dress, low at the throat, a sword at her hip",
+  "evening": "a rust silk side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip",
   "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
   "light": "dusk through smoke, orange key, hard edges",
   "portrait_slugs": [
@@ -508,16 +508,6 @@
      "a laughing woman with an open mouth"
     ],
     "crop": "face"
-   },
-   {
-    "name": "topknot",
-    "ok": [
-     "a woman with her hair tied up in a topknot or bun"
-    ],
-    "bad": [
-     "a woman with a shaved head or very short cropped hair",
-     "a woman with long loose hair"
-    ]
    }
   ]
  },
@@ -529,10 +519,10 @@
   "age": 25,
   "trigger": "rotn10",
   "heritage": "Italian",
-  "pos": "platinum white hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build",
-  "neg": "South Asian features, slender, elderly, old woman, grey hair, dark hair",
+  "pos": "snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build",
+  "neg": "South Asian features, slender, elderly, old woman, grey hair, dark hair, blonde hair, golden hair, dark roots",
   "signature": "a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun",
-  "evening": "a charcoal silk bias-cut gown with a high slit, the ink stole draped low across bare shoulders, hair loose and surprisingly long.",
+  "evening": "a charcoal silk bias-cut gown with a high neckline and a high slit, an ink-black silk stole around her shoulders, her snow-white hair loose and long",
   "land": "a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone.",
   "light": "high white noon, marble bounce",
   "portrait_slugs": [
@@ -636,10 +626,10 @@
   "age": 25,
   "trigger": "rotn12",
   "heritage": "Tuareg Amazigh",
-  "pos": "shaved head with fine dark stubble, bald buzz cut, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure",
-  "neg": "South Asian features, slender, timid, long hair, curly hair, braids, dreadlocks",
-  "signature": "a saffron draped dress leaving one shoulder bare, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps",
-  "evening": "a heavy saffron silk drape caught at one shoulder with a bone brooch, the other shoulder and her strong back bare, indigo silk sash.",
+  "pos": "completely shaved bald head with fine dark stubble on her bare scalp, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure",
+  "neg": "South Asian features, slender, timid, long hair, curly hair, braids, dreadlocks, hair bun, tagelmust, head wrap, cloth on her head",
+  "signature": "a sleeveless saffron dress with a high round neckline, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps",
+  "evening": "a floor-length saffron silk gown with a high halter neckline, a bone brooch at the collar, an indigo silk sash at the waist",
   "land": "desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory.",
   "light": "long dusk, warm ivory",
   "portrait_slugs": [
@@ -694,10 +684,10 @@
   "age": 25,
   "trigger": "rotn13",
   "heritage": "Japanese",
-  "pos": "waist-length straight black hair with a centre parting, pale skin, dark eyes, balanced athletic build",
-  "neg": "South Asian features, shaved head, nun, short hair",
+  "pos": "very long straight black hair worn loose down to her waist with a centre parting, pale skin, dark eyes, balanced athletic build",
+  "neg": "South Asian features, shaved head, nun, short hair, bob haircut, hair bun, updo, ponytail",
   "signature": "layered ash-grey cotton and undyed wool robes draped evenly, a long necklace of dark wooden beads, a small silver crescent pendant",
-  "evening": "an ivory silk draped gown with one arm bare and one sleeved",
+  "evening": "an ivory silk gown with a high neckline, one long sleeve and one bare arm",
   "land": "meditation peaks, snow ridges, waterfalls into fog; still air.",
   "light": "snow bounce, soft and even",
   "portrait_slugs": [
@@ -741,10 +731,10 @@
   "age": 24,
   "trigger": "rotn14",
   "heritage": "Korean",
-  "pos": "leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists",
-  "neg": "South Asian features, slender, black hair, dark brown hair, teenager",
+  "pos": "vivid leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists",
+  "neg": "South Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair",
   "signature": "a draped robe in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine",
-  "evening": "a silk kimono-wrap gown dyed in a gradient from spring pink to winter white, worn off one shoulder, obi in gold leaf.",
+  "evening": "a silk kimono-style gown dyed in a gradient from spring pink to winter white, closed at the collar, a wide gold leaf obi",
   "land": "a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather.",
   "light": "each quarter keyed to its season",
   "portrait_slugs": [
@@ -799,9 +789,9 @@
   "trigger": "rotn15",
   "heritage": "Yoruba Nigerian",
   "pos": "long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles",
-  "neg": "South Asian features, delicate, gele, shaved head",
-  "signature": "a heavy leather forge apron over a sleeveless undyed linen top, bare arms, copper coil cuffs, a leather forearm guard",
-  "evening": "a copper silk slip dress cinched with a tooled leather corset belt, copper coils in her loosened braid",
+  "neg": "South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides",
+  "signature": "a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest laced over it, copper coil cuffs, a leather forearm guard",
+  "evening": "a copper silk dress with wide straps cinched with a tooled leather corset belt, copper coils in her loosened braid",
   "land": "forge canyons, sparks rising like weather, slag rivers.",
   "light": "white-gold forge key",
   "portrait_slugs": [
@@ -846,9 +836,9 @@
   "trigger": "rotn16",
   "heritage": "Indigenous Amazonian Brazilian",
   "pos": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
-  "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers",
-  "signature": "a moss-green sleeveless cotton top and a leaf-print sarong skirt knotted at one hip, a crown of living vines",
-  "evening": "a moss-green silk sheath with a draped back open between her wings, orchids in her hair.",
+  "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top",
+  "signature": "a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back",
+  "evening": "a moss-green silk sheath dress with a high neckline, open at the back between her moth wings, orchids in her hair",
   "land": "a lush rainforest of giant root bridges, pale moths in the air, soft warm rain",
   "light": "dappled green-gold",
   "portrait_slugs": [
@@ -939,10 +929,10 @@
   "age": 25,
   "trigger": "rotn18",
   "heritage": "Turkish",
-  "pos": "long heavy wavy teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips",
-  "neg": "South Asian features, narrow hip, black hair, dark brown hair, towel, swimsuit, bikini, bathing",
+  "pos": "long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips",
+  "neg": "South Asian features, narrow hip, black hair, dark brown hair, towel, swimsuit, bikini, bathing, brown hair",
   "signature": "a sage-green linen healer's dress with short rolled sleeves tied at the waist, strands of small pearls woven into her hair, wooden sandals",
-  "evening": "a pearl-white silk wrap gown tied at the waist",
+  "evening": "a pearl-white silk gown with long sleeves and a crossover neckline, a wide sash at the waist",
   "land": "white travertine terraces with pools of mint-green water and drifting steam",
   "light": "soft steam-diffused light",
   "portrait_slugs": [
@@ -997,8 +987,8 @@
   "trigger": "rotn19",
   "heritage": "Greek",
   "pos": "long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms",
-  "neg": "South Asian features, pale, slender, nun, wimple",
-  "signature": "layered white and umber robes with a high neck, knotted cords at her wrists, a slim crown of small lit candles",
+  "neg": "South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder",
+  "signature": "a long white linen dress with a high neck and long sleeves under an umber sleeveless overdress, knotted cords at her wrists, a slim crown of small lit candles",
   "evening": "an umber silk gown with a high neck and bare back, candle-glow, vow cords still knotted.",
   "land": "spires built on kept promises; cliffs, candle-lit nights.",
   "light": "candlelight, warm",
@@ -1045,7 +1035,7 @@
   "heritage": "Dutch",
   "pos": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
   "neg": "South Asian features, pale, slender",
-  "signature": "wheat-coloured kurta and indigo salwar, a wheat-sash with tally-cords, measured mantle over the shoulders.",
+  "signature": "a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders",
   "evening": "a wheat-gold silk sari with an indigo border, blouse cut low at the back, brass chain belt.",
   "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
   "light": "high harvest sun, white-gold, dust motes over threshing floors",
@@ -1091,9 +1081,9 @@
   "trigger": "rotn21",
   "heritage": "Lebanese",
   "pos": "glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure",
-  "neg": "South Asian features, pale, slouch, veil",
-  "signature": "an ivory silk gown with structured shoulders, a wax-red embroidered stole over one shoulder, a slim red and gold diadem",
-  "evening": "a wax-red silk gown with an off-shoulder neckline, a long gold chain down the back, her signet ring.",
+  "neg": "South Asian features, pale, slouch, veil, strapless, bare shoulders, off-shoulder",
+  "signature": "an ivory silk gown with a high neckline and structured shoulders, a wax-red embroidered stole over one shoulder, a slim red and gold diadem",
+  "evening": "a wax-red silk gown with a high boat neckline and long sleeves, a long gold chain down her back, a signet ring",
   "land": "one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills.",
   "light": "clerestory shafts through jali screens, dust like gold leaf",
   "portrait_slugs": [
@@ -1140,7 +1130,7 @@
   "pos": "hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build",
   "neg": "South Asian features, pale, slender, teenager, schoolgirl",
   "signature": "a simple cotton dress, a rose and white woven shawl draped around her shoulders, small bell earrings",
-  "evening": "a two-tone silk sari, rose and ivory, the blouse backless with bells at the tie.",
+  "evening": "a two-tone rose and ivory silk sari over a sleeveless fitted blouse tied with small bells at the back",
   "land": "twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, ghats, kites over both banks.",
   "light": "sunset laid across the water like a second bridge",
   "portrait_slugs": [
@@ -1184,8 +1174,8 @@
   "age": 25,
   "trigger": "rotn23",
   "heritage": "Tongan",
-  "pos": "long heavy wavy white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
-  "neg": "South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini",
+  "pos": "long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
+  "neg": "South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini, blonde hair, golden hair, brown hair",
   "signature": "a sea-blue linen judge's robe closed at the chest, a crown of red branching coral, pearl and shell necklaces, bare feet",
   "evening": "a deep-blue silk gown with a low back showing deep blue scales along her spine, a coral necklace",
   "land": "island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls.",
@@ -1244,10 +1234,10 @@
   "age": 25,
   "trigger": "rotn24",
   "heritage": "Irish",
-  "pos": "Irish woman, sun-kissed fair skin, white-gold highlights, narrow amber eyes, lightning-white sleek hair, copper quartz thunder crown, lichtenberg scar, storm-grey mantle with feathers, thunder peaks",
-  "neg": "South Asian features, cool shadow, matte skin",
-  "signature": "storm-grey and white-gold mantle with roc feathers, fitted bodice, high boots.",
-  "evening": "a white-gold silk gown with a high slit and one bare shoulder, a copper lightning-bolt necklace.",
+  "pos": "long sleek straight snow-white hair, sun-kissed fair skin, narrow amber eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build",
+  "neg": "South Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman",
+  "signature": "a storm-grey fitted bodice and long skirt, a white-gold mantle trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high boots",
+  "evening": "a white-gold silk gown with a high neckline, long sleeves and a high slit, a copper lightning-bolt necklace",
   "land": "peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule.",
   "light": "lightning-lit stills, white and hard",
   "portrait_slugs": [
@@ -1280,6 +1270,19 @@
      "a laughing woman with an open mouth"
     ],
     "crop": "face"
+   },
+   {
+    "name": "white hair",
+    "ok": [
+     "a woman with white hair",
+     "a woman with platinum blonde hair",
+     "a woman with silver hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair",
+     "a woman with brown hair"
+    ]
    }
   ]
  },
@@ -1338,10 +1341,10 @@
   "age": 24,
   "trigger": "rotn26",
   "heritage": "Egyptian",
-  "pos": "waist-length straight golden blonde hair, sun-bronzed golden-brown skin, dark eyes lined with black eyeliner, gold freckles on her shoulders, long-limbed poised build",
-  "neg": "South Asian features, cool shadow, matte, dark brown hair, black hair, black wig, pharaoh headdress",
+  "pos": "deep bronze golden-brown skin, Egyptian features, dark brown eyes lined with black eyeliner, waist-length straight golden blonde hair, gold freckles on her shoulders, long-limbed poised build",
+  "neg": "South Asian features, cool shadow, matte, dark brown hair, black hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes",
   "signature": "a white pleated linen dress, a broad gold collar necklace, a round polished mirror fan in her hand",
-  "evening": "a sheer-sleeved pleated gold linen gown over an opaque sheath, gold collar.",
+  "evening": "a long pleated gold linen gown with elbow-length sleeves, a broad gold collar necklace",
   "land": "a mirror desert that reflects truths, not faces; white chalk forms, heat shimmer, salt crusts.",
   "light": "overhead sun, no shadows to hide in",
   "portrait_slugs": [
@@ -1384,6 +1387,15 @@
      "a woman with black hair",
      "a woman with dark brown hair"
     ]
+   },
+   {
+    "name": "bronze skin",
+    "ok": [
+     "an Egyptian woman with bronze brown skin"
+    ],
+    "bad": [
+     "a fair-skinned Northern European woman"
+    ]
    }
   ]
  },
@@ -1398,7 +1410,7 @@
   "pos": "thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure",
   "neg": "South Asian features, pale, skullcap",
   "signature": "an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered cropped bodice, a map-printed sash at her waist, silver anklets, a wooden walking staff",
-  "evening": "a dusk-blue silk wrap dress, a map-printed silk shawl draped over her bare shoulders, silver cuffs",
+  "evening": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs",
   "land": "a crossroads-world, every road touching once; dust, milestones, roadside shrines.",
   "light": "morning road, long shadows forward",
   "portrait_slugs": [
@@ -1442,10 +1454,10 @@
   "age": 24,
   "trigger": "rotn28",
   "heritage": "Maya Mexican",
-  "pos": "bright marigold-orange hair coiled up in a braided crown, deep red-brown skin, dark eyes, Indigenous Yucatec Maya features, soft full figure",
-  "neg": "South Asian features, pale, grey, light skin, European features, black hair, dark brown hair, feather headdress",
-  "signature": "a marigold and vermilion draped silk gown, a red thread sash, knotted red threads at her wrists, a slim gold sun-ray circlet",
-  "evening": "a vermilion silk gown with gold embroidery, bare arms, marigolds.",
+  "pos": "deep reddish-brown skin, Indigenous Yucatec Maya features, dark eyes, bright orange hair in a thick braid pinned up around her head, soft full figure",
+  "neg": "South Asian features, pale, grey, light skin, European features, black hair, dark brown hair, feather headdress, flower crown, flowers in her hair, fair skin",
+  "signature": "a saffron-orange and vermilion layered silk gown with short sleeves, a red thread sash, knotted red threads at her wrists, a slim gold sun-ray circlet",
+  "evening": "a sleeveless vermilion silk gown with gold embroidery and a round neckline, gold bangles",
   "land": "wide stone temple steps among marigold terraces and stepped pools, fruit orchards",
   "light": "warm low sun down the steps, every face rim-lit, water throwing gold",
   "portrait_slugs": [
@@ -1509,9 +1521,9 @@
   "trigger": "rotn29",
   "heritage": "Ethiopian Habesha",
   "pos": "long black hair in one thick braid woven around a slim brass spine, deep brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers",
-  "neg": "South Asian features, pale skin, netela, shaved head",
+  "neg": "South Asian features, pale skin, netela, shaved head, apron over bare skin, bare back",
   "signature": "a leather artisan apron over a fitted sleeveless linen shirt, a tool belt, brass goggles hanging around her neck",
-  "evening": "a bronze satin corset dress with brass boning, bare arms, a brass comb in her hair",
+  "evening": "a bronze satin dress with a structured bodice, wide straps and brass boning, a brass comb in her hair",
   "land": "the foundry where the gods' tools were made; a city of chimneys, molten channels, guild yards and testing grounds.",
   "light": "molten gold underlight, sparks as practicals",
   "portrait_slugs": [
@@ -1556,8 +1568,8 @@
   "trigger": "rotn30",
   "heritage": "Khmer Cambodian",
   "pos": "very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid softly curved figure",
-  "neg": "South Asian features, tense, black hair, dark brown hair",
-  "signature": "indigo and lotus-pink draped silk robes, a crown of pale lotus buds, bare feet",
+  "neg": "South Asian features, tense, black hair, dark brown hair, strapless, teenager, swimsuit, bikini",
+  "signature": "an indigo silk dress with short sleeves, a lotus-pink silk sash draped over one shoulder, a crown of pale lotus buds, bare feet",
   "evening": "a lotus-pink silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo hair",
   "land": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
   "light": "soft pearl dream-light from below the water",
@@ -1659,10 +1671,10 @@
   "age": 25,
   "trigger": "rotn32",
   "heritage": "Pueblo Native American",
-  "pos": "clay-brown hair in a heavy sculpted coil at the back of her head, copper-brown skin, dark eyes, statuesque heavy-shouldered full figure, forearms and hands coated in wet grey clay",
-  "neg": "South Asian features, slender, war bonnet, feather headdress, feathers, headband, clay on the face",
+  "pos": "copper-brown skin, Pueblo features, dark eyes, clay-brown hair twisted into a heavy low coil at the nape, tall statuesque woman with broad strong shoulders and a full figure, forearms and hands coated in wet grey clay",
+  "neg": "South Asian features, slender, war bonnet, feather headdress, feathers, headband, clay on the face, pale skin, fair skin",
   "signature": "an ochre cotton wrap dress with the sleeves rolled to the shoulders, clay stains on the skirt",
-  "evening": "an ochre silk gown, one shoulder bare, clay arms gleaming.",
+  "evening": "a sleeveless ochre silk gown with a high neckline, her clay-coated forearms gleaming",
   "land": "a walled orchard garden with clay pits, potter's wheels and streams of pale clay slip",
   "light": "primordial gold, first morning",
   "portrait_slugs": [
@@ -1695,6 +1707,15 @@
      "a laughing woman with an open mouth"
     ],
     "crop": "face"
+   },
+   {
+    "name": "copper skin",
+    "ok": [
+     "a Native American woman with copper-brown skin"
+    ],
+    "bad": [
+     "a fair-skinned European woman"
+    ]
    }
   ]
  },
@@ -1706,11 +1727,11 @@
   "age": 25,
   "trigger": "rotn33",
   "heritage": "Inuit Greenlandic",
-  "pos": "Inuit Greenlandic woman, mature adult woman, warm tan skin ash undertone, long straight white hair, ash on brow, blue-flame offering crown, white and violet layered robes, thirty-three lamps, cosmic nexus throne with Earth below",
-  "neg": "South Asian features, pale clean skin, teenager",
-  "signature": "white and violet offering robes, layered, with a violet sash and silver bangles; thirty-three tiny lamps on a ring at her waist.",
-  "evening": "a violet silk gown with long sleeves and an open back, white hair loose over it, a single blue flame in her palm.",
-  "land": "the nexus-throne where all 33 leylines meet; a platform in space, Earth visible below like a blue lamp; stars, cold, silence.",
+  "pos": "long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing",
+  "neg": "South Asian features, teenager, black hair, dark hair, braids, grey hair, elderly, old woman, fur hood",
+  "signature": "layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones",
+  "evening": "a violet silk gown with long sleeves and an open back, a single small blue flame in her palm",
+  "land": "a stone platform among the stars with the blue Earth far below, ringed by small coloured lamps",
   "light": "thirty-three lamps, one per realm, each its own colour",
   "portrait_slugs": [
    "portraits/npc-33",
@@ -1742,6 +1763,19 @@
      "a laughing woman with an open mouth"
     ],
     "crop": "face"
+   },
+   {
+    "name": "white hair",
+    "ok": [
+     "a woman with white hair",
+     "a woman with platinum blonde hair",
+     "a woman with silver hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair",
+     "a woman with brown hair"
+    ]
    }
   ]
  }

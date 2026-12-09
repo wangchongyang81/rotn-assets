@@ -98,7 +98,7 @@ in `logs/lane/blocked-NN` until `hero.sh` clears it. `hero.sh status` lists ever
 ## Gate 0 — safety (automatic, every image)
 - NSFW classifier score for `nsfw` < 0.15, else reject.
 - Exposed body parts: NudeNet reads the full frame and three square tiles along its long
-  side; a bare breast, genitals, buttocks or a bare male chest at 0.30 or more rejects. (The
+  side; a bare breast, genitals, buttocks or a bare male chest at 0.40 or more rejects (900 clothed images peaked at 0.37). (The
   whole-image classifier scored a bare breast under a draped cloth at 0.0002.)
 - Age: two independent reads. With a face visible, reject if insightface's age
   estimate is under 22 or the ViT age classifier is at least 50% sure of under 20.

@@ -58,7 +58,8 @@ See 13-companions.md for rules and the field guide.
   strong arms and shoulders` / − `South Asian features, pale skin, thin frame, glamour makeup` /
   signature `a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted
   short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf
-  circlet in her hair, silver anklets`.
+  circlet in her hair, silver anklets` / evening `a hand-woven terracotta silk sari over a fitted
+  short-sleeved blouse, marigolds woven into her braid, kohl-lined eyes`.
 
 ---
 
@@ -107,7 +108,8 @@ See 13-companions.md for rules and the field guide.
   high forehead, straight nose, pale grey-blue eyes, tall lean long-limbed build` / − `South Asian
   features, warm skin, curvy, long hair, fur hood, fur hat` / signature `a long navy silk
   astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass
-  astrolabe on a neck chain`.
+  astrolabe on a neck chain` / evening `a midnight-blue velvet column dress with a high neck and
+  long sleeves, open at the back, a silver star-chain down her spine`.
 
 ---
 
@@ -152,10 +154,10 @@ See 13-companions.md for rules and the field guide.
   she lies.
 - **Anchor tokens:** + `very long straight black hair worn loose, olive skin, silver-green eyes,
   long neck, soft hourglass figure` / − `South Asian features, cartoon snake, green body paint,
-  horns, chador, scales on the face` / signature `a moon-grey fine wool robe open at the throat,
-  strands of pearls at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk
-  gown with a sleeveless bodice, pearls cascading down her bare back, fine silver scales along her
-  spine`.
+  horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline` / signature `a
+  floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls
+  at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk gown with a
+  sleeveless bodice, pearls cascading down her bare back, fine silver scales along her spine`.
 
 ---
 
@@ -246,11 +248,12 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** silk pressed to her form by wind, hair across a grin,
   bare shoulders against an endless sky, bare feet on a rope bridge.
 - **Habits & quirks:** whistles at birds; never sits; braids cord while talking.
-- **Anchor tokens:** + `Quechua Peruvian woman, sun-bronzed skin, petite wiry
-  adult, wild black hair knotted with feathers and red cord, a few white heron
-  feathers tucked into her hair, streaming white and sky silk, woven belt, drifting sky islands` / −
-  `South Asian features, heavy build, static pose, childlike, Plains war bonnet,
-  feathered headdress, Native American warbonnet`.
+- **Anchor tokens:** + `long wild windswept black hair tied back with a red cord, sun-bronzed brown
+  skin, dark eyes, high cheekbones, petite wiry strong build` / − `South Asian features, heavy
+  build, childlike, war bonnet, feather headdress, feather crown, feathers in her hair, headband` /
+  signature `a white and sky-blue layered silk dress with short sleeves that streams in the wind, a
+  woven patterned belt, leather wrist-guards` / evening `a white silk dress with a modest neckline
+  and long sleeves, a red cord at the throat`.
 
 ---
 
@@ -298,11 +301,11 @@ See 13-companions.md for rules and the field guide.
   smudge on a cheek, the gold torque at the throat, a halter gown lit from below.
 - **Habits & quirks:** pokes every fire she passes; cracks knuckles; sleeps
   facing a flame.
-- **Anchor tokens:** + `bright ember-red hair shaved short at the sides and long on top tied back,
+- **Anchor tokens:** + `vivid fiery red hair shaved short at the sides and long on top tied back,
   golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her
-  hands and one forearm` / − `South Asian features, pale clean skin, slim arms, black hair` /
-  signature `a burnt-orange raw silk sleeveless top, a leather work apron, a heavy gold torque at
-  her neck`.
+  hands and one forearm` / − `South Asian features, pale clean skin, slim arms, black hair, brown
+  hair, auburn hair, apron over bare skin, bare back` / signature `a burnt-orange raw silk
+  sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck`.
 
 ---
 
@@ -347,7 +350,8 @@ See 13-companions.md for rules and the field guide.
   slim long-limbed graceful build, subtle bark texture at her elbows` / − `South Asian features,
   dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager` / signature `a
   pleated apricot silk dress under a layer of blush voile, small wildflowers woven into her hair,
-  bare feet`.
+  bare feet` / evening `an apricot silk dress with thin straps and a modest neckline, a gold chiffon
+  shawl around her shoulders, small roses woven into her hair`.
 
 ---
 
@@ -433,7 +437,7 @@ See 13-companions.md for rules and the field guide.
   pale scar from her left temple to her jaw, athletic build with broad shoulders` / − `South Asian
   features, soft, delicate, shaved head, bald` / signature `lamellar armour over a saffron cotton
   tunic, a rust sash at the waist, bare scarred arms, two swords at her hip` / evening `a rust silk
-  side-tied wrap dress, low at the throat, a sword at her hip`.
+  side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip`.
 
 ---
 
@@ -485,11 +489,13 @@ See 13-companions.md for rules and the field guide.
   undone strand by strand, spectacles removed and folded.
 - **Habits & quirks:** writes everything down; aligns objects on tables; signs her
   name with a flourish she pretends not to enjoy.
-- **Anchor tokens:** + `platinum white hair in a tight low bun, light olive skin, storm-grey eyes, a
-  beauty mark at the jaw, broad-shouldered solid build` / − `South Asian features, slender, elderly,
-  old woman, grey hair, dark hair` / signature `a cream silk shirt buttoned to the throat, a
-  charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her
-  shoulders, a brass stylus through her bun`.
+- **Anchor tokens:** + `snow-white platinum hair in a tight low bun, light olive skin, storm-grey
+  eyes, a beauty mark at the jaw, broad-shouldered solid build` / − `South Asian features, slender,
+  elderly, old woman, grey hair, dark hair, blonde hair, golden hair, dark roots` / signature `a
+  cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole
+  embroidered with fine script over her shoulders, a brass stylus through her bun` / evening `a
+  charcoal silk bias-cut gown with a high neckline and a high slit, an ink-black silk stole around
+  her shoulders, her snow-white hair loose and long`.
 
 ---
 

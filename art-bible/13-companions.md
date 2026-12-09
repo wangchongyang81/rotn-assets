@@ -35,6 +35,16 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   undertones, brow marks, halos and scales near the face are added in scene CGs, on top of the lock.
   Where a dossier's Wardrobe or the atlas Land would trigger one of these, the token line carries
   prompt wording for `signature`, `evening` or `place`; the design text stays as written.
+  Three more rules came out of the prompt preflight. Where a fantasy hair colour would pull the
+  face away from the heritage (blonde on an Egyptian, orange on a Maya), skin and features lead and
+  hair follows. A natural hair colour that the fantasy colour drifts to goes in the negative
+  (blonde for white, brown for green, teal and red). And the prompt wardrobe names a garment that
+  covers: `robe` rendered as a bathrobe, `apron` as an apron over bare skin, `draped` and
+  `one shoulder bare` as a cloth that left a breast uncovered, so lock wardrobes say dress, tunic or
+  gown with its neckline and sleeves. The evening wardrobe follows the same rule, because it is
+  rendered as a game portrait: a bare back, bare arms or a slit stay, while `sheer`, `slip`,
+  `off one shoulder`, `backless blouse` and `low at the throat` are written as a neckline and
+  straps or sleeves. Where water is in the land, `swimsuit, bikini` go in the negative.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and
   light, never as horns-and-latex cliché.
