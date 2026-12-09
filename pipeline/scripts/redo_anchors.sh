@@ -14,7 +14,8 @@ while :; do
     exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
     if flock -n 6; then
       echo "[$(date -u +%FT%TZ)] $ID anchors redo ${ONLY:-all} (slot $s)"
-      old=$W/anchors/v-$(date -u +%H%M); mkdir -p $old
+      old=$W/anchors/v-$(date -u +%m%d%H%M); mkdir -p $old
+      export ROTN_ANCHOR_SEED_SHIFT=$(( 100 * $(ls -d $W/anchors/v-* | wc -l) ))   # fresh seeds for each redo
       for k in face-front face-34 face-profile body-front body-34 body-back evening $(ls $W/anchors | grep '^class-' | sed 's/.png$//'); do
         [ -n "$ONLY" ] && [ "${k#$ONLY}" = "$k" ] && continue
         [ -f $W/anchors/$k.png ] && mv $W/anchors/$k.png $old/

@@ -3,7 +3,9 @@ realms) and props the LoRA never saw together; ArcFace vs hero, gate 0. An epoch
 the identity the dataset defines (mean ArcFace of its images), mean >= 0.55 and min >= 0.40 on at
 least 9 faces, and the mean against the hero itself stays >= 0.50 so the lock cannot drift from the
 hero. Epochs are tested last first and the first that locks is taken: on the first seven locks the
-last epoch held in five, so this tests 1.4 epochs on average instead of 4. Usage: verify.py <id>"""
+last epoch held in five, so this tests 1.4 epochs on average instead of 4. When the last epoch sits
+more than 0.05 under the hero floor the others are not tested: over 21 failed lock tests no earlier
+epoch scored more than 0.040 above the last one against the hero. Usage: verify.py <id>"""
 import json, random, shutil, sys, torch
 from common import *
 
@@ -22,13 +24,16 @@ for i in range(12):
     if i % 3 == 0:                       # another realm's land and light: generalisation test
         o = rng.choice(others); pick["place"] = o["land"]; pick["light"] = o["light"]
     tests.append(pick)
+HERO = 0.50
 def locks(r):
-    return r["mean"] >= 0.55 and r["min"] >= 0.40 and r["faces"] >= 9 and r["hero_mean"] >= 0.50
+    return r["mean"] >= 0.55 and r["min"] >= 0.40 and r["faces"] >= 9 and r["hero_mean"] >= HERO
 
 report = {"tests": tests, "epochs": []}
 # "lora-NN.safetensors" (the last epoch) sorts after "lora-NN-000006.safetensors".
+pipe = load_sdxl()                       # one checkpoint load; each epoch's LoRA is swapped in
 for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
-    pipe = load_sdxl(lora, 0.85); arcs = []; heros = []; files = []
+    pipe.load_lora_weights(str(lora), adapter_name="id"); pipe.set_adapters(["id"], adapter_weights=[0.85])
+    arcs = []; heros = []; files = []
     for i, pick in enumerate(tests):
         img = pipe(caption(c, pick) + f", {HOUSE_POS}",
                    negative_prompt=f"{negative(c)}, {LOOK_NEG}", width=896, height=1152, num_inference_steps=30, guidance_scale=5.0,
@@ -45,9 +50,13 @@ for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
            "hero_mean": round(sum(gh) / max(1, len(gh)), 3),
            "min": min(got) if got else 0, "faces": len(got)}
     report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"verify-{lora.stem}.jpg", cols=6)
-    del pipe; torch.cuda.empty_cache()
+    pipe.unload_lora_weights()
     if locks(row):
         break
+    if len(report["epochs"]) == 1 and row["faces"] >= 9 and row["hero_mean"] < HERO - 0.05:
+        log(c, f"verify: last epoch scores {row['hero_mean']} against the hero; earlier epochs cannot reach {HERO}")
+        break
+del pipe; torch.cuda.empty_cache()
 best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["mean"]))
 report["best"] = best; report["dataset_faces"] = len(embs)
 report["locked"] = locks(best)
