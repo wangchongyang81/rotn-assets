@@ -13,6 +13,9 @@ $R/venv/bin/pip install -q --upgrade pip
 $R/venv/bin/pip install -q "diffusers==0.35.*" "transformers>=4.51,<4.57" accelerate safetensors "peft>=0.13" \
   "huggingface_hub[hf_transfer]" insightface onnxruntime-gpu opencv-python-headless pillow numpy
 
+# Gate 0's exposed-body detector. --no-deps: it needs only onnxruntime, opencv and numpy, which are
+# pinned above, and its own requirements would pull the CPU onnxruntime back in.
+$R/venv/bin/pip install -q --no-deps "nudenet==3.4.2"
 # insightface pulls CPU onnxruntime, which shadows the GPU build; keep only onnxruntime-gpu
 if $R/venv/bin/pip show onnxruntime >/dev/null 2>&1; then
   $R/venv/bin/pip uninstall -q -y onnxruntime onnxruntime-gpu

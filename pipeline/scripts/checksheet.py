@@ -5,8 +5,8 @@ ROTN_CPU=1 keeps it off the GPU, to run beside the lanes."""
 import json, os, sys
 import numpy as np
 from PIL import ImageDraw
+from common import *                        # first: it caps onnxruntime's threads before insightface loads
 from insightface.app import FaceAnalysis
-from common import *
 
 cpu = bool(os.environ.get("ROTN_CPU"))
 app = FaceAnalysis(name="buffalo_l", root=str(MODELS / "insightface"),

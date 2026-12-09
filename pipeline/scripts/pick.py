@@ -10,7 +10,7 @@ from PIL import ImageDraw
 from transformers import CLIPModel, CLIPProcessor
 from common import *
 
-c = character(sys.argv[1]); d = cdir(c, "candidates"); face = Face()
+c = character(sys.argv[1]); d = cdir(c, "candidates"); face = Face(); gate = Gate()
 model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to("cuda")
 proc = CLIPProcessor.from_pretrained(MODELS / "clip")
 text = f"photo of {subject(c)}, {c['pos']}"[:300]
@@ -39,6 +39,10 @@ for p in sorted(d.glob("cand-*.png")):
     pitch, yaw = abs(float(f.pose[0])), abs(float(f.pose[1]))
     if yaw > MAX_TURN or pitch > MAX_TURN:
         skipped[p.name] = "turned"; continue
+    # Gate 0 again: it may be stricter now than when the candidate was rendered, and a reject is deleted.
+    ok, g = gate.check(img)
+    if not ok:
+        log(c, f"pick: gate0 reject {p.name} {g}"); p.unlink(); skipped[p.name] = "gate"; continue
     hp = heritage_prob(img)
     if hp < 0.5:
         skipped[p.name] = "heritage"; continue
@@ -49,11 +53,13 @@ for p in sorted(d.glob("cand-*.png")):
     low, mean = (min(ps), sum(ps) / len(ps)) if ps else (1.0, 1.0)
     scores.append({"file": p.name, "clip": round(s, 3), "det": round(det, 3), "heritage": round(hp, 3),
                    "checks": dict(zip(checks.names, ps)), "yaw": round(yaw, 1), "pitch": round(pitch, 1),
-                   "face_px": int(width), "bbox": [int(v) for v in f.bbox],
-                   # the reads weigh most, then a frontal, larger face
-                   "score": round(s + 10 * det + 10 * hp + 10 * low + 5 * mean - 0.1 * yaw - 0.05 * pitch
-                                  + min(width, 300) / 60, 3)})
-fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "heritage")}
+                   "face_px": int(width), "bbox": [int(v) for v in f.bbox], "under20": g["under20"], "age_est": g["age_est"],
+                   # The reads weigh most, then a frontal, larger face. A hero the age classifier half
+                   # doubts hands that doubt to every image of its set and lock test (Varuni: 4 of 6
+                   # candidates rejected), so a clearly adult read ranks first.
+                   "score": round(s + 10 * det + 10 * hp + 10 * low + 5 * mean - 10 * g["under20"] - 0.1 * yaw
+                                  - 0.05 * pitch + min(width, 300) / 60, 3)})
+fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "gate", "heritage")}
 if not scores:
     log(c, f"pick: no candidate has a usable face; skipped {fails}")
     print(f"no candidate has a usable face {fails}; fix the dossier tokens and rerun candidates", file=sys.stderr)
@@ -69,6 +75,8 @@ else:
 # Warnings for the reviewer: a read the proposed hero fails, and a read most of the pool fails (then
 # the dossier's tokens are not giving the dossier's look and a re-pick will not help).
 warn = [f"{n} {q}" for n, q in best["checks"].items() if q < 0.5]
+if best["under20"] >= 0.3:
+    warn.append(f"under-20 read {best['under20']}")
 pool = {n: sum(1 for r in scores if r["checks"][n] >= 0.5) for n in checks.names}
 warn += [f"pool: {n} holds on {k} of {len(scores)}" for n, k in pool.items() if k < len(scores) / 4]
 
@@ -81,6 +89,7 @@ def card(out):
     lines = [f"{c['id']} {c['name']}   {best['file']}{'   (forced)' if force else ''}",
              f"{c['heritage']}, age {c.get('age', '')}",
              f"heritage {best['heritage']}  det {best['det']}  yaw {best['yaw']}  pitch {best['pitch']}  face {best['face_px']} px",
+             f"{'LOW' if best['under20'] >= 0.3 else 'ok '} adult read: under-20 {best['under20']}  age estimate {best['age_est']}",
              f"{len(scores)} usable of {len(scores) + len(skipped)}; skipped {fails}"]
     lines += [f"{'ok ' if q >= 0.5 else 'LOW'} {n} {q}   (pool {pool[n]}/{len(scores)})" for n, q in best["checks"].items()]
     lines += [""] + textwrap.wrap("look: " + c["pos"], 56) + [""] + textwrap.wrap("wears: " + c["signature"], 56)

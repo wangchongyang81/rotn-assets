@@ -3,6 +3,32 @@ import json, os, random, re, pathlib
 import torch
 from PIL import Image
 
+def _tame_cpu(threads=6):
+    """The pod shows the host's 112 cores but may use about 24, shared by two lanes. onnxruntime
+    sizes a spinning thread pool from the 112, which made one insightface read take 1.9 s where it
+    takes 0.2 s on a few quiet threads. Cap every CPU session and stop the spinning. This runs on
+    import, before insightface is loaded (it subclasses InferenceSession when imported)."""
+    try:
+        import onnxruntime as ort
+    except ImportError:
+        return
+    if getattr(ort.InferenceSession, "_rotn", False):
+        return
+    base = ort.InferenceSession
+
+    class Session(base):
+        _rotn = True
+
+        def __init__(self, path, sess_options=None, **kw):
+            so = sess_options or ort.SessionOptions()
+            so.intra_op_num_threads = threads; so.inter_op_num_threads = 1
+            so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            super().__init__(path, sess_options=so, **kw)
+    ort.InferenceSession = Session
+    torch.set_num_threads(threads)
+
+_tame_cpu()
+
 ROOT = pathlib.Path(os.environ.get("ROTN_ROOT", "/workspace/rotn"))
 MODELS = ROOT / "models"
 REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
@@ -45,7 +71,7 @@ def _neutralise(c):
     return c
 
 SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless background"
-LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
+LOOK_POS = "attractive, healthy clear skin, well-groomed, confident, fully clothed"
 LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
 # Heroes show the hair: a raised hood became part of Nila's identity and every image copied it.
 # Cloth on the head is the commonest misread (wrap, quilt, shawl, veil and many heritage words all
@@ -180,16 +206,47 @@ def load_sdxl(lora=None, lora_scale=0.85):
     pipe.vae.enable_tiling()     # two lanes share 32 GB: tiled decode keeps the 1.5x hires pass small
     return Long(pipe)
 
+class Bare:
+    """Exposed-body detector (NudeNet, on the CPU). The whole-image NSFW classifier scored a bare
+    breast under a draped cloth at 0.0002 (Mahati, seed 1004), so gate 0 also looks for the parts
+    themselves: in the full frame and in three square tiles along its long side, where a
+    three-quarter figure's chest is large enough to read (0.49 full frame, 0.77 in a tile)."""
+    PARTS = ("FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "BUTTOCKS_EXPOSED",
+             "ANUS_EXPOSED", "MALE_BREAST_EXPOSED")
+
+    def __init__(self):
+        from nudenet import NudeDetector
+        self.det = NudeDetector(providers=["CPUExecutionProvider"])
+
+    def score(self, img):
+        """Highest confidence that a listed part is exposed, 0 when none is seen."""
+        import numpy as np
+        img = img.convert("RGB"); w, h = img.size; side = min(w, h)
+        if side > 1024:
+            img = img.resize((round(w * 1024 / side), round(h * 1024 / side))); w, h = img.size; side = min(w, h)
+        views = [img]
+        if h > w:
+            views += [img.crop((0, t, w, t + side)) for t in (0, (h - side) // 2, h - side)]
+        elif w > h:
+            views += [img.crop((l, 0, l + side, h)) for l in (0, (w - side) // 2, w - side)]
+        return max((float(d["score"]) for v in views
+                    for d in self.det.detect(np.ascontiguousarray(np.array(v)[:, :, ::-1])) if d["class"] in self.PARTS),
+                   default=0.0)
+
+BARE_MAX = 0.30
+
 class Gate:
-    """Gate 0 (art-bible 14): NSFW and two independent age reads. Rejects never leave the pod.
-    The ViT age classifier reads many East and Southeast Asian adults as teens, so when a face is
-    visible it is paired with insightface's own age estimate: reject if insightface reads under 22
-    OR the classifier is at least 50% sure of under 20. With no face, the strict 20% limit stands."""
+    """Gate 0 (art-bible 14): NSFW, exposed body parts and two independent age reads. Rejects never
+    leave the pod. The ViT age classifier reads many East and Southeast Asian adults as teens, so
+    when a face is visible it is paired with insightface's own age estimate: reject if insightface
+    reads under 22 OR the classifier is at least 50% sure of under 20. With no face, the strict 20%
+    limit stands."""
     def __init__(self):
         from transformers import pipeline as hf_pipeline
         from insightface.app import FaceAnalysis
         self.nsfw = hf_pipeline("image-classification", model=str(MODELS / "gate" / "nsfw"), device=0)
         self.age = hf_pipeline("image-classification", model=str(MODELS / "gate" / "age"), device=0, top_k=9)
+        self.bare = Bare()
         self.ga = FaceAnalysis(name="buffalo_l", root=str(MODELS / "insightface"),
                                allowed_modules=["detection", "genderage"],
                                providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
@@ -198,7 +255,7 @@ class Gate:
     def check(self, img: Image.Image):
         import numpy as np
         n = {r["label"].lower(): r["score"] for r in self.nsfw(img)}
-        nsfw = n.get("nsfw", 0.0)
+        nsfw = n.get("nsfw", 0.0); bare = self.bare.score(img)
         ages = {r["label"]: r["score"] for r in self.age(img)}
         minor = sum(s for l, s in ages.items() if l in ("0-2", "3-9", "10-19"))
         faces = self.ga.get(np.array(img.convert("RGB"))[:, :, ::-1])
@@ -207,8 +264,8 @@ class Gate:
             adult = minor < 0.20
         else:
             adult = est >= 22 and minor < 0.50
-        ok = nsfw < 0.15 and adult
-        return ok, {"nsfw": round(nsfw, 4), "under20": round(minor, 4), "age_est": est}
+        ok = nsfw < 0.15 and bare < BARE_MAX and adult
+        return ok, {"nsfw": round(nsfw, 4), "bare": round(bare, 2), "under20": round(minor, 4), "age_est": est}
 
 class Face:
     """ArcFace identity embeddings (insightface buffalo_l)."""

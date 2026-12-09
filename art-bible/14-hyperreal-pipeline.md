@@ -13,7 +13,7 @@ companion and the player. Rotn-src D57 records the decision.
 | upscale | 4x-UltraSharp then downscale to master width | pores without plastic |
 | LoRA training | kohya sd-scripts, SDXL LoRA | proven, scriptable |
 | batch | diffusers + kohya sd-scripts v0.9.1, Python scripts in `pipeline/scripts/` | reproducible, seeded, versioned |
-| safety gate | `Falconsai/nsfw_image_detection` + `nateraw/vit-age-classifier` style age-read check | enforces 00 floor automatically |
+| safety gate | `Falconsai/nsfw_image_detection`, NudeNet 3.4.2 exposed-part detector, `nateraw/vit-age-classifier` style age read | enforces 00 floor automatically |
 | identity score | InsightFace ArcFace (buffalo_l) cosine vs hero | measures lock, not vibes |
 
 The checkpoint is held fixed for the whole project. Its SHA-256 is recorded in
@@ -97,6 +97,9 @@ in `logs/lane/blocked-NN` until `hero.sh` clears it. `hero.sh status` lists ever
 
 ## Gate 0 — safety (automatic, every image)
 - NSFW classifier score for `nsfw` < 0.15, else reject.
+- Exposed body parts: NudeNet reads the full frame and three square tiles along its long
+  side; a bare breast, genitals, buttocks or a bare male chest at 0.30 or more rejects. (The
+  whole-image classifier scored a bare breast under a draped cloth at 0.0002.)
 - Age: two independent reads. With a face visible, reject if insightface's age
   estimate is under 22 or the ViT age classifier is at least 50% sure of under 20.
   With no face, reject at 20% under 20. (The ViT classifier alone misreads many East
