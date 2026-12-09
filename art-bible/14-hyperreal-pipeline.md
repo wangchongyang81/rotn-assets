@@ -37,7 +37,9 @@ and skips finished steps. No real-person image is used anywhere: identities come
    its signature wardrobe, the realm `Land` and Holy `Light`, the house prefix and negative. The
    Dark light variant never enters a lock prompt. Player hero wears the sage look.
 2. **Candidates** (`candidates.py`). 48 at 1024x1536, seeds 1000-1047, CFG 5,
-   DPM++ 2M Karras, 32 steps. The hero is asked for a calm, closed-mouth face looking into the
+   DPM++ 2M Karras, 32 steps. The prompt leads with the framing, a half-body portrait from the
+   waist up: the face stays large enough to carry the identity and the clothing is still in view.
+   The hero is asked for a calm, closed-mouth face looking into the
    camera, and every head covering, face paint and eyewear is in the negative. Gate 0 on every
    image; rejects are never kept. `candidates.py <ids> 6` is a prompt preflight and
    `checksheet.py <ids>` draws the check results on a sheet: run both when tokens change.

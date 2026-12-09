@@ -115,8 +115,10 @@ def hero_prompt(c):
         return (f"environmental portrait in {cl['setting']}, {subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, "
                 f"three-quarter body, {LOOK_POS}, {HOUSE_POS}")
     # The framing leads: after a long face description it was ignored, and whole pools came out as
-    # tight head shots that hide the build and the clothing (Nila, Varuni, Gauri in the preflight).
-    return (f"three-quarter body portrait from head to mid-thigh of {subject(c)}, {c['pos']}, {HERO_FACE}, "
+    # tight head shots that hide the clothing (Nila, Varuni, Gauri in the preflight). Waist-up keeps
+    # the face large: of the eight heroes that locked, those with a face under 240 px needed 47-95
+    # dataset tries and the larger ones 41-42, and head to mid-thigh left the face near 150 px.
+    return (f"half-body portrait from the waist up of {subject(c)}, {c['pos']}, {HERO_FACE}, "
             f"wearing {c['signature']}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
