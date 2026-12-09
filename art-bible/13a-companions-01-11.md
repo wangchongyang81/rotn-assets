@@ -479,9 +479,9 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** writes everything down; aligns objects on tables; signs her
   name with a flourish she pretends not to enjoy.
 - **Anchor tokens:** + `Italian woman, light olive skin with blue-grey undertone,
-  faint marble banding at shoulders, marble-white low bun with brass stylus, ink
-  script on brow, half-moon spectacles on chain, cream silk and ink-black stole,
-  white marble law city` / − `South Asian features, slender, warm saturated tone`.
+  faint marble banding at shoulders, platinum white-dyed low bun with brass stylus, ink
+  script on brow, spectacles on a chain, cream silk and ink-black stole,
+  white marble law city` / − `South Asian features, slender, warm saturated tone, elderly, grey-haired old woman`.
 
 ---
 
@@ -499,7 +499,7 @@ See 13-companions.md for rules and the field guide.
   palms from the oar; a small burn on one wrist from lamp oil.
 - **Stature & demeanor:** stands easily in a moving boat; slow, deliberate;
   listens with her whole face; melancholic but quick to a crooked smile.
-- **Wardrobe:** Signature — petrol-blue hooded canal cloak of oiled cotton over a
+- **Wardrobe:** Signature — petrol-blue canal cloak with the hood down of oiled cotton over a
   damp cotton sari, twin brass lamps on a yoke, silver nose chain. Evening — a
   midnight satin sari with a sleeveless blouse, the pallu over one bare
   shoulder, a single lamp in her hand. Palette `#9ac8e8` night water, `#1f3a4d`
@@ -531,6 +531,5 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** trims wicks without looking; counts lamps; leaves one lit
   for whoever is late.
 - **Anchor tokens:** + `Vietnamese woman, light golden skin blue-grey undertone, wet
-  black shoulder hair, silver ear chain, kind tired eyes, petrol-blue hooded canal
-  cloak, brass twin lamps, drowned city canals at night` / − `South Asian features,
+  black shoulder hair, silver ear chain, kind eyes, petrol-blue canal cloak with the hood down, brass twin lamps, drowned city canals at night` / − `South Asian features,
   dry, sunny`.

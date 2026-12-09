@@ -45,9 +45,7 @@ See 13-companions.md for rules and the field guide.
   shoulder, a bone bead rolled between fingers, laughter close to the lens.
 - **Habits & quirks:** reads bones aloud; hums through her nose; laughs at her own
   punchlines.
-- **Anchor tokens:** + `Tuareg Amazigh woman, tall broad strong woman, weathered
-  brown with blue-grey undertone, shaved head, bone bead necklace, saffron wrap one
-  shoulder bare, indigo mantle, titan bone desert` / − `South Asian features,
+- **Anchor tokens:** + `Tuareg Amazigh woman, tall broad strong woman, brown skin with blue-grey undertone, shaved head, bone bead necklace, saffron draped dress with one shoulder bare, indigo mantle, titan bone desert` / − `South Asian features,
   slender, timid`.
 
 ---
@@ -285,8 +283,7 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** velvet in lavender moonlight, a chignon unpinned, a hand
   stopping your watch.
 - **Habits & quirks:** winds her watch; checks clocks against each other.
-- **Anchor tokens:** + `English woman, fair skin, mature adult woman, fine eye
-  lines, black chignon with single silver streak, brass clock halo, violet velvet
+- **Anchor tokens:** + `English woman, fair skin, adult woman age 25, black chignon with single silver streak, brass clock halo, violet velvet
   high collar coat, time chain, brass clockwork ruins` / − `South Asian features,
   teenager, slouch`.
 
@@ -327,8 +324,8 @@ See 13-companions.md for rules and the field guide.
   shoulder, hands working oil into a stranger's knot.
 - **Habits & quirks:** checks pulses; hums while bathing.
 - **Anchor tokens:** + `Turkish woman, warm olive skin with damp sheen, teal-blue
-  heavy wave hair, pearl veil, sage linen healer wrap, frank dark eyes, white
-  travertine hot springs` / − `South Asian features, dry skin, narrow hip`.
+  heavy wave hair, pearl strands in her hair, sage linen healer's dress, frank dark eyes, white
+  travertine hot springs` / − `South Asian features, dry skin, narrow hip, headwrap, veil over the face`.
 
 ---
 
@@ -410,7 +407,7 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** harvest gold on a bare back, a bun loosened, flour on a
   forearm.
 - **Habits & quirks:** counts things; carries seeds.
-- **Anchor tokens:** + `Dutch woman, sun-tanned fair skin, sun-lined eyes, bun bound
+- **Anchor tokens:** + `Dutch woman, sun-tanned fair skin, bun bound
   with brass surveyor chain, wheat linen tunic, indigo trousers, broad hips, golden
   wheat grid plains` / − `South Asian features, pale, slender`.
 
