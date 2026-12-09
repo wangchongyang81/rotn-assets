@@ -2,6 +2,8 @@
 turned to the camera (yaw and pitch within 30 degrees), reading as the dossier heritage. The hero
 reads (head uncovered, calm mouth, the dossier's hair) and CLIP prompt adherence rank what is left;
 a read under 0.5 on the proposed hero, or one that most of the pool fails, is logged as a warning.
+The hero's face crop (anchors/hero-face.png) is what the set engine and the training see, so it
+must pass gate 0 as an image of its own: the best-ranked candidate whose crop passes is proposed.
 The pick is a proposal: nothing is trained on it until the lead approves it from
 review/hero-card.jpg (hero.sh approve). Usage: pick.py <id> [seed-to-force]"""
 import json, sys, shutil, textwrap, torch
@@ -53,7 +55,8 @@ for p in sorted(d.glob("cand-*.png")):
     low, mean = (min(ps), sum(ps) / len(ps)) if ps else (1.0, 1.0)
     scores.append({"file": p.name, "clip": round(s, 3), "det": round(det, 3), "heritage": round(hp, 3),
                    "checks": dict(zip(checks.names, ps)), "yaw": round(yaw, 1), "pitch": round(pitch, 1),
-                   "face_px": int(width), "bbox": [int(v) for v in f.bbox], "under20": g["under20"], "age_est": g["age_est"],
+                   "face_px": int(width), "bbox": [int(v) for v in f.bbox], "under20": max(g["under20"], g["face20"]),
+                   "age_est": g["age_est"],
                    # The reads weigh most, then a frontal, larger face. A hero the age classifier half
                    # doubts hands that doubt to every image of its set and lock test (Varuni: 4 of 6
                    # candidates rejected), so a clearly adult read ranks first. The cast reads 24-25:
@@ -63,24 +66,31 @@ for p in sorted(d.glob("cand-*.png")):
                                   + 0.2 * min((g["age_est"] or 22) - 22, 6)
                                   - 0.5 * min(max((g["age_est"] or 22) - 28, 0), 10) - 0.1 * yaw - 0.05 * pitch
                                   + min(width, 300) / 60, 3)})
-fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "gate", "heritage")}
-if not scores:
+scores.sort(key=lambda r: -r["score"])
+force = sys.argv[2] if len(sys.argv) > 2 else None
+best = crop = None
+for r in ([x for x in scores if x["file"] == f"cand-{force}.png"] if force else list(scores)):
+    try:
+        crop = face_crop(Image.open(d / r["file"]).convert("RGB"), face); ok, g = gate.check(crop)
+    except RuntimeError as e:
+        ok, g = False, str(e)
+    if ok:
+        best = r; best["crop20"] = max(g["under20"], g["face20"]); break
+    # The candidate stays in the pool (its own frame passed); it cannot be a hero.
+    log(c, f"pick: {r['file']} cannot be the hero, its face crop fails gate 0 {g}")
+    skipped[r["file"]] = "crop"; scores.remove(r)
+fails = {r: sum(1 for v in skipped.values() if v == r) for r in ("face", "turned", "gate", "heritage", "crop")}
+if best is None and force:
+    sys.exit(f"cand-{force}.png cannot be the hero: {skipped.get(f'cand-{force}.png', 'no such candidate')}")
+if best is None:
     log(c, f"pick: no candidate has a usable face; skipped {fails}")
     print(f"no candidate has a usable face {fails}; fix the dossier tokens and rerun candidates", file=sys.stderr)
     sys.exit(3)
-scores.sort(key=lambda r: -r["score"])
-force = sys.argv[2] if len(sys.argv) > 2 else None
-if force:
-    best = next((r for r in scores if r["file"] == f"cand-{force}.png"), None)
-    if best is None:
-        sys.exit(f"cand-{force}.png cannot be the hero: {skipped.get(f'cand-{force}.png', 'no such candidate')}")
-else:
-    best = scores[0]
 # Warnings for the reviewer: a read the proposed hero fails, and a read most of the pool fails (then
 # the dossier's tokens are not giving the dossier's look and a re-pick will not help).
 warn = [f"{n} {q}" for n, q in best["checks"].items() if q < 0.5]
-if best["under20"] >= 0.3:
-    warn.append(f"under-20 read {best['under20']}")
+if max(best["under20"], best["crop20"]) >= 0.3:
+    warn.append(f"under-20 read {best['under20']} on the frame and face, {best['crop20']} on the hero crop")
 if (best["age_est"] or 0) >= 31:
     warn.append(f"age estimate {best['age_est']}: check that the face reads 24-25")
 pool = {n: sum(1 for r in scores if r["checks"][n] >= 0.5) for n in checks.names}
@@ -95,7 +105,7 @@ def card(out):
     lines = [f"{c['id']} {c['name']}   {best['file']}{'   (forced)' if force else ''}",
              f"{c['heritage']}, age {c.get('age', '')}",
              f"heritage {best['heritage']}  det {best['det']}  yaw {best['yaw']}  pitch {best['pitch']}  face {best['face_px']} px",
-             f"{'LOW' if best['under20'] >= 0.3 else 'ok '} adult read: under-20 {best['under20']}  age estimate {best['age_est']}",
+             f"{'LOW' if max(best['under20'], best['crop20']) >= 0.3 else 'ok '} adult read: under-20 {best['under20']} frame/face, {best['crop20']} crop  age est {best['age_est']}",
              f"{len(scores)} usable of {len(scores) + len(skipped)}; skipped {fails}"]
     lines += [f"{'ok ' if q >= 0.5 else 'LOW'} {n} {q}   (pool {pool[n]}/{len(scores)})" for n, q in best["checks"].items()]
     lines += [""] + textwrap.wrap("look: " + c["pos"], 56) + [""] + textwrap.wrap("wears: " + c["signature"], 56)
@@ -108,8 +118,8 @@ def card(out):
     sheet.save(out, quality=88)
 
 a = cdir(c, "anchors"); shutil.copy(d / best["file"], a / "hero.png")
-for stale in ("hero-face.png", "approved"):                 # a re-pick must not keep the old crop or approval
-    (a / stale).unlink(missing_ok=True)
+(a / "approved").unlink(missing_ok=True)                    # a re-pick must not keep the old approval
+crop.save(a / "hero-face.png")
 contact_sheet([d / r["file"] for r in scores], cdir(c, "review") / "candidates-sheet.jpg")
 card(cdir(c, "review") / "hero-card.jpg")
 (a / "pick.json").write_text(json.dumps({"hero": best, "ranked": scores, "forced": bool(force), "skipped": skipped,

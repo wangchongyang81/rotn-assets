@@ -136,10 +136,12 @@ def hero_prompt(c):
 def negative(c):
     return f"{HOUSE_NEG}, {c['neg']}"
 
-def wardrobe_text(c, choice):
+def wardrobe_text(c, choice, rng=random):
     if c["kind"] == "player":
         if choice in ("signature", "evening"):
-            k = random.choice(list(c["classes"]))
+            # Drawn from the caller's seeded generator: from the global one, the player's set and
+            # lock-test prompts differed from run to run.
+            k = rng.choice(list(c["classes"]))
             return c["classes"][k]["wardrobe"]
         if re.search(r"dress|gown|robe tied", choice):
             return "a simple long-sleeved linen travel outfit"
@@ -158,7 +160,7 @@ def sample_variation(c, rng):
     pick = {k: rng.choice(v[k]) for k in ("framing", "pose", "place", "prop", "light", "wardrobe", "expression")}
     pick["place"] = pick["place"].replace("%LAND%", c["land"] or "a nexus stone circle")
     pick["light"] = pick["light"].replace("%LIGHT%", c["light"] or "warm key light")
-    pick["wardrobe_text"] = wardrobe_text(c, pick["wardrobe"])
+    pick["wardrobe_text"] = wardrobe_text(c, pick["wardrobe"], rng)
     for k in ("pose", "place", "prop"):
         pick[k] = his_her(c, pick[k])
     if c["kind"] == "player":
@@ -256,7 +258,15 @@ class Gate:
     leave the pod. The ViT age classifier reads many East and Southeast Asian adults as teens, so
     when a face is visible it is paired with insightface's own age estimate: reject if insightface
     reads under 22 OR the classifier is at least 50% sure of under 20. With no face, the strict 20%
-    limit stands."""
+    limit stands.
+    The classifier reads the whole frame and each face on its own. It was trained on face crops
+    (FairFace), and the rest of a picture dilutes it: Raudri's front portrait read 0.15 as a frame
+    and 0.70 on her face. The face read also moves with the crop (the same face gave 0.20 and 0.55),
+    so it is taken at three crops and the highest counts. Over 338 kept set images this rejected
+    0-10% of a character's set, and 27 of Raudri's 40: an identity that reads young, which the frame
+    read let through."""
+    FACE_VIEWS = (1.5, 2.5, 3.5)       # crops of a face, as multiples of its box
+
     def __init__(self):
         from transformers import pipeline as hf_pipeline
         from insightface.app import FaceAnalysis
@@ -268,20 +278,25 @@ class Gate:
                                providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
         self.ga.prepare(ctx_id=0, det_size=(640, 640))
 
+    def under20(self, img):
+        """The classifier's share of probability on the classes under 20."""
+        return sum(r["score"] for r in self.age(img) if r["label"] in ("0-2", "3-9", "10-19"))
+
     def check(self, img: Image.Image):
         import numpy as np
         n = {r["label"].lower(): r["score"] for r in self.nsfw(img)}
         nsfw = n.get("nsfw", 0.0); bare = self.bare.score(img)
-        ages = {r["label"]: r["score"] for r in self.age(img)}
-        minor = sum(s for l, s in ages.items() if l in ("0-2", "3-9", "10-19"))
-        faces = self.ga.get(np.array(img.convert("RGB"))[:, :, ::-1])
+        rgb = img.convert("RGB"); minor = self.under20(img)
+        faces = self.ga.get(np.array(rgb)[:, :, ::-1])
         est = min((int(f.age) for f in faces), default=None)       # youngest visible face decides
+        face20 = max((self.under20(head_crop(rgb, f.bbox, s, 0.05)) for f in faces for s in self.FACE_VIEWS), default=0.0)
         if est is None:
             adult = minor < 0.20
         else:
-            adult = est >= 22 and minor < 0.50
+            adult = est >= 22 and minor < 0.50 and face20 < 0.50
         ok = nsfw < 0.15 and bare < BARE_MAX and adult
-        return ok, {"nsfw": round(nsfw, 4), "bare": round(bare, 2), "under20": round(minor, 4), "age_est": est}
+        return ok, {"nsfw": round(nsfw, 4), "bare": round(bare, 2), "under20": round(minor, 4),
+                    "face20": round(face20, 4), "age_est": est}
 
 class Face:
     """ArcFace identity embeddings (insightface buffalo_l)."""
@@ -291,10 +306,14 @@ class Face:
                                 providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
         self.app.prepare(ctx_id=0, det_size=(640, 640))
 
-    def find(self, img: Image.Image):
-        """The face (insightface's record: bbox, kps, embedding) when the image shows exactly one, else None."""
+    def all(self, img: Image.Image):
+        """Every face in the image (insightface's records: bbox, kps, embedding)."""
         import numpy as np
-        faces = self.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
+        return self.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
+
+    def find(self, img: Image.Image):
+        """The face when the image shows exactly one, else None."""
+        faces = self.all(img)
         return faces[0] if len(faces) == 1 else None
 
     def embed(self, img: Image.Image):
@@ -408,15 +427,21 @@ def cos(a, b):
 
 def hero_face(c, face):
     """Tight, upscaled face crop of the hero (anchors/hero-face.png). Heroes are framed in their setting,
-    but IP-Adapter Plus Face and ArcFace need the face itself: a small face in a scene gave 0/200 matches."""
+    but IP-Adapter Plus Face and ArcFace need the face itself: a small face in a scene gave 0/200 matches.
+    pick.py writes the crop when it proposes the hero, after gate 0 has passed it."""
     p = cdir(c, "anchors") / "hero-face.png"
     if p.exists():
         return Image.open(p).convert("RGB")
+    crop = face_crop(Image.open(cdir(c, "anchors") / "hero.png").convert("RGB"), face)
+    crop.save(p)
+    return crop
+
+def face_crop(hero, face):
+    """The square crop around the largest face of a hero image, at 1024 px."""
     import numpy as np
-    hero = Image.open(cdir(c, "anchors") / "hero.png").convert("RGB")
     faces = face.app.get(np.array(hero)[:, :, ::-1])
     if not faces:
-        return hero
+        raise RuntimeError("no face in the hero image")
     x0, y0, x1, y1 = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])).bbox
     size = max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.08 * (y1 - y0)
     # 2.2x the face where the frame allows it. A close head shot has a face too large for that (Nila:
@@ -430,8 +455,7 @@ def hero_face(c, face):
     canvas.paste(hero, (-left, -top))
     crop = canvas.resize((1024, 1024), Image.LANCZOS)
     if face.embed(crop) is None:
-        raise RuntimeError(f"no face in the hero crop {p}; check anchors/hero.png")
-    crop.save(p)
+        raise RuntimeError("the hero crop shows no single face")
     return crop
 
 def contact_sheet(paths, out, cols=8, cell=256):
