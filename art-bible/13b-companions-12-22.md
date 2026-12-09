@@ -438,7 +438,7 @@ See 13-companions.md for rules and the field guide.
   dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`
   / signature `a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with
   knotted tally cords, a light mantle over her shoulders` / evening `a wheat-gold silk gown with an
-  indigo border, a high neckline and short sleeves, closed at the back, a brass chain belt`.
+  indigo border, a high neckline and short sleeves, a brass chain belt`.
 
 ---
 

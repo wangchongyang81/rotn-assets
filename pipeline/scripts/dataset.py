@@ -66,7 +66,9 @@ if not TOPUP:
     for stale in out.glob("*"):           # a run that was cut short restarts clean: the tries replay the same seeds
         stale.unlink()
 face, gate, outfit = Face(), Gate(), Outfit(c); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
-t0 = time.time(); bare = 0   # images dropped for an outfit that leaves shoulders, back or midriff bare
+# Tries dropped because the outfit shows more skin than the caption says: on the draft, before the
+# face pass is spent on it, and on the finished image.
+t0 = time.time(); bare = {"draft": 0, "final": 0}
 
 class IPAdapterPlusFace:
     """The hero's face crop as a CLIP image prompt. Per image it sat at 0.50-0.60 to the hero and
@@ -77,8 +79,8 @@ class IPAdapterPlusFace:
                                   weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors",
                                   image_encoder_folder="models/image_encoder")
 
-    def render(self, prompt, negative_prompt, width, height, seed, scale):
-        self.pipe.set_ip_adapter_scale(scale)
+    def render(self, prompt, negative_prompt, width, height, seed, scale, accept=None):
+        self.pipe.set_ip_adapter_scale(scale)             # one pass, so there is no draft to accept
         return self.pipe(prompt, negative_prompt=negative_prompt, ip_adapter_image=self.hero, width=width,
                          height=height, num_inference_steps=30, guidance_scale=5.0,
                          generator=torch.Generator("cuda").manual_seed(seed)).images[0]
@@ -91,17 +93,27 @@ else:
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 
 def render(tries, rng):
-    """One try: (img, pick, arc, close), or None for no image, a gate-0 reject or a close shot without a face."""
+    """One try: (img, pick, arc, close), or None for no image, a gate-0 reject, an outfit barer than
+    its caption or a close shot without a face."""
     pick = sample_variation(c, rng); w, h = rng.choice(sizes)
-    img = engine.render(variation_prompt(c, pick), f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", w, h, 50000 + tries, scale)
+    # The caption names the wardrobe, so what the image shows beyond it is learned as the character:
+    # a sleeveless render under a "long-sleeved" caption teaches the trigger bare arms. Bare arms
+    # pass only where the caption names them (some signatures are sleeveless); strapless, strappy,
+    # backless, cropped and plunging cuts never do.
+    strict = not Outfit.SLEEVELESS.search(pick["wardrobe_text"])
+    covered = lambda im, box: outfit.covered(im, box, strict) >= Outfit.COVERED
+    img = engine.render(variation_prompt(c, pick), f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", w, h, 50000 + tries, scale,
+                        accept=covered)
     if img is None:
         return None
+    if img is False:
+        bare["draft"] += 1; return None
     ok, g = gate.check(img)
     if not ok:
         log(c, f"dataset gate0 reject try {tries} {g}"); return None
     f = face.find(img)
-    if outfit.covered(img, None if f is None else f.bbox) < Outfit.COVERED:
-        global bare; bare += 1; return None
+    if not covered(img, None if f is None else f.bbox):
+        bare["final"] += 1; return None
     close = pick["framing"].startswith(("extreme", "close", "head", "half", "profile"))
     if f is None:
         return None if close else (img, pick, None, close)
@@ -152,9 +164,11 @@ while kept < N and tries < N * 8:
         scale = round(scale + 0.1, 2)
         log(c, f"dataset: yield {kept}/{tries - 1}, face adapter -> {scale}")
     # A hero that does not carry never fills the set: Pushpa's ran 320 tries (1.8 h) at a median of
-    # 0.40. Stop after 60 and say so, so the hero is re-picked instead.
-    if tries == 61 and len(arcs_seen) >= 30 and sorted(arcs_seen)[len(arcs_seen) // 2] < 0.42:
-        log(c, f"dataset: hero does not carry (median ArcFace {sorted(arcs_seen)[len(arcs_seen) // 2]} after 60 tries)")
+    # 0.40. Once 30 faces are scored, stop if their median is that low and say so, so the hero is
+    # re-picked instead. (Tries lost to gate 0 or the outfit read score no face, so the count of
+    # tries alone could pass the one check it used to get.)
+    if tries % 30 == 1 and len(arcs_seen) >= 30 and sorted(arcs_seen)[len(arcs_seen) // 2] < 0.42:
+        log(c, f"dataset: hero does not carry (median ArcFace {sorted(arcs_seen)[len(arcs_seen) // 2]} over {len(arcs_seen)} faces)")
         break
     r = render(tries, rng)
     if r is None:
@@ -179,7 +193,8 @@ dj.write_text(json.dumps({"engine": ENGINE, "tries": tries, "kept": kept, "bare"
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 top = sorted(arcs_seen)[-5:]
 log(c, f"dataset: kept {kept}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min ({ENGINE} {scale}; "
-       f"{bare} dropped for a bare outfit; best arcs {top}; mean {mean_arc(meta):.3f})")
+       f"outfit barer than its caption: {bare['draft']} drafts, {bare['final']} renders; best arcs {top}; "
+       f"mean {mean_arc(meta):.3f})")
 if kept < N * FLOOR:
     dj.rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     print(f"dataset too small ({kept}); re-pick the hero", file=sys.stderr)

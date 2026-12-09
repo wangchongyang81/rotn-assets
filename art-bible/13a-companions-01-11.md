@@ -157,7 +157,7 @@ See 13-companions.md for rules and the field guide.
   horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline` / signature `a
   floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls
   at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk gown with a high
-  round neckline and long sleeves, closed at the back, strands of pearls, fine silver scales showing
+  round neckline and long sleeves, strands of pearls, fine silver scales showing
   at the nape of her neck`.
 
 ---

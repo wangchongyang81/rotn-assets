@@ -2,7 +2,7 @@
 Companions: face x3, body x3, evening, and portrait npc-NN-evening (800x1200 webp).
 Player: face x3, body x3, and class portraits player-<class> (683x1024 webp).
 Masters are 1.5x hires-fixed PNGs. Usage: anchors.py <id>"""
-import json, sys, torch
+import json, re, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
 
@@ -13,7 +13,7 @@ SHIFT = int(os.environ.get("ROTN_ANCHOR_SEED_SHIFT", "0"))
 c = character(sys.argv[1]); lora = cdir(c, "lora") / f"{c['trigger']}.safetensors"
 if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
-pipe = load_sdxl(lora, 0.85); gate, face, outfit = Gate(), Face(), Outfit(c, strict=False)
+pipe = load_sdxl(lora, 0.85); gate, face, outfit = Gate(), Face(), Outfit(c)
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(hero_face(c, face))[0]
 who = f"{c['trigger']}, {subject(c)}"
@@ -60,14 +60,19 @@ def back_prob(img):
     with torch.no_grad():
         o = m(input_ids=tx["input_ids"], attention_mask=tx["attention_mask"], pixel_values=inp["pixel_values"].half())
     return o.logits_per_image.softmax(-1)[0, 0].item()
+# An anchor shows the outfit its token names. Three evening shots (11, 15, 29) came out as strapless
+# or strappy corsets under tokens that named sleeves and were redone by hand; gate 0 does not see a
+# cut. Where the token names no bare cut, the outfit read (Outfit, loose) ranks the tries. It does
+# not rank a token that is itself sleeveless, strapped or bare-shouldered (the art direction keeps
+# those where the dossier has them), nor back views, where it missed two of three bare backs and
+# called two covered ones backless. Every shot's read is recorded for the review.
+BARE_CUT = re.compile(r"sleeveless|\bstraps?\b|\bbare (?!feet)|open back|low at the back|backless", re.I)
 best = None
-def keep(score, row, img, seed):
-    """Hold this try if it outranks the one held: a covered outfit first (the wardrobe rule, Outfit),
-    then its score. Gate 0 does not see a strapless or backless cut: three evening shots went out
-    that way and were redone by hand before this read."""
+def keep(score, row, img, seed, fine):
+    """Hold this try if it outranks the one held: an outfit that matches the token first, then its score."""
     global best
-    if best is None or (row["covered"] >= Outfit.COVERED, score) > (best[3]["covered"] >= Outfit.COVERED, best[4]):
-        best = (img, row.pop("arc"), seed, row, score)
+    if best is None or (fine, score) > (best[5], best[4]):
+        best = (img, row.pop("arc"), seed, row, score, fine)
 
 for i, (name, desc) in enumerate(shots.items()):
     if only and not name.startswith(only):
@@ -75,6 +80,9 @@ for i, (name, desc) in enumerate(shots.items()):
     if not only and name in rows and (out / f"{name}.png").exists():
         continue                         # done before a crash
     scene = name.startswith(("class-", "evening"))
+    ward = (c["evening"] if name == "evening" else c["classes"][name[6:]]["wardrobe"] if name.startswith("class-")
+            else base_ward)
+    ranked = name != "body-back" and not BARE_CUT.search(ward)
     neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}, {HAIR_NEG}"
     if name == "face-profile":
         neg += ", looking at camera, frontal view, three-quarter view"
@@ -107,34 +115,35 @@ for i, (name, desc) in enumerate(shots.items()):
         if not ok:
             continue                     # a gate-0 reject is never kept
         f = face.find(img); arc = cos(hero_emb, f.normed_embedding) if f is not None else None
-        gr["covered"] = outfit.covered(img, None if f is None else f.bbox); fine = gr["covered"] >= Outfit.COVERED
+        gr["covered"] = outfit.covered(img, None if f is None else f.bbox, strict=False)
+        fine = not ranked or gr["covered"] >= Outfit.COVERED
         if name == "body-back":
             # "No face detected" also passes a small front-facing figure (Bhagya v1's back shot faced the
             # camera). CLIP must read the view as from behind; the best-scoring clean image is the fallback.
             gr["back"] = round(back_prob(img), 3)
-            keep(gr["back"], {**gr, "arc": 0.5 if arc is None else arc}, img, seed)
+            keep(gr["back"], {**gr, "arc": 0.5 if arc is None else arc}, img, seed, fine)
             if f is None and gr["back"] >= 0.7 and fine:
                 break
             continue
         if arc is None:
-            keep(0, {**gr, "arc": 0}, img, seed); continue
+            keep(0, {**gr, "arc": 0}, img, seed, fine); continue
         if name == "face-profile":
             yaw = abs(float(f.pose[1])) if getattr(f, "pose", None) is not None else 0
             if yaw < 50:                 # Nila v1's "profile" was a three-quarter view
-                keep(arc - 1, {**gr, "arc": arc - 1}, img, seed); continue   # fallback only, ranked below real profiles
-            keep(arc, {**gr, "arc": arc}, img, seed)
+                keep(arc - 1, {**gr, "arc": arc - 1}, img, seed, fine); continue   # fallback only, ranked below real profiles
+            keep(arc, {**gr, "arc": arc}, img, seed, fine)
             if arc >= 0.40 and fine:
                 break
             continue
-        keep(arc, {**gr, "arc": arc}, img, seed)
+        keep(arc, {**gr, "arc": arc}, img, seed, fine)
         if arc >= 0.55 and fine:         # first good match wins: max-ArcFace alone favours close-ups
             break
     if best is None:
         log(c, f"anchor {name}: no image passed gate 0"); continue
-    img, arc, seed, gr, _ = best; img.save(out / f"{name}.png")
+    img, arc, seed, gr, _, fine = best; img.save(out / f"{name}.png")
     rows[name] = {"seed": seed, "arc": round(arc, 3), **gr}
-    if gr["covered"] < Outfit.COVERED:
-        log(c, f"anchor {name}: outfit reads bare ({gr['covered']}) on every clean try; review it")
+    if not fine:
+        log(c, f"anchor {name}: outfit reads barer than its token ({gr['covered']}) on every clean try; review it")
     if name in deliver:
         rel, size = deliver[name]; p = dl / rel; p.parent.mkdir(parents=True, exist_ok=True)
         img.resize(size, Image.LANCZOS).save(p, "WEBP", quality=90, method=6)

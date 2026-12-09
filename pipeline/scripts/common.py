@@ -346,43 +346,52 @@ class Checks:
 
 class Outfit:
     """How covered the figure is: a CLIP zero-shot read of the upper body, as the share of probability
-    on the covered descriptions. Gate 0 stops exposed parts; this reads the wardrobe rule (art-bible 13:
-    no bare shoulders, back or midriff, no plunging neckline), which the negative prompt alone does not
-    hold: Vaishnavi's set carried strappy and off-shoulder tops in a third of its images and her lock
-    rendered backless under covered tokens. On 55 labelled set images the strict read put 14 of the 15
-    rule-breakers under 0.45 (the miss: a plunging dress on a distant figure) along with six covered
-    outfits and nine plain sleeveless ones. It ranks and filters; a person still reviews the anchors."""
+    on the covered descriptions. Gate 0 stops exposed parts; this read is about control. The art
+    direction (00) allows bare shoulders, arms and backs where a character's dress has them, but a
+    lock must carry a face and a build, never a cut: Vaishnavi's first set showed strappy and
+    off-shoulder tops under captions that named sleeves and a shawl, and her lock then rendered a
+    backless dress whatever the prompt said. So a set keeps an image only when its outfit is as
+    covered as its caption says (dataset.py): the strict read, where sleeveless counts as bare,
+    unless the caption itself names a sleeveless garment.
+    Measured on 55 labelled set images, the strict read put 14 of the 15 bare cuts under 0.45 (the
+    miss: a plunging dress on a distant figure) along with 6 of 31 covered outfits and all 9 plain
+    sleeveless ones. On 129 finished anchors the loose read caught 8 of 12 bare cuts and flagged 8
+    covered outfits; back views were the worst (two of three bare backs missed, two covered backs
+    called backless). So it filters sets, ranks only front-view anchor tries, and a person reviews
+    every anchor sheet."""
     COVERED = 0.45
+    # Wardrobe wording that names bare arms: the caption says it, so a set may show it (loose read).
+    SLEEVELESS = re.compile(r"sleeveless|\bbare (\w+ )?arms?\b|\barms bare\b", re.I)
 
-    def __init__(self, c, strict=True, device="cuda"):
+    def __init__(self, c, device="cuda"):
         from transformers import CLIPModel, CLIPProcessor
         who = "man" if c["kind"] == "player" else "woman"
-        self.ok = [f"a {who} wearing a top with sleeves that covers the shoulders and chest",
-                   f"a {who} in a long-sleeved dress with a high neckline",
-                   f"a {who} wearing a coat, jacket, cardigan or shawl",
-                   f"a {who} seen from behind wearing a top that covers the back and shoulders"]
-        self.bad = [f"a {who} in a strapless or off-the-shoulder top with bare shoulders",
-                    f"a {who} in a camisole or dress with thin spaghetti straps",
-                    f"a {who} in a crop top or bra with a bare stomach",
-                    f"a {who} seen from behind with a bare back in a backless dress",
-                    f"a {who} in a top with a deep plunging neckline"]
-        # A training set keeps sleeved outfits only, so a lock never learns bare shoulders. Anchors
-        # follow the dossier, and some signatures are sleeveless with a high neck (Bhavani's blouse).
-        sleeveless = f"a {who} in a sleeveless top with bare arms and shoulders"
-        if strict:
-            self.bad.append(sleeveless)
-        else:
-            self.ok.append(f"a {who} in a sleeveless top with a high neckline and wide straps")
+        ok = [f"a {who} wearing a top with sleeves that covers the shoulders and chest",
+              f"a {who} in a long-sleeved dress with a high neckline",
+              f"a {who} wearing a coat, jacket, cardigan or shawl",
+              f"a {who} seen from behind wearing a top that covers the back and shoulders"]
+        bad = [f"a {who} in a strapless or off-the-shoulder top with bare shoulders",
+               f"a {who} in a camisole or dress with thin spaghetti straps",
+               f"a {who} in a crop top or bra with a bare stomach",
+               f"a {who} seen from behind with a bare back in a backless dress",
+               f"a {who} in a top with a deep plunging neckline"]
+        # Sleeveless is bare to the strict read; the loose read lets a high neck with wide straps
+        # pass, because some dossier outfits are cut that way (Bhavani's blouse, Ugra's tunic).
+        both = ok + bad + [f"a {who} in a sleeveless top with bare arms and shoulders",
+                           f"a {who} in a sleeveless top with a high neckline and wide straps"]
+        n, m = len(ok), len(ok) + len(bad)
+        self.sets = {True: (list(range(n)), list(range(n, m + 1))),            # strict: ok | bad + sleeveless
+                     False: (list(range(n)) + [m + 1], list(range(n, m)))}     # loose: ok + high-neck sleeveless | bad
         self.dev = device
         self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to(device).eval()
         self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
         with torch.no_grad():
-            t = self.proc(text=self.ok + self.bad, return_tensors="pt", padding=True).to(device)
+            t = self.proc(text=both, return_tensors="pt", padding=True).to(device)
             f = self.model.text_projection(self.model.text_model(**t)[1]); self.text = f / f.norm(dim=-1, keepdim=True)
             self.scale = self.model.logit_scale.exp().item()
 
     @torch.no_grad()
-    def covered(self, img, bbox=None):
+    def covered(self, img, bbox=None, strict=True):
         """P(covered) for the figure whose face is at bbox; the whole frame when no face is given."""
         if bbox is not None:
             x0, y0, x1, y1 = (float(v) for v in bbox); s = max(x1 - x0, y1 - y0); cx = (x0 + x1) / 2
@@ -390,7 +399,8 @@ class Outfit:
                             int(min(cx + 2 * s, img.width)), int(min(y1 + 3.5 * s, img.height))))
         px = self.proc(images=img.convert("RGB"), return_tensors="pt")["pixel_values"].to(self.dev, self.model.dtype)
         f = self.model.visual_projection(self.model.vision_model(pixel_values=px)[1]); f = f / f.norm(dim=-1, keepdim=True)
-        return round((self.scale * f @ self.text.T).float().softmax(-1)[0, :len(self.ok)].sum().item(), 3)
+        ok, bad = self.sets[bool(strict)]
+        return round((self.scale * f @ self.text.T).float()[0, ok + bad].softmax(-1)[:len(ok)].sum().item(), 3)
 
 def cos(a, b):
     import numpy as np

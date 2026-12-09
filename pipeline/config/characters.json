@@ -172,7 +172,7 @@
   "pos": "very long straight black hair worn loose, olive skin, silver-green eyes, long neck, soft hourglass figure",
   "neg": "South Asian features, cartoon snake, green body paint, horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline",
   "signature": "a floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls at her neck, silver hairpins in her loose hair",
-  "evening": "a liquid silver silk gown with a high round neckline and long sleeves, closed at the back, strands of pearls, fine silver scales showing at the nape of her neck",
+  "evening": "a liquid silver silk gown with a high round neckline and long sleeves, strands of pearls, fine silver scales showing at the nape of her neck",
   "land": "silver lakes beneath three moons; tides with no ocean; mist on still water, reed islands, lotus beds.",
   "light": "triple moonlight, three soft shadows per figure",
   "portrait_slugs": [
@@ -1036,7 +1036,7 @@
   "pos": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
   "neg": "South Asian features, pale, slender",
   "signature": "a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders",
-  "evening": "a wheat-gold silk gown with an indigo border, a high neckline and short sleeves, closed at the back, a brass chain belt",
+  "evening": "a wheat-gold silk gown with an indigo border, a high neckline and short sleeves, a brass chain belt",
   "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
   "light": "high harvest sun, white-gold, dust motes over threshing floors",
   "portrait_slugs": [
@@ -1728,7 +1728,7 @@
   "trigger": "rotn33",
   "heritage": "Inuit Greenlandic",
   "pos": "long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing",
-  "neg": "South Asian features, teenager, black hair, dark hair, braids, grey hair, elderly, old woman, fur hood",
+  "neg": "South Asian features, teenager, black hair, dark hair, braids, grey hair, elderly, old woman, fur hood, crop top, cropped sweater, bare midriff",
   "signature": "layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones",
   "evening": "a violet silk gown with long sleeves and an open back, a single small blue flame in her palm",
   "land": "a stone platform among the stars with the blue Earth far below, ringed by small coloured lamps",

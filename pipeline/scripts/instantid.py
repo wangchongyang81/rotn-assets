@@ -1,8 +1,8 @@
 """InstantID on the project checkpoint (art-bible 14, step 4): the hero's ArcFace embedding conditions
-a face-keypoint ControlNet (the IdentityNet) and, optionally, the UNet through 16 face tokens, so a
-render holds the hero's face far more tightly than IP-Adapter Plus Face, which only sees a CLIP view
-of the crop: Bhavani's set centroid went from 0.652 to 0.827, and Vrata's hero, which IP-Adapter
-could not carry at all (median 0.318), to 0.817.
+a face-keypoint ControlNet (the IdentityNet), so a render holds the hero's face far more tightly than
+IP-Adapter Plus Face, which only sees a CLIP view of the crop. Over 16 tries each, Bhavani's set
+centroid sat 0.838 from her hero (IP-Adapter: 0.652) and Vrata's 0.822, whose hero IP-Adapter could
+not carry at all (median 0.318).
 A try is two passes on the same weights and seed: a short plain-SDXL draft of the prompt gives the
 composition and the face keypoints, then InstantID renders the prompt with the hero's face there.
 The draft is never saved. Models: setup.sh (InstantX/InstantID, insightface antelopev2)."""
@@ -16,9 +16,10 @@ VENDOR = ROOT / "vendor" / "pipeline_stable_diffusion_xl_instantid.py"   # diffu
 DRAFT_STEPS = 14
 # The face tokens' strength in the UNet as a share of the IdentityNet's, and the face pass's guidance.
 # InstantID's own defaults (tokens at 0.8, guidance 5) gave a hard, over-contrasted look that a lock
-# would learn. On Bhavani the identity sits in the IdentityNet: with the tokens off, the same render
-# scored 0.806 to the hero against 0.827, and over 12 tries a set's centroid 0.825 against 0.827; at
-# guidance 3.5 it scored 0.805 and the light went back to the house look. So the tokens are off.
+# would learn, and on these faces the identity sits in the IdentityNet: one Bhavani render scored
+# 0.827 to the hero with the tokens, 0.806 without, and 0.805 without at guidance 3.5, where the light
+# went back to the house look. Over 16 tries the set centroid was 0.827 at the defaults and 0.838 with
+# the tokens off at guidance 3.5. So the tokens are off; ROTN_IID_ADAPTER turns them back on.
 ADAPTER = float(os.environ.get("ROTN_IID_ADAPTER", "0"))
 GUIDANCE = float(os.environ.get("ROTN_IID_CFG", "3.5"))
 _spec = importlib.util.spec_from_file_location("rotn_instantid_vendor", VENDOR)
@@ -86,20 +87,25 @@ class InstantID:
             raise RuntimeError("InstantID: no face in the hero crop")
         self.emb = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])).embedding
 
-    def keypoints(self, img):
-        """The five face keypoints when the image shows exactly one face, else None."""
+    def face(self, img):
+        """(box, five keypoints) of the face when the image shows exactly one, else None."""
         boxes, kps = self.app.det_model.detect(np.array(img.convert("RGB"))[:, :, ::-1], max_num=0, metric="default")
-        return kps[0] if len(boxes) == 1 else None
+        return (boxes[0][:4], kps[0]) if len(boxes) == 1 else None
 
-    def render(self, prompt, negative_prompt, width, height, seed, scale=0.8, steps=30):
-        """One image, or None when the draft shows no face or more than one."""
+    def render(self, prompt, negative_prompt, width, height, seed, scale=0.8, steps=30, accept=None):
+        """One image. None when the draft shows no face or more than one; False when accept(draft, box)
+        turns the draft down, which saves the face pass (two thirds of a try) on a composition the
+        caller would drop anyway."""
         kw = dict(negative_prompt=negative_prompt, width=width, height=height)
         self.state["on"] = False
         draft = self.draft(prompt, num_inference_steps=DRAFT_STEPS, guidance_scale=5.0,
                            generator=torch.Generator("cuda").manual_seed(seed), **kw).images[0]
-        kps = self.keypoints(draft)
-        if kps is None:
+        found = self.face(draft)
+        if found is None:
             return None
+        box, kps = found
+        if accept is not None and not accept(draft, box):
+            return False
         self.state.update(on=True, scale=scale * ADAPTER)
         try:
             return self.pipe(prompt, image=vendor.draw_kps(draft, kps), image_embeds=self.emb,

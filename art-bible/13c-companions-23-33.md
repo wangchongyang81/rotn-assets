@@ -515,7 +515,8 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** lights lamps; counts realms.
 - **Anchor tokens:** + `long straight snow-white hair worn loose, warm tan skin, dark eyes, broad
   cheekbones, tall full figure with a calm regal bearing` / − `South Asian features, teenager, black
-  hair, dark hair, braids, grey hair, elderly, old woman, fur hood` / signature `layered white and
+  hair, dark hair, braids, grey hair, elderly, old woman, fur hood, crop top, cropped sweater, bare
+  midriff` / signature `layered white and
   violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her
   waist, a slim silver crown set with blue stones` / evening `a violet silk gown with long sleeves
   and an open back, a single small blue flame in her palm` / place `a stone platform among the stars
