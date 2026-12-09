@@ -65,8 +65,8 @@ out = cdir(c, "dataset", f"10_{c['trigger']}")
 if not TOPUP:
     for stale in out.glob("*"):           # a run that was cut short restarts clean: the tries replay the same seeds
         stale.unlink()
-face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
-t0 = time.time()
+face, gate, outfit = Face(), Gate(), Outfit(c); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
+t0 = time.time(); bare = 0   # images dropped for an outfit that leaves shoulders, back or midriff bare
 
 class IPAdapterPlusFace:
     """The hero's face crop as a CLIP image prompt. Per image it sat at 0.50-0.60 to the hero and
@@ -99,11 +99,13 @@ def render(tries, rng):
     ok, g = gate.check(img)
     if not ok:
         log(c, f"dataset gate0 reject try {tries} {g}"); return None
-    e = face.embed(img)
+    f = face.find(img)
+    if outfit.covered(img, None if f is None else f.bbox) < Outfit.COVERED:
+        global bare; bare += 1; return None
     close = pick["framing"].startswith(("extreme", "close", "head", "half", "profile"))
-    if e is None:
+    if f is None:
         return None if close else (img, pick, None, close)
-    return img, pick, cos(hero_emb, e[0]), close
+    return img, pick, cos(hero_emb, f.normed_embedding), close
 
 def save(name, img, pick, arc, close, tries, scale):
     img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
@@ -144,8 +146,9 @@ rng = random.Random(int(c["id"]) * 7919); kept = 0; tries = 0; meta = []
 while kept < N and tries < N * 8:
     tries += 1
     # Some faces carry weakly at the starting strength (Mitali v3 kept 0 of ~190 faces at IP-Adapter
-    # 0.65). Every 30 tries, if fewer than a quarter were kept, push the face adapter up a step.
-    if tries % 30 == 1 and tries > 1 and kept < (tries - 1) / 4 and scale < BARS["top"]:
+    # 0.65). Every 30 tries, if fewer than a quarter of the scored faces were kept, push the face
+    # adapter up a step. Tries lost to gate 0 or a bare outfit say nothing about the face.
+    if tries % 30 == 1 and tries > 1 and kept < len(arcs_seen) / 4 and scale < BARS["top"]:
         scale = round(scale + 0.1, 2)
         log(c, f"dataset: yield {kept}/{tries - 1}, face adapter -> {scale}")
     # A hero that does not carry never fills the set: Pushpa's ran 320 tries (1.8 h) at a median of
@@ -171,11 +174,12 @@ while kept < N and tries < N * 8:
             continue
     kept += 1
     meta.append(save(f"{c['id']}-{kept:03d}", img, pick, arc, close, tries, scale))
-dj.write_text(json.dumps({"engine": ENGINE, "tries": tries, "kept": kept, "ip_scale": scale, "arcs_seen": arcs_seen,
+dj.write_text(json.dumps({"engine": ENGINE, "tries": tries, "kept": kept, "bare": bare, "ip_scale": scale, "arcs_seen": arcs_seen,
                           "minutes": round((time.time() - t0) / 60, 1), "items": meta}, indent=1))
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 top = sorted(arcs_seen)[-5:]
-log(c, f"dataset: kept {kept}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min ({ENGINE} {scale}; best arcs {top}; mean {mean_arc(meta):.3f})")
+log(c, f"dataset: kept {kept}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min ({ENGINE} {scale}; "
+       f"{bare} dropped for a bare outfit; best arcs {top}; mean {mean_arc(meta):.3f})")
 if kept < N * FLOOR:
     dj.rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
     print(f"dataset too small ({kept}); re-pick the hero", file=sys.stderr)

@@ -1,6 +1,8 @@
 """InstantID on the project checkpoint (art-bible 14, step 4): the hero's ArcFace embedding conditions
-the UNet through 16 face tokens and a face-keypoint ControlNet, so a render holds the hero's face far
-more tightly than IP-Adapter Plus Face, which only sees a CLIP view of the crop.
+a face-keypoint ControlNet (the IdentityNet) and, optionally, the UNet through 16 face tokens, so a
+render holds the hero's face far more tightly than IP-Adapter Plus Face, which only sees a CLIP view
+of the crop: Bhavani's set centroid went from 0.652 to 0.827, and Vrata's hero, which IP-Adapter
+could not carry at all (median 0.318), to 0.817.
 A try is two passes on the same weights and seed: a short plain-SDXL draft of the prompt gives the
 composition and the face keypoints, then InstantID renders the prompt with the hero's face there.
 The draft is never saved. Models: setup.sh (InstantX/InstantID, insightface antelopev2)."""
@@ -12,9 +14,13 @@ from common import MODELS, ROOT, Long, load_sdxl
 
 VENDOR = ROOT / "vendor" / "pipeline_stable_diffusion_xl_instantid.py"   # diffusers community pipeline, pinned in setup.sh
 DRAFT_STEPS = 14
-# The face tokens' strength as a share of the IdentityNet's, and the face pass's guidance.
-ADAPTER = float(os.environ.get("ROTN_IID_ADAPTER", "1.0"))
-GUIDANCE = float(os.environ.get("ROTN_IID_CFG", "5.0"))
+# The face tokens' strength in the UNet as a share of the IdentityNet's, and the face pass's guidance.
+# InstantID's own defaults (tokens at 0.8, guidance 5) gave a hard, over-contrasted look that a lock
+# would learn. On Bhavani the identity sits in the IdentityNet: with the tokens off, the same render
+# scored 0.806 to the hero against 0.827, and over 12 tries a set's centroid 0.825 against 0.827; at
+# guidance 3.5 it scored 0.805 and the light went back to the house look. So the tokens are off.
+ADAPTER = float(os.environ.get("ROTN_IID_ADAPTER", "0"))
+GUIDANCE = float(os.environ.get("ROTN_IID_CFG", "3.5"))
 _spec = importlib.util.spec_from_file_location("rotn_instantid_vendor", VENDOR)
 vendor = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(vendor)
 
@@ -34,7 +40,8 @@ class _Pipeline(vendor.StableDiffusionXLInstantIDPipeline):
 class _FaceAttn(torch.nn.Module):
     """InstantID's cross-attention (prompt tokens plus face tokens) on scaled_dot_product_attention.
     `state` is shared by every layer: off for the draft pass, where the prompt is all there is, and
-    on with a scale for the face pass. The vendored processor builds full attention maps instead."""
+    on with a scale for the face pass. The vendored processor builds full attention maps instead:
+    the same image to within 0.6 of 255 per pixel, in 9.5 s where this takes 7.1 s."""
     def __init__(self, src, state):
         super().__init__()
         self.to_k_ip, self.to_v_ip, self.n, self.state = src.to_k_ip, src.to_v_ip, src.num_tokens, state
@@ -46,7 +53,7 @@ class _FaceAttn(torch.nn.Module):
         if on:
             text, ip = text[:, :-self.n], text[:, -self.n:]
         out = F.scaled_dot_product_attention(q, split(attn.to_k(text)), split(attn.to_v(text)))
-        if on:
+        if on and self.state["scale"]:
             out = out + self.state["scale"] * F.scaled_dot_product_attention(q, split(self.to_k_ip(ip)), split(self.to_v_ip(ip)))
         out = out.transpose(1, 2).reshape(b, -1, attn.to_q.out_features)
         return attn.to_out[1](attn.to_out[0](out)) / attn.rescale_output_factor

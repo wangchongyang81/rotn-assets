@@ -142,7 +142,7 @@ def wardrobe_text(c, choice):
             k = random.choice(list(c["classes"]))
             return c["classes"][k]["wardrobe"]
         if re.search(r"dress|gown|robe tied", choice):
-            return "a simple linen travel outfit"
+            return "a simple long-sleeved linen travel outfit"
         return choice
     if choice == "signature":
         return c["signature"]
@@ -291,12 +291,15 @@ class Face:
                                 providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
         self.app.prepare(ctx_id=0, det_size=(640, 640))
 
-    def embed(self, img: Image.Image):
+    def find(self, img: Image.Image):
+        """The face (insightface's record: bbox, kps, embedding) when the image shows exactly one, else None."""
         import numpy as np
         faces = self.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
-        if len(faces) != 1:
-            return None
-        return faces[0].normed_embedding, float(faces[0].det_score)
+        return faces[0] if len(faces) == 1 else None
+
+    def embed(self, img: Image.Image):
+        f = self.find(img)
+        return None if f is None else (f.normed_embedding, float(f.det_score))
 
 def head_crop(img, bbox, scale=3.0, up=0.3):
     """Square crop around a face box that takes in the hair, any headwear and the shoulders."""
@@ -346,8 +349,12 @@ class Outfit:
     on the covered descriptions. Gate 0 stops exposed parts; this reads the wardrobe rule (art-bible 13:
     no bare shoulders, back or midriff, no plunging neckline), which the negative prompt alone does not
     hold: Vaishnavi's set carried strappy and off-shoulder tops in a third of its images and her lock
-    rendered backless under covered tokens. The read ranks and filters; a person still reviews the anchors."""
-    def __init__(self, c, device="cuda"):
+    rendered backless under covered tokens. On 55 labelled set images the strict read put 14 of the 15
+    rule-breakers under 0.45 (the miss: a plunging dress on a distant figure) along with six covered
+    outfits and nine plain sleeveless ones. It ranks and filters; a person still reviews the anchors."""
+    COVERED = 0.45
+
+    def __init__(self, c, strict=True, device="cuda"):
         from transformers import CLIPModel, CLIPProcessor
         who = "man" if c["kind"] == "player" else "woman"
         self.ok = [f"a {who} wearing a top with sleeves that covers the shoulders and chest",
@@ -356,10 +363,16 @@ class Outfit:
                    f"a {who} seen from behind wearing a top that covers the back and shoulders"]
         self.bad = [f"a {who} in a strapless or off-the-shoulder top with bare shoulders",
                     f"a {who} in a camisole or dress with thin spaghetti straps",
-                    f"a {who} in a sleeveless top with bare arms and shoulders",
                     f"a {who} in a crop top or bra with a bare stomach",
                     f"a {who} seen from behind with a bare back in a backless dress",
                     f"a {who} in a top with a deep plunging neckline"]
+        # A training set keeps sleeved outfits only, so a lock never learns bare shoulders. Anchors
+        # follow the dossier, and some signatures are sleeveless with a high neck (Bhavani's blouse).
+        sleeveless = f"a {who} in a sleeveless top with bare arms and shoulders"
+        if strict:
+            self.bad.append(sleeveless)
+        else:
+            self.ok.append(f"a {who} in a sleeveless top with a high neckline and wide straps")
         self.dev = device
         self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to(device).eval()
         self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
