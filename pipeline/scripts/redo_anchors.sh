@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Re-render one character's anchor set with the current anchors.py, sharing the two GPU slots and
 # the character lock with run.sh, then re-export. The old set is kept in anchors/v-<time>/.
-# Usage on the pod: nohup bash redo_anchors.sh 33 >> /workspace/rotn/logs/redo.log 2>&1 &
+# Usage on the pod: nohup bash redo_anchors.sh 33 [shot] >> /workspace/rotn/logs/redo.log 2>&1 &
+# With a shot name (e.g. evening) only that shot is re-rendered; the others and anchors.json stay.
 set -uo pipefail
-R=/workspace/rotn; ID=$1; PY=$R/venv/bin/python
+R=/workspace/rotn; ID=$1; ONLY=${2:-}; PY=$R/venv/bin/python
 export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd $R/rotn-assets/pipeline/scripts
 W=$(ls -d $R/work/${ID}-*)
@@ -12,13 +13,15 @@ while :; do
   for s in 1 2; do
     exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
     if flock -n 6; then
-      echo "[$(date -u +%FT%TZ)] $ID anchors redo (slot $s)"
+      echo "[$(date -u +%FT%TZ)] $ID anchors redo ${ONLY:-all} (slot $s)"
       old=$W/anchors/v-$(date -u +%H%M); mkdir -p $old
       for k in face-front face-34 face-profile body-front body-34 body-back evening $(ls $W/anchors | grep '^class-' | sed 's/.png$//'); do
+        [ -n "$ONLY" ] && [ "${k#$ONLY}" = "$k" ] && continue
         [ -f $W/anchors/$k.png ] && mv $W/anchors/$k.png $old/
       done
-      [ -f $W/anchors/anchors.json ] && mv $W/anchors/anchors.json $old/
-      $PY anchors.py $ID && exec 6>&- && $PY export.py $ID && echo "[$(date -u +%FT%TZ)] $ID redo done"
+      if [ -n "$ONLY" ]; then cp $W/anchors/anchors.json $old/ 2>/dev/null; else
+        [ -f $W/anchors/anchors.json ] && mv $W/anchors/anchors.json $old/; fi
+      $PY anchors.py $ID $ONLY && exec 6>&- && $PY export.py $ID && echo "[$(date -u +%FT%TZ)] $ID redo done"
       exit
     fi
     exec 6>&-
