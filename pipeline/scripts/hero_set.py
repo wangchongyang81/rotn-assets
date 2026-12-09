@@ -11,8 +11,8 @@ from common import *
 REPEATS = 30
 c = character(sys.argv[1])
 src = cdir(c, "anchors") / "hero-face.png"
-if not src.exists():
-    sys.exit(f"{c['id']}: no anchors/hero-face.png; run the dataset step first")
+if not src.exists():     # a restored set skips the dataset step, which is what writes the crop
+    hero_face(c, Face())
 out = cdir(c, "dataset", f"{REPEATS}_{c['trigger']}")
 for stale in out.glob("*"):
     stale.unlink()
