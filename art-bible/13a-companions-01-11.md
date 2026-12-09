@@ -108,8 +108,8 @@ See 13-companions.md for rules and the field guide.
   tall lean long-limbed build` / − `South Asian features, warm skin, curvy, long hair, fur hood, fur
   hat, close-up, headshot, face only` / signature `a long navy silk astronomer's coat with a high
   collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain` /
-  evening `a midnight-blue velvet column dress with a high neck and long sleeves, open at the back,
-  a silver star-chain down her spine`.
+  evening `a midnight-blue velvet column dress with a high neck and long sleeves, closed at the
+  back, a silver star-chain worn down the back of the dress`.
 
 ---
 
@@ -157,8 +157,8 @@ See 13-companions.md for rules and the field guide.
   horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline` / signature `a
   floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls
   at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk gown with a high
-  halter neckline, open at the back, strands of pearls down her back, fine silver scales along her
-  spine`.
+  round neckline and long sleeves, closed at the back, strands of pearls, fine silver scales showing
+  at the nape of her neck`.
 
 ---
 

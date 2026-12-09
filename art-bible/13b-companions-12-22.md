@@ -255,8 +255,9 @@ See 13-companions.md for rules and the field guide.
   feather headdress, feathers, bandeau, strapless, bikini top` / signature `a moss-green sleeveless
   cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living
   vines, large soft dusk-brown moth wings folded behind her back` / evening `a moss-green silk
-  sheath dress with a high neckline, open at the back between her moth wings, orchids in her hair` /
-  place `a lush rainforest of giant root bridges, pale moths in the air, soft warm rain`.
+  sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her
+  moth wings, orchids in her hair` / place `a lush rainforest of giant root bridges, pale moths in
+  the air, soft warm rain`.
 
 ---
 
@@ -436,7 +437,7 @@ See 13-companions.md for rules and the field guide.
   dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`
   / signature `a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with
   knotted tally cords, a light mantle over her shoulders` / evening `a wheat-gold silk gown with an
-  indigo border, a high neckline and short sleeves, open at the back, a brass chain belt`.
+  indigo border, a high neckline and short sleeves, closed at the back, a brass chain belt`.
 
 ---
 

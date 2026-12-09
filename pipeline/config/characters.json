@@ -114,7 +114,7 @@
   "pos": "chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes, tall lean long-limbed build",
   "neg": "South Asian features, warm skin, curvy, long hair, fur hood, fur hat, close-up, headshot, face only",
   "signature": "a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain",
-  "evening": "a midnight-blue velvet column dress with a high neck and long sleeves, open at the back, a silver star-chain down her spine",
+  "evening": "a midnight-blue velvet column dress with a high neck and long sleeves, closed at the back, a silver star-chain worn down the back of the dress",
   "land": "blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air.",
   "light": "the star a hard white point, everything rimmed cyan-white",
   "portrait_slugs": [
@@ -172,7 +172,7 @@
   "pos": "very long straight black hair worn loose, olive skin, silver-green eyes, long neck, soft hourglass figure",
   "neg": "South Asian features, cartoon snake, green body paint, horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline",
   "signature": "a floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls at her neck, silver hairpins in her loose hair",
-  "evening": "a liquid silver silk gown with a high halter neckline, open at the back, strands of pearls down her back, fine silver scales along her spine",
+  "evening": "a liquid silver silk gown with a high round neckline and long sleeves, closed at the back, strands of pearls, fine silver scales showing at the nape of her neck",
   "land": "silver lakes beneath three moons; tides with no ocean; mist on still water, reed islands, lotus beds.",
   "light": "triple moonlight, three soft shadows per figure",
   "portrait_slugs": [
@@ -838,7 +838,7 @@
   "pos": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
   "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top",
   "signature": "a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back",
-  "evening": "a moss-green silk sheath dress with a high neckline, open at the back between her moth wings, orchids in her hair",
+  "evening": "a moss-green silk sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her moth wings, orchids in her hair",
   "land": "a lush rainforest of giant root bridges, pale moths in the air, soft warm rain",
   "light": "dappled green-gold",
   "portrait_slugs": [
@@ -1036,7 +1036,7 @@
   "pos": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
   "neg": "South Asian features, pale, slender",
   "signature": "a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders",
-  "evening": "a wheat-gold silk gown with an indigo border, a high neckline and short sleeves, open at the back, a brass chain belt",
+  "evening": "a wheat-gold silk gown with an indigo border, a high neckline and short sleeves, closed at the back, a brass chain belt",
   "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
   "light": "high harvest sun, white-gold, dust motes over threshing floors",
   "portrait_slugs": [
@@ -1177,7 +1177,7 @@
   "pos": "long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
   "neg": "South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini, blonde hair, golden hair, brown hair",
   "signature": "a long sea-blue linen judge's gown with long sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare feet",
-  "evening": "a deep-blue silk gown with a low back showing deep blue scales along her spine, a coral necklace",
+  "evening": "a deep-blue silk gown with a high collar and long sleeves, deep blue scales showing at the nape of her neck above the collar, a coral necklace",
   "land": "island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls.",
   "light": "midday turquoise, caustics on every surface",
   "portrait_slugs": [
@@ -1570,7 +1570,7 @@
   "pos": "very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid softly curved figure",
   "neg": "South Asian features, tense, black hair, dark brown hair, strapless, teenager, swimsuit, bikini",
   "signature": "an indigo silk dress with short sleeves and a round neckline, a lotus-pink silk shawl worn around both shoulders, a crown of pale lotus buds, bare feet",
-  "evening": "a lotus-pink silk gown with a high neckline that pools at her feet, open at the back, tiny star pins in her indigo hair",
+  "evening": "a lotus-pink silk gown with a high neckline and long sleeves that pools at her feet, closed at the back, tiny star pins in her indigo hair",
   "land": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
   "light": "soft pearl dream-light from below the water",
   "portrait_slugs": [

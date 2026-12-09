@@ -48,8 +48,8 @@ See 13-companions.md for rules and the field guide.
   cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini,
   blonde hair, golden hair, brown hair` / signature `a long sea-blue linen judge's gown with long
   sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare
-  feet` / evening `a deep-blue silk gown with a low back showing deep blue scales along her spine, a
-  coral necklace`.
+  feet` / evening `a deep-blue silk gown with a high collar and long sleeves, deep blue scales
+  showing at the nape of her neck above the collar, a coral necklace`.
 
 ---
 
@@ -366,8 +366,8 @@ See 13-companions.md for rules and the field guide.
   softly curved figure` / − `South Asian features, tense, black hair, dark brown hair, strapless,
   teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves and a round
   neckline, a lotus-pink silk shawl worn around both shoulders, a crown of pale lotus buds, bare
-  feet` / evening `a lotus-pink silk gown with a high neckline that pools at her feet, open at the
-  back, tiny star pins in her indigo hair`.
+  feet` / evening `a lotus-pink silk gown with a high neckline and long sleeves that pools at her
+  feet, closed at the back, tiny star pins in her indigo hair`.
 
 ---
 
