@@ -36,7 +36,10 @@ for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
         ok, g = gate.check(img); e = face.embed(img)
         arcs.append(None if (e is None or not ok) else round(cos(ident, e[0]), 3))
         heros.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))
-        f = cdir(c, "verify", lora.stem) / f"t{i:02d}.png"; img.save(f); files.append(f)
+        f = cdir(c, "verify", lora.stem) / f"t{i:02d}.png"
+        if not ok:      # a gate-0 reject is never kept: the sheets are exported, so its cell is a grey tile
+            log(c, f"verify gate0 reject {lora.stem} t{i:02d} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
+        img.save(f); files.append(f)
     got = [a for a in arcs if a is not None]; gh = [a for a in heros if a is not None]
     row = {"lora": lora.name, "arcs": arcs, "mean": round(sum(got) / max(1, len(got)), 3),
            "hero_mean": round(sum(gh) / max(1, len(gh)), 3),
