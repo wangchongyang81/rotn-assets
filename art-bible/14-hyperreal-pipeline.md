@@ -31,8 +31,8 @@ The checkpoint is held fixed for the whole project. Its SHA-256 is recorded in
 
 ## Per character — the master anchor lock
 Same steps for the 33 companions and the player (`00`, trigger `rotn00`, art-bible 13d).
-Scripts: `rotn-assets/pipeline/scripts/`; `run.sh <id ...>` runs them in order and skips
-finished steps. No real-person image is used anywhere: identities come from the prompt alone.
+Scripts: `rotn-assets/pipeline/scripts/`; `run.sh <id ...>` is a lane that runs them in order
+and skips finished steps. No real-person image is used anywhere: identities come from the prompt alone.
 1. **Prompt** (`common.py`). The dossier's anchor tokens (the look: hair, skin, eyes, build),
    its signature wardrobe, the realm `Land` and Holy `Light`, the house prefix and negative. The
    Dark light variant never enters a lock prompt. Player hero wears the sage look.
@@ -41,15 +41,19 @@ finished steps. No real-person image is used anywhere: identities come from the 
    camera, and every head covering, face paint and eyewear is in the negative. Gate 0 on every
    image; rejects are never kept. `candidates.py <ids> 6` is a prompt preflight and
    `checksheet.py <ids>` draws the check results on a sheet: run both when tokens change.
-3. **Pick** (`pick.py`). Automatic. A candidate needs one face at least 120 px wide, detected at
-   0.80 or better and turned no more than 30 degrees from the camera; CLIP must read the dossier
-   heritage rather than South Asian; and every hero check must pass on the head crop
-   (`pick_prefer`): head uncovered, clean face, calm mouth, plus the dossier's own hair or skin
-   check where SDXL drifts (pink, white, gold, green, teal, blue or orange hair, a shaved head, a
-   topknot). Each check has several labels and passes when the wanted ones hold half the
-   probability. The best prompt score among the survivors wins, frontal and larger faces first.
-   Heroes are framed in their setting, not on a studio wall, so the lock does not learn a backdrop.
-   The owner may veto and force a seed (`pick.py <id> <seed>`), which reruns the rest.
+3. **Pick** (`pick.py`) proposes; the lead approves. A candidate needs one face at least
+   120 px wide, detected at 0.80 or better and turned no more than 30 degrees from the camera, and
+   CLIP must read the dossier heritage rather than South Asian. What is left is ranked by the hero
+   reads (`pick_prefer`: head uncovered, calm mouth, plus the dossier's own hair or skin where SDXL
+   drifts: pink, white, gold, green, teal, blue or orange hair, a shaved head, a topknot) and by
+   prompt score, frontal and larger faces first. The reads only rank and warn: tuned on eleven
+   labelled pools, the mouth read was reliable, the head read passed one headwrap in five, and no
+   wording told face paint from a clean face. So nothing is trained on a hero until the lead has
+   looked at `review/hero-card.jpg` and run `hero.sh approve NN`. The review asks, in order:
+   dossier heritage; a healthy 24-25; clothed; the dossier's hair colour and style; head uncovered;
+   a clean, calm face looking into the camera; no defects. `hero.sh repick NN SEED` takes another
+   candidate; `hero.sh retire NN` clears the character after a token fix. Heroes are framed in
+   their setting, not on a studio wall, so the lock does not learn a backdrop.
 4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65, raised to 0.85 on low yield) from
    the hero renders 40 images, each a random draw of framing, pose, place (own realm and others),
    prop, light, wardrobe and expression (`config/variations.json`), so the lock holds in any pose,
@@ -59,11 +63,12 @@ finished steps. No real-person image is used anywhere: identities come from the 
    identity, so the trigger carries it.
 5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
-6. **Verify** (`verify.py`). Each saved epoch renders a 12-cell matrix of unseen
-   pose/place/prop combinations, a third in other realms. The best epoch locks when
+6. **Verify** (`verify.py`). A saved epoch renders a 12-cell matrix of unseen
+   pose/place/prop combinations, a third in other realms. It locks when
    mean ArcFace ≥ 0.55 and min ≥ 0.40 against the dataset's identity (the mean embedding of
-   its 40 images), mean ≥ 0.50 against the hero itself, and ≥ 9 faces pass gate 0. It is
-   copied to `rotnNN.safetensors`. (Scoring against the hero alone capped at ~0.53: the
+   its 40 images), mean ≥ 0.50 against the hero itself, and ≥ 9 faces pass gate 0. Epochs are
+   tested last first and the first that locks is copied to `rotnNN.safetensors` (the last epoch
+   held in five of the first seven locks). (Scoring against the hero alone capped at ~0.53: the
    dataset itself only averages ~0.59 to the hero.)
 7. **Anchors** (`anchors.py`). LoRA at 0.85 plus a 1.5x img2img hires pass: face front,
    three-quarter, profile; body front, three-quarter, back; companions add `evening`
@@ -71,6 +76,14 @@ finished steps. No real-person image is used anywhere: identities come from the 
    (sage, warrior, merchant, rogue, delivered as `portraits/player-<class>` at 683x1024).
 8. **Export** (`export.py`). Builds the hub mirror and `registry.json` (checkpoint and
    LoRA SHA-256, seeds, scores).
+
+### Lanes
+Two lanes share the card: `run.sh <ids>` and `ROTN_SIDE=1 run.sh <ids reversed>`. Each finishes
+every approved hero before it proposes the next one, and waits when nothing is approved. Two GPU
+slots keep a third job off the 32 GB card; training runs one at a time, and a lane whose training
+must wait does other work meanwhile. A step that crashes twice, or reports a result a rerun cannot
+change (no usable candidate, a hero that does not carry, a lock that failed), parks the character
+in `logs/lane/blocked-NN` until `hero.sh` clears it. `hero.sh status` lists every character.
 
 ## Where the locks live
 - Hugging Face `wangchongyang81/rotn-anchors` (private) and the EU-RO-1 volume

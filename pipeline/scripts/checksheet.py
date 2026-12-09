@@ -1,6 +1,6 @@
-"""Hero-check sheet: every candidate of a character with its face read and hero-check results
-drawn under it, so a dossier's tokens and the checks themselves can be judged at a glance (pick.py
-applies the same reads). Usage: checksheet.py <id>[,<id>...] [candidates-dir] [out.jpg]
+"""Hero-check sheet: every candidate of a character with its face read and hero reads drawn under
+it, so a dossier's tokens and the reads themselves can be judged at a glance (pick.py ranks with the
+same reads). Usage: checksheet.py <id>[,<id>...] [candidates-dir] [out.jpg]
 ROTN_CPU=1 keeps it off the GPU, to run beside the lanes."""
 import json, os, sys
 import numpy as np
@@ -24,7 +24,7 @@ for cid in sys.argv[1].split(","):
         t = img.copy(); t.thumbnail((W, H)); cell.paste(t, ((W - t.width) // 2, 0))
         lines = [(p.stem.replace("cand-", "seed "), True)]; row = {"file": p.name, "faces": len(fs)}
         if len(fs) == 1:
-            f = fs[0]; crop = head_crop(img, f.bbox); ps = checks.probs(crop); cell.paste(crop.resize((CROP, CROP)), (0, H))
+            f = fs[0]; crop = head_crop(img, f.bbox); ps = checks.probs(img, f.bbox); cell.paste(crop.resize((CROP, CROP)), (0, H))
             yaw, pitch, px = abs(float(f.pose[1])), abs(float(f.pose[0])), int(f.bbox[2] - f.bbox[0])
             row.update(det=round(float(f.det_score), 2), yaw=round(yaw), pitch=round(pitch), face_px=px, checks=dict(zip(names, ps)))
             framed = bool(f.det_score >= 0.80 and px >= 120 and yaw <= 30 and pitch <= 30)
@@ -45,5 +45,5 @@ for cid in sys.argv[1].split(","):
         out.parent.mkdir(parents=True, exist_ok=True); sheet.save(out, quality=85)
     out.with_suffix(".json").write_text(json.dumps(rows, indent=1))
     ok = [r for r in rows if r["pass"]]
-    print(f"{c['id']} {c['name']}: {len(ok)}/{len(rows)} pass every check; per check "
+    print(f"{c['id']} {c['name']}: {len(ok)}/{len(rows)} hold every read; per read "
           + ", ".join(f"{n} {sum(1 for r in rows if r.get('checks', {}).get(n, 0) >= 0.5)}" for n in names), flush=True)

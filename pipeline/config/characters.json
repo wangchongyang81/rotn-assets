@@ -86,32 +86,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -145,32 +133,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "platinum bob",
@@ -215,32 +191,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -274,32 +238,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -333,32 +285,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -392,32 +332,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "red hair",
@@ -461,32 +389,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "pink hair",
@@ -531,32 +447,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -590,32 +494,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "topknot",
@@ -659,43 +551,32 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "white hair",
     "ok": [
-     "a young woman with platinum white hair"
+     "a woman with white hair",
+     "a woman with platinum blonde hair",
+     "a woman with silver hair"
     ],
     "bad": [
-     "an elderly woman with white hair",
-     "a woman with golden blonde hair",
      "a woman with black hair",
-     "a woman with dark brown hair"
+     "a woman with dark brown hair",
+     "a woman with brown hair"
     ]
    }
   ]
@@ -730,32 +611,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -789,32 +658,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "shaved head",
@@ -859,32 +716,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -918,32 +763,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "green hair",
@@ -987,32 +820,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1046,32 +867,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1105,32 +914,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1164,32 +961,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "teal hair",
@@ -1233,32 +1018,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1292,32 +1065,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1351,32 +1112,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1410,32 +1159,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1469,42 +1206,32 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "white hair",
     "ok": [
-     "a young woman with long white hair"
+     "a woman with white hair",
+     "a woman with platinum blonde hair",
+     "a woman with silver hair"
     ],
     "bad": [
-     "an elderly woman with white hair",
      "a woman with black hair",
-     "a woman with dark brown hair"
+     "a woman with dark brown hair",
+     "a woman with brown hair"
     ]
    }
   ]
@@ -1539,32 +1266,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1598,32 +1313,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1657,32 +1360,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "golden hair",
@@ -1726,32 +1417,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1785,32 +1464,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "maya skin",
@@ -1863,32 +1530,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -1922,32 +1577,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    },
    {
     "name": "blue hair",
@@ -1991,32 +1634,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -2050,32 +1681,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  },
@@ -2109,32 +1728,20 @@
      "a woman wearing a turban or cloth headwrap",
      "a woman wearing a headscarf or hijab",
      "a woman wearing a hood",
-     "a woman wearing a hat, cap or bonnet",
-     "a woman wearing a large feathered headdress"
-    ]
-   },
-   {
-    "name": "clean face",
-    "ok": [
-     "a woman with a clean bare face"
-    ],
-    "bad": [
-     "a woman with paint or tribal markings on her face",
-     "a woman with mud, clay or soot on her face",
-     "a woman wearing glasses or goggles",
-     "a woman wearing a mask or a veil over her face"
+     "a woman wearing a hat, cap or bonnet"
     ]
    },
    {
     "name": "calm mouth",
     "ok": [
-     "a woman with a calm expression and closed lips",
-     "a woman with a gentle closed-mouth smile"
+     "a serious woman with closed lips",
+     "a woman with a faint closed-lip smile"
     ],
     "bad": [
-     "a woman laughing with her mouth wide open",
-     "a woman with a wide toothy grin"
-    ]
+     "a woman with a big smile showing her teeth",
+     "a laughing woman with an open mouth"
+    ],
+    "crop": "face"
    }
   ]
  }

@@ -234,25 +234,37 @@ def head_crop(img, bbox, scale=3.0, up=0.3):
     return img.crop((int(left), int(top), int(left + side), int(top + side)))
 
 class Checks:
-    """CLIP zero-shot hero checks, read on the head crop (pick.py; tools/checks.py calibrates them).
-    A check is {"name", "ok": [labels], "bad": [labels]} and passes when the ok labels together hold
-    at least half the probability. The older [ok, bad] pair is still read."""
+    """CLIP zero-shot reads of a hero candidate. A check is {"name", "ok": [labels], "bad": [labels],
+    "crop": "head" | "face"}: it reads the head crop (hair, headwear, shoulders) or the tight face crop,
+    and its value is the share of probability the ok labels hold. On labelled candidate pools these
+    reads ranked well but misjudged single images (the head read passed 7 of 35 headwraps), so pick.py
+    ranks with them and warns, and a person approves every hero. The older [ok, bad] pair is still read."""
     def __init__(self, checks, device="cuda"):
         from transformers import CLIPModel, CLIPProcessor
         self.dev = device
         self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16 if device == "cuda"
-                                               else torch.float32).to(device)
+                                               else torch.float32).to(device).eval()
         self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
         self.checks = [k if isinstance(k, dict) else {"name": k[0], "ok": [k[0]], "bad": list(k[1:])} for k in checks]
-        self.text = [self.proc(text=k["ok"] + k["bad"], return_tensors="pt", padding=True).to(device) for k in self.checks]
+        self.names = [k["name"] for k in self.checks]
+        with torch.no_grad():
+            self.scale = self.model.logit_scale.exp().item()
+            self.text = []
+            for k in self.checks:
+                t = self.proc(text=k["ok"] + k["bad"], return_tensors="pt", padding=True).to(device)
+                f = self.model.text_projection(self.model.text_model(**t)[1]); self.text.append(f / f.norm(dim=-1, keepdim=True))
 
     @torch.no_grad()
-    def probs(self, img):
-        """P(ok) for each check, in order."""
-        px = self.proc(images=img, return_tensors="pt")["pixel_values"].to(self.dev, self.model.dtype); out = []
+    def probs(self, img, bbox):
+        """P(ok) for each check, in order, for the face at bbox in the full image."""
+        feats = {}
+        for crop in {k.get("crop", "head") for k in self.checks}:
+            im = head_crop(img, bbox) if crop == "head" else head_crop(img, bbox, 1.7, 0.05)
+            px = self.proc(images=im, return_tensors="pt")["pixel_values"].to(self.dev, self.model.dtype)
+            f = self.model.visual_projection(self.model.vision_model(pixel_values=px)[1]); feats[crop] = f / f.norm(dim=-1, keepdim=True)
+        out = []
         for k, t in zip(self.checks, self.text):
-            p = self.model(input_ids=t["input_ids"], attention_mask=t["attention_mask"],
-                           pixel_values=px).logits_per_image.softmax(-1)[0]
+            p = (self.scale * feats[k.get("crop", "head")] @ t.T).float().softmax(-1)[0]
             out.append(round(p[:len(k["ok"])].sum().item(), 3))
         return out
 

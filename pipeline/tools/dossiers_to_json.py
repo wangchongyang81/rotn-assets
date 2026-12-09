@@ -8,26 +8,29 @@ import json, re, pathlib
 def chk(name, ok, bad):
     return {"name": name, "ok": [ok] if isinstance(ok, str) else ok, "bad": [bad] if isinstance(bad, str) else bad}
 
-# Hero checks every companion must pass, read by CLIP on the head crop (pick.py, common.Checks).
-# The identity lock needs the hair and a clean, calm face: a covered head, paint, clay, glasses or a
-# grin in the hero is copied into every later image or breaks the face match.
+# Hero reads for every companion, by CLIP on the head or face crop (pick.py, common.Checks). The
+# identity lock needs the hair and a calm face: a covered head or a grin in the hero is copied into
+# every later image or breaks the face match. The wordings were tuned on eleven labelled candidate
+# pools (2026-12-09): the mouth read split every grin from every calm face; the head read never
+# failed an uncovered head but passed 7 of 35 headwraps, and no wording told face paint from a clean
+# face. So the reads rank candidates and raise warnings, and the lead approves each hero by eye.
 GENERIC = [
-    # The old pair ("hair uncovered" against "a hood or headscarf") passed turbans and headwraps with
-    # hair showing (Jvala, Raudri, Pushpa, Mahati). Crowns and flowers are regalia, not covers.
+    # Crowns and flowers are regalia, not covers. A feathered-headdress label was dropped: it fired
+    # on 24 of 40 bare-headed Native American faces.
     chk("head uncovered", ["a woman with her hair uncovered", "a woman with a bare shaved head",
                            "a woman wearing a crown, tiara or flowers in her hair"],
         ["a woman wearing a turban or cloth headwrap", "a woman wearing a headscarf or hijab", "a woman wearing a hood",
-         "a woman wearing a hat, cap or bonnet", "a woman wearing a large feathered headdress"]),
-    chk("clean face", "a woman with a clean bare face",
-        ["a woman with paint or tribal markings on her face", "a woman with mud, clay or soot on her face",
-         "a woman wearing glasses or goggles", "a woman wearing a mask or a veil over her face"]),
+         "a woman wearing a hat, cap or bonnet"]),
     # Vamika v1's hero grinned with open mouth; IP-Adapter carried it poorly (best ArcFace 0.48).
-    chk("calm mouth", ["a woman with a calm expression and closed lips", "a woman with a gentle closed-mouth smile"],
-        ["a woman laughing with her mouth wide open", "a woman with a wide toothy grin"]),
+    dict(chk("calm mouth", ["a serious woman with closed lips", "a woman with a faint closed-lip smile"],
+             ["a woman with a big smile showing her teeth", "a laughing woman with an open mouth"]), crop="face"),
 ]
 # Per-companion checks where the dossier's hair or skin is distinctive and SDXL drifts to the
 # heritage's default (each one records a rejected hero).
 DARK = ["a woman with black hair", "a woman with dark brown hair"]
+# Tuned on Varuni v1 (46 dark-haired candidates, highest read 0.27) and two white-haired pools.
+WHITE = chk("white hair", ["a woman with white hair", "a woman with platinum blonde hair", "a woman with silver hair"],
+            DARK + ["a woman with brown hair"])
 HERO_CHECKS = {
     2: [chk("platinum bob", "a woman with a short platinum blonde bob haircut", ["a woman with long hair"] + DARK)],
     # Jvala v1: every candidate wore a silk headwrap ("raw silk wrap") over the undercut.
@@ -38,15 +41,14 @@ HERO_CHECKS = {
     # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot.
     9: [chk("topknot", "a woman with her hair tied up in a topknot or bun",
             ["a woman with a shaved head or very short cropped hair", "a woman with long loose hair"])],
-    10: [chk("white hair", "a young woman with platinum white hair",
-             ["an elderly woman with white hair", "a woman with golden blonde hair"] + DARK)],
+    10: [WHITE],
     # Mahati v1: a Tuareg headwrap over curls where the dossier has a shaved head.
     12: [chk("shaved head", "a woman with a shaved head",
              ["a woman with long hair", "a woman with curly hair", "a woman with braids or dreadlocks"])],
     14: [chk("green hair", "a woman with green hair", DARK)],
     18: [chk("teal hair", "a woman with teal blue hair", DARK)],
     # Varuni v1: dark curls where the dossier has seafoam-white hair.
-    23: [chk("white hair", "a young woman with long white hair", ["an elderly woman with white hair"] + DARK)],
+    23: [WHITE],
     # Varchas v1: "straight golden" hair came out dark brown on the hero.
     26: [chk("golden hair", "a woman with long golden blonde hair", DARK)],
     # Savitri v1 read pale and European against a red-brown Maya dossier.

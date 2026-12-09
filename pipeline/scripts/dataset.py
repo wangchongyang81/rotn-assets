@@ -12,6 +12,8 @@ THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.50"))
 FLOOR = 0.6   # a set of 24 of 40 trains a usable lock; verify decides
 FAR_THRESH = float(os.environ.get("ROTN_DATASET_FAR_ARC", "0.40"))
 out = cdir(c, "dataset", f"10_{c['trigger']}")
+for stale in out.glob("*"):           # a run that was cut short restarts clean: the tries replay the same seeds
+    stale.unlink()
 face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
 pipe = load_sdxl()
 pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
@@ -19,7 +21,7 @@ pipe.load_ip_adapter(str(MODELS / "ipadapter"), subfolder="sdxl_models",
                      image_encoder_folder="models/image_encoder")
 scale = 0.65; pipe.set_ip_adapter_scale(scale)
 arcs_seen = []   # every scored face, for the log: a failed set must say how far off it was
-rng = random.Random(int(c["id"]) * 7919); kept = len(list(out.glob("*.png"))); tries = 0; meta = []
+rng = random.Random(int(c["id"]) * 7919); kept = 0; tries = 0; meta = []
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 while kept < N and tries < N * 8:
     tries += 1; pick = sample_variation(c, rng); w, h = rng.choice(sizes)
@@ -67,4 +69,5 @@ top = sorted(arcs_seen)[-5:]
 log(c, f"dataset: kept {kept}/{N} after {tries} tries (face adapter {scale}; best arcs {top})")
 if kept < N * FLOOR:
     (cdir(c, "dataset") / "dataset.json").rename(cdir(c, "dataset") / "dataset-failed.json")   # rerun retries
-    sys.exit(f"dataset too small ({kept}); lower ROTN_DATASET_MIN_ARC or re-pick the hero")
+    print(f"dataset too small ({kept}); re-pick the hero", file=sys.stderr)
+    sys.exit(3)                              # 3: a result, not a crash; run.sh parks the character
