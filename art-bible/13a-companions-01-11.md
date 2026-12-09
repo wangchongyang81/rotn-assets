@@ -53,10 +53,12 @@ See 13-companions.md for rules and the field guide.
   look up from the terrace.
 - **Habits & quirks:** tests soil by taste; ties knots in her odhni to remember
   things; hums the same four-note work song.
-- **Anchor tokens:** + `Filipina woman, warm brown skin, full figure, strong arms,
-  heavy dark brown braid, small scar left eyebrow, amber-rimmed brown eyes, madder
-  and indigo block print, brass leaf diadem, silver anklets, terraced red canyon` /
-  − `South Asian features, pale skin, thin frame, glamour makeup, studio backdrop`.
+- **Anchor tokens:** + `waist-length dark brown hair in one heavy braid over her shoulder, warm
+  brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with
+  strong arms and shoulders` / − `South Asian features, pale skin, thin frame, glamour makeup` /
+  signature `a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted
+  short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf
+  circlet in her hair, silver anklets`.
 
 ---
 
@@ -101,10 +103,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** starlight rim on a long neck, the open back of the
   velvet dress, breath fog between two faces, gloves pulled off finger by finger.
 - **Habits & quirks:** counts under her breath; corrects maps; sleeps in the day.
-- **Anchor tokens:** + `Sámi Norwegian woman, cool fair skin, windburnt cheeks, tall
-  lean, platinum blunt bob, grey-blue eyes, silver star mark on brow, navy quilted
-  astronomer robe, fur cuffs, ice tundra under fixed star` / − `South Asian
-  features, warm skin, curvy, smiling broadly`.
+- **Anchor tokens:** + `chin-length platinum blonde hair in a blunt bob, cool fair skin, long face,
+  high forehead, straight nose, pale grey-blue eyes, tall lean long-limbed build` / − `South Asian
+  features, warm skin, curvy, long hair, fur hood, fur hat` / signature `a long navy silk
+  astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass
+  astrolabe on a neck chain`.
 
 ---
 
@@ -147,10 +150,12 @@ See 13-companions.md for rules and the field guide.
   shoulder, steam from an alembic between her and the lens, lips at a cup's rim.
 - **Habits & quirks:** tastes everything; hums lake songs; scales shimmer when
   she lies.
-- **Anchor tokens:** + `Persian woman, olive skin with teal-green undertone, silver
-  scales on hips and spine, slit-pupil silver-green eyes, long black hair, triple
-  moon pearls, moon-grey wool robe, silver lake under three moons` / − `South Asian
-  features, cartoon snake, green body paint, horns`.
+- **Anchor tokens:** + `very long straight black hair worn loose, olive skin, silver-green eyes,
+  long neck, soft hourglass figure` / − `South Asian features, cartoon snake, green body paint,
+  horns, chador, scales on the face` / signature `a moon-grey fine wool robe open at the throat,
+  strands of pearls at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk
+  gown with a sleeveless bodice, pearls cascading down her bare back, fine silver scales along her
+  spine`.
 
 ---
 
@@ -293,11 +298,11 @@ See 13-companions.md for rules and the field guide.
   smudge on a cheek, the gold torque at the throat, a halter gown lit from below.
 - **Habits & quirks:** pokes every fire she passes; cracks knuckles; sleeps
   facing a flame.
-- **Anchor tokens:** + `Javanese Indonesian woman, golden-brown skin ash-grey
-  undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut
-  hair, amber eyes, flame mark on brow, gold torque, bare head, raw silk wrap dress,
-  volcanic caldera fire temple` / − `South Asian features, pale clean skin, slim arms,
-  headwrap, turban, headscarf`.
+- **Anchor tokens:** + `bright ember-red hair shaved short at the sides and long on top tied back,
+  golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her
+  hands and one forearm` / − `South Asian features, pale clean skin, slim arms, black hair` /
+  signature `a burnt-orange raw silk sleeveless top, a leather work apron, a heavy gold torque at
+  her neck`.
 
 ---
 
@@ -338,10 +343,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** dawn backlight through voile, dew on bare shoulders, the
   breath before a note.
 - **Habits & quirks:** hums; talks to trees; collects fallen petals.
-- **Anchor tokens:** + `Georgian woman, adult woman age 24, pastel pink dyed wavy
-  hair, warm fair freckled skin, rose-dawn halo, subtle bark texture at elbows, hazel
-  eyes, blush voile over apricot silk, rose-gold dawn forest` / − `South Asian
-  features, dark tone, heavy build, red hair, auburn hair, ginger hair, teenager`.
+- **Anchor tokens:** + `long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes,
+  slim long-limbed graceful build, subtle bark texture at her elbows` / − `South Asian features,
+  dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager` / signature `a
+  pleated apricot silk dress under a layer of blush voile, small wildflowers woven into her hair,
+  bare feet`.
 
 ---
 
@@ -423,10 +429,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** smoke-lit scarred arms, silk tied at the waist, a
   topknot loosened after a fight.
 - **Habits & quirks:** sharpens blades while listening; counts exits.
-- **Anchor tokens:** + `Zulu South African woman, bare head, black hair in a high
-  topknot, deep brown skin ash undertone, thin scar from temple to jaw, athletic broad
-  shoulders, lamellar armour over a saffron quilted cotton tunic, ash battlefield` /
-  − `South Asian features, soft, delicate, headwrap, turban, headscarf`.
+- **Anchor tokens:** + `black hair gathered in a high topknot, deep brown skin, dark eyes, a thin
+  pale scar from her left temple to her jaw, athletic build with broad shoulders` / − `South Asian
+  features, soft, delicate, shaved head, bald` / signature `lamellar armour over a saffron cotton
+  tunic, a rust sash at the waist, bare scarred arms, two swords at her hip` / evening `a rust silk
+  side-tied wrap dress, low at the throat, a sword at her hip`.
 
 ---
 
@@ -478,10 +485,11 @@ See 13-companions.md for rules and the field guide.
   undone strand by strand, spectacles removed and folded.
 - **Habits & quirks:** writes everything down; aligns objects on tables; signs her
   name with a flourish she pretends not to enjoy.
-- **Anchor tokens:** + `Italian woman, light olive skin with blue-grey undertone,
-  faint marble banding at shoulders, platinum white-dyed low bun with brass stylus, ink
-  script on brow, spectacles on a chain, cream silk and ink-black stole,
-  white marble law city` / − `South Asian features, slender, warm saturated tone, elderly, grey-haired old woman`.
+- **Anchor tokens:** + `platinum white hair in a tight low bun, light olive skin, storm-grey eyes, a
+  beauty mark at the jaw, broad-shouldered solid build` / − `South Asian features, slender, elderly,
+  old woman, grey hair, dark hair` / signature `a cream silk shirt buttoned to the throat, a
+  charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her
+  shoulders, a brass stylus through her bun`.
 
 ---
 
@@ -530,6 +538,7 @@ See 13-companions.md for rules and the field guide.
   hood lowered slowly, an oar pressed to the hip.
 - **Habits & quirks:** trims wicks without looking; counts lamps; leaves one lit
   for whoever is late.
-- **Anchor tokens:** + `Vietnamese woman, light golden skin blue-grey undertone, wet
-  black shoulder hair, silver ear chain, kind eyes, petrol-blue canal cloak with the hood down, brass twin lamps, drowned city canals at night` / − `South Asian features,
-  dry, sunny`.
+- **Anchor tokens:** + `shoulder-length straight black hair, light golden skin, dark eyes with heavy
+  lashes, soft figure with full hips` / − `South Asian features, conical hat, straw hat` / signature
+  `a petrol-blue oiled-cotton boatman's coat worn open over a dark blue draped silk dress, a fine
+  silver ear cuff with a chain, a small brass oil lamp in her hand`.

@@ -1,10 +1,13 @@
-"""Step 1-2: 48 hero candidates per character, gate 0 on each. Usage: candidates.py <id>"""
+"""Step 1-2: 48 hero candidates per character, gate 0 on each. Usage: candidates.py <id> [count]
+A count below 48 is a prompt preflight: it renders the first seeds only and leaves the step open, so
+checksheet.py can show whether the dossier's tokens give the dossier's look before a lane commits."""
 import json, sys, torch
 from common import *
 
 c = character(sys.argv[1]); out = cdir(c, "candidates"); gate = Gate(); pipe = load_sdxl()
-prompt, neg, rows = hero_prompt(c), f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}", []
-for seed in range(1000, 1048):
+count = int(sys.argv[2]) if len(sys.argv) > 2 else 48
+prompt, neg, rows = hero_prompt(c), f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}", []
+for seed in range(1000, 1000 + count):
     p = out / f"cand-{seed}.png"
     if not p.exists():
         img = pipe(prompt, negative_prompt=neg, width=1024, height=1536, num_inference_steps=32,
@@ -14,5 +17,6 @@ for seed in range(1000, 1048):
             log(c, f"gate0 reject seed {seed} {g}"); rows.append({"seed": seed, "ok": False, **g}); continue
         img.save(p)
     rows.append({"seed": seed, "ok": True})
-(out / "candidates.json").write_text(json.dumps({"prompt": prompt, "negative": neg, "rows": rows}, indent=1))
-log(c, f"candidates: {sum(r['ok'] for r in rows)} of 48 passed gate 0")
+if count >= 48:
+    (out / "candidates.json").write_text(json.dumps({"prompt": prompt, "negative": neg, "rows": rows}, indent=1))
+log(c, f"candidates: {sum(r['ok'] for r in rows)} of {count} passed gate 0")

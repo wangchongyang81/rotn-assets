@@ -28,8 +28,13 @@ while kept < N and tries < N * 8:
     if tries % 30 == 1 and tries > 1 and kept < (tries - 1) / 4 and scale < 0.85:
         scale = round(scale + 0.1, 2); pipe.set_ip_adapter_scale(scale)
         log(c, f"dataset: yield {kept}/{tries - 1}, face adapter -> {scale}")
+    # A hero that does not carry never fills the set: Pushpa's ran 320 tries (1.8 h) at a median of
+    # 0.40. Stop after 60 and say so, so the hero is re-picked instead.
+    if tries == 61 and len(arcs_seen) >= 30 and sorted(arcs_seen)[len(arcs_seen) // 2] < 0.42:
+        log(c, f"dataset: hero does not carry (median ArcFace {sorted(arcs_seen)[len(arcs_seen) // 2]} after 60 tries)")
+        break
     prompt = variation_prompt(c, pick)
-    img = pipe(prompt, negative_prompt=f"{negative(c)}, {LOOK_NEG}", ip_adapter_image=hero, width=w, height=h,
+    img = pipe(prompt, negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", ip_adapter_image=hero, width=w, height=h,
                num_inference_steps=30, guidance_scale=5.0,
                generator=torch.Generator("cuda").manual_seed(50000 + tries)).images[0]
     ok, g = gate.check(img)

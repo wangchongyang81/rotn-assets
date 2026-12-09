@@ -5,20 +5,55 @@ The JSON is what the pod scripts read; the markdown stays the source of truth.
 """
 import json, re, pathlib
 
-# Per-companion hero checks where the dossier's hair is distinctive and SDXL drifts from it.
-HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a woman with long hair"]],
-               # Vamika v1's hero grinned with open mouth; IP-Adapter carried it poorly (best ArcFace 0.48).
-               31: [["a woman with a calm closed-mouth expression", "a woman with a wide open-mouthed smile"]],
-               # Jvala v1: every candidate wore a silk headwrap ("raw silk wrap") over the undercut.
-               6: [["a woman with short red undercut hair", "a woman with her hair wrapped in a cloth headwrap"]],
-               # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot.
-               9: [["a woman with her black hair in a high topknot bun", "a woman wearing a cloth headwrap"]],
-               # Ushasvi v1: SDXL turned "petal pink" into copper-red on every candidate.
-               7: [["a woman with pastel pink hair", "a woman with red or auburn hair"]],
-               # Varchas v1: "straight golden" hair came out dark brown on the hero.
-               26: [["a woman with long golden blonde hair", "a woman with dark brown hair"]],
-               # Savitri v1 read pale and European against a red-brown Maya dossier.
-               28: [["an Indigenous Maya woman with deep brown skin", "a light-skinned European woman"]]}
+def chk(name, ok, bad):
+    return {"name": name, "ok": [ok] if isinstance(ok, str) else ok, "bad": [bad] if isinstance(bad, str) else bad}
+
+# Hero checks every companion must pass, read by CLIP on the head crop (pick.py, common.Checks).
+# The identity lock needs the hair and a clean, calm face: a covered head, paint, clay, glasses or a
+# grin in the hero is copied into every later image or breaks the face match.
+GENERIC = [
+    # The old pair ("hair uncovered" against "a hood or headscarf") passed turbans and headwraps with
+    # hair showing (Jvala, Raudri, Pushpa, Mahati). Crowns and flowers are regalia, not covers.
+    chk("head uncovered", ["a woman with her hair uncovered", "a woman with a bare shaved head",
+                           "a woman wearing a crown, tiara or flowers in her hair"],
+        ["a woman wearing a turban or cloth headwrap", "a woman wearing a headscarf or hijab", "a woman wearing a hood",
+         "a woman wearing a hat, cap or bonnet", "a woman wearing a large feathered headdress"]),
+    chk("clean face", "a woman with a clean bare face",
+        ["a woman with paint or tribal markings on her face", "a woman with mud, clay or soot on her face",
+         "a woman wearing glasses or goggles", "a woman wearing a mask or a veil over her face"]),
+    # Vamika v1's hero grinned with open mouth; IP-Adapter carried it poorly (best ArcFace 0.48).
+    chk("calm mouth", ["a woman with a calm expression and closed lips", "a woman with a gentle closed-mouth smile"],
+        ["a woman laughing with her mouth wide open", "a woman with a wide toothy grin"]),
+]
+# Per-companion checks where the dossier's hair or skin is distinctive and SDXL drifts to the
+# heritage's default (each one records a rejected hero).
+DARK = ["a woman with black hair", "a woman with dark brown hair"]
+HERO_CHECKS = {
+    2: [chk("platinum bob", "a woman with a short platinum blonde bob haircut", ["a woman with long hair"] + DARK)],
+    # Jvala v1: every candidate wore a silk headwrap ("raw silk wrap") over the undercut.
+    6: [chk("red hair", "a woman with short bright red hair", DARK)],
+    # Ushasvi v1: SDXL turned "petal pink" into copper-red on every candidate.
+    7: [chk("pink hair", "a woman with pastel pink hair", ["a woman with red or auburn hair", "a woman with brown hair",
+                                                           "a woman with blonde hair"])],
+    # Raudri v1: "saffron quilt" became a saffron headwrap over the topknot.
+    9: [chk("topknot", "a woman with her hair tied up in a topknot or bun",
+            ["a woman with a shaved head or very short cropped hair", "a woman with long loose hair"])],
+    10: [chk("white hair", "a young woman with platinum white hair",
+             ["an elderly woman with white hair", "a woman with golden blonde hair"] + DARK)],
+    # Mahati v1: a Tuareg headwrap over curls where the dossier has a shaved head.
+    12: [chk("shaved head", "a woman with a shaved head",
+             ["a woman with long hair", "a woman with curly hair", "a woman with braids or dreadlocks"])],
+    14: [chk("green hair", "a woman with green hair", DARK)],
+    18: [chk("teal hair", "a woman with teal blue hair", DARK)],
+    # Varuni v1: dark curls where the dossier has seafoam-white hair.
+    23: [chk("white hair", "a young woman with long white hair", ["an elderly woman with white hair"] + DARK)],
+    # Varchas v1: "straight golden" hair came out dark brown on the hero.
+    26: [chk("golden hair", "a woman with long golden blonde hair", DARK)],
+    # Savitri v1 read pale and European against a red-brown Maya dossier.
+    28: [chk("maya skin", "an Indigenous Maya woman with deep brown skin", "a light-skinned European woman"),
+         chk("orange hair", "a woman with bright orange hair", DARK)],
+    30: [chk("blue hair", "a woman with dark blue hair", DARK)],
+}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BIBLE = ROOT / "art-bible"
@@ -28,10 +63,20 @@ def field(block: str, name: str) -> str:
     return " ".join(m.group(1).split()) if m else ""
 
 def tokens(text: str):
-    pos = re.search(r"\+\s*`([^`]*)`", text, re.S)
-    neg = re.search(r"−\s*`([^`]*)`", text, re.S)
-    norm = lambda s: " ".join(s.split()) if s else ""
-    return norm(pos.group(1) if pos else ""), norm(neg.group(1) if neg else "")
+    """Anchor tokens: + look, − negative, and optional prompt wording for the signature and evening
+    wardrobe and the place (the dossier's Wardrobe and the atlas Land stay as designed; a lock prompt
+    must not name a head covering or a face-worn item, so those are reworded here)."""
+    def grab(mark):
+        m = re.search(mark + r"\s*`([^`]*)`", text, re.S)
+        return " ".join(m.group(1).split()) if m else ""
+    return {"pos": grab(r"\+"), "neg": grab("−"), "signature": grab("signature"), "evening": grab("evening"),
+            "place": grab("place")}
+
+def holy(light: str) -> str:
+    """The realm's own light. The Dark variant ("faces of the dead", "egg sacs", "private baths") is
+    for corrupted-realm scenes and stays out of every lock prompt."""
+    m = re.search(r"Holy — (.*?)\s*(?:Dark —|$)", light, re.S)
+    return (m.group(1) if m else light).strip().rstrip(".")
 
 atlas = {}
 for blk in re.split(r"\n## ", (BIBLE / "12-realm-atlas.md").read_text())[1:]:
@@ -48,24 +93,24 @@ for f in sorted(BIBLE.glob("13[abc]-*.md")):
         n = int(m.group(1))
         snap = field(blk, "Snapshot")
         age = int(re.search(r"reads (\d+)", snap).group(1))
-        pos, neg = tokens(field(blk, "Anchor tokens"))
+        tok = tokens(field(blk, "Anchor tokens"))
         her = re.search(r"`([^`]*)`", field(blk, "Heritage"))
         ward = field(blk, "Wardrobe")
         sig = re.search(r"Signature — (.*?)(?: Evening —|$)", ward)
         eve = re.search(r"Evening — (.*?)(?: Palette|$)", ward)
         chars.append({
             "id": f"{n:02d}", "name": m.group(2), "title": m.group(3).strip(), "kind": "companion",
-            "age": age, "trigger": f"rotn{n:02d}", "heritage": her.group(1) if her else "", "pos": pos, "neg": neg,
-            "signature": sig.group(1).strip() if sig else "", "evening": eve.group(1).strip() if eve else "",
-            "land": atlas.get(n, {}).get("land", ""), "light": atlas.get(n, {}).get("light", ""),
+            "age": age, "trigger": f"rotn{n:02d}", "heritage": her.group(1) if her else "", "pos": tok["pos"], "neg": tok["neg"],
+            "signature": tok["signature"] or (sig.group(1).strip() if sig else ""),
+            "evening": tok["evening"] or (eve.group(1).strip() if eve else ""),
+            "land": tok["place"] or atlas.get(n, {}).get("land", ""), "light": holy(atlas.get(n, {}).get("light", "")),
             "portrait_slugs": [f"portraits/npc-{n}", f"portraits/npc-{n}-evening"],
             # Every hero shows the hair (Nila v4's hero wore a fur hood and the lock learned it).
-            "pick_prefer": [["a woman with her hair uncovered", "a woman wearing a hood or headscarf"]]
-                           + HAIR_CHECKS.get(n, []),
+            "pick_prefer": GENERIC + HERO_CHECKS.get(n, []),
         })
 
 p = (BIBLE / "13d-player.md").read_text()
-ppos, pneg = tokens(p[p.index("## Anchor tokens"):])
+_pt = tokens(p[p.index("## Anchor tokens"):]); ppos, pneg = _pt["pos"], _pt["neg"]
 pher = re.search(r"\*\*Heritage:\*\* `([^`]*)`", p).group(1)
 classes = {}
 for row in re.findall(r"^\| (sage|warrior|merchant|rogue) \| (.*?) \| (.*?) \| (.*?) \|$", p, re.M):

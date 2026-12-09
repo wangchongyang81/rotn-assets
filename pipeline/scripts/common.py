@@ -24,6 +24,9 @@ NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "draped silk wrap gown"), (r"\bcholi\b", 
            (r"\bblock[- ]print(ed)?\b", "hand-printed"), (r"\brudraksha\b", "seed"), (r"\bmala\b", "beads"),
            (r"\bhenna\b|\bmehndi\b", "painted"), (r"\bnose (chain|ring)\b", "ear chain"),
            (r"\bbindi\b|\btilaka\b", "mark"), (r"\bmaang tikka\b|\btikka\b", "hair jewel"),
+           (r"\bangrakha\b", "side-tied wrap tunic"), (r"\bbanjara\s+", ""), (r"\bjali\b", "pierced stone"),
+           (r"\bghats\b", "stone river steps"), (r"\b(yukata|kimono)-wrap\b", "wrap"), (r"\bgeta\b", "sandals"),
+           (r"\bobi(-sash)?\b", "wide sash"), (r"\bcheongsam-style\b", "high-collared fitted"),
            # The identity lock needs an open, human face: slit pupils and face veils move ArcFace off
            # the hero (Chandini v1 best 0.595). Naga eyes and veils belong to scene CGs, not the lock.
            (r"\bslit[- ]pupil(led|ed)?\s*", ""), (r"\bveil\b(?! worn back)", "veil worn back off the face")]
@@ -34,7 +37,7 @@ def neutral(text):
     return text
 
 def _neutralise(c):
-    for k in ("pos", "signature", "evening"):
+    for k in ("pos", "signature", "evening", "land", "light"):
         c[k] = neutral(c[k])
     for cl in c.get("classes", {}).values():
         for k in cl:
@@ -45,7 +48,15 @@ SCENE_NEG = "plain studio backdrop, plain grey wall, concrete wall, seamless bac
 LOOK_POS = "attractive, healthy clear skin, well-groomed, confident"
 LOOK_NEG = "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes"
 # Heroes show the hair: a raised hood became part of Nila's identity and every image copied it.
-HAIR_NEG = "hood up, hooded, headscarf covering hair, hat covering hair"
+# Cloth on the head is the commonest misread (wrap, quilt, shawl, veil and many heritage words all
+# became headwraps), so every covering is named here and dossier tokens never mention one.
+HAIR_NEG = "hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat, cap, helmet, veil over the face"
+# The hero is the identity source. A calm, closed-mouth, camera-facing face with nothing on it carries
+# through IP-Adapter and scores on ArcFace; grins (Vamika v1), paint, clay (Prakriti v1-v2), goggles
+# and glasses do not.
+HERO_FACE = "calm confident expression with lips closed, looking into the camera, face clean and fully visible"
+HERO_NEG = ("wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, "
+            "mask, sunglasses, eyeglasses, goggles")
 
 def characters():
     return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
@@ -77,7 +88,7 @@ def hero_prompt(c):
         cl = c["classes"]["sage"]
         return (f"environmental portrait in {cl['setting']}, {subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, "
                 f"three-quarter body, {LOOK_POS}, {HOUSE_POS}")
-    return (f"{subject(c)}, {c['pos']}, wearing {c['signature']}, standing in {c['land']}, "
+    return (f"{subject(c)}, {c['pos']}, {HERO_FACE}, wearing {c['signature']}, standing in {c['land']}, "
             f"{c['light']}, three-quarter body, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
@@ -213,6 +224,37 @@ class Face:
         if len(faces) != 1:
             return None
         return faces[0].normed_embedding, float(faces[0].det_score)
+
+def head_crop(img, bbox, scale=3.0, up=0.3):
+    """Square crop around a face box that takes in the hair, any headwear and the shoulders."""
+    x0, y0, x1, y1 = (float(v) for v in bbox); w, h = x1 - x0, y1 - y0
+    side = min(scale * max(w, h), img.width, img.height)
+    left = min(max((x0 + x1) / 2 - side / 2, 0), img.width - side)
+    top = min(max((y0 + y1) / 2 - up * h - side / 2, 0), img.height - side)
+    return img.crop((int(left), int(top), int(left + side), int(top + side)))
+
+class Checks:
+    """CLIP zero-shot hero checks, read on the head crop (pick.py; tools/checks.py calibrates them).
+    A check is {"name", "ok": [labels], "bad": [labels]} and passes when the ok labels together hold
+    at least half the probability. The older [ok, bad] pair is still read."""
+    def __init__(self, checks, device="cuda"):
+        from transformers import CLIPModel, CLIPProcessor
+        self.dev = device
+        self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16 if device == "cuda"
+                                               else torch.float32).to(device)
+        self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
+        self.checks = [k if isinstance(k, dict) else {"name": k[0], "ok": [k[0]], "bad": list(k[1:])} for k in checks]
+        self.text = [self.proc(text=k["ok"] + k["bad"], return_tensors="pt", padding=True).to(device) for k in self.checks]
+
+    @torch.no_grad()
+    def probs(self, img):
+        """P(ok) for each check, in order."""
+        px = self.proc(images=img, return_tensors="pt")["pixel_values"].to(self.dev, self.model.dtype); out = []
+        for k, t in zip(self.checks, self.text):
+            p = self.model(input_ids=t["input_ids"], attention_mask=t["attention_mask"],
+                           pixel_values=px).logits_per_image.softmax(-1)[0]
+            out.append(round(p[:len(k["ok"])].sum().item(), 3))
+        return out
 
 def cos(a, b):
     import numpy as np

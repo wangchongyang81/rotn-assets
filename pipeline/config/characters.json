@@ -64,21 +64,55 @@
   "age": 24,
   "trigger": "rotn01",
   "heritage": "Filipina",
-  "pos": "Filipina woman, warm brown skin, full figure, strong arms, heavy dark brown braid, small scar left eyebrow, amber-rimmed brown eyes, madder and indigo block print, brass leaf diadem, silver anklets, terraced red canyon",
-  "neg": "South Asian features, pale skin, thin frame, glamour makeup, studio backdrop",
-  "signature": "madder-red and indigo block-printed cotton ghagra tucked up at one hip, fitted short choli, terracotta odhni worn as a sling for seed, silver anklets, leaf diadem of beaten brass.",
+  "pos": "waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders",
+  "neg": "South Asian features, pale skin, thin frame, glamour makeup",
+  "signature": "a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, silver anklets",
   "evening": "a hand-woven terracotta silk sari draped low on the shoulders, marigold in the braid, kohl.",
   "land": "terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts.",
-  "light": "Holy — low gold raking across terrace lips. Dark — red dust storm, sun a copper coin, the canyon gone maroon.",
+  "light": "low gold raking across terrace lips",
   "portrait_slugs": [
    "portraits/npc-1",
    "portraits/npc-1-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -89,25 +123,66 @@
   "age": 24,
   "trigger": "rotn02",
   "heritage": "Sámi Norwegian",
-  "pos": "Sámi Norwegian woman, cool fair skin, windburnt cheeks, tall lean, platinum blunt bob, grey-blue eyes, silver star mark on brow, navy quilted astronomer robe, fur cuffs, ice tundra under fixed star",
-  "neg": "South Asian features, warm skin, curvy, smiling broadly",
-  "signature": "navy quilted silk astronomer's robe over slate wool, high collar, reindeer-fur cuffs, silver buttons shaped as stars, brass astrolabe on a chain.",
+  "pos": "chin-length platinum blonde hair in a blunt bob, cool fair skin, long face, high forehead, straight nose, pale grey-blue eyes, tall lean long-limbed build",
+  "neg": "South Asian features, warm skin, curvy, long hair, fur hood, fur hat",
+  "signature": "a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain",
   "evening": "a midnight-blue velvet column dress, high neck, open back cut to the waist, silver star-chain down the spine.",
   "land": "blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air.",
-  "light": "Holy — the star a hard white point, everything rimmed cyan-white. Dark — the star smeared into a trail, aurora gone violet and wrong.",
+  "light": "the star a hard white point, everything rimmed cyan-white",
   "portrait_slugs": [
    "portraits/npc-2",
    "portraits/npc-2-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with a short platinum blonde blunt bob haircut",
-    "a woman with long hair"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "platinum bob",
+    "ok": [
+     "a woman with a short platinum blonde bob haircut"
+    ],
+    "bad": [
+     "a woman with long hair",
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -118,21 +193,55 @@
   "age": 24,
   "trigger": "rotn03",
   "heritage": "Persian",
-  "pos": "Persian woman, olive skin with teal-green undertone, silver scales on hips and spine, slit-pupil silver-green eyes, long black hair, triple moon pearls, moon-grey wool robe, silver lake under three moons",
-  "neg": "South Asian features, cartoon snake, green body paint, horns",
-  "signature": "moon-grey pheran of fine pashmina open at the throat, silver soma veil, pearl strands, silver alembic-shaped hairpins.",
-  "evening": "a liquid silver silk sari, sleeveless blouse, pearls cascading down the back.",
+  "pos": "very long straight black hair worn loose, olive skin, silver-green eyes, long neck, soft hourglass figure",
+  "neg": "South Asian features, cartoon snake, green body paint, horns, chador, scales on the face",
+  "signature": "a moon-grey fine wool robe open at the throat, strands of pearls at her neck, silver hairpins in her loose hair",
+  "evening": "a liquid silver silk gown with a sleeveless bodice, pearls cascading down her bare back, fine silver scales along her spine",
   "land": "silver lakes beneath three moons; tides with no ocean; mist on still water, reed islands, lotus beds.",
-  "light": "Holy — triple moonlight, three soft shadows per figure. Dark — eclipse: one moon bitten black, red corona on the water.",
+  "light": "triple moonlight, three soft shadows per figure",
   "portrait_slugs": [
    "portraits/npc-3",
    "portraits/npc-3-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -148,16 +257,50 @@
   "signature": "saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, upturned boots.",
   "evening": "a sleeveless saffron silk deel dress slit to the hip for movement, gold cuffs.",
   "land": "endless golden grass under a sun that never quite sets; long shadows, wind rippling the grass in waves.",
-  "light": "Holy — permanent golden hour, warm backlight through grass. Dark — the one shadowed valley: blue-black, cold, wolf-eyes.",
+  "light": "permanent golden hour, warm backlight through grass",
   "portrait_slugs": [
    "portraits/npc-4",
    "portraits/npc-4-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -173,16 +316,50 @@
   "signature": "layered silks in white and sky that stream behind her, a feather mantle across one shoulder, a woven message-belt whose pattern says where she has been, leather wrist-guards, bare midriff and arms.",
   "evening": "a white silk wrap dress cut to move in any breeze, one shoulder bare, long feather earrings, a red cord at the throat.",
   "land": "drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing.",
-  "light": "Holy — bright scattered skylight, white clouds as bounce. Dark — dead calm, haze, a sky gone the yellow of no wind.",
+  "light": "bright scattered skylight, white clouds as bounce",
   "portrait_slugs": [
    "portraits/npc-5",
    "portraits/npc-5-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -193,25 +370,65 @@
   "age": 25,
   "trigger": "rotn06",
   "heritage": "Javanese Indonesian",
-  "pos": "Javanese Indonesian woman, golden-brown skin ash-grey undertone, sinewy strong arms, glossy burn scars on hands, ember-red undercut hair, amber eyes, flame mark on brow, gold torque, bare head, raw silk wrap dress, volcanic caldera fire temple",
-  "neg": "South Asian features, pale clean skin, slim arms, headwrap, turban, headscarf",
-  "signature": "raw silk wrap top in burnt orange, leather work apron, hearth-gold torque, short sleeves, a sweat-dark headwrap.",
+  "pos": "bright ember-red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm",
+  "neg": "South Asian features, pale clean skin, slim arms, black hair",
+  "signature": "a burnt-orange raw silk sleeveless top, a leather work apron, a heavy gold torque at her neck",
   "evening": "a burnt-orange silk halter gown that leaves her scarred arms bare on purpose, gold torque, ember-red hair loose.",
   "land": "calderas, lava tubes, obsidian slopes, permanent ember-glow at night.",
-  "light": "Holy — warm underlight from the hearth, gold on every face. Dark — corpse-fire green-orange, smoke ceilings, light that does not warm.",
+  "light": "warm underlight from the hearth, gold on every face",
   "portrait_slugs": [
    "portraits/npc-6",
    "portraits/npc-6-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with short red undercut hair",
-    "a woman with her hair wrapped in a cloth headwrap"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "red hair",
+    "ok": [
+     "a woman with short bright red hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -222,25 +439,66 @@
   "age": 24,
   "trigger": "rotn07",
   "heritage": "Georgian",
-  "pos": "Georgian woman, adult woman age 24, pastel pink dyed wavy hair, warm fair freckled skin, rose-dawn halo, subtle bark texture at elbows, hazel eyes, blush voile over apricot silk, rose-gold dawn forest",
-  "neg": "South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, teenager",
-  "signature": "sheer blush voile layered over opaque apricot silk, pleated and wrapped, flower garlands, bare feet on moss.",
+  "pos": "long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows",
+  "neg": "South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager",
+  "signature": "a pleated apricot silk dress under a layer of blush voile, small wildflowers woven into her hair, bare feet",
   "evening": "an apricot silk slip dress under a sheer gold wrap, hymn-roses woven into her hair.",
   "land": "rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark.",
-  "light": "Holy — the sun one degree below the horizon, all light indirect, pink-gold. Dark — dawn refused: stalled blue, unborn grey.",
+  "light": "the sun one degree below the horizon, all light indirect, pink-gold",
   "portrait_slugs": [
    "portraits/npc-7",
    "portraits/npc-7-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with pastel pink hair",
-    "a woman with red or auburn hair"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "pink hair",
+    "ok": [
+     "a woman with pastel pink hair"
+    ],
+    "bad": [
+     "a woman with red or auburn hair",
+     "a woman with brown hair",
+     "a woman with blonde hair"
+    ]
+   }
   ]
  },
  {
@@ -256,16 +514,50 @@
   "signature": "structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair.",
   "evening": "a champagne sequin column gown that throws caustics around the room, bare shoulders.",
   "land": "plains of living crystal that record deeds in light; mirror ground, prismatic flare, cold clear air.",
-  "light": "Holy — clean white key, rainbow caustics. Dark — false facets: light that comes from the wrong side.",
+  "light": "clean white key, rainbow caustics",
   "portrait_slugs": [
    "portraits/npc-8",
    "portraits/npc-8-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -276,25 +568,65 @@
   "age": 25,
   "trigger": "rotn09",
   "heritage": "Zulu South African",
-  "pos": "Zulu South African woman, bare head, black hair in a high topknot, deep brown skin ash undertone, thin scar from temple to jaw, athletic broad shoulders, lamellar armour over a saffron quilted cotton tunic, ash battlefield",
-  "neg": "South Asian features, soft, delicate, headwrap, turban, headscarf",
-  "signature": "lamellar over saffron quilted cotton, rust sash, memorial swords, bare scarred arms.",
-  "evening": "a rust silk angrakha tied at the side, low at the throat, sword still at her hip.",
+  "pos": "black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders",
+  "neg": "South Asian features, soft, delicate, shaved head, bald",
+  "signature": "lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip",
+  "evening": "a rust silk side-tied wrap dress, low at the throat, a sword at her hip",
   "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
-  "light": "Holy — dusk through smoke, orange key, hard edges. Dark — red rapture: blood-coloured sky, flicker.",
+  "light": "dusk through smoke, orange key, hard edges",
   "portrait_slugs": [
    "portraits/npc-9",
    "portraits/npc-9-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with her black hair in a high topknot bun",
-    "a woman wearing a cloth headwrap"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "topknot",
+    "ok": [
+     "a woman with her hair tied up in a topknot or bun"
+    ],
+    "bad": [
+     "a woman with a shaved head or very short cropped hair",
+     "a woman with long loose hair"
+    ]
+   }
   ]
  },
  {
@@ -305,21 +637,67 @@
   "age": 25,
   "trigger": "rotn10",
   "heritage": "Italian",
-  "pos": "Italian woman, light olive skin with blue-grey undertone, faint marble banding at shoulders, platinum white-dyed low bun with brass stylus, ink script on brow, spectacles on a chain, cream silk and ink-black stole, white marble law city",
-  "neg": "South Asian features, slender, warm saturated tone, elderly, grey-haired old woman",
-  "signature": "cream silk shirt buttoned to the throat, charcoal pleated skirt to the ankle, an ink-black stole embroidered with law-script, heavy shoulder mantle.",
+  "pos": "platinum white hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build",
+  "neg": "South Asian features, slender, elderly, old woman, grey hair, dark hair",
+  "signature": "a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun",
   "evening": "a charcoal silk bias-cut gown with a high slit, the ink stole draped low across bare shoulders, hair loose and surprisingly long.",
   "land": "a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone.",
-  "light": "Holy — high white noon, marble bounce. Dark — erased walls, blank stone glowing faintly, chisel dust in shafts.",
+  "light": "high white noon, marble bounce",
   "portrait_slugs": [
    "portraits/npc-10",
    "portraits/npc-10-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "white hair",
+    "ok": [
+     "a young woman with platinum white hair"
+    ],
+    "bad": [
+     "an elderly woman with white hair",
+     "a woman with golden blonde hair",
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -330,21 +708,55 @@
   "age": 24,
   "trigger": "rotn11",
   "heritage": "Vietnamese",
-  "pos": "Vietnamese woman, light golden skin blue-grey undertone, wet black shoulder hair, silver ear chain, kind eyes, petrol-blue canal cloak with the hood down, brass twin lamps, drowned city canals at night",
-  "neg": "South Asian features, dry, sunny",
-  "signature": "petrol-blue canal cloak with the hood down of oiled cotton over a damp cotton sari, twin brass lamps on a yoke, silver nose chain.",
+  "pos": "shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips",
+  "neg": "South Asian features, conical hat, straw hat",
+  "signature": "a petrol-blue oiled-cotton boatman's coat worn open over a dark blue draped silk dress, a fine silver ear cuff with a chain, a small brass oil lamp in her hand",
   "evening": "a midnight satin sari with a sleeveless blouse, the pallu over one bare shoulder, a single lamp in her hand.",
   "land": "a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house.",
-  "light": "Holy — warm lamp pools on black water. Dark — cold blue drowned light from below, faces of the dead in reflections.",
+  "light": "warm lamp pools on black water",
   "portrait_slugs": [
    "portraits/npc-11",
    "portraits/npc-11-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -355,21 +767,66 @@
   "age": 25,
   "trigger": "rotn12",
   "heritage": "Tuareg Amazigh",
-  "pos": "Tuareg Amazigh woman, tall broad strong woman, brown skin with blue-grey undertone, shaved head, bone bead necklace, saffron draped dress with one shoulder bare, indigo mantle, titan bone desert",
-  "neg": "South Asian features, slender, timid",
-  "signature": "saffron monastic wrap with one shoulder bare, an indigo outer mantle against desert nights, titan-bone mantle-clasp, bone beads.",
+  "pos": "shaved head with fine dark stubble, bald buzz cut, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure",
+  "neg": "South Asian features, slender, timid, long hair, curly hair, braids, dreadlocks",
+  "signature": "a saffron draped dress leaving one shoulder bare, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps",
   "evening": "a heavy saffron silk drape caught at one shoulder with a bone brooch, the other shoulder and her strong back bare, indigo silk sash.",
   "land": "desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory.",
-  "light": "Holy — long dusk, warm ivory. Dark — blue night, bone phosphor.",
+  "light": "long dusk, warm ivory",
   "portrait_slugs": [
    "portraits/npc-12",
    "portraits/npc-12-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "shaved head",
+    "ok": [
+     "a woman with a shaved head"
+    ],
+    "bad": [
+     "a woman with long hair",
+     "a woman with curly hair",
+     "a woman with braids or dreadlocks"
+    ]
+   }
   ]
  },
  {
@@ -380,21 +837,55 @@
   "age": 25,
   "trigger": "rotn13",
   "heritage": "Japanese",
-  "pos": "Japanese woman, pale skin with a grey cast, bleached lit flank, hard terminator, still symmetric face, centre-parted waist-length black hair, crescent mark on brow, ash-grey drape, snow peak hermitage",
-  "neg": "South Asian features, warm saturated tone",
-  "signature": "undyed wool and ash-grey cotton draped symmetrically, rudraksha mala, silver crescent.",
-  "evening": "an ivory silk drape cut perfectly symmetric, one bare arm and one sleeved — a balance joke she enjoys.",
+  "pos": "waist-length straight black hair with a centre parting, pale skin, dark eyes, balanced athletic build",
+  "neg": "South Asian features, shaved head, nun, short hair",
+  "signature": "layered ash-grey cotton and undyed wool robes draped evenly, a long necklace of dark wooden beads, a small silver crescent pendant",
+  "evening": "an ivory silk draped gown with one arm bare and one sleeved",
   "land": "meditation peaks, snow ridges, waterfalls into fog; still air.",
-  "light": "Holy — snow bounce, soft and even. Dark — split light: one side burning, one frozen.",
+  "light": "snow bounce, soft and even",
   "portrait_slugs": [
    "portraits/npc-13",
    "portraits/npc-13-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -405,21 +896,65 @@
   "age": 24,
   "trigger": "rotn14",
   "heritage": "Korean",
-  "pos": "Korean woman, freckled light skin with green undertone, subtle bark texture at wrists, leaf-green layered shag with seasonal tips, hazel eyes, four-season crown, quartered seasonal drape, spiral four-season valley",
-  "neg": "South Asian features, slender, pale, monochrome",
-  "signature": "a quartered drape, each quarter a season's colour and fabric (cotton gauze, linen, wool, quilted silk), a gold obi-sash.",
+  "pos": "leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists",
+  "neg": "South Asian features, slender, black hair, dark brown hair, teenager",
+  "signature": "a draped robe in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine",
   "evening": "a silk kimono-wrap gown dyed in a gradient from spring pink to winter white, worn off one shoulder, obi in gold leaf.",
   "land": "a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather.",
-  "light": "Holy — each quarter keyed to its season. Dark — the wheel stuck in winter: grey, blue, frozen petals.",
+  "light": "each quarter keyed to its season",
   "portrait_slugs": [
    "portraits/npc-14",
    "portraits/npc-14-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "green hair",
+    "ok": [
+     "a woman with green hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -430,21 +965,55 @@
   "age": 24,
   "trigger": "rotn15",
   "heritage": "Yoruba Nigerian",
-  "pos": "Yoruba Nigerian woman, deep brown skin ash undertone, soot on collarbones, black braid wrapped in copper coils, scarred knuckles, healed broken nose, leather forge apron, forge canyon sparks",
-  "neg": "South Asian features, clean, delicate",
-  "signature": "heavy leather forge apron over a short undyed linen wrap top, bare arms, copper coil cuffs, leather forearm guard on the left.",
-  "evening": "a copper silk slip dress cinched with a hand-tooled leather corset belt she made herself, copper coils in her loosened braid.",
+  "pos": "long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles",
+  "neg": "South Asian features, delicate, gele, shaved head",
+  "signature": "a heavy leather forge apron over a sleeveless undyed linen top, bare arms, copper coil cuffs, a leather forearm guard",
+  "evening": "a copper silk slip dress cinched with a tooled leather corset belt, copper coils in her loosened braid",
   "land": "forge canyons, sparks rising like weather, slag rivers.",
-  "light": "Holy — white-gold forge key. Dark — cold forges, grey cinders.",
+  "light": "white-gold forge key",
   "portrait_slugs": [
    "portraits/npc-15",
    "portraits/npc-15-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -455,21 +1024,55 @@
   "age": 24,
   "trigger": "rotn16",
   "heritage": "Indigenous Amazonian Brazilian",
-  "pos": "Indigenous Amazonian Brazilian woman, copper-brown skin green undertone, moss at shoulders, practical moth wings dusk brown with gold eye- spots, dark curls with vines and orchids, bark-cloth wrap, jungle with root bridges",
-  "neg": "South Asian features, slender, pale, glossy fairy wings",
-  "signature": "a leaf-print batik sarong knotted at one hip, a short moss-green wrap top, a living vine crown, bare shoulders in the humidity.",
+  "pos": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
+  "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers",
+  "signature": "a moss-green sleeveless cotton top and a leaf-print sarong skirt knotted at one hip, a crown of living vines",
   "evening": "a moss-green silk sheath with a draped back open between her wings, orchids in her hair.",
-  "land": "a jungle in mid-transformation — trees into birds, rivers into song; green light, moths, rain.",
-  "light": "Holy — dappled green-gold. Dark — dead grey stillness, mould.",
+  "land": "a lush rainforest of giant root bridges, pale moths in the air, soft warm rain",
+  "light": "dappled green-gold",
   "portrait_slugs": [
    "portraits/npc-16",
    "portraits/npc-16-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -480,21 +1083,55 @@
   "age": 25,
   "trigger": "rotn17",
   "heritage": "English",
-  "pos": "English woman, fair skin, adult woman age 25, black chignon with single silver streak, brass clock halo, violet velvet high collar coat, time chain, brass clockwork ruins",
-  "neg": "South Asian features, teenager, slouch",
-  "signature": "fitted dark violet velvet coat with a high collar, brass buttons, a time-chain from lapel to waist, slim black trousers.",
+  "pos": "black hair in a sleek low chignon with a single silver streak at the temple, fair skin, dark eyes, square-set sturdy build",
+  "neg": "South Asian features, teenager, slouch, grey hair, elderly, old woman",
+  "signature": "a fitted dark violet velvet coat with a high collar and brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass clock-face halo behind her head",
   "evening": "a black velvet gown with a sweetheart neckline and long sleeves, a brass chatelaine at the hip, an hourglass pendant.",
   "land": "brass-and-bone ruins where time runs in loops; dust that falls up.",
-  "light": "Holy — brass warm. Dark — lavender moonlight, time-frozen motes.",
+  "light": "brass warm",
   "portrait_slugs": [
    "portraits/npc-17",
    "portraits/npc-17-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -505,21 +1142,65 @@
   "age": 25,
   "trigger": "rotn18",
   "heritage": "Turkish",
-  "pos": "Turkish woman, warm olive skin with damp sheen, teal-blue heavy wave hair, pearl strands in her hair, sage linen healer's dress, frank dark eyes, white travertine hot springs",
-  "neg": "South Asian features, dry skin, narrow hip, headwrap, veil over the face",
-  "signature": "a sage-green linen healer's wrap, damp at the hem, short sleeves rolled, a pearl veil, wooden geta.",
-  "evening": "a pearl-white silk yukata-wrap gown tied loosely, steam-damp at the collar.",
-  "land": "white travertine terraces of hot springs; steam, mint-green water.",
-  "light": "Holy — soft steam-diffused light. Dark — leech-lords' gilded private baths, green-black water.",
+  "pos": "long heavy wavy teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips",
+  "neg": "South Asian features, narrow hip, black hair, dark brown hair, towel, swimsuit, bikini, bathing",
+  "signature": "a sage-green linen healer's dress with short rolled sleeves tied at the waist, strands of small pearls woven into her hair, wooden sandals",
+  "evening": "a pearl-white silk wrap gown tied at the waist",
+  "land": "white travertine terraces with pools of mint-green water and drifting steam",
+  "light": "soft steam-diffused light",
   "portrait_slugs": [
    "portraits/npc-18",
    "portraits/npc-18-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "teal hair",
+    "ok": [
+     "a woman with teal blue hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -530,21 +1211,55 @@
   "age": 25,
   "trigger": "rotn19",
   "heritage": "Greek",
-  "pos": "Greek woman, olive skin, severe black braid, oath script on forearms, scarred palm, white and umber robes, vow cords, candle-lit monastery spires",
-  "neg": "South Asian features, pale, slender",
-  "signature": "severe white and umber robes, vow cords at the wrists, vow-spire candle crown.",
+  "pos": "long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms",
+  "neg": "South Asian features, pale, slender, nun, wimple",
+  "signature": "layered white and umber robes with a high neck, knotted cords at her wrists, a slim crown of small lit candles",
   "evening": "an umber silk gown with a high neck and bare back, candle-glow, vow cords still knotted.",
   "land": "spires built on kept promises; cliffs, candle-lit nights.",
-  "light": "Holy — candlelight, warm. Dark — guttered candles, smoke.",
+  "light": "candlelight, warm",
   "portrait_slugs": [
    "portraits/npc-19",
    "portraits/npc-19-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -555,21 +1270,55 @@
   "age": 25,
   "trigger": "rotn20",
   "heritage": "Dutch",
-  "pos": "Dutch woman, sun-tanned fair skin, bun bound with brass surveyor chain, wheat linen tunic, indigo trousers, broad hips, golden wheat grid plains",
+  "pos": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
   "neg": "South Asian features, pale, slender",
   "signature": "wheat-coloured kurta and indigo salwar, a wheat-sash with tally-cords, measured mantle over the shoulders.",
   "evening": "a wheat-gold silk sari with an indigo border, blouse cut low at the back, brass chain belt.",
   "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
-  "light": "Holy — high harvest sun, white-gold, dust motes over threshing floors. Dark — the locust sky: daylight going brown, a moving ceiling.",
+  "light": "high harvest sun, white-gold, dust motes over threshing floors",
   "portrait_slugs": [
    "portraits/npc-20",
    "portraits/npc-20-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -580,21 +1329,55 @@
   "age": 25,
   "trigger": "rotn21",
   "heritage": "Lebanese",
-  "pos": "Lebanese woman, warm olive skin, elegant collarbones, looping black low chignon, half-lidded kohl eyes, wax-seal diadem, ivory silk with wax-red contract stole, endless courthouse",
-  "neg": "South Asian features, pale, slouch",
-  "signature": "ivory silk with structured shoulders, a wax-red contract stole embroidered in clause script, seal diadem.",
+  "pos": "glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure",
+  "neg": "South Asian features, pale, slouch, veil",
+  "signature": "an ivory silk gown with structured shoulders, a wax-red embroidered stole over one shoulder, a slim red and gold diadem",
   "evening": "a wax-red silk gown with an off-shoulder neckline, a long gold chain down the back, her signet ring.",
   "land": "one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills.",
-  "light": "Holy — clerestory shafts through jali screens, dust like gold leaf. Dark — candlelit back rooms, small print glowing under a lens.",
+  "light": "clerestory shafts through jali screens, dust like gold leaf",
   "portrait_slugs": [
    "portraits/npc-21",
    "portraits/npc-21-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -605,21 +1388,55 @@
   "age": 24,
   "trigger": "rotn22",
   "heritage": "Bosnian",
-  "pos": "Bosnian woman, light tan skin, twin braids with bell ribbons, gap-toothed smile, dimples, two-city rose and white shawl, twin cities bridge at sunset",
-  "neg": "South Asian features, pale, slender, cold expression",
-  "signature": "a two-city shawl woven half rose and half white over a simple cotton dress, bridge-bell earrings.",
+  "pos": "hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build",
+  "neg": "South Asian features, pale, slender, teenager, schoolgirl",
+  "signature": "a simple cotton dress, a rose and white woven shawl draped around her shoulders, small bell earrings",
   "evening": "a two-tone silk sari, rose and ivory, the blouse backless with bells at the tie.",
   "land": "twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, ghats, kites over both banks.",
-  "light": "Holy — sunset laid across the water like a second bridge. Dark — river fog that hides one bank from the other.",
+  "light": "sunset laid across the water like a second bridge",
   "portrait_slugs": [
    "portraits/npc-22",
    "portraits/npc-22-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -630,21 +1447,66 @@
   "age": 25,
   "trigger": "rotn23",
   "heritage": "Tongan",
-  "pos": "Tongan woman, tall commanding woman, warm brown skin with teal undertone, deep blue scales along spine and outer thighs, seafoam white wet wavy hair, slit-pupil sea-green eyes, coral crown, sea-blue linen robe, island lagoon",
-  "neg": "South Asian features, pale, slender, cartoon mermaid",
-  "signature": "salt-stiff sea-blue linen judge's robe open at the throat, coral crown, pearl-and-shell regalia, barefoot.",
-  "evening": "a deep-blue silk gown wet-look at the hem, a plunging back showing scales along her spine, coral necklace.",
+  "pos": "long heavy wavy white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
+  "neg": "South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini",
+  "signature": "a sea-blue linen judge's robe closed at the chest, a crown of red branching coral, pearl and shell necklaces, bare feet",
+  "evening": "a deep-blue silk gown with a low back showing deep blue scales along her spine, a coral necklace",
   "land": "island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls.",
-  "light": "Holy — midday turquoise, caustics on every surface. Dark — storm black water, green lightning under the waves.",
+  "light": "midday turquoise, caustics on every surface",
   "portrait_slugs": [
    "portraits/npc-23",
    "portraits/npc-23-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "white hair",
+    "ok": [
+     "a young woman with long white hair"
+    ],
+    "bad": [
+     "an elderly woman with white hair",
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -660,16 +1522,50 @@
   "signature": "storm-grey and white-gold mantle with roc feathers, fitted bodice, high boots.",
   "evening": "a white-gold silk gown with a high slit and one bare shoulder, a copper lightning-bolt necklace.",
   "land": "peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule.",
-  "light": "Holy — lightning-lit stills, white and hard. Dark — dammed sky, dry yellow haze, storms trapped in glass jars.",
+  "light": "lightning-lit stills, white and hard",
   "portrait_slugs": [
    "portraits/npc-24",
    "portraits/npc-24-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -685,16 +1581,50 @@
   "signature": "a merchant's veil of gold-shot chiffon, a warm brown silk choli and lehenga heavy with coin-work, a coin belt.",
   "evening": "a gold lamé sari, sleeveless blouse cut low at the back, rubies at the throat.",
   "land": "a bazaar city where luck itself is weighed at birth; lantern alleys, rooftop terraces, gambling halls.",
-  "light": "Holy — lantern gold. Dark — sickly green casino light, smoke.",
+  "light": "lantern gold",
   "portrait_slugs": [
    "portraits/npc-25",
    "portraits/npc-25-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -705,25 +1635,65 @@
   "age": 24,
   "trigger": "rotn26",
   "heritage": "Egyptian",
-  "pos": "Egyptian woman, straight honey-gold dyed waist-length hair, sun-bleached golden-brown skin, white-gold highlights, kohl, solar halo, pleated linen, gold collar, mirror desert",
-  "neg": "South Asian features, cool shadow, matte, dark brown hair, black hair",
-  "signature": "radiant pleated linen, gold collar, sun-witness mirror fan.",
+  "pos": "waist-length straight golden blonde hair, sun-bronzed golden-brown skin, dark eyes lined with black eyeliner, gold freckles on her shoulders, long-limbed poised build",
+  "neg": "South Asian features, cool shadow, matte, dark brown hair, black hair, black wig, pharaoh headdress",
+  "signature": "a white pleated linen dress, a broad gold collar necklace, a round polished mirror fan in her hand",
   "evening": "a sheer-sleeved pleated gold linen gown over an opaque sheath, gold collar.",
   "land": "a mirror desert that reflects truths, not faces; white chalk forms, heat shimmer, salt crusts.",
-  "light": "Holy — overhead sun, no shadows to hide in. Dark — false reflections, gilded haze, flattering soft-focus.",
+  "light": "overhead sun, no shadows to hide in",
   "portrait_slugs": [
    "portraits/npc-26",
    "portraits/npc-26-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with long golden blonde hair",
-    "a woman with dark brown hair"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "golden hair",
+    "ok": [
+     "a woman with long golden blonde hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -734,21 +1704,55 @@
   "age": 24,
   "trigger": "rotn27",
   "heritage": "Uzbek",
-  "pos": "Uzbek woman, warm tan weathered skin, henna map marks on forearms and collarbone, heavy black plait with cowries, mirror-work embroidered skirt, map scarf, guide staff, crossroads caravanserai",
-  "neg": "South Asian features, pale, pristine",
-  "signature": "an indigo and saffron Banjara skirt heavy with mirror and cowrie, a backless embroidered choli, a road-shepherd's map scarf, silver anklets, guide staff.",
-  "evening": "a dusk-blue silk wrap dress, the map scarf draped over bare shoulders, silver cuffs.",
+  "pos": "thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure",
+  "neg": "South Asian features, pale, skullcap",
+  "signature": "an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered cropped bodice, a map-printed sash at her waist, silver anklets, a wooden walking staff",
+  "evening": "a dusk-blue silk wrap dress, a map-printed silk shawl draped over her bare shoulders, silver cuffs",
   "land": "a crossroads-world, every road touching once; dust, milestones, roadside shrines.",
-  "light": "Holy — morning road, long shadows forward. Dark — fog swallowing roads, vanishing travellers.",
+  "light": "morning road, long shadows forward",
   "portrait_slugs": [
    "portraits/npc-27",
    "portraits/npc-27-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -759,25 +1763,74 @@
   "age": 24,
   "trigger": "rotn28",
   "heritage": "Maya Mexican",
-  "pos": "Maya Mexican woman, Indigenous Yucatec Maya features, deep red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life threads at wrists, marigold and vermilion silk, sun temple steps",
-  "neg": "South Asian features, pale, grey, light skin, European features",
-  "signature": "marigold and vermilion silk sari, life-thread sash, sun crown.",
+  "pos": "bright marigold-orange hair coiled up in a braided crown, deep red-brown skin, dark eyes, Indigenous Yucatec Maya features, soft full figure",
+  "neg": "South Asian features, pale, grey, light skin, European features, black hair, dark brown hair, feather headdress",
+  "signature": "a marigold and vermilion draped silk gown, a red thread sash, knotted red threads at her wrists, a slim gold sun-ray circlet",
   "evening": "a vermilion silk gown with gold embroidery, bare arms, marigolds.",
-  "land": "temple steps descending from a sun that gives life to all it touches; marigold terraces, water stepping down tank to tank, orchards that fruit year-round.",
-  "light": "Holy — warm low sun down the steps, every face rim-lit, water throwing gold. Dark — the Withering: bleached white light, cracked tank beds, shadows gone grey and shallow.",
+  "land": "wide stone temple steps among marigold terraces and stepped pools, fruit orchards",
+  "light": "warm low sun down the steps, every face rim-lit, water throwing gold",
   "portrait_slugs": [
    "portraits/npc-28",
    "portraits/npc-28-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "an Indigenous Maya woman with deep brown skin",
-    "a light-skinned European woman"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "maya skin",
+    "ok": [
+     "an Indigenous Maya woman with deep brown skin"
+    ],
+    "bad": [
+     "a light-skinned European woman"
+    ]
+   },
+   {
+    "name": "orange hair",
+    "ok": [
+     "a woman with bright orange hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -788,21 +1841,55 @@
   "age": 24,
   "trigger": "rotn29",
   "heritage": "Ethiopian Habesha",
-  "pos": "Ethiopian Habesha woman, deep brown skin ash undertone, grease streaks, black braid around brass spine, brass goggles, leather artisan apron over sleeveless linen, foundry city",
-  "neg": "South Asian features, pale clean skin",
-  "signature": "a leather artisan apron over a fitted sleeveless linen shirt, tool belt, brass goggles.",
-  "evening": "a bronze satin corset dress with visible hand-made brass boning, bare arms, goggles swapped for a brass hair-comb she machined herself.",
+  "pos": "long black hair in one thick braid woven around a slim brass spine, deep brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers",
+  "neg": "South Asian features, pale skin, netela, shaved head",
+  "signature": "a leather artisan apron over a fitted sleeveless linen shirt, a tool belt, brass goggles hanging around her neck",
+  "evening": "a bronze satin corset dress with brass boning, bare arms, a brass comb in her hair",
   "land": "the foundry where the gods' tools were made; a city of chimneys, molten channels, guild yards and testing grounds.",
-  "light": "Holy — molten gold underlight, sparks as practicals. Dark — slag black, red smoke, arc-light blue from weapon lines.",
+  "light": "molten gold underlight, sparks as practicals",
   "portrait_slugs": [
    "portraits/npc-29",
    "portraits/npc-29-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -813,21 +1900,65 @@
   "age": 25,
   "trigger": "rotn30",
   "heritage": "Khmer Cambodian",
-  "pos": "Khmer Cambodian woman, cool-toned golden-brown skin, bleached lit flank, cold shadow, starry indigo loose hair, drowsy heavy-lidded eyes, dream-lotus crown, indigo and lotus silk, lotus sea",
-  "neg": "South Asian features, warm saturated tone, tense",
-  "signature": "indigo and lotus-pink silk drapes that pool around her, a starry veil, bare feet.",
-  "evening": "a lotus-pink silk gown that pools at her feet, cut low at the back, a starry veil over indigo hair.",
+  "pos": "very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid softly curved figure",
+  "neg": "South Asian features, tense, black hair, dark brown hair",
+  "signature": "indigo and lotus-pink draped silk robes, a crown of pale lotus buds, bare feet",
+  "evening": "a lotus-pink silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo hair",
   "land": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
-  "light": "Holy — soft pearl dream-light from below the water. Dark — nightmare violet, buds swollen black, egg sacs glinting.",
+  "light": "soft pearl dream-light from below the water",
   "portrait_slugs": [
    "portraits/npc-30",
    "portraits/npc-30-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   },
+   {
+    "name": "blue hair",
+    "ok": [
+     "a woman with dark blue hair"
+    ],
+    "bad": [
+     "a woman with black hair",
+     "a woman with dark brown hair"
+    ]
+   }
   ]
  },
  {
@@ -838,25 +1969,55 @@
   "age": 25,
   "trigger": "rotn31",
   "heritage": "Afro-Caribbean Jamaican",
-  "pos": "Afro-Caribbean Jamaican woman, petite adult woman age 25, defined adult face, strong jaw, deep brown skin, flower-studded dark updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom garden",
+  "pos": "dark hair in an elegant updo studded with small flowers, deep brown skin, strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions",
   "neg": "South Asian features, child, childlike, teen, chibi, round baby face, oversized eyes",
   "signature": "a garden-silk sari in leaf-green and buttercup, an embroidered bolero, sturdy striding boots, a flower crown.",
   "evening": "a fitted emerald silk cheongsam-style gown with a high slit and floral embroidery, hair up, pearl earrings.",
-  "land": "a kingdom small enough to cross in three strides — the land is small, the people are ordinary adult size; hills knee-high, rivers you step across, forests of bonsai.",
-  "light": "Holy — bright garden morning, sharp miniature-painting clarity. Dark — huge throne shadows falling across the whole kingdom at once.",
+  "land": "a formal garden of bonsai trees, tiny streams and model castles on mossy hills",
+  "light": "bright garden morning, sharp miniature-painting clarity",
   "portrait_slugs": [
    "portraits/npc-31",
    "portraits/npc-31-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ],
-   [
-    "a woman with a calm closed-mouth expression",
-    "a woman with a wide open-mouthed smile"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -867,21 +2028,55 @@
   "age": 25,
   "trigger": "rotn32",
   "heritage": "Pueblo Native American",
-  "pos": "Pueblo Native American woman, statuesque adult woman, copper-brown skin with blue-grey undertone and cloud banding, living clay forearms, clay-coloured sculpted coil hair, fired clay halo, ochre wrap, genesis garden clay pits",
-  "neg": "South Asian features, slender, warm tone",
-  "signature": "clay-stained ochre wrap, sleeves rolled to the shoulder, halo of fired clay.",
+  "pos": "clay-brown hair in a heavy sculpted coil at the back of her head, copper-brown skin, dark eyes, statuesque heavy-shouldered full figure, forearms and hands coated in wet grey clay",
+  "neg": "South Asian features, slender, war bonnet, feather headdress, feathers, headband, clay on the face",
+  "signature": "an ochre cotton wrap dress with the sleeves rolled to the shoulders, clay stains on the skirt",
   "evening": "an ochre silk gown, one shoulder bare, clay arms gleaming.",
-  "land": "the garden where every living thing was shaped; clay pits, rivers of slip, half-made creatures wandering through orchards.",
-  "light": "Holy — primordial gold, first morning. Dark — discarded forms piled in shadow, wrong-angled light.",
+  "land": "a walled orchard garden with clay pits, potter's wheels and streams of pale clay slip",
+  "light": "primordial gold, first morning",
   "portrait_slugs": [
    "portraits/npc-32",
    "portraits/npc-32-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  },
  {
@@ -897,16 +2092,50 @@
   "signature": "white and violet offering robes, layered, with a violet sash and silver bangles; thirty-three tiny lamps on a ring at her waist.",
   "evening": "a violet silk gown with long sleeves and an open back, white hair loose over it, a single blue flame in her palm.",
   "land": "the nexus-throne where all 33 leylines meet; a platform in space, Earth visible below like a blue lamp; stars, cold, silence.",
-  "light": "Holy — thirty-three lamps, one per realm, each its own colour. Dark — the Void Maw's absence: light that falls in and does not return.",
+  "light": "thirty-three lamps, one per realm, each its own colour",
   "portrait_slugs": [
    "portraits/npc-33",
    "portraits/npc-33-evening"
   ],
   "pick_prefer": [
-   [
-    "a woman with her hair uncovered",
-    "a woman wearing a hood or headscarf"
-   ]
+   {
+    "name": "head uncovered",
+    "ok": [
+     "a woman with her hair uncovered",
+     "a woman with a bare shaved head",
+     "a woman wearing a crown, tiara or flowers in her hair"
+    ],
+    "bad": [
+     "a woman wearing a turban or cloth headwrap",
+     "a woman wearing a headscarf or hijab",
+     "a woman wearing a hood",
+     "a woman wearing a hat, cap or bonnet",
+     "a woman wearing a large feathered headdress"
+    ]
+   },
+   {
+    "name": "clean face",
+    "ok": [
+     "a woman with a clean bare face"
+    ],
+    "bad": [
+     "a woman with paint or tribal markings on her face",
+     "a woman with mud, clay or soot on her face",
+     "a woman wearing glasses or goggles",
+     "a woman wearing a mask or a veil over her face"
+    ]
+   },
+   {
+    "name": "calm mouth",
+    "ok": [
+     "a woman with a calm expression and closed lips",
+     "a woman with a gentle closed-mouth smile"
+    ],
+    "bad": [
+     "a woman laughing with her mouth wide open",
+     "a woman with a wide toothy grin"
+    ]
+   }
   ]
  }
 ]

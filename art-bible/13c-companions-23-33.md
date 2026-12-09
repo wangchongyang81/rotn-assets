@@ -43,10 +43,12 @@ See 13-companions.md for rules and the field guide.
   caustics, damp seafoam hair across a shoulder.
 - **Habits & quirks:** licks salt from her lip; taps the coral crown when she
   rules.
-- **Anchor tokens:** + `Tongan woman, tall commanding woman, warm brown skin with
-  teal undertone, deep blue scales along spine and outer thighs, seafoam white wet
-  wavy hair, slit-pupil sea-green eyes, coral crown, sea-blue linen robe, island
-  lagoon` / − `South Asian features, pale, slender, cartoon mermaid`.
+- **Anchor tokens:** + `long heavy wavy white hair, warm brown skin, sea-green eyes, tall commanding
+  full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender, cartoon
+  mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini` /
+  signature `a sea-blue linen judge's robe closed at the chest, a crown of red branching coral,
+  pearl and shell necklaces, bare feet` / evening `a deep-blue silk gown with a low back showing
+  deep blue scales along her spine, a coral necklace`.
 
 ---
 
@@ -171,10 +173,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sunlight through pleated linen, gold collar on bare
   collarbones.
 - **Habits & quirks:** faces the sun.
-- **Anchor tokens:** + `Egyptian woman, straight honey-gold dyed waist-length hair,
-  sun-bleached golden-brown skin, white-gold highlights, kohl, solar halo, pleated
-  linen, gold collar, mirror desert` / − `South Asian features, cool shadow, matte,
-  dark brown hair, black hair`.
+- **Anchor tokens:** + `waist-length straight golden blonde hair, sun-bronzed golden-brown skin,
+  dark eyes lined with black eyeliner, gold freckles on her shoulders, long-limbed poised build` / −
+  `South Asian features, cool shadow, matte, dark brown hair, black hair, black wig, pharaoh
+  headdress` / signature `a white pleated linen dress, a broad gold collar necklace, a round
+  polished mirror fan in her hand`.
 
 ---
 
@@ -217,10 +220,12 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** firelight on a bare back above a mirror-work skirt, map
   henna on collarbones, dust on bare ankles.
 - **Habits & quirks:** leaves a stone at every crossroads.
-- **Anchor tokens:** + `Uzbek woman, warm tan weathered skin, henna map marks on
-  forearms and collarbone, heavy black plait with cowries, mirror-work embroidered
-  skirt, map scarf, guide staff, crossroads caravanserai` / − `South Asian features,
-  pale, pristine`.
+- **Anchor tokens:** + `thick black hair in one heavy plait wound with cowrie shells and silver,
+  warm tan skin, warm brown eyes, sturdy full figure` / − `South Asian features, pale, skullcap` /
+  signature `an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a
+  fitted embroidered cropped bodice, a map-printed sash at her waist, silver anklets, a wooden
+  walking staff` / evening `a dusk-blue silk wrap dress, a map-printed silk shawl draped over her
+  bare shoulders, silver cuffs`.
 
 ---
 
@@ -256,10 +261,12 @@ See 13-companions.md for rules and the field guide.
 - **Realm relations:** sister to Ushasvi (7); healer-bond with Vama (18).
 - **Sensual register:** warm sun on bare arms, marigolds against red silk.
 - **Habits & quirks:** counts life-threads.
-- **Anchor tokens:** + `Maya Mexican woman, Indigenous Yucatec Maya features, deep
-  red-brown sunlit skin, marigold-orange coiled hair, marigold sun-thread crown, life
-  threads at wrists, marigold and vermilion silk, sun temple steps` / − `South Asian
-  features, pale, grey, light skin, European features`.
+- **Anchor tokens:** + `bright marigold-orange hair coiled up in a braided crown, deep red-brown
+  skin, dark eyes, Indigenous Yucatec Maya features, soft full figure` / − `South Asian features,
+  pale, grey, light skin, European features, black hair, dark brown hair, feather headdress` /
+  signature `a marigold and vermilion draped silk gown, a red thread sash, knotted red threads at
+  her wrists, a slim gold sun-ray circlet` / place `wide stone temple steps among marigold terraces
+  and stepped pools, fruit orchards`.
 
 ---
 
@@ -302,10 +309,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** forge-gold light on grease-streaked bare arms, a corset of
   her own making, goggles pushed up into a braid.
 - **Habits & quirks:** takes things apart; hums to machines.
-- **Anchor tokens:** + `Ethiopian Habesha woman, deep brown skin ash undertone,
-  grease streaks, black braid around brass spine, brass goggles, leather artisan
-  apron over sleeveless linen, foundry city` / − `South Asian features, pale clean
-  skin`.
+- **Anchor tokens:** + `long black hair in one thick braid woven around a slim brass spine, deep
+  brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers` / − `South
+  Asian features, pale skin, netela, shaved head` / signature `a leather artisan apron over a fitted
+  sleeveless linen shirt, a tool belt, brass goggles hanging around her neck` / evening `a bronze
+  satin corset dress with brass boning, bare arms, a brass comb in her hair`.
 
 ---
 
@@ -344,10 +352,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** silk pooling around a reclining figure, dream light on a
   bare back, starry veil.
 - **Habits & quirks:** naps anywhere.
-- **Anchor tokens:** + `Khmer Cambodian woman, cool-toned golden-brown skin,
-  bleached lit flank, cold shadow, starry indigo loose hair, drowsy heavy-lidded
-  eyes, dream-lotus crown, indigo and lotus silk, lotus sea` / − `South Asian
-  features, warm saturated tone, tense`.
+- **Anchor tokens:** + `very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid
+  softly curved figure` / − `South Asian features, tense, black hair, dark brown hair` / signature
+  `indigo and lotus-pink draped silk robes, a crown of pale lotus buds, bare feet` / evening `a
+  lotus-pink silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo
+  hair`.
 
 ---
 
@@ -389,11 +398,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** emerald silk, a high slit, a sly adult smile over reading
   glasses, flowers in an elegant updo.
 - **Habits & quirks:** counts strides.
-- **Anchor tokens:** + `Afro-Caribbean Jamaican woman, petite adult woman age 25,
-  defined adult face, strong jaw, deep brown skin, flower-studded dark
-  updo, small flower crown, leaf-green draped garden silk gown, miniature kingdom
-  garden` / − `South Asian features, child, childlike, teen, chibi, round baby face,
-  oversized eyes`.
+- **Anchor tokens:** + `dark hair in an elegant updo studded with small flowers, deep brown skin,
+  strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions` / − `South
+  Asian features, child, childlike, teen, chibi, round baby face, oversized eyes` / place `a formal
+  garden of bonsai trees, tiny streams and model castles on mossy hills`.
 
 ---
 
@@ -440,10 +448,12 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** wet clay sliding on bare forearms, ochre silk off one
   shoulder, primordial gold light on a statuesque silhouette.
 - **Habits & quirks:** shapes clay while talking; leaves tiny figures everywhere.
-- **Anchor tokens:** + `Pueblo Native American woman, statuesque adult woman,
-  copper-brown skin with blue-grey undertone and cloud banding, living clay
-  forearms, clay-coloured sculpted coil hair, fired clay halo, ochre wrap, genesis
-  garden clay pits` / − `South Asian features, slender, warm tone`.
+- **Anchor tokens:** + `clay-brown hair in a heavy sculpted coil at the back of her head,
+  copper-brown skin, dark eyes, statuesque heavy-shouldered full figure, forearms and hands coated
+  in wet grey clay` / − `South Asian features, slender, war bonnet, feather headdress, feathers,
+  headband, clay on the face` / signature `an ochre cotton wrap dress with the sleeves rolled to the
+  shoulders, clay stains on the skirt` / place `a walled orchard garden with clay pits, potter's
+  wheels and streams of pale clay slip`.
 
 ---
 
