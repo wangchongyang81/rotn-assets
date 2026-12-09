@@ -10,6 +10,7 @@ c = character(sys.argv[1]); N = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 # 0.50 entry bar no longer lets lookalikes through unchecked.
 THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", "0.50"))
 FLOOR = 0.6   # a set of 24 of 40 trains a usable lock; verify decides
+FAR_THRESH = float(os.environ.get("ROTN_DATASET_FAR_ARC", "0.40"))
 out = cdir(c, "dataset", f"10_{c['trigger']}")
 face, gate = Face(), Gate(); hero = hero_face(c, face); hero_emb = face.embed(hero)[0]
 pipe = load_sdxl()
@@ -44,11 +45,16 @@ while kept < N and tries < N * 8:
             continue
     else:
         arc = cos(hero_emb, e[0]); arcs_seen.append(round(arc, 3))
-        if arc < THRESH:
+        # ArcFace is noisy on the small faces of body shots (half the framings): they get a lower bar
+        # but may fill at most half the set, so the close shots still carry the identity.
+        if arc < (THRESH if close else FAR_THRESH):
+            continue
+        if not close and arc < THRESH and sum(1 for m in meta if not m["close"]) >= N // 2:
             continue
     kept += 1; name = f"{c['id']}-{kept:03d}"
     img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
-    meta.append({"file": name, "arc": None if arc is None else round(arc, 3), "try": tries, "ip_scale": scale, **pick})
+    meta.append({"file": name, "arc": None if arc is None else round(arc, 3), "close": close, "try": tries,
+                 "ip_scale": scale, **pick})
 (cdir(c, "dataset") / "dataset.json").write_text(json.dumps({"tries": tries, "kept": kept, "ip_scale": scale,
                                                                    "arcs_seen": arcs_seen, "items": meta}, indent=1))
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
