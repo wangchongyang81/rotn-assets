@@ -117,7 +117,7 @@ def hero_prompt(c):
     # The framing leads: after a long face description it was ignored, and whole pools came out as
     # tight head shots that hide the clothing (Nila, Varuni, Gauri in the preflight). Waist-up keeps
     # the face large: of the eight heroes that locked, those with a face under 240 px needed 47-95
-    # dataset tries and the larger ones 41-42, and head to mid-thigh left the face near 150 px.
+    # dataset tries and the larger ones 41-42. Head to mid-thigh gave faces of 190-260 px (Mitali).
     return (f"half-body portrait from the waist up of {subject(c)}, {c['pos']}, {HERO_FACE}, "
             f"wearing {c['signature']}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
