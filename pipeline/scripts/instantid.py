@@ -12,6 +12,20 @@ from common import MODELS, ROOT, Long, load_sdxl
 
 VENDOR = ROOT / "vendor" / "pipeline_stable_diffusion_xl_instantid.py"   # diffusers community pipeline, pinned in setup.sh
 DRAFT_STEPS = 14
+_spec = importlib.util.spec_from_file_location("rotn_instantid_vendor", VENDOR)
+vendor = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(vendor)
+
+
+class _Pipeline(vendor.StableDiffusionXLInstantIDPipeline):
+    def check_inputs(self, prompt, prompt_2, image, callback_steps, negative_prompt, negative_prompt_2, prompt_embeds,
+                     negative_prompt_embeds, pooled_prompt_embeds, negative_pooled_prompt_embeds, scale, start, end, tensors):
+        # The community pipeline passes these by position, in an order diffusers 0.35 has since changed
+        # (two IP-Adapter arguments now sit before the negative pooled embeds): hand them over by name.
+        super().check_inputs(prompt, prompt_2, image, callback_steps, negative_prompt, negative_prompt_2, prompt_embeds,
+                             negative_prompt_embeds, pooled_prompt_embeds,
+                             negative_pooled_prompt_embeds=negative_pooled_prompt_embeds,
+                             controlnet_conditioning_scale=scale, control_guidance_start=start,
+                             control_guidance_end=end, callback_on_step_end_tensor_inputs=tensors)
 
 
 class _FaceAttn(torch.nn.Module):
@@ -40,12 +54,9 @@ class InstantID:
         from diffusers import ControlNetModel
         from diffusers.models.attention_processor import AttnProcessor2_0
         from insightface.app import FaceAnalysis
-        spec = importlib.util.spec_from_file_location("rotn_instantid_vendor", VENDOR)
-        vendor = importlib.util.module_from_spec(spec); spec.loader.exec_module(vendor)
-        self.draw_kps = vendor.draw_kps
         self.draft = load_sdxl(); p = self.draft.pipe
         net = ControlNetModel.from_pretrained(MODELS / "instantid" / "ControlNetModel", torch_dtype=torch.float16).to("cuda")
-        pipe = vendor.StableDiffusionXLInstantIDPipeline(
+        pipe = _Pipeline(
             vae=p.vae, text_encoder=p.text_encoder, text_encoder_2=p.text_encoder_2, tokenizer=p.tokenizer,
             tokenizer_2=p.tokenizer_2, unet=p.unet, controlnet=net, scheduler=p.scheduler)
         pipe.set_progress_bar_config(disable=True)
@@ -81,7 +92,7 @@ class InstantID:
             return None
         self.state.update(on=True, scale=scale)
         try:
-            return self.pipe(prompt, image=self.draw_kps(draft, kps), image_embeds=self.emb,
+            return self.pipe(prompt, image=vendor.draw_kps(draft, kps), image_embeds=self.emb,
                              controlnet_conditioning_scale=scale, num_inference_steps=steps,
                              generator=torch.Generator("cuda").manual_seed(seed), **kw).images[0]
         finally:
