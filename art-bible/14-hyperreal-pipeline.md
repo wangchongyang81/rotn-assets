@@ -58,7 +58,10 @@ and skips finished steps. No real-person image is used anywhere: identities come
    looked at `review/hero-card.jpg` and run `hero.sh approve NN`. The review asks, in order:
    dossier heritage; a healthy 24-25; clothed; the dossier's hair colour and style; head uncovered;
    a clean, calm face looking into the camera; no defects. `hero.sh repick NN SEED` takes another
-   candidate; `hero.sh retire NN` clears the character after a token fix. Heroes are framed in
+   candidate; `hero.sh retire NN` clears the character after a token fix. A pool with the right
+   face in the wrong clothes needs no new pool: only the hero's face feeds the set, so the wardrobe
+   tokens are fixed, the hero approved and the outfit checked on the anchors sheet. A pool that
+   misses the face, skin or hair is retired. Heroes are framed in
    their setting, not on a studio wall, so the lock does not learn a backdrop.
 4. **Set** (`dataset.py`). IP-Adapter Plus Face (scale 0.65, raised to 0.85 on low yield) from
    the hero renders 40 images, each a random draw of framing, pose, place (own realm and others),
