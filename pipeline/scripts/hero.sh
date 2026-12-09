@@ -2,7 +2,7 @@
 # The lead's side of the approval gate (run.sh trains nothing on an unapproved hero).
 #   hero.sh status                 every character in work/: state, proposed hero, warnings
 #   hero.sh approve NN [NN ...]    approve the proposed hero of each character
-#   hero.sh repick NN SEED         take cand-SEED as the hero instead; anything built on the old hero is set aside
+#   hero.sh repick NN [SEED]       propose again (cand-SEED, or the best-ranked candidate); what the old hero built is set aside
 #   hero.sh rebuild NN [NN ...]    keep the approved hero; set aside its set, lock and anchors so the lane builds them again
 #   hero.sh retire NN              move the whole work folder to work/_retired (after a token fix: fresh candidates)
 #   hero.sh hold NN [NN ...]       stop the lanes working on a character once its current step ends
@@ -48,13 +48,13 @@ case $cmd in
       echo "[$(date -u +%FT%TZ)] approved $id $(cat $W/anchors/approved)" | tee -a $R/logs/approvals.log
     done ;;
   repick)
-    id=$1; seed=$2; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
+    id=$1; seed=${2:-}; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
     # The pick comes first: a seed that cannot be the hero (no such candidate, a turned face) changes
     # nothing, where setting the old build aside first left its approval in place and the lane
     # rebuilt the rejected hero. pick.py removes the old crop and the approval when it succeeds.
     held $id
     (cd $S && $PY pick.py $id $seed) || { echo "$id keeps its hero"; exit 1; }
-    aside $W; rm -f $L/blocked-$id $L/fail-$id-*; echo "repicked $id -> cand-$seed (awaits approval)" ;;
+    aside $W; rm -f $L/blocked-$id $L/fail-$id-*; echo "repicked $id (awaits approval)" ;;
   rebuild)
     for id in "$@"; do
       W=$(wdir $id); [ -n "$W" ] && [ -f $W/anchors/approved ] || { echo "$id has no approved hero"; continue; }
