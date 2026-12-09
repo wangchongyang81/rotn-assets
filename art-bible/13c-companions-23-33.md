@@ -322,8 +322,8 @@ See 13-companions.md for rules and the field guide.
   brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers` / − `South
   Asian features, pale skin, netela, shaved head, apron over bare skin, bare back` / signature `a
   fitted sleeveless linen shirt with a high neckline under a leather artisan apron, a tool belt,
-  brass goggles hanging around her neck` / evening `a bronze satin dress with a structured bodice,
-  wide straps and brass boning, a brass comb in her hair`.
+  brass goggles hanging around her neck` / evening `a bronze satin dress with a high round neckline
+  and short sleeves, closed at the back, a brass belt at the waist, a brass comb in her hair`.
 
 ---
 
