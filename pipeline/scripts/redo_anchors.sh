@@ -12,7 +12,9 @@ exec 7>$R/logs/id-$ID.lock; flock 7
 while :; do
   for s in 1 2; do
     exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
-    if flock -n 6; then
+    # Wait in line for the slot. A lane frees its slot and takes it again within milliseconds between
+    # steps, so a poll every 20 s starved behind two busy lanes; a waiter is served at the hand-over.
+    if flock -w 20 6; then
       echo "[$(date -u +%FT%TZ)] $ID anchors redo ${ONLY:-all} (slot $s)"
       old=$W/anchors/v-$(date -u +%m%d%H%M); mkdir -p $old
       export ROTN_ANCHOR_SEED_SHIFT=$(( 100 * $(ls -d $W/anchors/v-* | wc -l) ))   # fresh seeds for each redo
@@ -27,5 +29,4 @@ while :; do
     fi
     exec 6>&-
   done
-  sleep 20
 done
