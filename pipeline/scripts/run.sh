@@ -12,10 +12,14 @@
 # character is done.
 set -uo pipefail
 R=/workspace/rotn; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/bin/python; L=$R/logs/lane
+# Pods share the volume. Each pod has its own card, so the GPU slots, the training lock and the main
+# lane lock carry the pod's tag (ROTN_POD, empty on the first pod); character locks (id-NN) and the
+# lane markers stay shared, so two pods never work the same character.
+P=${ROTN_POD:-}
 export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p $L; cd $S
 if [ -z "${ROTN_SIDE:-}" ]; then
-  exec 9>$R/logs/run.lock
+  exec 9>$R/logs/run$P.lock
   flock -n 9 || { echo "another run.sh is active; stop it first"; exit 1; }
 fi
 say() { echo "[$(date -u +%FT%TZ)] $*"; }
@@ -25,7 +29,7 @@ wdir() { ls -d $R/work/$1-* 2>/dev/null | head -1; }
 gpu() {
   while :; do
     for s in 1 2; do
-      exec 6>$R/logs/gpu-$s.lock
+      exec 6>$R/logs/gpu$P-$s.lock
       if flock -n 6; then "$@"; local r=$?; exec 6>&-; return $r; fi
       exec 6>&-
     done
@@ -60,7 +64,7 @@ propose() {   # candidates and the hero proposal
   say "$ID hero proposed; awaits approval"
 }
 # Training runs one at a time (train.sh holds logs/train.lock; two trainings do not fit the card).
-train_busy() { exec 5>$R/logs/train.lock; if flock -n 5; then exec 5>&-; return 1; fi; exec 5>&-; return 0; }
+train_busy() { exec 5>$R/logs/train$P.lock; if flock -n 5; then exec 5>&-; return 1; fi; exec 5>&-; return 0; }
 finish() {    # everything after an approved hero; returns 2 when its training must wait for the other lane's
   local ID=$1 W; W=$(wdir $ID)
   [ -f $W/dataset/dataset.json ] || try $ID dataset gpu $PY dataset.py $ID || return 1

@@ -10,7 +10,7 @@ W=$(ls -d $R/work/${ID}-*)
 exec 7>$R/logs/id-$ID.lock; flock 7
 while :; do
   for s in 1 2; do
-    exec 6>$R/logs/gpu-$s.lock
+    exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
     if flock -n 6; then
       echo "[$(date -u +%FT%TZ)] $ID anchors redo (slot $s)"
       old=$W/anchors/v-$(date -u +%H%M); mkdir -p $old

@@ -5,7 +5,7 @@ R=/workspace/rotn; ID=$1
 export HF_HOME=$R/models/.hf-cache HF_HUB_ENABLE_HF_TRANSFER=0   # kohya fetches its tokenizers
 DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; mkdir -p $OUT
 cd $R/sd-scripts
-exec 8>$R/logs/train.lock; flock 8   # one training at a time, even with a side queue
+exec 8>$R/logs/train${ROTN_POD:-}.lock; flock 8   # one training at a time per pod (one card each)
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
   --pretrained_model_name_or_path $R/models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors \
   --train_data_dir $DIR/dataset --caption_extension .txt --max_token_length 225 --resolution 1024,1024 \
