@@ -92,9 +92,10 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** stands on one leg when thinking.
 - **Anchor tokens:** + `very long straight black hair worn loose down to her waist with a centre
   parting, pale skin, dark eyes, balanced athletic build` / − `South Asian features, shaved head,
-  nun, short hair, bob haircut, hair bun, updo, ponytail` / signature `layered ash-grey cotton and
-  undyed wool robes draped evenly, a long necklace of dark wooden beads, a small silver crescent
-  pendant` / evening `an ivory silk gown with a high neckline, one long sleeve and one bare arm`.
+  nun, short hair, bob haircut, hair bun, updo, ponytail` / signature `a long ash-grey cotton tunic
+  with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark
+  wooden beads, a small silver crescent pendant` / evening `an ivory silk gown with a high neckline,
+  one long sleeve and one bare arm`.
 
 ---
 
@@ -148,10 +149,10 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `vivid leaf-green hair in a layered shag cut, light freckled skin, bright
   hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists` / − `South
   Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair`
-  / signature `a draped robe in four colour panels of blossom pink, summer green, autumn rust and
-  winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine` /
-  evening `a silk kimono-style gown dyed in a gradient from spring pink to winter white, closed at
-  the collar, a wide gold leaf obi`.
+  / signature `a long-sleeved gown closed at the collar in four colour panels of blossom pink,
+  summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak
+  leaves, red maple and pine` / evening `a silk kimono-style gown dyed in a gradient from spring
+  pink to winter white, closed at the collar, a wide gold leaf obi`.
 
 ---
 
@@ -344,10 +345,10 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full
   mouth, soft figure with generous hips` / − `South Asian features, narrow hip, black hair, dark
   brown hair, towel, swimsuit, bikini, bathing, brown hair` / signature `a sage-green linen healer's
-  dress with short rolled sleeves tied at the waist, strands of small pearls woven into her hair,
-  wooden sandals` / evening `a pearl-white silk gown with long sleeves and a crossover neckline, a
-  wide sash at the waist` / place `white travertine terraces with pools of mint-green water and
-  drifting steam`.
+  dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls
+  woven into her hair, wooden sandals` / evening `a pearl-white silk gown with long sleeves and a
+  crossover neckline, a wide sash at the waist` / place `white travertine terraces with pools of
+  mint-green water and drifting steam`.
 
 ---
 
@@ -434,7 +435,8 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `hair in a practical bun bound with a fine brass chain, sun-tanned fair skin,
   dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`
   / signature `a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with
-  knotted tally cords, a light mantle over her shoulders`.
+  knotted tally cords, a light mantle over her shoulders` / evening `a wheat-gold silk gown with an
+  indigo border, a high neckline and short sleeves, open at the back, a brass chain belt`.
 
 ---
 
@@ -521,6 +523,6 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** rings her bells to say hello; remembers everyone's names.
 - **Anchor tokens:** + `hair in two long braids tied with ribbons and tiny brass bells, light tan
   skin, kind brown eyes, soft sturdy full-figured build` / − `South Asian features, pale, slender,
-  teenager, schoolgirl` / signature `a simple cotton dress, a rose and white woven shawl draped
-  around her shoulders, small bell earrings` / evening `a two-tone rose and ivory silk sari over a
-  sleeveless fitted blouse tied with small bells at the back`.
+  teenager, schoolgirl` / signature `a simple cotton dress with short sleeves and a round neckline,
+  a rose and white woven shawl around her shoulders, small bell earrings` / evening `a two-tone rose
+  and ivory silk sari and a sleeveless fitted blouse tied with small bells at the back`.

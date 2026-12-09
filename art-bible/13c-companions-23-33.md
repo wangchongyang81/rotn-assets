@@ -46,9 +46,10 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall
   commanding full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender,
   cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini,
-  blonde hair, golden hair, brown hair` / signature `a sea-blue linen judge's robe closed at the
-  chest, a crown of red branching coral, pearl and shell necklaces, bare feet` / evening `a
-  deep-blue silk gown with a low back showing deep blue scales along her spine, a coral necklace`.
+  blonde hair, golden hair, brown hair` / signature `a long sea-blue linen judge's gown with long
+  sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare
+  feet` / evening `a deep-blue silk gown with a low back showing deep blue scales along her spine, a
+  coral necklace`.
 
 ---
 
@@ -93,9 +94,10 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long sleek straight snow-white hair, sun-kissed fair skin, narrow amber
   eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build` / − `South
   Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman` / signature
-  `a storm-grey fitted bodice and long skirt, a white-gold mantle trimmed with large grey feathers
-  over her shoulders, a slim crown of copper and quartz, high boots` / evening `a white-gold silk
-  gown with a high neckline, long sleeves and a high slit, a copper lightning-bolt necklace`.
+  `a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle
+  trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high
+  boots` / evening `a white-gold silk gown with a high neckline, long sleeves and a high slit, a
+  copper lightning-bolt necklace`.
 
 ---
 
@@ -179,9 +181,9 @@ See 13-companions.md for rules and the field guide.
   black eyeliner, waist-length straight golden blonde hair, gold freckles on her shoulders,
   long-limbed poised build` / − `South Asian features, cool shadow, matte, dark brown hair, black
   hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes` /
-  signature `a white pleated linen dress, a broad gold collar necklace, a round polished mirror fan
-  in her hand` / evening `a long pleated gold linen gown with elbow-length sleeves, a broad gold
-  collar necklace`.
+  signature `a white pleated linen dress with short sleeves and a round neckline, a broad gold
+  collar necklace, a round polished mirror fan in her hand` / evening `a long pleated gold linen
+  gown with elbow-length sleeves, a broad gold collar necklace`.
 
 ---
 
@@ -227,7 +229,7 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `thick black hair in one heavy plait wound with cowrie shells and silver,
   warm tan skin, warm brown eyes, sturdy full figure` / − `South Asian features, pale, skullcap` /
   signature `an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a
-  fitted embroidered cropped bodice, a map-printed sash at her waist, silver anklets, a wooden
+  fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden
   walking staff` / evening `a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl
   around her shoulders, silver cuffs`.
 
@@ -269,10 +271,10 @@ See 13-companions.md for rules and the field guide.
   orange hair in a thick braid pinned up around her head, soft full figure` / − `South Asian
   features, pale, grey, light skin, European features, black hair, dark brown hair, feather
   headdress, flower crown, flowers in her hair, fair skin` / signature `a saffron-orange and
-  vermilion layered silk gown with short sleeves, a red thread sash, knotted red threads at her
-  wrists, a slim gold sun-ray circlet` / evening `a sleeveless vermilion silk gown with gold
-  embroidery and a round neckline, gold bangles` / place `wide stone temple steps among marigold
-  terraces and stepped pools, fruit orchards`.
+  vermilion layered silk gown with short sleeves and a round neckline, a red thread sash, knotted
+  red threads at her wrists, a slim gold sun-ray circlet` / evening `a sleeveless vermilion silk
+  gown with gold embroidery and a round neckline, gold bangles` / place `wide stone temple steps
+  among marigold terraces and stepped pools, fruit orchards`.
 
 ---
 
@@ -318,9 +320,9 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long black hair in one thick braid woven around a slim brass spine, deep
   brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers` / − `South
   Asian features, pale skin, netela, shaved head, apron over bare skin, bare back` / signature `a
-  leather artisan apron over a fitted sleeveless linen shirt, a tool belt, brass goggles hanging
-  around her neck` / evening `a bronze satin dress with a structured bodice, wide straps and brass
-  boning, a brass comb in her hair`.
+  fitted sleeveless linen shirt with a high neckline under a leather artisan apron, a tool belt,
+  brass goggles hanging around her neck` / evening `a bronze satin dress with a structured bodice,
+  wide straps and brass boning, a brass comb in her hair`.
 
 ---
 
@@ -361,9 +363,10 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** naps anywhere.
 - **Anchor tokens:** + `very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid
   softly curved figure` / − `South Asian features, tense, black hair, dark brown hair, strapless,
-  teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves, a lotus-pink
-  silk sash draped over one shoulder, a crown of pale lotus buds, bare feet` / evening `a lotus-pink
-  silk gown that pools at her feet, cut low at the back, tiny star pins in her indigo hair`.
+  teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves and a round
+  neckline, a lotus-pink silk shawl over her shoulder, a crown of pale lotus buds, bare feet` /
+  evening `a lotus-pink silk gown with a high neckline that pools at her feet, open at the back,
+  tiny star pins in her indigo hair`.
 
 ---
 
@@ -407,8 +410,11 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** counts strides.
 - **Anchor tokens:** + `dark hair in an elegant updo studded with small flowers, deep brown skin,
   strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions` / − `South
-  Asian features, child, childlike, teen, chibi, round baby face, oversized eyes` / place `a formal
-  garden of bonsai trees, tiny streams and model castles on mossy hills`.
+  Asian features, child, childlike, teen, chibi, round baby face, oversized eyes, strapless,
+  off-shoulder, plunging neckline, ball gown` / signature `a leaf-green and buttercup-yellow silk
+  sari, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a
+  small flower crown, sturdy leather boots` / place `a formal garden of bonsai trees, tiny streams
+  and model castles on mossy hills`.
 
 ---
 

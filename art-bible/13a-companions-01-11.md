@@ -58,7 +58,7 @@ See 13-companions.md for rules and the field guide.
   strong arms and shoulders` / − `South Asian features, pale skin, thin frame, glamour makeup` /
   signature `a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted
   short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf
-  circlet in her hair, silver anklets` / evening `a hand-woven terracotta silk sari over a fitted
+  circlet in her hair, silver anklets` / evening `a hand-woven terracotta silk sari and a fitted
   short-sleeved blouse, marigolds woven into her braid, kohl-lined eyes`.
 
 ---
@@ -156,8 +156,9 @@ See 13-companions.md for rules and the field guide.
   long neck, soft hourglass figure` / − `South Asian features, cartoon snake, green body paint,
   horns, chador, scales on the face, bathrobe, dressing gown, plunging neckline` / signature `a
   floor-length moon-grey fine wool dress with long sleeves and a modest neckline, strands of pearls
-  at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk gown with a
-  sleeveless bodice, pearls cascading down her bare back, fine silver scales along her spine`.
+  at her neck, silver hairpins in her loose hair` / evening `a liquid silver silk gown with a high
+  halter neckline, open at the back, strands of pearls down her back, fine silver scales along her
+  spine`.
 
 ---
 
@@ -251,9 +252,9 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long wild windswept black hair tied back with a red cord, sun-bronzed brown
   skin, dark eyes, high cheekbones, petite wiry strong build` / − `South Asian features, heavy
   build, childlike, war bonnet, feather headdress, feather crown, feathers in her hair, headband` /
-  signature `a white and sky-blue layered silk dress with short sleeves that streams in the wind, a
-  woven patterned belt, leather wrist-guards` / evening `a white silk dress with a modest neckline
-  and long sleeves, a red cord at the throat`.
+  signature `a white and sky-blue layered silk dress with short sleeves and a modest neckline that
+  streams in the wind, a woven patterned belt, leather wrist-guards` / evening `a white silk dress
+  with a modest neckline and long sleeves, a red cord at the throat`.
 
 ---
 
@@ -349,9 +350,10 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes,
   slim long-limbed graceful build, subtle bark texture at her elbows` / − `South Asian features,
   dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager` / signature `a
-  pleated apricot silk dress under a layer of blush voile, small wildflowers woven into her hair,
-  bare feet` / evening `an apricot silk dress with thin straps and a modest neckline, a gold chiffon
-  shawl around her shoulders, small roses woven into her hair`.
+  pleated apricot silk dress with a round neckline and short sleeves under a layer of blush voile,
+  small wildflowers woven into her hair, bare feet` / evening `an apricot silk dress with thin
+  straps and a modest neckline, a gold chiffon shawl around her shoulders, small roses woven into
+  her hair`.
 
 ---
 
@@ -545,6 +547,8 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** trims wicks without looking; counts lamps; leaves one lit
   for whoever is late.
 - **Anchor tokens:** + `shoulder-length straight black hair, light golden skin, dark eyes with heavy
-  lashes, soft figure with full hips` / − `South Asian features, conical hat, straw hat` / signature
-  `a petrol-blue oiled-cotton boatman's coat worn open over a dark blue draped silk dress, a fine
-  silver ear cuff with a chain, a small brass oil lamp in her hand`.
+  lashes, soft figure with full hips` / − `South Asian features, conical hat, straw hat, swimsuit,
+  bikini` / signature `a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a
+  high neckline, a fine silver ear cuff with a chain, a small brass oil lamp in her hand` / evening
+  `a midnight-blue satin gown with a high neckline and short sleeves, a long satin shawl over one
+  shoulder, a single small lamp in her hand`.

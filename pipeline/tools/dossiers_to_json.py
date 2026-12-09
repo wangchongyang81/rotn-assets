@@ -3,7 +3,7 @@
 Run from rotn-assets: python3 pipeline/tools/dossiers_to_json.py
 The JSON is what the pod scripts read; the markdown stays the source of truth.
 """
-import json, re, pathlib
+import ast, json, re, pathlib, sys
 
 def chk(name, ok, bad):
     return {"name": name, "ok": [ok] if isinstance(ok, str) else ok, "bad": [bad] if isinstance(bad, str) else bad}
@@ -137,6 +137,28 @@ chars.insert(0, {
                     ["a clean-shaven man",
                      "a man with stubble"]],
 })
+
+# Wardrobe lint (art-bible 13, lock tokens): these words rendered as bare skin in the lock pools. The
+# check reads the text the prompts get, after common.NEUTRAL: `sari` used to translate to a "draped
+# silk wrap gown", which the raw tokens never showed, and Vamika's pool came out strapless.
+_src = ast.parse((ROOT / "pipeline" / "scripts" / "common.py").read_text())
+NEUTRAL = next(ast.literal_eval(n.value) for n in _src.body
+               if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "NEUTRAL")
+BANNED = re.compile(r"\brobes?\b|\bdraped?\b|\bsheer\b|\bslip\b|\bapron\b|strapless|plunging|backless|bandeau|"
+                    r"cut low|low at the throat|off (one|the) shoulder|bare shoulders?|shoulder bare", re.I)
+COVERED = re.compile(r"shirt|blouse|dress|tunic", re.I)      # an apron is fine over a named garment
+DELIVERED = {"08", "25"}    # locked before the rule; their anchors were reviewed with these tokens, so they stay
+bad = []
+for c in chars:
+    for k in ("signature", "evening") if c["kind"] == "companion" and c["id"] not in DELIVERED else ():
+        text = c[k]
+        for pat, rep in NEUTRAL:
+            text = re.sub(pat, rep, text, flags=re.I)
+        hits = sorted({m.group(0).lower() for m in BANNED.finditer(text)} - ({"apron"} if COVERED.search(text) else set()))
+        if hits:
+            bad.append(f"  {c['id']} {c['name']} {k}: {', '.join(hits)} in: {text}")
+if bad:
+    sys.exit("wardrobe lint failed (art-bible 13, lock tokens); nothing written:\n" + "\n".join(bad))
 
 out = ROOT / "pipeline" / "config" / "characters.json"
 out.write_text(json.dumps(chars, indent=1, ensure_ascii=False) + "\n")

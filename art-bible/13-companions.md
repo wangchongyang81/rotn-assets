@@ -45,6 +45,11 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   rendered as a game portrait: a bare back, bare arms or a slit stay, while `sheer`, `slip`,
   `off one shoulder`, `backless blouse` and `low at the throat` are written as a neckline and
   straps or sleeves. Where water is in the land, `swimsuit, bikini` go in the negative.
+  The rule is checked on the text the prompt gets, after the garment translation in
+  `common.NEUTRAL` (`sari` once became a "draped silk wrap gown", and a whole pool came out
+  strapless): `pipeline/tools/dossiers_to_json.py` writes no `characters.json` while a signature or
+  evening wardrobe still holds one of these words. The hero prompt leaves footwear out of the
+  signature, because boots and bare feet pull the frame down to a full-length shot.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and
   light, never as horns-and-latex cliché.

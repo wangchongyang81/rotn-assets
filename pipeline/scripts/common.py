@@ -43,10 +43,12 @@ HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless,
 # Prompt-only translation of South Asian garment and ornament words (art-bible 13: heritage governs
 # the face). Those words pull SDXL toward South Asian faces whatever the heritage token says; the
 # dossiers keep the design language, prompts describe the same cut and drape neutrally.
-NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "draped silk wrap gown"), (r"\bcholi\b", "fitted cropped bodice"),
+# No output here may use a word the wardrobe rule bans (art-bible 13): `sari` once became "draped silk
+# wrap gown", and Vamika's pool came out in strapless and plunging gowns.
+NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "pleated gown with a matching shawl over the shoulder"), (r"\bcholi\b", "fitted cropped bodice"),
            (r"\blehenga\b|\bghagra\b", "full flared skirt"), (r"\bodhni\b|\bdupatta\b", "long gauze shawl"),
            (r"\bpallu\b", "shawl end"), (r"\bkurta\b", "long tunic"), (r"\bsalwar\b", "loose trousers"),
-           (r"\bsherwani\b", "long fitted coat"), (r"\bpheran\b", "long wool robe"), (r"\bkohl\b", "dark eyeliner"),
+           (r"\bsherwani\b", "long fitted coat"), (r"\bpheran\b", "long wool gown"), (r"\bkohl\b", "dark eyeliner"),
            (r"\bblock[- ]print(ed)?\b", "hand-printed"), (r"\brudraksha\b", "seed"), (r"\bmala\b", "beads"),
            (r"\bhenna\b|\bmehndi\b", "painted"), (r"\bnose (chain|ring)\b", "ear chain"),
            (r"\bbindi\b|\btilaka\b", "mark"), (r"\bmaang tikka\b|\btikka\b", "hair jewel"),
@@ -82,7 +84,13 @@ HAIR_NEG = "hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat,
 # and glasses do not.
 HERO_FACE = "calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered"
 HERO_NEG = ("wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, "
-            "mask, sunglasses, eyeglasses, goggles")
+            "mask, sunglasses, eyeglasses, goggles, full-length shot, wide shot, distant figure")
+# Footwear pulls the hero frame down to the feet (Vamika's boots: full-length shots, faces near
+# 100 px), so the hero prompt leaves it out. The dataset and the anchors keep the whole signature.
+FEET = re.compile(r"\b(boots?|sandals?|shoes?|slippers?|bare feet|barefoot|anklets?)\b", re.I)
+
+def waist_up(wear):
+    return ", ".join(p for p in wear.split(", ") if not FEET.search(p))
 
 def characters():
     return [_neutralise(c) for c in json.loads((REPO / "pipeline" / "config" / "characters.json").read_text())]
@@ -114,12 +122,12 @@ def hero_prompt(c):
         cl = c["classes"]["sage"]
         return (f"environmental portrait in {cl['setting']}, {subject(c)}, {c['pos']}, wearing {cl['wardrobe']}, "
                 f"three-quarter body, {LOOK_POS}, {HOUSE_POS}")
-    # The framing leads: after a long face description it was ignored, and whole pools came out as
-    # tight head shots that hide the clothing (Nila, Varuni, Gauri in the preflight). Waist-up keeps
-    # the face large: of the eight heroes that locked, those with a face under 240 px needed 47-95
-    # dataset tries and the larger ones 41-42. Head to mid-thigh gave faces of 190-260 px (Mitali).
+    # The framing leads, but the tokens after it decide: a list of face details still gives head shots
+    # (Nila), footwear and a full skirt give full-length ones (Vamika). A head shot is a usable
+    # hero; a face under 120 px is not. Of the eight heroes that locked, those with a face under
+    # 240 px needed 47-95 dataset tries and the larger ones 41-42.
     return (f"half-body portrait from the waist up of {subject(c)}, {c['pos']}, {HERO_FACE}, "
-            f"wearing {c['signature']}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
+            f"wearing {waist_up(c['signature'])}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def negative(c):
     return f"{HOUSE_NEG}, {c['neg']}"
