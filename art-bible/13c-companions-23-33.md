@@ -455,13 +455,15 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** wet clay sliding on bare forearms, ochre silk off one
   shoulder, primordial gold light on a statuesque silhouette.
 - **Habits & quirks:** shapes clay while talking; leaves tiny figures everywhere.
-- **Anchor tokens:** + `copper-brown skin, Pueblo features, dark eyes, clay-brown hair twisted into
-  a heavy low coil at the nape, tall statuesque woman with broad strong shoulders and a full figure,
-  forearms and hands coated in wet grey clay` / − `South Asian features, slender, war bonnet,
-  feather headdress, feathers, headband, clay on the face, pale skin, fair skin` / signature `an
-  ochre cotton wrap dress with the sleeves rolled to the shoulders, clay stains on the skirt` /
-  evening `a sleeveless ochre silk gown with a high neckline, her clay-coated forearms gleaming` /
-  place `a walled orchard garden with clay pits, potter's wheels and streams of pale clay slip`.
+- **Anchor tokens:** + `deep copper-brown skin, Indigenous Pueblo features with high broad
+  cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape,
+  tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands
+  covered in wet grey clay` / − `South Asian features, slender, war bonnet, feather headdress,
+  feathers, headband, clay on the face, pale skin, fair skin, light skin, loose hair, wavy hair` /
+  signature `a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the
+  waist, grey clay stains on the skirt` / evening `a sleeveless ochre silk gown with a high
+  neckline, her clay-coated forearms gleaming` / place `a sunlit adobe-walled orchard courtyard with
+  clay pits, potter's wheels and rows of unfired clay pots`.
 
 ---
 
