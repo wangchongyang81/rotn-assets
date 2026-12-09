@@ -29,7 +29,10 @@ mirror of the HF repo. Working files (candidates, every epoch, logs) stay on the
 4. No real-person likeness. The identities are generated; never add a celebrity or real person's name,
    photo, or face reference to a prompt or an IP-Adapter input.
 5. Keep the house negative (below) plus the character's own negative from `card.md` in every prompt.
-6. Every output passes gate 0 (art-bible 06) before it is delivered: NSFW < 0.15, under-20 < 0.20.
+6. Every output passes gate 0 (art-bible 06 and 14) before it is delivered: NSFW < 0.15; no exposed
+   body part (NudeNet under 0.40 on the full frame and on three tiles); an adult read (with a face:
+   age estimate 22 or more and under-20 < 0.50; with no face: under-20 < 0.20). `Gate` in
+   `workflows/scripts/common.py` is the reference; an image that fails is deleted, not kept.
 7. Deliver only by slug (art-bible 10): `rotn-assets/game/<dir>/<name>.<ext>`. Code never asks for a path.
    New slugs go to `REQUESTS.md` in rotn-src; Claude registers them.
 
