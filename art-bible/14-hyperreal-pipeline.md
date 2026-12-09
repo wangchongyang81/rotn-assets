@@ -72,6 +72,9 @@ and skips finished steps. No real-person image is used anywhere: identities come
    identity, so the trigger carries it.
 5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`.
+   Before training, `hero_set.py` adds the hero's face crop (`anchors/hero-face.png`) to the set
+   with 30 repeats (about 7% of an epoch). Without it, a set of lookalikes that each clear 0.50
+   can average out to another face: 02, 06, 27 and 31 locked stably at 0.35-0.42 to their heroes.
 6. **Verify** (`verify.py`). A saved epoch renders a 12-cell matrix of unseen
    pose/place/prop combinations, a third in other realms. It locks when
    mean ArcFace ≥ 0.55 and min ≥ 0.40 against the dataset's identity (the mean embedding of
