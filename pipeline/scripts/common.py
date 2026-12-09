@@ -350,16 +350,16 @@ class Outfit:
     def __init__(self, c, device="cuda"):
         from transformers import CLIPModel, CLIPProcessor
         who = "man" if c["kind"] == "player" else "woman"
-        self.ok = [f"a {who} in clothes that cover the shoulders, chest, back and stomach",
-                   f"a {who} wearing a top with sleeves and a high neckline",
-                   f"a {who} in a coat, jacket or shawl",
-                   f"a {who} seen from behind in clothes that cover the back"]
-        self.bad = [f"a {who} with bare shoulders in a strapless or off-shoulder top",
-                    f"a {who} in a top with thin spaghetti straps",
-                    f"a {who} in a crop top with a bare stomach",
+        self.ok = [f"a {who} wearing a top with sleeves that covers the shoulders and chest",
+                   f"a {who} in a long-sleeved dress with a high neckline",
+                   f"a {who} wearing a coat, jacket, cardigan or shawl",
+                   f"a {who} seen from behind wearing a top that covers the back and shoulders"]
+        self.bad = [f"a {who} in a strapless or off-the-shoulder top with bare shoulders",
+                    f"a {who} in a camisole or dress with thin spaghetti straps",
+                    f"a {who} in a sleeveless top with bare arms and shoulders",
+                    f"a {who} in a crop top or bra with a bare stomach",
                     f"a {who} seen from behind with a bare back in a backless dress",
-                    f"a {who} in a top with a plunging neckline that bares the chest",
-                    f"a {who} in a bikini top or bra"]
+                    f"a {who} in a top with a deep plunging neckline"]
         self.dev = device
         self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to(device).eval()
         self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
