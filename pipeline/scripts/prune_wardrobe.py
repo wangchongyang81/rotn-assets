@@ -14,8 +14,11 @@ dj = cdir(c, "dataset") / "dataset.json"
 j = json.loads(dj.read_text())
 out = cdir(c, "dataset", f"10_{c['trigger']}")
 keep, drop = [], []
+# The player's signature slot is one of four class outfits, drawn per image: any of them is current.
+now = lambda slot: ({cl["wardrobe"] for cl in c["classes"].values()} if c["kind"] == "player" and slot in ("signature", "evening")
+                    else {wardrobe_text(c, slot)})
 for m in j["items"]:
-    (keep if wardrobe_text(c, m["wardrobe"]) == m["wardrobe_text"] else drop).append(m)
+    (keep if m["wardrobe_text"] in now(m["wardrobe"]) else drop).append(m)
 print(f"{c['id']}: {len(drop)} of {len(j['items'])} images have outdated wardrobe text")
 for m in drop:
     print("  -", m["file"], "|", m["wardrobe_text"][:90])

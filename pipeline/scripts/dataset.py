@@ -18,13 +18,16 @@ if TOPUP and prev is None:
 ENGINE = prev.get("engine", "ipadapter") if prev else os.environ.get("ROTN_SET_ENGINE", "instantid")
 # Per engine: the ArcFace bars a kept image must clear against the hero (close framings, body
 # framings), the mean the top-up raises a set to, the set centroid a set must reach before it is
-# trained on, and the adapter strength the engine starts at and may rise to.
+# trained on, the adapter strength the engine starts at and may rise to, and the median of the
+# scored faces under which the build stops because the hero does not carry.
 BARS = {
     # 0.55 starved half the cast (29, 30, 32 peaked at 0.53-0.56 over 200 tries at adapter 0.85, while
     # 05/06 cleared 0.62), so the bar sat at 0.50 and verify.py's hero floor caught what it let through.
     # Every lock that held trained on a set whose mean was >= 0.536 (most ~0.58), hence the 0.56 target.
-    "ipadapter": dict(close=0.50, far=0.40, target=0.56, carry=0.61, start=0.65, top=0.85),
-    "instantid": dict(close=0.60, far=0.45, target=0.65, carry=0.75, start=0.8, top=1.0),
+    "ipadapter": dict(close=0.50, far=0.40, target=0.56, carry=0.61, start=0.65, top=0.85, stop=0.42),
+    # Probes sat at 0.63-0.78 a face. At a median of 0.50 the body shots still pass (0.45) but few
+    # close ones do (0.60), so the set fills its body half and then runs every remaining try.
+    "instantid": dict(close=0.60, far=0.45, target=0.65, carry=0.75, start=0.8, top=1.0, stop=0.50),
 }[ENGINE]
 THRESH = float(os.environ.get("ROTN_DATASET_MIN_ARC", BARS["close"]))
 FLOOR = 0.6   # a set of 24 of 40 trains a usable lock; verify decides
@@ -90,11 +93,17 @@ if ENGINE == "instantid":
     engine = InstantID(hero)
 else:
     engine = IPAdapterPlusFace(hero)
+# A set records what built it, and a top-up with other settings would mix two looks in one set.
+SETTINGS = getattr(engine, "settings", {})
+if TOPUP and prev.get("settings", {}) != SETTINGS:
+    log(c, f"dataset top-up: the set was built with other {ENGINE} settings ({prev.get('settings', {})}); left as it is")
+    del engine; torch.cuda.empty_cache(); check_carry(face, hero_emb)
+    sys.exit(0)
 sizes = [(1024, 1024), (896, 1152), (832, 1216), (1152, 896), (768, 1344)]
 
 def render(tries, rng):
     """One try: (img, pick, arc, close), or None for no image, a gate-0 reject, an outfit barer than
-    its caption or a close shot without a face."""
+    its caption, a second person in the frame or a close shot without a face."""
     pick = sample_variation(c, rng); w, h = rng.choice(sizes)
     # The caption names the wardrobe, so what the image shows beyond it is learned as the character:
     # a sleeveless render under a "long-sleeved" caption teaches the trigger bare arms. Bare arms
@@ -111,7 +120,10 @@ def render(tries, rng):
     ok, g = gate.check(img)
     if not ok:
         log(c, f"dataset gate0 reject try {tries} {g}"); return None
-    f = face.find(img)
+    found = face.all(img)
+    if len(found) > 1:                   # the caption describes one person; "no face" used to cover this too
+        return None
+    f = found[0] if found else None
     if not covered(img, None if f is None else f.bbox):
         bare["final"] += 1; return None
     close = pick["framing"].startswith(("extreme", "close", "head", "half", "profile"))
@@ -167,7 +179,7 @@ while kept < N and tries < N * 8:
     # 0.40. Once 30 faces are scored, stop if their median is that low and say so, so the hero is
     # re-picked instead. (Tries lost to gate 0 or the outfit read score no face, so the count of
     # tries alone could pass the one check it used to get.)
-    if tries % 30 == 1 and len(arcs_seen) >= 30 and sorted(arcs_seen)[len(arcs_seen) // 2] < 0.42:
+    if tries % 30 == 1 and len(arcs_seen) >= 30 and sorted(arcs_seen)[len(arcs_seen) // 2] < BARS["stop"]:
         log(c, f"dataset: hero does not carry (median ArcFace {sorted(arcs_seen)[len(arcs_seen) // 2]} over {len(arcs_seen)} faces)")
         break
     r = render(tries, rng)
@@ -188,7 +200,7 @@ while kept < N and tries < N * 8:
             continue
     kept += 1
     meta.append(save(f"{c['id']}-{kept:03d}", img, pick, arc, close, tries, scale))
-dj.write_text(json.dumps({"engine": ENGINE, "tries": tries, "kept": kept, "bare": bare, "ip_scale": scale, "arcs_seen": arcs_seen,
+dj.write_text(json.dumps({"engine": ENGINE, "settings": SETTINGS, "tries": tries, "kept": kept, "bare": bare, "ip_scale": scale, "arcs_seen": arcs_seen,
                           "minutes": round((time.time() - t0) / 60, 1), "items": meta}, indent=1))
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / "dataset-sheet.jpg")
 top = sorted(arcs_seen)[-5:]

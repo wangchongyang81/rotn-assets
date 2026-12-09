@@ -67,8 +67,8 @@ print(f"{'id':3}{'name':11}{'state':17}{'hero':5} {'set':22} {'lock test':30} tr
 for f in rows:
     n = f.get("now", {}); s = n.get("set"); v = n.get("verify")
     st = f"{s['engine'][:4]} {s['kept']}/{s['tries']} mean {s['mean']}" if s else "-"
-    vt = (f"{'LOCKED' if v['locked'] else 'missed'} mean {v['epochs'][-1]['mean']} hero {v['epochs'][-1]['hero_mean']}"
-          if v else "-")
+    b = next(e for e in v["epochs"] if e["lora"] == v["best"]) if v else None       # the epoch taken, not the last one tested
+    vt = f"{'LOCKED' if v['locked'] else 'missed'} mean {b['mean']} hero {b['hero_mean']}" if v else "-"
     trained = sum(1 for a in [n] + f.get("earlier", []) if "train_minutes" in a)
     print(f"{f['id']:3}{f['name'][:10]:11}{f['state'][:16]:17}{str(f.get('hero') or '-'):5} {st:22} {vt:30} {trained}")
 done = sum(1 for f in rows if f["state"] == "done")
