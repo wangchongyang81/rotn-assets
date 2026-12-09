@@ -3,15 +3,24 @@
 #   hero.sh status                 every character in work/: state, proposed hero, warnings
 #   hero.sh approve NN [NN ...]    approve the proposed hero of each character
 #   hero.sh repick NN SEED         take cand-SEED as the hero instead; anything built on the old hero is set aside
+#   hero.sh rebuild NN [NN ...]    keep the approved hero; set aside its set, lock and anchors so the lane builds them again
 #   hero.sh retire NN              move the whole work folder to work/_retired (after a token fix: fresh candidates)
 #   hero.sh unblock NN             let the lane retry a parked step
-# repick and retire refuse while a lane is working on the character.
+# repick, rebuild and retire refuse while a lane is working on the character.
 set -uo pipefail
 R=/workspace/rotn; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/bin/python; L=$R/logs/lane
 export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1
 mkdir -p $L $R/work/_retired
 wdir() { ls -d $R/work/$1-* 2>/dev/null | head -1; }
 held() { exec 7>$R/logs/id-$1.lock; flock -n 7 || { echo "$1 is being worked by a lane; try again when its step ends"; exit 1; }; }
+aside() {   # move everything built on a hero into _old-<time>; the hero, its crop, the pick and the approval stay
+  local W=$1 old=$1/_old-$(date -u +%m%d%H%M); mkdir -p $old
+  for d in dataset lora verify train-logs done; do [ -e $W/$d ] && mv $W/$d $old/; done
+  for f in $W/anchors/*; do
+    case $(basename $f) in hero.png|hero-face.png|pick.json|approved) ;; *) mv $f $old/ ;; esac
+  done
+  rmdir $old 2>/dev/null
+}
 cmd=${1:-status}; shift || true
 case $cmd in
   status)
@@ -36,14 +45,14 @@ case $cmd in
     done ;;
   repick)
     id=$1; seed=$2; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
-    held $id
-    old=$W/_old-$(date -u +%m%d%H%M); mkdir -p $old
-    for d in dataset lora verify train-logs done; do [ -e $W/$d ] && mv $W/$d $old/; done
-    for f in $W/anchors/*; do
-      case $(basename $f) in hero.png|hero-face.png|pick.json|approved) ;; *) mv $f $old/ ;; esac
-    done
-    rmdir $old 2>/dev/null
+    held $id; aside $W
     cd $S && $PY pick.py $id $seed && rm -f $L/blocked-$id $L/fail-$id-* && echo "repicked $id -> cand-$seed (awaits approval)" ;;
+  rebuild)
+    for id in "$@"; do
+      W=$(wdir $id); [ -n "$W" ] && [ -f $W/anchors/approved ] || { echo "$id has no approved hero"; continue; }
+      held $id; aside $W
+      rm -f $L/blocked-$id $L/fail-$id-* && echo "[$(date -u +%FT%TZ)] rebuild $id: set, lock and anchors set aside" | tee -a $R/logs/approvals.log
+    done ;;
   retire)
     id=$1; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
     held $id
