@@ -93,6 +93,10 @@ slots keep a third job off the 32 GB card; training runs one at a time, and a la
 must wait does other work meanwhile. A step that crashes twice, or reports a result a rerun cannot
 change (no usable candidate, a hero that does not carry, a lock that failed), parks the character
 in `logs/lane/blocked-NN` until `hero.sh` clears it. `hero.sh status` lists every character.
+A second pod can join on the same volume: its lanes run with `ROTN_POD=b`, which gives that pod
+its own GPU slots and training lock (`gpub-N.lock`, `trainb.lock`), while the character locks
+`id-NN.lock` stay shared; flock holds across pods on this volume (tested 2026-12-09). Its lanes
+start from the middle of the id list so the pods meet late.
 
 ## Where the locks live
 - Hugging Face `wangchongyang81/rotn-anchors` (private) and the EU-RO-1 volume
