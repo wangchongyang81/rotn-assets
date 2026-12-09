@@ -341,6 +341,44 @@ class Checks:
             out.append(round(p[:len(k["ok"])].sum().item(), 3))
         return out
 
+class Outfit:
+    """How covered the figure is: a CLIP zero-shot read of the upper body, as the share of probability
+    on the covered descriptions. Gate 0 stops exposed parts; this reads the wardrobe rule (art-bible 13:
+    no bare shoulders, back or midriff, no plunging neckline), which the negative prompt alone does not
+    hold: Vaishnavi's set carried strappy and off-shoulder tops in a third of its images and her lock
+    rendered backless under covered tokens. The read ranks and filters; a person still reviews the anchors."""
+    def __init__(self, c, device="cuda"):
+        from transformers import CLIPModel, CLIPProcessor
+        who = "man" if c["kind"] == "player" else "woman"
+        self.ok = [f"a {who} in clothes that cover the shoulders, chest, back and stomach",
+                   f"a {who} wearing a top with sleeves and a high neckline",
+                   f"a {who} in a coat, jacket or shawl",
+                   f"a {who} seen from behind in clothes that cover the back"]
+        self.bad = [f"a {who} with bare shoulders in a strapless or off-shoulder top",
+                    f"a {who} in a top with thin spaghetti straps",
+                    f"a {who} in a crop top with a bare stomach",
+                    f"a {who} seen from behind with a bare back in a backless dress",
+                    f"a {who} in a top with a plunging neckline that bares the chest",
+                    f"a {who} in a bikini top or bra"]
+        self.dev = device
+        self.model = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to(device).eval()
+        self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
+        with torch.no_grad():
+            t = self.proc(text=self.ok + self.bad, return_tensors="pt", padding=True).to(device)
+            f = self.model.text_projection(self.model.text_model(**t)[1]); self.text = f / f.norm(dim=-1, keepdim=True)
+            self.scale = self.model.logit_scale.exp().item()
+
+    @torch.no_grad()
+    def covered(self, img, bbox=None):
+        """P(covered) for the figure whose face is at bbox; the whole frame when no face is given."""
+        if bbox is not None:
+            x0, y0, x1, y1 = (float(v) for v in bbox); s = max(x1 - x0, y1 - y0); cx = (x0 + x1) / 2
+            img = img.crop((int(max(cx - 2 * s, 0)), int(max(y0 - 0.5 * s, 0)),
+                            int(min(cx + 2 * s, img.width)), int(min(y1 + 3.5 * s, img.height))))
+        px = self.proc(images=img.convert("RGB"), return_tensors="pt")["pixel_values"].to(self.dev, self.model.dtype)
+        f = self.model.visual_projection(self.model.vision_model(pixel_values=px)[1]); f = f / f.norm(dim=-1, keepdim=True)
+        return round((self.scale * f @ self.text.T).float().softmax(-1)[0, :len(self.ok)].sum().item(), 3)
+
 def cos(a, b):
     import numpy as np
     return float(np.dot(a, b))
