@@ -701,8 +701,8 @@
   "age": 24,
   "trigger": "rotn26",
   "heritage": "Egyptian",
-  "pos": "Egyptian woman, sun-bleached golden-brown skin, white-gold highlights, straight golden waist-length hair, kohl, solar halo, pleated linen, gold collar, mirror desert",
-  "neg": "South Asian features, cool shadow, matte",
+  "pos": "Egyptian woman, straight honey-gold dyed waist-length hair, sun-bleached golden-brown skin, white-gold highlights, kohl, solar halo, pleated linen, gold collar, mirror desert",
+  "neg": "South Asian features, cool shadow, matte, dark brown hair, black hair",
   "signature": "radiant pleated linen, gold collar, sun-witness mirror fan.",
   "evening": "a sheer-sleeved pleated gold linen gown over an opaque sheath, gold collar.",
   "land": "a mirror desert that reflects truths, not faces; white chalk forms, heat shimmer, salt crusts.",
@@ -715,6 +715,10 @@
    [
     "a woman with her hair uncovered",
     "a woman wearing a hood or headscarf"
+   ],
+   [
+    "a woman with long golden blonde hair",
+    "a woman with dark brown hair"
    ]
   ]
  },

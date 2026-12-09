@@ -171,9 +171,10 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sunlight through pleated linen, gold collar on bare
   collarbones.
 - **Habits & quirks:** faces the sun.
-- **Anchor tokens:** + `Egyptian woman, sun-bleached golden-brown skin, white-gold
-  highlights, straight golden waist-length hair, kohl, solar halo, pleated linen,
-  gold collar, mirror desert` / − `South Asian features, cool shadow, matte`.
+- **Anchor tokens:** + `Egyptian woman, straight honey-gold dyed waist-length hair,
+  sun-bleached golden-brown skin, white-gold highlights, kohl, solar halo, pleated
+  linen, gold collar, mirror desert` / − `South Asian features, cool shadow, matte,
+  dark brown hair, black hair`.
 
 ---
 

@@ -13,6 +13,8 @@ HAIR_CHECKS = {2: [["a woman with a short platinum blonde blunt bob haircut", "a
                6: [["a woman with short red undercut hair", "a woman with her hair wrapped in a cloth headwrap"]],
                # Ushasvi v1: SDXL turned "petal pink" into copper-red on every candidate.
                7: [["a woman with pastel pink hair", "a woman with red or auburn hair"]],
+               # Varchas v1: "straight golden" hair came out dark brown on the hero.
+               26: [["a woman with long golden blonde hair", "a woman with dark brown hair"]],
                # Savitri v1 read pale and European against a red-brown Maya dossier.
                28: [["an Indigenous Maya woman with deep brown skin", "a light-skinned European woman"]]}
 
