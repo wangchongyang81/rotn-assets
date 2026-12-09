@@ -45,7 +45,7 @@ HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless,
 # dossiers keep the design language, prompts describe the same cut and drape neutrally.
 # No output here may use a word the wardrobe rule bans (art-bible 13): `sari` once became "draped silk
 # wrap gown", and Vamika's pool came out in strapless and plunging gowns.
-NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "pleated gown with a matching shawl over the shoulder"), (r"\bcholi\b", "fitted cropped bodice"),
+NEUTRAL = [(r"\bsaris?\b|\bsarees?\b", "pleated gown with a matching shawl around both shoulders"), (r"\bcholi\b", "fitted cropped bodice"),
            (r"\blehenga\b|\bghagra\b", "full flared skirt"), (r"\bodhni\b|\bdupatta\b", "long gauze shawl"),
            (r"\bpallu\b", "shawl end"), (r"\bkurta\b", "long tunic"), (r"\bsalwar\b", "loose trousers"),
            (r"\bsherwani\b", "long fitted coat"), (r"\bpheran\b", "long wool gown"), (r"\bkohl\b", "dark eyeliner"),
