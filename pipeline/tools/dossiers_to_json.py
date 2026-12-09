@@ -145,7 +145,7 @@ _src = ast.parse((ROOT / "pipeline" / "scripts" / "common.py").read_text())
 NEUTRAL = next(ast.literal_eval(n.value) for n in _src.body
                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "NEUTRAL")
 BANNED = re.compile(r"\brobes?\b|\bdraped?\b|\bsheer\b|\bslip\b|\bapron\b|strapless|plunging|backless|bandeau|"
-                    r"cut low|low at the throat|off (one|the) shoulder|bare shoulders?|shoulder bare", re.I)
+                    r"cut low|low at the throat|off (one|the) shoulder|bare shoulders?|shoulder bare|over (one|her) shoulder\b|one-shoulder", re.I)
 COVERED = re.compile(r"shirt|blouse|dress|tunic", re.I)      # an apron is fine over a named garment
 DELIVERED = {"08", "25"}    # locked before the rule; their anchors were reviewed with these tokens, so they stay
 bad = []

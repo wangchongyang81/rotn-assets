@@ -365,9 +365,9 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid
   softly curved figure` / − `South Asian features, tense, black hair, dark brown hair, strapless,
   teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves and a round
-  neckline, a lotus-pink silk shawl over her shoulder, a crown of pale lotus buds, bare feet` /
-  evening `a lotus-pink silk gown with a high neckline that pools at her feet, open at the back,
-  tiny star pins in her indigo hair`.
+  neckline, a lotus-pink silk shawl worn around both shoulders, a crown of pale lotus buds, bare
+  feet` / evening `a lotus-pink silk gown with a high neckline that pools at her feet, open at the
+  back, tiny star pins in her indigo hair`.
 
 ---
 

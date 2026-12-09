@@ -479,9 +479,9 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `glossy black hair in an elaborate looped low chignon, warm olive skin, dark
   eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure` / − `South Asian
   features, pale, slouch, veil, strapless, bare shoulders, off-shoulder` / signature `an ivory silk
-  gown with a high neckline and structured shoulders, a wax-red embroidered stole over one shoulder,
-  a slim red and gold diadem` / evening `a wax-red silk gown with a high boat neckline and long
-  sleeves, a long gold chain down her back, a signet ring`.
+  gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn
+  around both shoulders, a slim red and gold diadem` / evening `a wax-red silk gown with a high boat
+  neckline and long sleeves, a long gold chain down her back, a signet ring`.
 
 ---
 

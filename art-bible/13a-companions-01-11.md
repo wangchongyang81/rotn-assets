@@ -550,5 +550,5 @@ See 13-companions.md for rules and the field guide.
   lashes, soft figure with full hips` / − `South Asian features, conical hat, straw hat, swimsuit,
   bikini` / signature `a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a
   high neckline, a fine silver ear cuff with a chain, a small brass oil lamp in her hand` / evening
-  `a midnight-blue satin gown with a high neckline and short sleeves, a long satin shawl over one
-  shoulder, a single small lamp in her hand`.
+  `a midnight-blue satin gown with a high neckline and short sleeves, a long satin shawl worn around
+  both shoulders, a single small lamp in her hand`.
