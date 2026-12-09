@@ -201,8 +201,9 @@ See 13-companions.md for rules and the field guide.
   bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles` / −
   `South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides` /
   signature `a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest
-  laced over it, copper coil cuffs, a leather forearm guard` / evening `a copper silk dress with
-  wide straps cinched with a tooled leather corset belt, copper coils in her loosened braid`.
+  laced over it, copper coil cuffs, a leather forearm guard` / evening `a copper silk dress with a
+  high round neckline and short sleeves, closed at the back, a tooled leather belt at the waist,
+  copper coils in her loosened braid`.
 
 ---
 
