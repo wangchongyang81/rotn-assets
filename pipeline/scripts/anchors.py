@@ -77,6 +77,10 @@ for i, (name, desc) in enumerate(shots.items()):
         neg += ", full body, wide shot, three-quarter body, legs, feet, waist, hips"
     # Framing leads every prompt: after the trigger and subject it was ignored (Mitali v1 face shots were full body).
     text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
+    # Body shots run with the face small or hidden, so the lock's hair cue fades: Vasha's back and
+    # three-quarter shots went black-haired against her snow-white dossier. Name the look there too.
+    if name.startswith("body-") and c.get("pos"):
+        text += f", {c['pos']}"
     W, H = (1024, 1280) if close else (1024, 1536)
     best = None
     tries = 10 if name in ("face-profile", "body-back") else 6   # the hard angles get more seeds
