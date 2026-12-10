@@ -93,6 +93,12 @@ for i, (name, desc) in enumerate(shots.items()):
         neg += ", looking at camera, frontal view, three-quarter view"
     if name == "body-back":
         neg += ", face, looking at camera, front view, facing the viewer"
+        # A token describes a garment from the front, and the back the model then invents is often cut
+        # open: Vrata's high-necked, long-sleeved dress came out with a cut-out back on two renders, and
+        # the outfit read is no judge of back views. Where the token names no bare cut, say it.
+        if not BARE_CUT.search(ward):
+            text_back = ", the back of the garment closed and covering her whole back"
+            neg += ", cut-out back, keyhole back, laced open back, bare back"
     # A full-strength lock also drags in the hero's studio framing; scene portraits run it lighter and
     # lead with the setting, so place, wardrobe and props survive while the face still matches.
     # The full-strength lock also pins the training set's head turn: profile and back shots run it
@@ -109,6 +115,8 @@ for i, (name, desc) in enumerate(shots.items()):
     # came out brown-haired twice against her teal.
     if (name.startswith("body-") or scene) and c.get("pos"):
         text += f", {c['pos']}"
+    if name == "body-back" and not BARE_CUT.search(ward):
+        text = text.replace(f"wearing {base_ward}", f"wearing {base_ward}" + his_her(c, text_back), 1)
     W, H = (1024, 1280) if close else (1024, 1536)
     best = None
     tries = 10 if name in ("face-profile", "body-back") else 6   # the hard angles get more seeds
