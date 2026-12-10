@@ -62,7 +62,7 @@ v = variations(); t0 = time.time(); who = "man" if c["kind"] == "player" else "w
 rng = random.Random(int(c["id"]) * 104729 + (1 if kind == "body" else 2))
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"
-lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0, "cut": 0}
+lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0, "cut": 0, "behind": 0}
 
 def place(rng):
     return his_her(c, rng.choice(v["place"]).replace("%LAND%", c["land"] or "a nexus stone circle"))
@@ -170,7 +170,7 @@ elif kind == "body":
         # Poses that keep the torso open to the camera: none folded, crouched or with the arms across it.
         POSES = ["standing relaxed, weight on one hip", "standing facing the camera, arms relaxed at her sides",
                  "walking toward camera", "sitting upright on a stone ledge, hands resting beside her",
-                 "leaning one shoulder against a wall, hands clasped behind her back", "turning back mid-stride",
+                 "leaning one shoulder against a wall, hands clasped behind her back",
                  "climbing stone steps", "standing with one hand on her hip",
                  "standing in three-quarter view, hands clasped behind her back",
                  "standing side-on to the camera, looking over her shoulder"]
@@ -214,7 +214,9 @@ elif kind == "body":
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
-        reach = shape.shows(img)[0] if FIT else None
+        reach, _, behind = shape.shows(img)
+        if behind:                        # a view from behind: the outfit read cannot vouch for its back
+            lost["behind"] += 1; continue
         if FIT and reach not in REACH:
             lost["cut"] += 1; continue
         done = fitted(img, got[0], pick["wardrobe_text"], 60500 + tries)
@@ -226,9 +228,9 @@ elif kind == "body":
             lost["neck"] += 1; continue
         name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
-        print(f"kept {len(items) + 1} at try {tries}: {choice[:30]} | {reach or frame} | lost {lost}", flush=True)
+        print(f"kept {len(items) + 1} at try {tries}: {choice[:30]} | {reach} | lost {lost}", flush=True)
         items.append({"file": name, "arc": round(arc, 3), "arc_first": round(got[1], 3), "arc_close": close, "try": tries,
-                      "neck": nk, "read": body.read(img, f), **({"shows": reach} if FIT else {}), **pick})
+                      "neck": nk, "read": body.read(img, f), "shows": reach, **pick})
     # "The same body": an image whose proportions sit far from the set's own middle goes first (down
     # to three quarters of the set at most). The spares go next: the ones that fit the dossier's
     # build least, or, where the dossier names none, the ones furthest from the middle.

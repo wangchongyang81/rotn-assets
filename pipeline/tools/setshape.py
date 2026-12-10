@@ -17,9 +17,9 @@ shape, face = Shape(), Face()
 reach, asked = Counter(), Counter()
 for p in sorted(src.glob("*.png")):
     img = Image.open(p).convert("RGB"); fs = face.all(img); m = items.get(p.stem, {})
-    to, torso = shape.shows(img)
+    to, torso, behind = shape.shows(img)
     share = round(float(fs[0].bbox[3] - fs[0].bbox[1]) / img.height, 3) if len(fs) == 1 else None
     reach[to] += 1; asked[(m.get("framing", "?"), to)] += 1
-    print(f"{p.stem} {img.width}x{img.height} to {to:<9} torso {torso or 0:>4.0f}px face {share} | {m.get('framing', '?')} | "
+    print(f"{p.stem} {img.width}x{img.height} to {to:<9}{' BEHIND' if behind else ''} torso {torso or 0:>4.0f}px face {share} | {m.get('framing', '?')} | "
           f"{m.get('wardrobe', '?')[:40]} | {m.get('pose', '?')[:40]}", flush=True)
 print("REACH", dict(reach)); print("ASKED", {f"{k[0]} -> {k[1]}": v for k, v in sorted(asked.items())})

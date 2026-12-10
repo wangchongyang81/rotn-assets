@@ -9,7 +9,7 @@ half-size copy of the same picture.
     framing.
   - If the half-size copy reads differently from the picture itself, part of it is the measure.
   - If the retrained lock reads longer at the same face size, the retrain taught it.
-A figure that fails gate 0 is a grey tile in the sheet and is not measured.
+A figure that fails gate 0 is a grey tile in the sheet; it is measured and thrown away, as idcheck does.
 With ROTN_NECK_NEG=1 the same figures are drawn with no lock and with the retrained one, each with and
 without the stretched neck named in the negative prompt (body.NECK_NEG, as the body set and the anchors
 are drawn): does naming it shorten the neck?
@@ -44,15 +44,13 @@ for tag, lora, extra in conds:
     for i in range(n):
         img = pipe(text, negative_prompt=neg + extra, width=832, height=1216, num_inference_steps=30, guidance_scale=5.5,
                    generator=torch.Generator("cuda").manual_seed(62500 + i)).images[0]
-        ok, g = gate.check(img)
-        if not ok:
-            tiles.append(Image.new("RGB", (208, 304), (70, 70, 70))); print(tag, i, "gate 0 turned it down", flush=True); continue
-        tiles.append(img.resize((208, 304)))
+        ok, g = gate.check(img)      # a figure the gate turns down is measured like idcheck's and shown as a grey tile
+        tiles.append(img.resize((208, 304)) if ok else Image.new("RGB", (208, 304), (70, 70, 70)))
         fs = face.all(img); f = fs[0] if len(fs) == 1 else None
-        r, why = shape.neck(img, f); to, torso = shape.shows(img)
+        r, why = shape.neck(img, f); to, torso, _ = shape.shows(img)
         half = img.resize((img.width // 2, img.height // 2), Image.LANCZOS); hs = face.all(half)
         rh = shape.neck(half, hs[0] if len(hs) == 1 else None)[0]
-        row = {"lock": tag, "seed": i, "to": to, "face": round(float(f.bbox[3] - f.bbox[1]) / img.height, 3) if f else None,
+        row = {"lock": tag, "seed": i, "gate": ok, "to": to, "face": round(float(f.bbox[3] - f.bbox[1]) / img.height, 3) if f else None,
                "neck": r["neck"] if r else None, "why": why, "neck_half": rh["neck"] if rh else None,
                "head_torso": round(float(f.bbox[3] - f.bbox[1]) / torso, 3) if f is not None and torso else None}
         rows.append(row); print(row, flush=True)
@@ -64,7 +62,7 @@ med = lambda v: round(float(np.median(v)), 3) if v else None
 for tag in [t for t, _, _ in conds]:
     mine = [r for r in rows if r["lock"] == tag]; got = [r for r in mine if r["neck"] is not None]
     both = [r for r in got if r["neck_half"] is not None]
-    print("TABLE", f"{tag:<9}", "figures", len(mine), "necks read", len(got), "neck", med([r["neck"] for r in got]),
+    print("TABLE", f"{tag:<9}", "figures", len(mine), "passed gate 0", sum(1 for r in mine if r["gate"]), "necks read", len(got), "neck", med([r["neck"] for r in got]),
           "face share", med([r["face"] for r in mine if r["face"]]), "head/torso", med([r["head_torso"] for r in mine if r["head_torso"]]),
           "reach", {k: sum(1 for r in mine if r["to"] == k) for k in ("feet", "knees", "hips", "shoulders", "none")},
           "| same pictures: full size", med([r["neck"] for r in both]), "half size", med([r["neck_half"] for r in both]), flush=True)

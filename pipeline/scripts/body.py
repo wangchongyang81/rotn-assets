@@ -182,27 +182,33 @@ class Shape:
 
     @torch.no_grad()
     def shows(self, img):
-        """How far down the one figure in the picture runs: ("feet" | "knees" | "hips" | "shoulders",
-        torso length in px), or ("none", None) without exactly one figure whose shoulders are found.
+        """How far down the one figure in the picture runs and whether it is seen from behind:
+        ("feet" | "knees" | "hips" | "shoulders", torso length in px, behind), or ("none", None, False)
+        without exactly one figure whose shoulders are found.
         A joint counts when the keypoint model is sure of it and it lies inside the picture with a
         margin of 2% of the height: the model also guesses joints below the frame's edge.
-        A body image has to show a body: a figure cut at the waist teaches a lock a blouse."""
+        A body image has to show a body: a figure cut at the waist teaches a lock a blouse.
+        Seen from behind, a figure's left shoulder is on the picture's left. The outfit read misses
+        bare backs (common.Outfit: two of three), and the checkpoint opens the back of a gown it
+        draws from behind whatever the words say (18 Vama's body set, 2026-12-10: an open back under
+        "long sleeves and a high neckline"), so a body set does not keep a view from behind."""
         from torchvision.transforms.functional import to_tensor
         k = self.kp([to_tensor(img.convert("RGB")).to("cuda")])[0]
         who = [i for i, sc in enumerate(k["scores"].tolist()) if sc >= 0.9]
         if len(who) != 1:
-            return "none", None
+            return "none", None, False
         p = k["keypoints"][who[0]].cpu().numpy()[:, :2]; heat = k["keypoints_scores"][who[0]].cpu().numpy()
         seen = lambda *js: all(heat[j] >= 3.0 and p[j][1] < 0.98 * img.height for j in js)
         if not seen(L_SH, R_SH):
-            return "none", None
+            return "none", None, False
         to = "shoulders"
         for name, js in (("hips", (L_HIP, R_HIP)), ("knees", (L_KNEE, R_KNEE)), ("feet", (L_ANK, R_ANK))):
             if not seen(*js):
                 break
             to = name
         torso = float(np.linalg.norm((p[L_SH] + p[R_SH]) / 2 - (p[L_HIP] + p[R_HIP]) / 2)) if to != "shoulders" else None
-        return to, torso
+        # By a clear margin only: side-on, the two shoulders fall on one another and their order means nothing.
+        return to, torso, bool(p[R_SH][0] - p[L_SH][0] > 0.03 * img.width)
 
     @torch.no_grad()
     def neck(self, img, face, raised=False):
