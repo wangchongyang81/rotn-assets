@@ -19,25 +19,15 @@ from diffusers import StableDiffusionXLImg2ImgPipeline
 from transformers import pipeline as hf_pipeline
 from common import *
 
-EXPR = {"joy": "smiling broadly with delight, eyes bright",
-        "laughter": "laughing out loud, head tilted back, mouth wide open, eyes squeezed nearly shut",
-        "anger": "furious, shouting angrily, teeth bared, brows knotted, glaring",
-        "sorrow": "crying, tears running down her cheeks, face crumpled in grief",
-        "fear": "terrified, staring at the camera with eyes wide with fear, brows raised and drawn together, mouth open in a gasp",
-        "surprise": "gasping in surprise, jaw dropped, eyebrows raised high, eyes wide open",
-        "contempt": "a scornful sneer, one corner of her mouth pulled up, eyes narrowed, looking down her nose at the camera",
-        "tenderness": "gazing tenderly with a soft closed-mouth smile, eyes gentle"}
-# (Until 15:05 UTC on 2026-12-10 "surprise" asked for a "mouth open in an O", which the checkpoint drew as a
-# woman putting on lipstick, "fear" ended in "recoiling", which turned the head away, and "contempt" was milder.
-# The epochs, repaint, iid and edit runs of that day used those words.)
-# The classifier's classes that count as the expression being shown.
-SHOWN = {"joy": ("happy",), "laughter": ("happy",), "anger": ("angry",), "sorrow": ("sad",), "fear": ("fear",),
-         "surprise": ("surprise",), "contempt": ("disgust", "angry"), "tenderness": ("happy",)}
-FACE_BAR, SHOW_BAR = 0.60, 0.50
+# The wording and the read are the pipeline's (scripts/expr.py). Until 15:30 UTC on 2026-12-10 this tool had
+# its own: the epochs, repaint, iid, edit and iid2 runs of that day asked with earlier words (surprise as a
+# "mouth open in an O", then as "gasping in surprise"; a milder contempt and tenderness) and were read by the
+# first classifier alone, with contempt as disgust or angry and the other seven as in expr.py.
+from expr import EXPR, Reader, SHOWN as SHOW_BAR
 
 c = character(sys.argv[1]); mode = sys.argv[2]
-face, gate = Face(), Gate()
-fer = hf_pipeline("image-classification", model=str(MODELS / "gate" / "expression"), device=0, top_k=7)
+face, gate = Face(wide=True), Gate(); reader = Reader(); fer = reader.a
+FACE_BAR = set_bars(c)[0]                 # her own close-up bar
 hero_img = hero_face(c, face); hero = face.embed(hero_img)[0]
 # The house negative forbids wrinkles and crow's feet, which a frown and a laugh are made of.
 NEG = (negative(c).replace("older, wrinkles, weathered, crow's feet, sagging skin", "elderly")
@@ -47,7 +37,7 @@ out = ROOT / "logs" / "audit"; out.mkdir(parents=True, exist_ok=True)
 tiles, rows = [], []
 
 def prompt(name, trigger=True):
-    return ((f"{c['trigger']}, " if trigger else "") + f"close-up portrait photograph of {subject(c)} "
+    return ((f"{c['trigger']}, " if trigger else "") + f"head and shoulders portrait photograph of {subject(c)} "
             f"{his_her(c, EXPR[name])}, {c['pos']}, wearing {c['signature'] if c['kind'] != 'player' else c['classes']['sage']['wardrobe']}, "
             f"plain dark background, candid documentary photograph, sharp focus")
 
@@ -56,7 +46,7 @@ def note(tag, name, img):
     ok, g = gate.check(img); fs = face.all(img); row = {"tag": tag, "expr": name, "gate": ok, "age_est": g["age_est"]}
     if len(fs) == 1:
         p = {x["label"]: x["score"] for x in fer(head_crop(img.convert("RGB"), fs[0].bbox, 1.4, 0.0))}
-        row.update(arc=round(cos(hero, fs[0].normed_embedding), 3), shows=round(sum(p.get(k, 0) for k in SHOWN[name]), 3),
+        row.update(arc=round(float(cos(hero, fs[0].normed_embedding)), 3), shows=reader.shows(name, img, fs[0].bbox)[0],
                    neutral=round(p.get("neutral", 0), 3), top=max(p, key=p.get))
         row["good"] = bool(ok and row["arc"] >= FACE_BAR and row["shows"] >= SHOW_BAR)
     rows.append(row); tiles.append(img.resize((256, 256)) if ok else Image.new("RGB", (256, 256), (70, 70, 70)))
@@ -66,7 +56,8 @@ def finish(cols):
     sheet = Image.new("RGB", (cols * 256, -(-len(tiles) // cols) * 256), "black")
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % cols) * 256, (i // cols) * 256))
-    sheet.save(out / f"exprlab-{c['id']}-{mode}.jpg", quality=88)
+    name = os.environ.get("ROTN_LAB_NAME", mode)          # a second run of a mode under its own name
+    sheet.save(out / f"exprlab-{c['id']}-{name}.jpg", quality=88)
     tags = list(dict.fromkeys(r["tag"] for r in rows)); summary = {}
     for t in tags:
         mine = [r for r in rows if r["tag"] == t]; read = [r for r in mine if "arc" in r]
@@ -75,7 +66,7 @@ def finish(cols):
                       "shown": sum(1 for r in read if r["shows"] >= SHOW_BAR),
                       "good_expr": sorted({r["expr"] for r in mine if r.get("good")})}
         print("SUMMARY", t, summary[t], flush=True)
-    (out / f"exprlab-{c['id']}-{mode}.json").write_text(json.dumps({"rows": rows, "summary": summary}, indent=1))
+    (out / f"exprlab-{c['id']}-{name}.json").write_text(json.dumps({"rows": rows, "summary": summary}, indent=1))
     print("EXPRLAB DONE")
 
 if mode in ("loras", "epochs"):
@@ -83,14 +74,15 @@ if mode in ("loras", "epochs"):
         weight, files = 0.85, sorted(cdir(c, "lora").glob("lora-*.safetensors"))
     else:
         weight, files = float(sys.argv[3]), [pathlib.Path(p) for p in sys.argv[4:]]
-    pipe = load_sdxl()
+    pipe = load_sdxl(); SEEDS = int(os.environ.get("ROTN_LAB_SEEDS", "1"))
     for f in files:
         pipe.unload_lora_weights(); pipe.load_lora_weights(str(f), adapter_name="id")
         pipe.set_adapters(["id"], adapter_weights=[weight])
-        tag = f"{f.parent.name}/{f.stem}@{weight}"
-        for i, name in enumerate(EXPR):
-            note(tag, name, pipe(prompt(name), negative_prompt=NEG, width=1024, height=1024, num_inference_steps=30,
-                                 guidance_scale=6.0, generator=G(61500 + i)).images[0])
+        tag = f"{f.parent.parent.name if f.parent.name == 'lora' else ''}{f.parent.name}/{f.stem}@{weight}"
+        for k in range(SEEDS):
+            for i, name in enumerate(EXPR):
+                note(tag, name, pipe(prompt(name), negative_prompt=NEG, width=1024, height=1024, num_inference_steps=30,
+                                     guidance_scale=6.0, generator=G(61500 + 10 * k + i)).images[0])
     finish(8)
 elif mode == "repaint":
     pipe = load_sdxl(); paint = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
@@ -189,7 +181,7 @@ elif mode == "iid2":
 elif mode == "words":
     # No lock and no identity: what the checkpoint itself draws for each wording, read by both readers
     # (scripts/expr.py). The wording that shows most often is the one the set and the check should ask with.
-    from expr import Reader, FAMILY, SHOWN
+    from expr import SHOWN
     WORDS = {"joy": ["smiling broadly with delight, eyes bright"],
              "laughter": ["laughing out loud, mouth wide open, eyes squeezed nearly shut"],
              "anger": ["furious, shouting angrily, teeth bared, brows knotted, glaring",
@@ -207,7 +199,7 @@ elif mode == "words":
                           "smirking with disdain, one eyebrow raised, lip curled"],
              "tenderness": ["smiling softly and tenderly with her lips closed, eyes warm and gentle",
                             "a gentle loving closed-mouth smile, soft affectionate gaze, head tilted slightly"]}
-    reader = Reader(); pipe = load_sdxl(); SEEDS = int(sys.argv[3]) if len(sys.argv) > 3 else 3; table = []
+    pipe = load_sdxl(); SEEDS = int(sys.argv[3]) if len(sys.argv) > 3 else 3; table = []
     for name, ways in WORDS.items():
         for wi, phrase in enumerate(ways):
             n = 0; ages = []
