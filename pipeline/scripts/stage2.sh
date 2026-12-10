@@ -21,6 +21,9 @@ build() {   # a set that comes out too thin is a result: her first lock stands a
   local W; W=$(wdir $1)
   [ -f $W/idset/body.json ] || try $1 idset-body $PY idset.py $1 body \
     || { settled $1 $W/idset/body-failed.json '"kept"' "the body set came out too small or with too few outfits"; return 1; }
+  # The owner allowed LivePortrait on pod A (2026-12-10), so the expression set is made there and
+  # nowhere else: a lane on a tagged pod leaves a character without one for later (2: deferred).
+  [ -f $W/idset/expr.json ] || [ -z "$P" ] || return 2
   [ -f $W/idset/expr.json ] || try $1 idset-expr $PY idset.py $1 expr \
     || { settled $1 $W/idset/expr-failed.json '"kept"' "the expression set shows fewer than four expressions"; return 1; }
 }
