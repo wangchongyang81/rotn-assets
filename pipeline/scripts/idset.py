@@ -207,8 +207,7 @@ else:
         # Her own calm close-ups, each with its face moved to an expression (livep.py). The picture
         # around the face, and so the outfit its caption names, is the source's and passed the set's
         # reads when it was kept; the moved face has to pass gate 0, still be hers at the close-up
-        # bar and show the expression to the readers. The tries go through the expression's drivers
-        # at full strength, then with a larger move, then a smaller one, each on another picture of her.
+        # bar and show the expression to the readers.
         import re
         from livep import Mover
         mover = Mover(); lib = MODELS / "liveportrait" / "drivers"
@@ -225,23 +224,29 @@ else:
             f = fs[0]; width = float(f.bbox[2] - f.bbox[0])
             yaw = abs(float(f.pose[1])) if getattr(f, "pose", None) is not None else 0.0
             a, _ = reader.probs(img, f.bbox)
-            if width < 0.2 * img.width or yaw > 20 or a.get("neutral", 0.0) < 0.5:
-                continue                        # a close, frontal, calm face: what a move starts from
+            if width < 0.15 * img.width or yaw > 25 or a.get("neutral", 0.0) < 0.5:
+                continue                        # a near, frontal, calm face: what a move starts from
             sources.append((float(cos(hero_emb, f.normed_embedding)), q))
         sources = [q for _, q in sorted(sources, reverse=True)][:12]
         log(c, f"idset expr: {len(sources)} calm close-ups to move; drivers " + str({k: len(v) for k, v in drivers.items()}))
-        TRIES = int(os.environ.get("ROTN_EXPR_TRIES", "6")); n_src = 0
-        for name, phrase in EXPR.items():
-            kept = 0; steps[name] = []; said = his_her(c, phrase)
-            plan = [(d, st) for st in (1.0, 1.3, 0.8) for d in drivers.get(name, [])]
-            for t in range(TRIES * PER):
-                if kept >= PER or not sources or t >= len(plan) * 2:
-                    break
-                src = sources[n_src % len(sources)]; n_src += 1      # every try a different picture of her
-                driver, strength = plan[t % len(plan)]; tries += 1; steps[name].append(strength)
-                img = mover.move(src, driver, strength)
+        # The match to her calm hero falls as a face moves, even when the picture is her own: Vidhi's two
+        # best close-ups sat at 0.77 and 0.78, and with a broad smile moved onto them at full strength
+        # at 0.52 to 0.60 (her bar: 0.60). So each picture is moved as far as it can go and still clear
+        # her bar: full strength first, then less. Her hero crop is the first source of every
+        # expression (it starts at 1.0, so it carries the strongest moves); the second image of an
+        # expression comes from her close-ups in turn.
+        STRENGTHS = (1.0, 0.85, 0.7, 0.55)
+        hero_png = cdir(c, "anchors") / "hero-face.png"
+        hero_cap = (f"{c['trigger']}, close-up head and shoulders photograph of {subject(c)}, facing the camera, "
+                    f"calm expression, {LOOK_POS}, {c['heritage']} face")             # hero_set.py's caption
+        count = {"tries": 0}
+        def moved(src, driver, name):
+            """(image, match, shows, reads, strength) of the strongest move of this picture that is still
+            hers at the bar and shows the expression, or None."""
+            for st in STRENGTHS:
+                count["tries"] += 1; img = mover.move(src, driver, st)
                 if img is None:
-                    lost["moved"] += 1; continue
+                    lost["moved"] += 1; return None
                 ok, g = gate.check(img)
                 if not ok:
                     lost["gate"] += 1; log(c, f"idset expr gate0 reject {name} {g}"); continue
@@ -249,18 +254,37 @@ else:
                 if len(found) != 1:
                     lost["face"] += 1; continue
                 f = found[0]; arc = float(cos(hero_emb, f.normed_embedding)); shows, tops = reader.shows(name, img, f.bbox)
+                if shows < SHOWN:                  # a smaller move would show still less
+                    lost["shown"] += 1; return None
                 if arc < CLOSE:
                     lost["match"] += 1; continue
-                if shows < SHOWN:
-                    lost["shown"] += 1; continue
-                text = src.with_suffix(".txt").read_text()
+                return img, arc, shows, tops, st
+            return None
+        for i, (name, phrase) in enumerate(EXPR.items()):
+            kept = 0; steps[name] = []; said = his_her(c, phrase); ds = drivers.get(name, [])
+            turn = sources[i % max(1, len(sources)):] + sources[:i % max(1, len(sources))]
+            close = [(q, q.with_suffix(".txt").read_text()) for q in turn[:6]]
+            for slot in range(PER):
+                pool = [(hero_png, hero_cap)] if slot == 0 else close + [(hero_png, hero_cap)]
+                done = None
+                for src, text in pool:
+                    for driver in ds[slot % max(1, len(ds)):] + ds[:slot % max(1, len(ds))]:
+                        done = moved(src, driver, name)
+                        if done:
+                            break
+                    if done:
+                        break
+                if not done:
+                    continue
+                img, arc, shows, tops, st = done; steps[name].append(st)
                 cap = said_as.sub(f", {said},", text, count=1) if said_as.search(text) else text.replace(", wearing ", f", {said}, wearing ", 1)
                 kept += 1; fn = f"{c['id']}-expr-{name}-{kept}"
                 img.save(out / f"{fn}.png"); (out / f"{fn}.txt").write_text(cap)
-                items.append({"file": fn, "expression": name, "arc": round(arc, 3), "shows": shows, "reads": tops, "try": tries,
-                              "source": src.stem, "driver": driver.name, "move": strength})
+                items.append({"file": fn, "expression": name, "arc": round(arc, 3), "shows": shows, "reads": tops,
+                              "source": src.stem, "driver": driver.name, "move": st})
             if kept < PER:
                 short[name] = kept
+        tries = count["tries"]
     else:
         from instantid import InstantID
         engine = InstantID(hero_img); engine.state["look"] = 0.0        # no head picture: it is of her calm face

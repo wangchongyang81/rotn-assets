@@ -26,8 +26,12 @@ What the check cannot see: builds the checkpoint draws alike, height, skin and m
 are measured and thrown away; nothing of them is written.
 
 The expression check asks: can the lock show the eight named expressions and still be her? Each is
-rendered twice as a head-and-shoulders portrait with the lock and read (expr.Reader). An expression is held when one of
-its two renders shows it, matches the hero at the close-up bar and passes gate 0. The new lock passes
+rendered twice as a head-and-shoulders portrait with the lock and read (expr.Reader). An expression
+is held when one of its two renders shows it, is still her at the close-up bar and passes gate 0.
+"Still her" is measured against her hero and against her own kept images of that expression
+(idset/expr, each of which cleared the bar against the hero), whichever is nearer: the match to a
+calm face falls by up to 0.2 when the same picture of her is given a broad smile (idset.py), so a
+lock that laughs as her expression set does would otherwise be marked down for laughing. The new lock passes
 when it holds at least HELD of the eight and no fewer than the first lock, which is rendered the same
 way beside it. The first locks hold a smile and a laugh: their sets were nine tenths calm faces.
 
@@ -71,6 +75,11 @@ proof = cdir(c, "lab", LAB, "proof") if LAB else cdir(c, "idset", "proof")
 pipe = load_sdxl(); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 gate, face, shape, reader = Gate(), Face(wide=True), Shape(), Reader()
 hero_emb = face.embed(hero_face(c, face))[0]
+refs = {}       # her kept images of each expression, as further references for "still her"
+for q in sorted(cdir(c, "idset", "expr").glob("*-expr-*.png")):
+    e = face.embed(Image.open(q))
+    if e is not None:
+        refs.setdefault(q.stem.split("-expr-")[1].rsplit("-", 1)[0], []).append(e[0])
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"; neg_x = f"{expressive(negative(c))}, {LOOK_NEG}, {HAIR_NEG}"
 G = lambda seed: torch.Generator("cuda").manual_seed(seed)
@@ -112,7 +121,8 @@ def faces(save):
                        generator=G(64000 + 10 * j + i)).images[0]
             ok, g = gate.check(img); fs = face.all(img); row = {"gate": ok, "arc": None, "shows": 0.0}
             if len(fs) == 1:
-                row["arc"] = round(float(cos(hero_emb, fs[0].normed_embedding)), 3)
+                e = fs[0].normed_embedding; row["arc_hero"] = round(float(cos(hero_emb, e)), 3)
+                row["arc"] = round(max([row["arc_hero"]] + [float(cos(x, e)) for x in refs.get(name, [])]), 3)
                 row["shows"], row["reads"] = reader.shows(name, img, fs[0].bbox)
             row["held"] = bool(ok and row["arc"] is not None and row["arc"] >= CLOSE and row["shows"] >= SHOWN)
             if save is not None:
