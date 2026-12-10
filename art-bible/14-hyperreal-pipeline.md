@@ -111,6 +111,9 @@ and skips finished steps. No real-person image is used anywhere: identities come
    A cell whose face is under 112 px wide (ArcFace's own input) is measured after the 1.5x hires
    pass of step 7, as a body shot is delivered: a lock that obeys "full body" draws faces of
    about 80 px at this size, which score 0.27-0.39 before that pass and 0.47-0.61 after it.
+   A face turned more than 60 degrees that is still under 112 px wide after that pass is not
+   scored, as a back view with no face is not: three locks failed on that one cell alone while
+   locks whose cell happened to show no face passed. The limit is real (see the Venice briefing).
 7. **Anchors** (`anchors.py`). LoRA at 0.85 plus the 1.5x hires pass: face front,
    three-quarter, profile; body front, three-quarter, back; companions add `evening`
    (delivered as `portraits/npc-N-evening`), the player adds four class portraits

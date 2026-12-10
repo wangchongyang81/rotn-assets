@@ -56,6 +56,12 @@ The hires pass is part of the recipe. In a full-body frame the face is about 80 
 too small to carry the identity; after it the face holds (measured on 18 Vama: 0.27–0.39 before,
 0.47–0.61 after, against her set).
 
+One view is not held: a small face turned fully to the side, as in a full-body shot from behind
+with the head looking over the shoulder. There the face is under about 110 px even after the hires
+pass and does not match the character (0.2–0.4). A side profile holds when the face is large (a
+close-up or half-body: 0.51–0.62). For a small turned face, render the frame, then paint the head
+again at a larger size with the lock.
+
 The player uses `rotn00, ... adult Chinese man age 25`. `<heritage>` is the companion's
 `Heritage` field (art-bible 13a-c; map in 13-companions.md): every face has its own heritage from
 across the world and none is modelled on Indian or South Asian looks, though the myth is Vedic. The trigger carries the face, body and hair, so you do not

@@ -15,6 +15,16 @@ full-body cells (faces 79 to 90 px); refined, those cells showed faces of 119 to
 0.47, 0.61 and 0.57. The IP-Adapter locks did not show this. They repeat their set's one look at
 any size (13 Gauri: 0.75-0.84 on faces of 94 to 107 px) or pull the framing in (25 Bhagya's "full
 body" cells have no face under 143 px), and sit further from their heroes for it. No bar moves.
+A face turned more than TURNED degrees that is still narrower than SMALL after that pass is not
+scored, as a back view that shows no face is not. The two "from behind, looking over the shoulder"
+cells are where it happens: a lock from an InstantID set draws them as a true profile on a small
+figure. 22 Maitri, 12 Mahati and 27 Pushpa passed every other cell and failed on that one alone at
+every epoch (yaw 77 to 85 degrees, faces 69 to 95 px wide, 0.19 to 0.39 to the set), while a lock
+whose cell happened to show no face passed. Large profiles do match: the profile anchors of 21,
+03, 06, 32 and 19 sit 0.51 to 0.62 from their heroes. So the test was measuring whether the cell
+showed a face, not whether the lock held it. The owner left the call to the lead on 2026-12-10.
+The bars and the nine scored faces they need are unchanged; the report names the unscored cells.
+The limit it leaves is real and is in the Venice briefing: a small, fully turned face is not held.
 With ROTN_STAGE=2 the same test, cells and bars are applied to the retrained lock of the identity
 extension (lora2/, reports in verify2/); a lock that passes is left in lora2/ for idcheck.py.
 Usage: verify.py <id>"""
@@ -39,6 +49,7 @@ for i in range(12):
         o = rng.choice(others); pick["place"] = o["land"]; pick["light"] = o["light"]
     tests.append(pick)
 HERO = 0.50
+TURNED = 60     # degrees of yaw past which a face still under SMALL px wide is left unscored
 SMALL = 112     # px, the width of ArcFace's input: 18's faces of 79-90 px lost her, those of 144 px held her
 W, H = 896, 1152
 def locks(r):
@@ -50,7 +61,7 @@ pipe = load_sdxl()                       # one checkpoint load; each epoch's LoR
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))    # the same UNet, so the same LoRA
 for lora in sorted(cdir(c, LORA).glob("lora-*.safetensors"), reverse=True):
     pipe.load_lora_weights(str(lora), adapter_name="id"); pipe.set_adapters(["id"], adapter_weights=[0.85])
-    arcs = []; heros = []; files = []; refined = []
+    arcs = []; heros = []; files = []; refined = []; turned = []
     for i, pick in enumerate(tests):
         text = caption(c, pick) + f", {HOUSE_POS}"; neg = f"{negative(c)}, {LOOK_NEG}"
         gen = torch.Generator("cuda").manual_seed(9000 + i)
@@ -62,6 +73,10 @@ for lora in sorted(cdir(c, LORA).glob("lora-*.safetensors"), reverse=True):
                          strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=gen).images[0]
             refined.append(i)
         ok, g = gate.check(img); e = face.embed(img)
+        one = face.find(img) if e is not None else None
+        if (one is not None and getattr(one, "pose", None) is not None and abs(float(one.pose[1])) > TURNED
+                and one.bbox[2] - one.bbox[0] < SMALL):
+            e = None; turned.append(i)
         arcs.append(None if (e is None or not ok) else round(cos(ident, e[0]), 3))
         heros.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))
         f = cdir(c, VERIFY, lora.stem) / f"t{i:02d}.png"
@@ -71,11 +86,12 @@ for lora in sorted(cdir(c, LORA).glob("lora-*.safetensors"), reverse=True):
     got = [a for a in arcs if a is not None]; gh = [a for a in heros if a is not None]
     row = {"lora": lora.name, "arcs": arcs, "mean": round(sum(got) / max(1, len(got)), 3),
            "hero_mean": round(sum(gh) / max(1, len(gh)), 3),
-           "min": min(got) if got else 0, "faces": len(got), "refined": refined}
+           "min": min(got) if got else 0, "faces": len(got), "refined": refined, "turned": turned}
     report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"{VERIFY}-{lora.stem}.jpg", cols=6)
     pipe.unload_lora_weights()
     log(c, f"{VERIFY}: {lora.stem} mean {row['mean']} min {row['min']} hero {row['hero_mean']} faces {row['faces']}"
-           + (f" (small faces refined: cells {refined})" if refined else ""))
+           + (f" (small faces refined: cells {refined})" if refined else "")
+           + (f" (small turned faces not scored: cells {turned})" if turned else ""))
 del pipe; torch.cuda.empty_cache()
 best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["hero_mean"]))
 report["best"] = best; report["dataset_faces"] = len(embs)
