@@ -16,7 +16,7 @@ own hero at her body-shot bar and better than it matches the other's. Up to eigh
 Usage: duo.py <left id> <right id> "<what they are doing, where, in what light>" <out.png> [seed]"""
 import sys, numpy as np, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline, StableDiffusionXLInpaintPipeline
-from PIL import ImageDraw, ImageFilter
+from PIL import ImageChops, ImageDraw, ImageFilter
 from torchvision.transforms.functional import to_tensor
 from common import *
 from body import Shape, neck_cap, NECK_CAP, NECK_NEG
@@ -67,11 +67,11 @@ def finish(base, s):
                     image=img, mask_image=m, strength=FIGURE, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
                     generator=G(s + 50)).images[0]
         # Painted through a wide mask (the hair and the cut of the clothes may change), set back
-        # through the new figure's own outline: what the pass did to the sky around her stays out,
-        # or she stands in a pale halo.
+        # through the old outline and the new one together: what the pass did to the sky further out
+        # stays out (or she stands in a pale halo), and nothing of the old figure is left beside the new.
         mine = max(outlines(new), key=lambda q: int((q & k).sum()), default=None)
         if mine is not None and (mine & k).sum() > 0.5 * k.sum():
-            m = Image.fromarray((mine * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3))
+            m = Image.fromarray(((mine | k) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4))
         img = Image.composite(new, img, m)
     if BLEND > 0:                                  # 3. the seams
         pipe.unload_lora_weights()
@@ -80,6 +80,7 @@ def finish(base, s):
     found = sorted(face.all(img), key=lambda f: f.bbox[0])
     if len(found) != 2:
         print(f"scene {s}: {len(found)} faces after the figures were painted"); return None
+    figures = outlines(img)
     for c, f in zip((a, b), found):               # 4. the face
         x0, y0, x1, y1 = (float(v) for v in f.bbox); fw, fh = x1 - x0, y1 - y0
         side = int(min(2.6 * max(fw, fh), W, H)); left = int(min(max((x0 + x1) / 2 - side / 2, 0), W - side))
@@ -89,10 +90,18 @@ def finish(base, s):
         ImageDraw.Draw(mask).ellipse(((x0 - left - 0.35 * fw) * k, (y0 - top - 0.55 * fh) * k,
                                       (x1 - left + 0.35 * fw) * k, (y1 - top + 0.30 * fh) * k), fill=255)
         mask = mask.filter(ImageFilter.GaussianBlur(24)); use(c, 0.9)
+        # Only her own pixels are set back: the ellipse reaches past the hair into the sky, and a
+        # repainted patch of sky around the head is the same halo again.
+        cx, cy = int((x0 + x1) / 2), int((y0 + y1) / 2)
+        own = next((q for q in figures if q[min(cy, H - 1), min(cx, W - 1)]), None)
+        back = mask
+        if own is not None:
+            fig = Image.fromarray((own * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).crop((left, top, left + side, top + side))
+            back = ImageChops.multiply(mask, fig.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4)))
         new = paint(f"{c['trigger']}, close-up portrait photograph of {subject(c)}, {c['pos']}, {LOOK}, {c['heritage']} face, {HOUSE_POS}",
                     negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", image=crop, mask_image=mask, strength=0.6,
                     width=1024, height=1024, num_inference_steps=30, guidance_scale=5.0, generator=G(s + 100)).images[0]
-        new = Image.composite(new, crop, mask).resize((side, side), Image.LANCZOS)
+        new = Image.composite(new, crop, back).resize((side, side), Image.LANCZOS)
         img.paste(new, (left, top))
     pipe.unload_lora_weights()
     ok, g = gate.check(img)
