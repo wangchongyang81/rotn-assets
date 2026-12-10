@@ -261,8 +261,9 @@ no expression set, and put its saved epochs through the lock test:
 | 8 | 0.739 | 0.589 | 0.518 | 10 | locks |
 | 6 | 0.706 | 0.389 | 0.501 | 11 | misses the lowest-cell bar (0.40) by 0.011 |
 | 4 | 0.694 | 0.369 | 0.487 | 10 | misses the lowest-cell bar and the hero bar |
+| 2 | 0.611 | 0.330 | 0.445 | 11 | misses both as well |
 
-(The pilot's retrain, at the same epochs: lowest cell 0.289, 0.306, 0.342; none locked.)
+(The pilot's retrain, epochs 8 to 2: lowest cell 0.289, 0.306, 0.342, 0.397; none locked.)
 
 So she can pass, but the cell that failed her is not cured. In epochs 6 and 4 the "from behind,
 looking over the shoulder" cell shows a face turned 80 degrees and 121 to 134 px wide, a few pixels
