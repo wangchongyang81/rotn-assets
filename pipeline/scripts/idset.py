@@ -24,6 +24,11 @@ face must clear the close-up bar as well as the whole image the body-shot bar: a
 small faces loosened the retrained lock's face at that size (02 Nila, 2026-12-10).
   bodyfix  does that to a body set made before the rule (the pilot's): each image's face is painted
            again and held to both bars; the first set is kept beside it as idset/body-v1.
+ROTN_BODY_FIT=1 draws the body set so that it shows the body: fitted, fully covering outfits, whole
+figures, and no image kept unless the figure runs at least to the hips (body.Shape.shows). Why:
+10 Vidhi's first body set showed her from the waist up in loose shirts in most of its images, and
+her retrained lock drew the same build as her first lock (AUDIT-IDENTITY-2026-12-10.md, 4.4).
+ROTN_LAB=<name> writes the set to work/NN/lab/<name>/ for an audit run and leaves idset/ alone.
 Usage: idset.py <id> body|expr|bodyfix"""
 import json, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline, StableDiffusionXLInpaintPipeline
@@ -40,7 +45,11 @@ if not lora.exists():
     sys.exit("no locked LoRA")
 N = int(os.environ.get("ROTN_IDSET_N", "24" if kind == "body" else "16"))
 CLOSE, FAR = set_bars(c)                 # the first run's bars for her set's engine
-out = cdir(c, "idset", kind); dj = cdir(c, "idset") / f"{kind}.json"
+LAB = os.environ.get("ROTN_LAB"); FIT = os.environ.get("ROTN_BODY_FIT") == "1"
+if LAB and FIX:
+    sys.exit("bodyfix repairs the live set; it has no audit mode")
+home = cdir(c, "lab", LAB) if LAB else cdir(c, "idset")
+out = home / kind; out.mkdir(parents=True, exist_ok=True); dj = home / f"{kind}.json"; TAG = f" lab {LAB}" if LAB else ""
 if not FIX:
     for stale in out.glob("*"):          # a run that was cut short starts clean: the tries replay the same seeds
         stale.unlink()
@@ -53,7 +62,7 @@ v = variations(); t0 = time.time(); who = "man" if c["kind"] == "player" else "w
 rng = random.Random(int(c["id"]) * 104729 + (1 if kind == "body" else 2))
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"
-lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0}
+lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0, "cut": 0}
 
 def place(rng):
     return his_her(c, rng.choice(v["place"]).replace("%LAND%", c["land"] or "a nexus stone circle"))
@@ -142,6 +151,28 @@ elif kind == "body":
              "stretching arms overhead", "crouching to touch the ground", "dancing, skirt in motion"]
     FRAMES = [("full body", (832, 1216)), ("three-quarter body", (896, 1152)), ("full body", (768, 1344)),
               ("low angle full body", (832, 1216))]
+    if FIT:
+        # Clothes that show the figure and cover it; the measuring outfit (body.MEASURE) is not among
+        # them and neither is its pose, so the body check reads the lock on a picture it was not taught.
+        OUTFITS = ["signature", "a fitted long-sleeved knit dress to the knee with a high neckline",
+                   "a close-fitting high-necked long-sleeved sweater and a straight skirt to the knee",
+                   "a fitted long-sleeved riding jacket buttoned to the collar and slim breeches",
+                   "a light summer dress with short sleeves and a round neckline, fitted at the waist",
+                   "a tailored long-sleeved shirt tucked into high-waisted slim trousers"]
+        if c["kind"] == "player":
+            OUTFITS = ["signature", "a fitted long-sleeved henley shirt and slim trousers",
+                       "a close-fitting high-necked long-sleeved sweater and slim trousers",
+                       "a fitted long-sleeved riding jacket buttoned to the collar and slim breeches",
+                       "a tailored long-sleeved shirt tucked into slim trousers", "a simple long-sleeved linen travel outfit"]
+        # Poses that keep the torso open to the camera: none folded, crouched or with the arms across it.
+        POSES = ["standing relaxed, weight on one hip", "standing facing the camera, arms relaxed at her sides",
+                 "walking toward camera", "sitting upright on a stone ledge, hands resting beside her",
+                 "leaning one shoulder against a wall, hands clasped behind her back", "turning back mid-stride",
+                 "climbing stone steps", "standing with one hand on her hip",
+                 "standing in three-quarter view, hands clasped behind her back",
+                 "standing side-on to the camera, looking over her shoulder"]
+        FRAMES = [("full body, head to feet in frame", (832, 1216)), ("full body, head to feet in frame", (768, 1344)),
+                  ("three-quarter body from head to mid-thigh", (832, 1216)), ("full body, head to feet in frame", (832, 1216))]
     # Light that changes the colour of skin (candles, moonlight, fire) is left out: the skin is to hold.
     LIGHTS = [c["light"] or "warm key light", "soft window light", "overcast diffuse light", "golden hour backlight"]
     # Extra images, so the ones that fit the build least could go. The fit was CLIP's, which the audit
@@ -169,6 +200,9 @@ elif kind == "body":
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
+        reach = shape.shows(img)[0] if FIT else None
+        if FIT and reach not in ("hips", "knees", "feet"):       # cut above the hips: not a picture of her body
+            lost["cut"] += 1; continue
         done = fitted(img, got[0], pick["wardrobe_text"], 60500 + tries)
         if done is None:
             continue
@@ -179,7 +213,7 @@ elif kind == "body":
         name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
         items.append({"file": name, "arc": round(arc, 3), "arc_first": round(got[1], 3), "arc_close": close, "try": tries,
-                      "neck": nk, "read": body.read(img, f), **pick})
+                      "neck": nk, "read": body.read(img, f), **({"shows": reach} if FIT else {}), **pick})
     # "The same body": an image whose proportions sit far from the set's own middle goes first (down
     # to three quarters of the set at most). The spares go next: the ones that fit the dossier's
     # build least, or, where the dossier names none, the ones furthest from the middle.
@@ -199,8 +233,9 @@ elif kind == "body":
         drop(m)
     ref = profile([m["read"] for m in items])
     outfits = sorted({m["wardrobe"] for m in items})
-    result = {"kept": len(items), "tries": tries, "lost": lost, "outfits": len(outfits), "ref": ref, "refit": True}
-    log(c, f"idset body: kept {len(items)}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
+    result = {"kept": len(items), "tries": tries, "lost": lost, "outfits": len(outfits), "ref": ref, "refit": True,
+              "fit": FIT}
+    log(c, f"idset body{TAG}{' (fitted)' if FIT else ''}: kept {len(items)}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
            f"{len(outfits)} outfits; lost {lost}; "
            + ", ".join(f"{k} {ref[k]} (spread {ref[k + '_spread']}, n {ref[k + '_n']})" for k in RATIOS if k in ref)
            + (f"; fit to '{built}' {ref.get('own')}" if built else "; the dossier names no build"))
@@ -355,14 +390,14 @@ else:
     result = {"kept": len(items), "tries": tries, "lost": lost, "short": short, "expressions": names, "strengths": steps,
               "source": SOURCE}
     arcs = [m["arc"] for m in items]
-    log(c, f"idset expr ({SOURCE}): kept {len(items)}/{PER * len(EXPR)} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
+    log(c, f"idset expr{TAG} ({SOURCE}): kept {len(items)}/{PER * len(EXPR)} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
            f"{len(names)} of {len(EXPR)} expressions ({', '.join(names) or 'none'}); lost {lost}; short of {PER}: {short or 'none'}; "
            "match to hero " + (f"{min(arcs)}-{max(arcs)}" if arcs else "n/a"))
     # A set that shows fewer than four expressions would teach the lock little more than it has, and
     # an empty one nothing: the character stops here and keeps her first lock (the pilot trained on).
     enough = len(names) >= 4
-contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / f"idset-{kind}-sheet.jpg")
+contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / f"{'lab-' + LAB + '-' if LAB else ''}idset-{kind}-sheet.jpg")
 if not enough:
-    (cdir(c, "idset") / f"{kind}-failed.json").write_text(json.dumps({**result, "items": items}, indent=1))
+    (home / f"{kind}-failed.json").write_text(json.dumps({**result, "items": items}, indent=1))
     print(f"{kind} set too small, too few outfits or too few expressions", file=sys.stderr); sys.exit(3)
 dj.write_text(json.dumps({**result, "minutes": round((time.time() - t0) / 60, 1), "items": items}, indent=1))

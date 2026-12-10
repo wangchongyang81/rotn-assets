@@ -181,6 +181,30 @@ class Shape:
         return r, ""
 
     @torch.no_grad()
+    def shows(self, img):
+        """How far down the one figure in the picture runs: ("feet" | "knees" | "hips" | "shoulders",
+        torso length in px), or ("none", None) without exactly one figure whose shoulders are found.
+        A joint counts when the keypoint model is sure of it and it lies inside the picture with a
+        margin of 2% of the height: the model also guesses joints below the frame's edge.
+        A body image has to show a body: a figure cut at the waist teaches a lock a blouse."""
+        from torchvision.transforms.functional import to_tensor
+        k = self.kp([to_tensor(img.convert("RGB")).to("cuda")])[0]
+        who = [i for i, sc in enumerate(k["scores"].tolist()) if sc >= 0.9]
+        if len(who) != 1:
+            return "none", None
+        p = k["keypoints"][who[0]].cpu().numpy()[:, :2]; heat = k["keypoints_scores"][who[0]].cpu().numpy()
+        seen = lambda *js: all(heat[j] >= 3.0 and p[j][1] < 0.98 * img.height for j in js)
+        if not seen(L_SH, R_SH):
+            return "none", None
+        to = "shoulders"
+        for name, js in (("hips", (L_HIP, R_HIP)), ("knees", (L_KNEE, R_KNEE)), ("feet", (L_ANK, R_ANK))):
+            if not seen(*js):
+                break
+            to = name
+        torso = float(np.linalg.norm((p[L_SH] + p[R_SH]) / 2 - (p[L_HIP] + p[R_HIP]) / 2)) if to != "shoulders" else None
+        return to, torso
+
+    @torch.no_grad()
     def neck(self, img, face, raised=False):
         """The neck of the one figure in the picture: ({"neck": length, "neck_w": width}, "") or
         (None, why). Length runs from the chin (the bottom of the face box) down to the line through

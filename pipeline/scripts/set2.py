@@ -23,7 +23,9 @@ Necks (body.py): a first-set image whose neck can be read and reads over her cap
 this set (the first set keeps it), and where the hero's own neck reads over the cap the hero folder
 gets the tighter cut of the hero, which ends under the chin.
 With ROTN_LAB=<name> the set is written to work/NN/lab/<name>/set for an audit run; otherwise to
-dataset2/. ROTN_TRUTH=0 copies the captions as they are (the pilot's set, for comparison).
+dataset2/. Where the audit run has a body or expression set of its own (lab/<name>/body, written by
+idset.py under the same name), that set is used in place of the live one.
+ROTN_TRUTH=0 copies the captions as they are (the pilot's set, for comparison).
 Usage: set2.py <id> [face,hero,body,expr]"""
 import json, re, shutil, sys
 from transformers import CLIPModel, CLIPProcessor, pipeline as hf_pipeline
@@ -145,6 +147,8 @@ for d in sorted(cdir(c, "dataset").glob("*_*")):
         copy(d, d.name, True, necks=True)
 for kind in ("body", "expr"):
     src = cdir(c, "idset", kind)
+    if LAB and any((cdir(c) / "lab" / LAB / kind).glob("*.png")):      # an audit run with a set of its own
+        src = cdir(c) / "lab" / LAB / kind; count[f"{kind}_from"] = f"lab/{LAB}/{kind}"
     if kind in parts and any(src.glob("*.png")):
         copy(src, f"{REPEATS[kind]}_{kind}", True)      # an expression caption has no word to correct; its outfit's colour is named
 (out / "set2.json").write_text(json.dumps({"parts": parts, "folders": made, "truthful": TRUTH, "resting": resting,
