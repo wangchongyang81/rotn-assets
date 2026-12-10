@@ -181,6 +181,38 @@ class Shape:
         return r, ""
 
 SHAPE = ("chest", "waist", "hip", "shoulder", "waist_hip")
+# The measuring pose (tools/bodylab.py): arms up so they leave the torso's outline, fitted clothes.
+MEASURE = ("standing upright facing the camera with both arms raised and her hands resting on top of her head, "
+           "wearing a fitted long-sleeved jersey top tucked into slim trousers, in a plain sunlit courtyard, "
+           "overcast diffuse light, neutral expression, fully clothed, sharp focus, full body photograph from head to feet")
+THIN = "slim, slender, skinny, thin, narrow shoulders, narrow hips, petite"
+HEAVY = "heavy, plus-size, wide hips, broad shoulders, muscular, stocky"
+_HEAVY = re.compile(r"full|sturdy|solid|broad|muscular|hips|soft|curv|square|powerful|generous|hourglass", re.I)
+_LIGHT = re.compile(r"petite|slim|lean|slender|wiry|long-limbed|lithe|sinewy|graceful|poised", re.I)
+
+def push(c):
+    """(words to lead a prompt with, words for its negative) that push a render toward the dossier's
+    build. From words alone the checkpoint draws three builds: its own slim one, a slightly curvier
+    one and a plus-size one; "muscular", "sturdy", "petite" and "lean" all came out as the first
+    (bodylab calibrate, 2026-12-10). Named twice and with the opposite build in the negative, a build
+    moves further: Vidhi's lock drew a torso 2.23 wide (chest + waist + hip, as shares of its length;
+    three figures) against 2.00 with nothing named (six). A dossier that names both sides ("petite ... strong") gets no negative, and
+    neither does the player: the heavy words are the wrong opposite for a man's lean build."""
+    own = build_words(c)
+    if not own:
+        return "", ""
+    heavy, light = bool(_HEAVY.search(own)), bool(_LIGHT.search(own))
+    neg = "" if c["kind"] == "player" or heavy == light else (THIN if heavy else HEAVY)
+    return f"{own}, {own}", neg
+
+def middle(reads):
+    """The median of each silhouette measure over a list of reads, with the number of reads."""
+    reads = [r for r in reads if r]; out = {"n": len(reads)}
+    for k in SHAPE:
+        v = [r[k] for r in reads if k in r]
+        if v:
+            out[k] = round(float(np.median(v)), 3)
+    return out
 
 def spread(reads):
     """Mean and standard deviation of each silhouette measure over a list of reads."""

@@ -1,149 +1,202 @@
-"""Identity extension, step 3: the body check, the proof sheets and the decision (art-bible 14,
-"Full identity"). Runs after verify.py has passed the retrained lock (lora2/) on the face bars.
+"""Identity extension, step 3: the body check, the expression check, the proof sheets and the decision
+(art-bible 14, "Full identity"). Runs after verify.py has passed the retrained lock (lora2/) on the
+face bars. Why each check is what it is: pipeline/AUDIT-IDENTITY-2026-12-10.md.
 
-The body check asks one question: does the lock draw the character's body without being told what
-it is? Eight cells are rendered three ways with the same seeds: a figure standing to the camera in
-four fitted outfits, twice each.
-  told    the first lock, with the dossier's look tokens in the prompt. This is the body the
-          dossier means, as the pipeline has drawn it so far: the reference.
-  first   the first lock, with no look tokens: what that lock holds by itself.
-  new     the retrained lock, with no look tokens.
-Each figure is read by body.py (proportions from keypoints, a build profile from CLIP). The new
-lock passes when at least NEED of its eight cells can be read and the middle of its reads sits
-within TOL of the reference on every proportion and within BUILD on the build profile. The same
-numbers for the first lock are printed beside it, so the report shows what the retrain changed.
-What the check cannot see is in body.py: similar builds, and skin marks.
+The body check asks one question: does the lock draw her body without being told what it is?
+Figures are rendered three ways with the same seeds, all in the measuring pose (upright, facing the
+camera, arms raised, fitted clothes), until READS of each can be read or TRIES are spent:
+  told    the first lock, with the dossier's build named and pushed (body.push), as the body set was
+          drawn: the body the set shows. This is the reference.
+  first   the first lock with nothing named: what that lock holds by itself.
+  new     the retrained lock with nothing named.
+Each figure's outline is read across the torso (body.Shape): chest, waist and hip widths as shares
+of the torso's length. Their sum is the figure's width W; a lock's W is the median over its figures.
+From seed to seed W moves by 0.07 to 0.09 on one prompt (bodylab calibrate: 0.068 over the 26 figures
+of the six builds the checkpoint draws alike), so the median of twelve is good to about 0.03 and the
+difference of two medians to about 0.04.
+  Where the reference and the first lock alone sit GAP or more apart, the dossier's build is one the
+  first lock does not hold by itself, and the new lock passes when it has closed at least half of
+  that distance. Vidhi (broad-shouldered solid build): told 2.23, first lock alone 2.00.
+  Where they sit closer than GAP, the first lock's own build is the dossier's as far as this read
+  can tell (or the checkpoint cannot draw the dossier's build: from words alone it draws three, its
+  own slim one (W 2.01), a curvier one 0.11 wider and a plus-size one 0.75 wider, and "muscular", "sturdy",
+  "petite" and "lean" all come out as the first). Then the new lock passes when it has not moved
+  away: within DRIFT of the reference.
+What the check cannot see: builds the checkpoint draws alike, height, skin and marks. These renders
+are measured and thrown away; nothing of them is written.
 
-Then the proofs, from the new lock: a body sheet (three outfits by three poses) and an expression
-sheet (eight expressions). Their face match to the hero is recorded; the bars on the face are
-verify.py's and were applied before this step.
+The expression check asks: can the lock show the eight named expressions and still be her? Each is
+rendered twice as a close-up with the lock and read (expr.Reader). An expression is held when one of
+its two renders shows it, matches the hero at the close-up bar and passes gate 0. The new lock passes
+when it holds at least HELD of the eight and no fewer than the first lock, which is rendered the same
+way beside it. The first locks hold a smile and a laugh: their sets were nine tenths calm faces.
 
-A lock that passes takes the first lock's place; the first lock stays beside it as
+The proof sheets come from the new lock: a body sheet (three outfits by three poses, with the hires
+pass every delivered body shot gets) and the expression sheet (the better render of each expression).
+A cell that fails gate 0 is a grey tile and is never kept.
+
+A lock that passes both checks takes the first lock's place; the first lock stays beside it as
 <trigger>-v1.safetensors, and the anchors made with it are set aside so the lane renders them again.
 A lock that does not pass changes nothing: exit 3, and the first lock stands.
 ROTN_IDCHECK_DRY=<lora file> reads that file the same way and writes the proof sheets and
 idset/check-dry.json, and replaces nothing: for looking at a lock that missed the face bars.
+ROTN_LAB=<name> does the same for the audit run in lab/<name>/ (its best epoch).
 Usage: idcheck.py <id>"""
 import json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
-from body import Body, profile, apart, build_words, RATIOS
+from body import Shape, MEASURE, push, middle
+import numpy as np
+from expr import EXPR, Reader, SHOWN, expressive
 
-NEED = 6
-TOL = {"hip_shoulder": 0.10, "head_torso": 0.12, "leg_torso": 0.12}
-BUILD = 0.25
+READS, TRIES = 12, 18
+NEED = 6          # readable figures a lock's median needs
+GAP = 0.10        # two to three times the error of a difference of two medians of twelve
+DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
+CLOSE = 0.60      # the close-up bar of the set engine (dataset.py)
+HELD = 5
 c = character(sys.argv[1]); t0 = time.time()
-first = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
-DRY = os.environ.get("ROTN_IDCHECK_DRY")
+live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
+# The first lock, for comparison: where a retrained lock was accepted before (the pilot's 18), it is the -v1 file.
+v1 = cdir(c, "lora") / f"{c['trigger']}-v1.safetensors"; first = v1 if v1.exists() else live
+DRY = os.environ.get("ROTN_IDCHECK_DRY"); LAB = os.environ.get("ROTN_LAB")
+if LAB and not DRY:
+    DRY = str(cdir(c, "lab", LAB, "lora") / f"{c['trigger']}.safetensors")
 if DRY:
     new = pathlib.Path(DRY)
 if not new.exists():
     sys.exit("no retrained lock; run verify.py with ROTN_STAGE=2 first")
+where = cdir(c, "lab", LAB) if LAB else cdir(c, "idset"); tag = f"lab-{LAB}-" if LAB else ""
+proof = cdir(c, "lab", LAB, "proof") if LAB else cdir(c, "idset", "proof")
 pipe = load_sdxl(); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
-gate, face, body = Gate(), Face(), Body(c)
+gate, face, shape, reader = Gate(), Face(), Shape(), Reader()
 hero_emb = face.embed(hero_face(c, face))[0]
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
-neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"
-FITTED = ["a fitted long-sleeved knit top and slim trousers", "a fitted long-sleeved jersey dress to the knee",
-          "a tucked-in long-sleeved shirt and straight trousers", "a close-fitting long-sleeved sweater and a straight skirt to the knee"]
-if c["kind"] == "player":
-    FITTED = [f.replace("jersey dress to the knee", "jersey and slim trousers").replace("a straight skirt to the knee", "straight trousers")
-              for f in FITTED]
-
-def shot(text, w, h, seed, hires=True):
-    g = torch.Generator("cuda").manual_seed(seed)
-    img = pipe(text, negative_prompt=neg, width=w, height=h, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
-    if hires:
-        img = refine(text, negative_prompt=neg, image=img.resize((w * 3 // 2, h * 3 // 2), Image.LANCZOS),
-                     strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
-    return img
+neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"; neg_x = f"{expressive(negative(c))}, {LOOK_NEG}, {HAIR_NEG}"
+G = lambda seed: torch.Generator("cuda").manual_seed(seed)
 
 def use(lora):
     pipe.unload_lora_weights(); pipe.load_lora_weights(str(lora), adapter_name="id"); pipe.set_adapters(["id"], adapter_weights=[0.85])
 
-def stand(told):
-    """The eight standing cells with the lock now loaded: the reads of the figures that pass gate 0."""
+# The body check.
+lead, against = push(c)
+def figures(told):
+    """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read."""
     reads = []
-    for i in range(8):
-        text = (f"{c['trigger']}, full body photograph of {subject(c)}, standing facing the camera, "
-                + his_her(c, "arms relaxed at her sides") + f", wearing {FITTED[i % 4]}, in a sunlit courtyard, "
-                f"overcast diffuse light, neutral expression" + (f", {c['pos']}" if told else "")
-                + f", {LOOK}, {c['heritage']} face, {HOUSE_POS}")
-        if told and build_words(c):       # the build leads, as in the body set
-            text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {build_words(c)}, ", 1)
-        img = shot(text, 832, 1216, 62000 + i)
-        if not gate.check(img)[0]:
-            continue
-        found = face.all(img)
-        reads.append(body.read(img, found[0] if len(found) == 1 else None))
-    return profile(reads)
+    for i in range(TRIES):
+        if len(reads) >= READS:
+            break
+        text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told and lead else "")
+                + f"{his_her(c, MEASURE)}")
+        img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "") + f"cropped, close-up, {HAIR_NEG}",
+                   width=832, height=1216, num_inference_steps=30, guidance_scale=5.5, generator=G(62000 + i)).images[0]
+        found = face.all(img); r = shape.read(img, found[0] if len(found) == 1 else None)[0]
+        if r:
+            reads.append(r)
+    return reads
+def width(reads):
+    """The lock's W: the median over its figures of chest + waist + hip; None under NEED figures."""
+    return round(float(np.median([r["chest"] + r["waist"] + r["hip"] for r in reads])), 3) if len(reads) >= NEED else None
 
-use(first); ref = stand(True); alone = stand(False)
-use(new); got = stand(False)
-d_new, d_first = apart(got, ref), apart(alone, ref)
-fit = {"dossier build": build_words(c), "told": ref.get("own"), "first": alone.get("own"), "new": got.get("own")}
-missing = [k for k in ("hip_shoulder", "head_torso") if k not in d_new]
-over = {k: v for k, v in d_new.items() if v > (BUILD if k == "build" else TOL[k])}
-body_ok = got["n"] >= NEED and ref["n"] >= NEED and not missing and not over
-log(c, f"idcheck body: reference {ref}")
-log(c, f"idcheck body: first lock alone {alone} apart {d_first}")
-log(c, f"idcheck body: new lock alone {got} apart {d_new}"
-       + (f"; over the bar: {over}" if over else "") + (f"; not read: {missing}" if missing else ""))
-log(c, f"idcheck body: fit to the dossier's build {fit}")
+# The expression check: two close-ups of each expression with the lock now loaded.
+def faces(save):
+    """{expression: [two rows]}; with `save`, each render is kept in `save` unless gate 0 turns it down."""
+    rows = {}
+    for i, (name, phrase) in enumerate(EXPR.items()):
+        rows[name] = []
+        for j in range(2):
+            text = (f"{c['trigger']}, close-up portrait photograph of {subject(c)} {his_her(c, phrase)}, "
+                    f"wearing a plain high-necked long-sleeved top, plain dark background, soft key light, {LOOK}, "
+                    f"{c['heritage']} face, candid documentary photograph, sharp focus")
+            img = pipe(text, negative_prompt=neg_x, width=1024, height=1024, num_inference_steps=30, guidance_scale=6.0,
+                       generator=G(64000 + 10 * j + i)).images[0]
+            ok, g = gate.check(img); fs = face.all(img); row = {"gate": ok, "arc": None, "shows": 0.0}
+            if len(fs) == 1:
+                row["arc"] = round(float(cos(hero_emb, fs[0].normed_embedding)), 3)
+                row["shows"], row["reads"] = reader.shows(name, img, fs[0].bbox)
+            row["held"] = bool(ok and row["arc"] is not None and row["arc"] >= CLOSE and row["shows"] >= SHOWN)
+            if save is not None:
+                if not ok:
+                    log(c, f"idcheck gate0 reject expr {name} {j + 1} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
+                img.save(save / f"x-{i + 1}-{name}-{j + 1}.png")
+            rows[name].append(row)
+    return rows
+held = lambda rows: sorted(n for n, two in rows.items() if any(r["held"] for r in two))
 
-# Proof sheets from the new lock. A cell that fails gate 0 is a grey tile and is never kept.
-proof = cdir(c, "idset", "proof")
 for stale in proof.glob("*"):
     stale.unlink()
-def cell(name, text, w, h, seed, hires):
-    img = shot(text, w, h, seed, hires); ok, g = gate.check(img); e = face.embed(img) if ok else None
+use(first); ref = figures(True); alone = figures(False); x_first = faces(None)
+use(new); got = figures(False); x_new = faces(proof)
+m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
+w_ref, w_first, w_new = width(ref), width(alone), width(got)
+if None in (w_ref, w_first, w_new):
+    body_ok, why = False, "too few figures could be read"
+elif abs(w_ref - w_first) >= GAP:
+    closed = (w_new - w_first) / (w_ref - w_first)
+    body_ok = closed >= 0.5; why = f"the dossier's build sits {abs(w_ref - w_first):.3f} from the first lock's own; the new lock closed {closed:.0%} of it"
+else:
+    body_ok = abs(w_new - w_ref) <= DRIFT
+    why = (f"the first lock's own build is {abs(w_ref - w_first):.3f} from the dossier's, under what this read can tell; "
+           f"the new lock sits {abs(w_new - w_ref):.3f} from it")
+h_first, h_new = held(x_first), held(x_new)
+expr_ok = len(h_new) >= HELD and len(h_new) >= len(h_first)
+log(c, f"idcheck body: build pushed '{lead}' against '{against}'; reference W {w_ref} {m_ref}")
+log(c, f"idcheck body: first lock alone W {w_first} {m_first}")
+log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'passed' if body_ok else 'NOT passed'}")
+log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
+       f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); expression check {'passed' if expr_ok else 'NOT passed'}")
+
+# Proof sheets from the new lock (still loaded). The expression sheet shows the better render of each.
+best = {}
+for i, (name, two) in enumerate(x_new.items()):
+    j = max((0, 1), key=lambda j: (two[j]["held"], two[j]["gate"], two[j]["shows"], two[j]["arc"] or 0))
+    best[name] = proof / f"x-{i + 1}-{name}-{j + 1}.png"
+def cell(name, text, w, h, seed):
+    g = G(seed)
+    img = pipe(text, negative_prompt=neg, width=w, height=h, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
+    img = refine(text, negative_prompt=neg, image=img.resize((w * 3 // 2, h * 3 // 2), Image.LANCZOS),
+                 strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
+    ok, gg = gate.check(img); e = face.embed(img) if ok else None
     if not ok:
-        log(c, f"idcheck gate0 reject {name} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
+        log(c, f"idcheck gate0 reject {name} {gg}"); img = Image.new("RGB", img.size, (70, 70, 70))
     img.save(proof / f"{name}.png")
-    return None if e is None else round(cos(hero_emb, e[0]), 3)
-rows = {"body": {}, "expr": {}}
+    return None if e is None else round(float(cos(hero_emb, e[0])), 3)
 WEAR = [wardrobe_text(c, "signature", random.Random(int(c["id"]) + 7)), "a simple long-sleeved linen travel outfit",
         "a light summer dress with short sleeves and a round neckline"]
 if c["kind"] == "player":
     WEAR[2] = "a loose long-sleeved silk tunic and wide trousers"
 POSE = ["standing facing the camera, arms relaxed at her sides", "walking toward camera", "sitting on a stone ledge, legs crossed"]
+body_rows = {}
 for i, wear in enumerate(WEAR):
     for j, pose in enumerate(POSE):
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, {his_her(c, pose)}, wearing {wear}, "
                 f"in {c['land'] or 'a sunlit courtyard'}, {c['light'] or 'soft window light'}, neutral expression, "
                 f"{LOOK}, {c['heritage']} face, {HOUSE_POS}")
-        rows["body"][f"body-{i + 1}{j + 1}"] = cell(f"body-{i + 1}{j + 1}", text, 832, 1216, 63000 + 10 * i + j, True)
-EXPR = {"joy": "a joyful expression, smiling warmly with bright eyes",
-        "laughter": "laughing openly with her mouth open and her eyes crinkled",
-        "anger": "an angry expression, brows furrowed, jaw set, glaring",
-        "sorrow": "a sorrowful expression, eyes downcast, brows drawn together, close to tears",
-        "fear": "a frightened expression, eyes wide, lips parted, brows raised and tense",
-        "surprise": "a surprised expression, eyebrows raised, eyes wide, mouth slightly open",
-        "contempt": "a contemptuous expression, one corner of the mouth raised, eyes narrowed, chin lifted",
-        "tenderness": "a tender expression, soft gaze, a gentle closed-mouth smile"}
-for i, (name, phrase) in enumerate(EXPR.items()):
-    text = (f"{c['trigger']}, close-up portrait photograph of {subject(c)}, {his_her(c, phrase)}, wearing {WEAR[0]}, "
-            f"plain dark background, soft key light, {LOOK}, {c['heritage']} face, {HOUSE_POS}")
-    rows["expr"][name] = cell(f"expr-{i + 1}-{name}", text, 1024, 1024, 64000 + i, False)
-contact_sheet(sorted(proof.glob("body-*.png")), cdir(c, "review") / "proof-body.jpg", cols=3)
-contact_sheet(sorted(proof.glob("expr-*.png")), cdir(c, "review") / "proof-expr.jpg", cols=4)
+        body_rows[f"body-{i + 1}{j + 1}"] = cell(f"body-{i + 1}{j + 1}", text, 832, 1216, 63000 + 10 * i + j)
+contact_sheet(sorted(proof.glob("body-*.png")), cdir(c, "review") / f"{tag}proof-body.jpg", cols=3)
+contact_sheet([best[n] for n in EXPR], cdir(c, "review") / f"{tag}proof-expr.jpg", cols=4)
 del pipe; torch.cuda.empty_cache()
-report = {"accepted": body_ok, "bars": {"need": NEED, "tol": TOL, "build": BUILD}, "reference": ref,
-          "first_alone": alone, "new_alone": got, "apart_first": d_first, "apart_new": d_new, "fit": fit, "proof": rows,
-          "minutes": round((time.time() - t0) / 60, 1)}
-(cdir(c, "idset") / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
-log(c, f"idcheck: body check {'passed' if body_ok else 'NOT passed'}; proof match to hero: body {rows['body']}, expressions {rows['expr']}")
+accepted = bool(body_ok and expr_ok)
+report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok),
+          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD},
+          "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
+          "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
+          "reads": {"reference": ref, "first": alone, "new": got},
+          "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,
+          "proof_body": body_rows, "minutes": round((time.time() - t0) / 60, 1)}
+(where / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
+log(c, f"idcheck: {'accepted' if accepted else 'NOT accepted'} (body {body_ok}, expressions {expr_ok}); "
+       f"proof body match to hero {body_rows}")
 if DRY:
     sys.exit(0)
-if not body_ok:
-    print("body check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
+if not accepted:
+    print("body or expression check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
 # The new lock takes the first one's place. The first is kept beside it; what was rendered with it
 # is set aside, so the lane renders the anchors again and nothing of the first lock ships with the second.
-v1 = cdir(c, "lora") / f"{c['trigger']}-v1.safetensors"
 if not v1.exists():
-    shutil.copy2(first, v1)
+    shutil.copy2(live, v1)
 tmp = cdir(c, "lora") / f"{c['trigger']}.safetensors.part"
-shutil.copy(new, tmp); os.replace(tmp, first)
+shutil.copy(new, tmp); os.replace(tmp, live)
 old = cdir(c, "anchors", "v1")
 for p in list(cdir(c, "anchors").glob("*.png")) + [cdir(c, "anchors") / "anchors.json"]:
     if p.exists() and p.name not in ("hero.png", "hero-face.png"):

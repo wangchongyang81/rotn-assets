@@ -57,7 +57,7 @@ lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0}
 def place(rng):
     return his_her(c, rng.choice(v["place"]).replace("%LAND%", c["land"] or "a nexus stone circle"))
 
-def shot(text, w, h, seed, hires):
+def shot(text, w, h, seed, hires, neg=neg):
     g = torch.Generator("cuda").manual_seed(seed)
     img = pipe(text, negative_prompt=neg, width=w, height=h, num_inference_steps=30, guidance_scale=5.0,
                generator=g).images[0]
@@ -124,8 +124,11 @@ if FIX:
            f"{mean([m['arc_close'] for m in items])} (bar {CLOSE}); {len(outfits)} outfits")
     N = old["kept"]; enough = len(items) >= 18 and len(outfits) >= 4
 elif kind == "body":
-    from body import Body, profile, apart, build_words, RATIOS
+    from body import Body, profile, apart, build_words, push, RATIOS
     body = Body(c); built = build_words(c)
+    # The dossier's build named twice at the head of the prompt, and its opposite in the negative
+    # (body.push): named once, Vidhi's "broad-shouldered solid build" came out slender in the pilot.
+    lead, against = push(c); neg_b = f"{neg}, {against}" if against else neg
     OUTFITS = ["signature", "a simple long-sleeved linen travel outfit", "a loose long-sleeved silk tunic and wide trousers",
                "long-sleeved riding clothes", "a light summer dress with short sleeves and a round neckline",
                "a formal court gown with long sleeves and a high neckline"]
@@ -153,9 +156,9 @@ elif kind == "body":
                 "wardrobe": choice, "wardrobe_text": wardrobe_text(c, choice, rng),
                 "expression": rng.choice(["neutral", "soft smile", "serious"])}
         text = variation_prompt(c, pick)
-        if built:                         # right after the subject, where the prompt weighs most
-            text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {built}, ", 1)
-        img = shot(text, w, h, 60000 + tries, True)
+        if lead:                          # right after the subject, where the prompt weighs most
+            text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {lead}, ", 1)
+        img = shot(text, w, h, 60000 + tries, True, neg_b)
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
