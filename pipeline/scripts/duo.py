@@ -6,9 +6,9 @@ character is then painted again in her own region with her own lock:
      signature outfit: a scene drawn from words alone mixes the two descriptions (the first try gave
      02 Nila brown curls and the other's beads, 2026-12-10), and this is what makes the hair and the
      clothes hers;
-  3. the whole picture once more, lightly and with no lock: a figure painted in at the strength that
-     gives her own clothes (0.85; at 0.7 Nila's blue coat stayed the scene's white) stands in a pale
-     halo against a plain sky, and this pass closes the seams;
+  3. the whole picture once more, lightly and with no lock, to close the seams. (A figure is painted
+     at 0.85: at 0.7 Nila's blue coat stayed the scene's white. It is painted through a wide mask
+     and set back through its own new outline, so the sky around it is not repainted.)
   4. each face, in the square around the head, painted again at 1024 px with her lock (the outline of
      the head and the light stay, the face becomes hers) and blended back through a soft mask.
 The finished picture is kept only when it passes gate 0, shows two faces, and each face matches its
@@ -66,6 +66,12 @@ def finish(base, s):
                     f"{c['heritage']} face, {HOUSE_POS}", negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}{necks(c)}",
                     image=img, mask_image=m, strength=FIGURE, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
                     generator=G(s + 50)).images[0]
+        # Painted through a wide mask (the hair and the cut of the clothes may change), set back
+        # through the new figure's own outline: what the pass did to the sky around her stays out,
+        # or she stands in a pale halo.
+        mine = max(outlines(new), key=lambda q: int((q & k).sum()), default=None)
+        if mine is not None and (mine & k).sum() > 0.5 * k.sum():
+            m = Image.fromarray((mine * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3))
         img = Image.composite(new, img, m)
     if BLEND > 0:                                  # 3. the seams
         pipe.unload_lora_weights()
