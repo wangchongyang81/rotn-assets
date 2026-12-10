@@ -475,10 +475,14 @@ one trained on the tighter cut of the hero.
   again at full size (`refit.py`). Eight of nine cells kept; one had no try that passed gate 0.
   The face's match to the hero was 0.35 to 0.61 before the repaint and 0.57 to 0.75 after it.
 - `scripts/duo.py 02 18`: the scene is drawn without a lock, each figure is painted again in her
-  own outline with her lock (hair and clothes), then each face. The first version painted the faces
-  only and gave Nila brown curls, because a scene drawn from words mixes the two descriptions. Kept
-  scene: Nila matches her own hero at 0.63 and Vama's at 0.04; Vama hers at 0.73 and Nila's at 0.15.
-  Nila's coat kept the scene's white where hers is blue: colour survives a repaint at 0.7.
+  own outline with her lock (hair and clothes), the whole picture is passed over lightly to close
+  the seams, then each face is painted again. It took six versions:
+  the faces alone gave Nila brown curls, because a scene drawn from words mixes the two
+  descriptions; a figure painted at 0.7 kept the scene's white coat where hers is blue, so it is
+  painted at 0.85; and a repaint that reaches into a plain sky leaves a pale halo, so the figure is
+  set back through its old and new outlines together and the face only where it lies on her own
+  outline, before and after the pass. Kept scene: Nila matches her own hero at 0.53 and Vama's at
+  0.05; Vama hers at 0.71 and Nila's at 0.13.
 
 ## 5. The three acceptance checks
 
