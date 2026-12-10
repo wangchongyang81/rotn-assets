@@ -180,6 +180,57 @@ class Shape:
             r["head"] = round(float(face.bbox[3] - face.bbox[1]) / torso, 3)
         return r, ""
 
+    @torch.no_grad()
+    def neck(self, img, face, raised=False):
+        """The neck of the one figure in the picture: ({"neck": length, "neck_w": width}, "") or
+        (None, why). Length runs from the chin (the bottom of the face box) down to the line through
+        the shoulder joints, as a share of the face box's height; width is the narrowest the figure's
+        outline gets between the chin and that line, as a share of the face box's width (hair that
+        hangs beside the neck widens it, so width is only a guide).
+        It is read where it means something: one figure, the face turned no more than 35 degrees and
+        tilted no more than 15, the shoulders level and wider than the face, and the arms down
+        (raised arms lift the shoulder joints; `raised` lets the measuring pose through, to be set
+        against other figures in the same pose only)."""
+        from torchvision.transforms.functional import to_tensor
+        if face is None:
+            return None, "no single face"
+        pose = getattr(face, "pose", None)
+        if pose is not None and (abs(float(pose[1])) > 35 or abs(float(pose[2])) > 15 or abs(float(pose[0])) > 25):
+            return None, "head turned or tilted"
+        x = to_tensor(img.convert("RGB")).to("cuda")
+        k = self.kp([x])[0]; who = [i for i, sc in enumerate(k["scores"].tolist()) if sc >= 0.9]
+        if len(who) != 1:
+            return None, f"{len(who)} figures"
+        p = k["keypoints"][who[0]].cpu().numpy()[:, :2]; heat = k["keypoints_scores"][who[0]].cpu().numpy()
+        if min(heat[L_SH], heat[R_SH]) < 3.0:
+            return None, "shoulders not found"
+        x0, y0, x1, y1 = (float(v) for v in face.bbox); fw, fh = x1 - x0, y1 - y0
+        span = float(np.linalg.norm(p[L_SH] - p[R_SH])); sh_y = float((p[L_SH][1] + p[R_SH][1]) / 2)
+        if span < 1.3 * fw or abs(float(p[L_SH][1] - p[R_SH][1])) > 0.25 * span:
+            return None, "shoulders turned or not level"
+        if not raised and min(heat[9], heat[10]) >= 3.0 and min(float(p[9][1]), float(p[10][1])) < sh_y:
+            return None, "an arm is raised"
+        if sh_y <= y1:
+            return None, "shoulders above the chin"
+        r = {"neck": round((sh_y - y1) / fh, 3)}
+        m = self.seg([x])[0]
+        idx = [i for i, (sc, l) in enumerate(zip(m["scores"].tolist(), m["labels"].tolist())) if l == 1 and sc >= 0.9]
+        if len(idx) == 1:
+            mask = (m["masks"][idx[0], 0] > 0.5).cpu().numpy(); cx = int(round((x0 + x1) / 2)); widths = []
+            for y in np.linspace(y1 + 0.2 * (sh_y - y1), y1 + 0.6 * (sh_y - y1), 9):
+                y = int(round(y))
+                if 0 <= y < mask.shape[0] and 0 <= cx < mask.shape[1] and mask[y, cx]:
+                    row = mask[y]; a = cx
+                    while a > 0 and row[a - 1]:
+                        a -= 1
+                    b = cx
+                    while b < len(row) - 1 and row[b + 1]:
+                        b += 1
+                    widths.append((b - a + 1) / fw)
+            if widths:
+                r["neck_w"] = round(float(min(widths)), 3)
+        return r, ""
+
 SHAPE = ("chest", "waist", "hip", "shoulder", "waist_hip")
 # The measuring pose (tools/bodylab.py): arms up so they leave the torso's outline, fitted clothes.
 MEASURE = ("standing upright facing the camera with both arms raised and her hands resting on top of her head, "
