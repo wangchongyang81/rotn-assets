@@ -12,12 +12,20 @@ lock the rest:
 Every image passes gate 0, shows one figure, wears what its caption says and matches the hero at
 the face set's own bars (0.45 for a body shot, 0.60 for a close one). An expression image must also
 read as its expression and not as a calm face. What does not pass is left out: no bar moves.
-Usage: idset.py <id> body|expr"""
-import json, random, sys, time, torch
-from diffusers import StableDiffusionXLImg2ImgPipeline
+The face of a body image is painted again at full size where it stands (refit.py), and that painted
+face must clear the close-up bar as well as the whole image the body-shot bar: a body set of loose
+small faces loosened the retrained lock's face at that size (02 Nila, 2026-12-10).
+  bodyfix  does that to a body set made before the rule (the pilot's): each image's face is painted
+           again and held to both bars; the first set is kept beside it as idset/body-v1.
+Usage: idset.py <id> body|expr|bodyfix"""
+import json, random, shutil, sys, time, torch
+from diffusers import StableDiffusionXLImg2ImgPipeline, StableDiffusionXLInpaintPipeline
 from common import *
+from refit import refit
 
-c = character(sys.argv[1]); kind = sys.argv[2]
+c = character(sys.argv[1]); kind = sys.argv[2]; FIX = kind == "bodyfix"
+if FIX:
+    kind = "body"
 if kind not in ("body", "expr"):
     sys.exit(__doc__)
 lora = cdir(c, "lora") / f"{c['trigger']}.safetensors"
@@ -26,16 +34,18 @@ if not lora.exists():
 N = int(os.environ.get("ROTN_IDSET_N", "24" if kind == "body" else "16"))
 FAR, CLOSE = 0.45, 0.60                  # dataset.py's bars for the InstantID engine
 out = cdir(c, "idset", kind); dj = cdir(c, "idset") / f"{kind}.json"
-for stale in out.glob("*"):              # a run that was cut short starts clean: the tries replay the same seeds
-    stale.unlink()
+if not FIX:
+    for stale in out.glob("*"):          # a run that was cut short starts clean: the tries replay the same seeds
+        stale.unlink()
 pipe = load_sdxl(lora, 0.85); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
+inpaint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
 gate, face, outfit = Gate(), Face(), Outfit(c)
 hero_emb = face.embed(hero_face(c, face))[0]
 v = variations(); t0 = time.time(); who = "man" if c["kind"] == "player" else "woman"
 rng = random.Random(int(c["id"]) * 104729 + (1 if kind == "body" else 2))
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"
-lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0}
+lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0}
 
 def place(rng):
     return his_her(c, rng.choice(v["place"]).replace("%LAND%", c["land"] or "a nexus stone circle"))
@@ -64,8 +74,41 @@ def passes(img, wear, bar):
         lost["outfit"] += 1; return None
     return f, arc
 
+def fitted(img, f, wear, seed):
+    """The image with its face painted again, its face record and both matches; None when the painted
+    face misses the close-up bar at full size or the whole image no longer passes."""
+    new, square = refit(inpaint, c, img, f, seed)
+    e = face.embed(square)
+    if e is None or cos(hero_emb, e[0]) < CLOSE:
+        lost["fit"] += 1; return None
+    got = passes(new, wear, FAR)
+    return None if got is None else (new, got[0], got[1], round(float(cos(hero_emb, e[0])), 3))
+
 items = []
-if kind == "body":
+if FIX:
+    old = json.loads(dj.read_text()); keep = cdir(c, "idset", "body-v1")
+    if not any(keep.glob("*.png")):      # the first set, once
+        for q in out.glob("*"):
+            shutil.copy2(q, keep / q.name)
+        shutil.copy2(dj, keep / "body.json")
+    for m in old["items"]:
+        src = keep / f"{m['file']}.png"; img = Image.open(src).convert("RGB"); f = face.find(img)
+        done = None if f is None else fitted(img, f, m["wardrobe_text"], 60500 + m["try"])
+        if done is None:
+            for q in (out / f"{m['file']}.png", out / f"{m['file']}.txt"):
+                q.unlink(missing_ok=True)
+            continue
+        new, f, arc, close = done; new.save(out / f"{m['file']}.png")
+        items.append({**m, "arc_first": m["arc"], "arc": round(arc, 3), "arc_close": close})
+    outfits = sorted({m["wardrobe"] for m in items}); before = [m["arc_first"] for m in items]; after = [m["arc"] for m in items]
+    result = {**{k: old[k] for k in ("tries", "ref") if k in old}, "kept": len(items), "lost": lost, "outfits": len(outfits),
+              "refit": True, "first_kept": old["kept"]}
+    mean = lambda v: round(sum(v) / max(1, len(v)), 3)
+    log(c, f"idset bodyfix: kept {len(items)} of {old['kept']} in {(time.time() - t0) / 60:.0f} min; lost {lost}; "
+           f"match to hero at body size {mean(before)} before, {mean(after)} after; at full size "
+           f"{mean([m['arc_close'] for m in items])} (bar {CLOSE}); {len(outfits)} outfits")
+    N = old["kept"]; enough = len(items) >= 18 and len(outfits) >= 4
+elif kind == "body":
     from body import Body, profile, apart, build_words, RATIOS
     body = Body(c); built = build_words(c)
     OUTFITS = ["signature", "a simple long-sleeved linen travel outfit", "a loose long-sleeved silk tunic and wide trousers",
@@ -101,9 +144,13 @@ if kind == "body":
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
-        f, arc = got; name = f"{c['id']}-body-{len(items) + 1:03d}"
+        done = fitted(img, got[0], pick["wardrobe_text"], 60500 + tries)
+        if done is None:
+            continue
+        img, f, arc, close = done; name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
-        items.append({"file": name, "arc": round(arc, 3), "try": tries, "read": body.read(img, f), **pick})
+        items.append({"file": name, "arc": round(arc, 3), "arc_first": round(got[1], 3), "arc_close": close, "try": tries,
+                      "read": body.read(img, f), **pick})
     # "The same body": an image whose proportions sit far from the set's own middle goes first (down
     # to three quarters of the set at most). The spares go next: the ones that fit the dossier's
     # build least, or, where the dossier names none, the ones furthest from the middle.
@@ -123,7 +170,7 @@ if kind == "body":
         drop(m)
     ref = profile([m["read"] for m in items])
     outfits = sorted({m["wardrobe"] for m in items})
-    result = {"kept": len(items), "tries": tries, "lost": lost, "outfits": len(outfits), "ref": ref}
+    result = {"kept": len(items), "tries": tries, "lost": lost, "outfits": len(outfits), "ref": ref, "refit": True}
     log(c, f"idset body: kept {len(items)}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
            f"{len(outfits)} outfits; lost {lost}; "
            + ", ".join(f"{k} {ref[k]} (spread {ref[k + '_spread']}, n {ref[k + '_n']})" for k in RATIOS if k in ref)
