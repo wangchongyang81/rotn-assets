@@ -397,7 +397,8 @@ See 13-companions.md for rules and the field guide.
   straight-shouldered full figure, lines of small black script tattooed along her forearms` / −
   `South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder` /
   signature `a long white linen dress with a high neck and long sleeves under an umber sleeveless
-  overdress, knotted cords at her wrists, a slim crown of small lit candles`.
+  overdress, knotted cords at her wrists, a slim crown of small lit candles` / evening `an umber
+  silk gown with a high neck and long sleeves, closed at the back, vow cords knotted at her wrists`.
 
 ---
 
