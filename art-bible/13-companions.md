@@ -50,6 +50,11 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   strapless): `pipeline/tools/dossiers_to_json.py` writes no `characters.json` while a signature or
   evening wardrobe still holds one of these words. The hero prompt leaves footwear out of the
   signature, because boots and bare feet pull the frame down to a full-length shot.
+  Age is never a look token, but the prompt states one, and for some faces the dossier's own age
+  renders younger than it reads: gate 0's face-level read (14) turned down 35 of Bhavani's 42
+  candidates and 15 of Raudri's 22. Such a dossier's token line carries `prompt age`, a number in
+  the twenties above the design age, and `baby face, round childish cheeks, teenage, adolescent,
+  girlish` in the negative. The design age does not change: the hero must still read 24–25.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and
   light, never as horns-and-latex cliché.
@@ -72,7 +77,7 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 | Realm relations | standing with other realms and their companions |
 | Sensual register | how the camera finds her allure, within the floor |
 | Habits & quirks | small business for animation and prose |
-| Anchor tokens | prompt tokens for 14-hyperreal-pipeline: + look / − negative, optional signature / evening / place wording |
+| Anchor tokens | prompt tokens for 14-hyperreal-pipeline: + look / − negative, optional signature / evening / place wording, optional prompt age |
 
 ## Heritage map
 | # | companion | realm | heritage | look |

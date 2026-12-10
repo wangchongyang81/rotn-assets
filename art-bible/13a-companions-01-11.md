@@ -437,9 +437,11 @@ See 13-companions.md for rules and the field guide.
 - **Habits & quirks:** sharpens blades while listening; counts exits.
 - **Anchor tokens:** + `black hair gathered in a high topknot, deep brown skin, dark eyes, a thin
   pale scar from her left temple to her jaw, athletic build with broad shoulders` / − `South Asian
-  features, soft, delicate, shaved head, bald` / signature `lamellar armour over a saffron cotton
+  features, soft, delicate, shaved head, bald, baby face, round childish cheeks, teenage,
+  adolescent, girlish` / signature `lamellar armour over a saffron cotton
   tunic, a rust sash at the waist, bare scarred arms, two swords at her hip` / evening `a rust silk
-  side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip`.
+  side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip` / prompt age
+  `27`.
 
 ---
 

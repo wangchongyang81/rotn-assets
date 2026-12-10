@@ -112,7 +112,10 @@ def cdir(c, *parts):
 
 def subject(c):
     who = "man" if c["kind"] == "player" else "woman"
-    a = c["age"]; part = "early" if a % 10 < 4 else "mid" if a % 10 < 7 else "late"
+    # The age the prompt asks for is a means, not the design: everyone reads 24-25, and where a
+    # heritage's faces render younger than the number says, the dossier's token line names a higher
+    # one (Bhavani at 24 lost 35 of 42 candidates to the face-level age read, Raudri 15 of 22).
+    a = c.get("prompt_age") or c["age"]; part = "early" if a % 10 < 4 else "mid" if a % 10 < 7 else "late"
     pron = "his" if c["kind"] == "player" else "her"
     # The bare age number drifted older (a 31-year-old read 45); the decade phrase holds it.
     return (f"adult {c['heritage']} {who} age {a}, in {pron} {part} {a // 10 * 10}s, "

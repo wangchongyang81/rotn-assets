@@ -3,10 +3,11 @@
 # Usage on the pod: nohup bash run.sh 01 02 03 > /workspace/rotn/logs/run.log 2>&1 &
 #   ROTN_SIDE=1 starts a second lane beside the main one; give it the same ids in reverse order.
 #
-# A hero is only a proposal until the lead approves it (hero.sh approve NN), so a lane works in two
-# phases: it finishes every approved hero first (set, training, lock test, anchors, export), and
-# when none is waiting it renders candidates and proposes the hero of the next character. With
-# nothing to do it waits for approvals. A step that crashes twice, or reports a result that a rerun
+# A hero is only a proposal until the lead approves it (hero.sh approve NN), so a lane does two kinds
+# of work: it renders candidates and proposes the hero of any character that has none, and it
+# finishes approved heroes (set, training, lock test, anchors, export). Proposals go first: one
+# takes about five minutes and then waits on the lead, and behind a queue of approved heroes a
+# retired character sat unrendered for hours. With nothing to do it waits for approvals. A step that crashes twice, or reports a result that a rerun
 # cannot change (exit 3: no usable candidate, a hero that does not carry, a lock that failed), parks
 # the character under logs/lane/blocked-NN until hero.sh clears it. A character the lead holds
 # (hero.sh hold NN) is left alone from its next step on. The lane ends when every character is done.
@@ -96,8 +97,8 @@ work() {
 }
 IDS=("$@"); last=""
 while :; do
-  work approved finish && continue
   work new propose && continue
+  work approved finish && continue
   left=""; for ID in "${IDS[@]}"; do st=$(state $ID); [ $st = done ] || left="$left $ID:$st"; done
   [ -z "$left" ] && break
   [ "$left" = "$last" ] || { say "waiting:$left"; last=$left; }

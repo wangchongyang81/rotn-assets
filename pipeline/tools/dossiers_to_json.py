@@ -73,12 +73,13 @@ def field(block: str, name: str) -> str:
 def tokens(text: str):
     """Anchor tokens: + look, − negative, and optional prompt wording for the signature and evening
     wardrobe and the place (the dossier's Wardrobe and the atlas Land stay as designed; a lock prompt
-    must not name a head covering or a face-worn item, so those are reworded here)."""
+    must not name a head covering or a face-worn item, so those are reworded here), and an optional
+    age for the prompt to ask for where the dossier's own age renders younger than it reads."""
     def grab(mark):
         m = re.search(mark + r"\s*`([^`]*)`", text, re.S)
         return " ".join(m.group(1).split()) if m else ""
     return {"pos": grab(r"\+"), "neg": grab("−"), "signature": grab("signature"), "evening": grab("evening"),
-            "place": grab("place")}
+            "place": grab("place"), "age": grab("prompt age")}
 
 def holy(light: str) -> str:
     """The realm's own light. The Dark variant ("faces of the dead", "egg sacs", "private baths") is
@@ -115,6 +116,7 @@ for f in sorted(BIBLE.glob("13[abc]-*.md")):
             "portrait_slugs": [f"portraits/npc-{n}", f"portraits/npc-{n}-evening"],
             # Every hero shows the hair (Nila v4's hero wore a fur hood and the lock learned it).
             "pick_prefer": GENERIC + HERO_CHECKS.get(n, []),
+            **({"prompt_age": int(tok["age"])} if tok["age"] else {}),
         })
 
 p = (BIBLE / "13d-player.md").read_text()
@@ -165,3 +167,4 @@ out.write_text(json.dumps(chars, indent=1, ensure_ascii=False) + "\n")
 print(f"{len(chars)} characters -> {out.relative_to(ROOT)}")
 for c in chars:
     assert c["pos"] and c["neg"] and c["heritage"] and 24 <= c["age"] <= 25, c["id"]
+    assert 24 <= c.get("prompt_age", 24) <= 29, c["id"]      # a prompt age stays in the twenties

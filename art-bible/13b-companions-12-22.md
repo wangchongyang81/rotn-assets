@@ -250,15 +250,16 @@ See 13-companions.md for rules and the field guide.
   light, silk clinging after rain, mud on her ankles.
 - **Habits & quirks:** plants seeds wherever she sits; names moths.
 - **Anchor tokens:** + `thick dark curly hair with small orchids and vine leaves woven in,
-  copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft
+  copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft
   figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders` / −
   `South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings,
-  feather headdress, feathers, bandeau, strapless, bikini top` / signature `a moss-green sleeveless
+  feather headdress, feathers, bandeau, strapless, bikini top, baby face, round childish cheeks,
+  teenage, adolescent, girlish` / signature `a moss-green sleeveless
   cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living
   vines, large soft dusk-brown moth wings folded behind her back` / evening `a moss-green silk
   sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her
   moth wings, orchids in her hair` / place `a lush rainforest of giant root bridges, pale moths in
-  the air, soft warm rain`.
+  the air, soft warm rain` / prompt age `27`.
 
 ---
 

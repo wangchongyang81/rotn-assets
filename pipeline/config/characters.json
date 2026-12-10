@@ -473,7 +473,7 @@
   "trigger": "rotn09",
   "heritage": "Zulu South African",
   "pos": "black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders",
-  "neg": "South Asian features, soft, delicate, shaved head, bald",
+  "neg": "South Asian features, soft, delicate, shaved head, bald, baby face, round childish cheeks, teenage, adolescent, girlish",
   "signature": "lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip",
   "evening": "a rust silk side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip",
   "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
@@ -509,7 +509,8 @@
     ],
     "crop": "face"
    }
-  ]
+  ],
+  "prompt_age": 27
  },
  {
   "id": "10",
@@ -835,8 +836,8 @@
   "age": 24,
   "trigger": "rotn16",
   "heritage": "Indigenous Amazonian Brazilian",
-  "pos": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, wide brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
-  "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top",
+  "pos": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
+  "neg": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top, baby face, round childish cheeks, teenage, adolescent, girlish",
   "signature": "a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back",
   "evening": "a moss-green silk sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her moth wings, orchids in her hair",
   "land": "a lush rainforest of giant root bridges, pale moths in the air, soft warm rain",
@@ -872,7 +873,8 @@
     ],
     "crop": "face"
    }
-  ]
+  ],
+  "prompt_age": 27
  },
  {
   "id": "17",
