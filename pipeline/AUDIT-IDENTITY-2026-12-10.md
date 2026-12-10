@@ -374,6 +374,48 @@ What the numbers say:
 
 One of three accepted. By the owner's rule (section 8, point 3) the other 31 were not started.
 
+### 4.5 Side runs after the re-test
+
+None of these touches a live lock, set or marker (`ROTN_LAB`, `tools/`).
+
+**Where Vama's longer neck comes from** (`tools/neckframe.py 18`; the neck check's own figures, same
+seeds, twelve per row, gated or not):
+
+| drawn with | neck, middle | figures that reach | whole figures gate 0 turned down |
+|---|---|---|---|
+| the checkpoint, no lock | 0.66 | the feet | 3 of 12 |
+| the checkpoint, the stretched neck named in the negative | 0.65 | the feet | 1 of 12 |
+| her first lock (eight figures) | 0.62 in the acceptance check, 0.63 here over the five the gate passed | the knees or hips | 3 of 8 |
+| her retrained lock | 0.69 | the knees or hips | 10 of 12 |
+| her retrained lock, the stretched neck named in the negative | 0.65 | the hips or knees | 10 of 12 |
+
+- My first guess, that a lock which has learned whole figures draws them smaller and the checkpoint
+  stretches small figures, is wrong: across 43 figures neck length does not move with the size of
+  the face in the frame (correlation -0.01), and her two locks draw the figure at the same size.
+- The measure is not the cause either: the same pictures at half size read the same (0.686 and
+  0.683).
+- The checkpoint's own whole figures sit at 0.66, two hundredths under the cap. Her first lock
+  drew a little under that and her retrained lock a little over. A median of eight is good to
+  about 0.02, so a lock that draws necks as the checkpoint does passes or fails the neck check by
+  the luck of its seeds.
+- Naming the stretched neck in the negative prompt (`body.NECK_NEG`) takes her retrained lock from
+  0.69 to 0.65. Every body-set image and every anchor is already drawn that way; the neck check's
+  figures are not. Whether the check should draw as the rest of the pipeline does is the owner's
+  decision (section 8); it has not been changed.
+- Not asked for but seen: gate 0 turned down ten of twelve whole-figure drafts from her retrained
+  lock on the age read (21 where 22 is asked), against three of eight for her first lock and three
+  of twelve with no lock. Nothing the gate turns down is kept, and her close-ups pass (15 of 16
+  expression renders), but a lock whose small faces read younger costs every later render tries.
+  `idcheck.py` now counts this for both locks; it is recorded and not yet a rule.
+
+**What the unread necks hide.** The neck rule can only read an upright figure facing the camera
+with its arms down. Of Vama's 19 body images 12 could be read (0.57 to 0.64) and 7 could not, and
+those went into her retrain unchecked. One of the seven, a view from behind, showed a gown open to
+the waist under a caption that says "long sleeves and a high neckline": the outfit read misses
+bare backs (it is CLIP's, and was known to miss two of three) and gate 0 has no class for one. It
+is clothed and no rule on nudity is touched, but a set must not teach a cut its caption denies.
+A body set now keeps no view from behind (`body.Shape.shows`), and that image is out of her set.
+
 ## 5. The three acceptance checks
 
 **Body.** Figures are rendered in the measuring pose three ways: her first lock with the build
