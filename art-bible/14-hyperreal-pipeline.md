@@ -72,6 +72,11 @@ and skips finished steps. No real-person image is used anywhere: identities come
      (golden on an Egyptian, orange on a Maya): `hero_from_face.py` renders 24 new candidates
      with that candidate's face held by the IdentityNet, under the hero prompt with the hair
      moved to the front, and the pick runs again over the whole pool.
+   - `hero.sh hair NN SEED '#rrggbb'` is for a colour that still will not render (Savitri's
+     orange went to her gown and the light in 27 candidates of 27): `hero_hair.py` finds the
+     hair of that candidate by its hue, its grain and its place on the head, tints it, and has
+     the checkpoint render it again inside that mask only. The face is the candidate's own
+     pixels. `review/hair-SEED.jpg` shows the mask and the tint.
    - `hero.sh retire NN` clears the character after a token fix; a lane renders a new pool.
    - A pool with the right face in the wrong clothes needs no new pool: only the hero's face
      feeds the set, so the wardrobe tokens are fixed, the hero approved and the outfit checked
@@ -121,7 +126,7 @@ and skips finished steps. No real-person image is used anywhere: identities come
 Two lanes share a card: `run.sh <ids>` and `ROTN_SIDE=1 run.sh <ids reversed>`. A lane first
 proposes a hero for any character that has none (five minutes, then it waits on the lead), then
 finishes approved heroes, and waits when there is nothing to do. Two GPU slots keep a third job
-off the 32 GB card (two set builds use 26.6 GB); one-off jobs (`hero.sh face`,
+off the 32 GB card (two set builds use 26.6 GB); one-off jobs (`hero.sh face`, `hero.sh hair`,
 `redo_anchors.sh`) wait in line for a slot. A step that crashes twice, or reports a result a
 rerun cannot change (no usable candidate, a hero that does not carry, a lock that failed, an
 incomplete anchor set), parks the character in `logs/lane/blocked-NN` until `hero.sh` clears it.

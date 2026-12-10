@@ -5,11 +5,13 @@
 #   hero.sh repick NN [SEED]       propose again (cand-SEED, or the best-ranked candidate); what the old hero built is set aside
 #   hero.sh face NN SEED [COUNT]   render new candidates with cand-SEED's face under the dossier's hair (hero_from_face.py),
 #                                  then propose again from the whole pool; waits in line for a GPU slot
+#   hero.sh hair NN SEED '#rrggbb' [COUNT]   repaint cand-SEED's hair in that colour, the face untouched (hero_hair.py),
+#                                  then propose again from the whole pool; waits in line for a GPU slot
 #   hero.sh rebuild NN [NN ...]    keep the approved hero; set aside its set, lock and anchors so the lane builds them again
 #   hero.sh retire NN              move the whole work folder to work/_retired (after a token fix: fresh candidates)
 #   hero.sh hold NN [NN ...]       stop the lanes working on a character once its current step ends
 #   hero.sh unblock NN             let the lane retry a parked step, or release a hold
-# repick, face, rebuild and retire refuse while a lane is working on the character.
+# repick, face, hair, rebuild and retire refuse while a lane is working on the character.
 set -uo pipefail
 R=/workspace/rotn; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/bin/python; L=$R/logs/lane
 export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1
@@ -73,6 +75,12 @@ case $cmd in
     export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
     slot sh -c "$PY hero_from_face.py $id $seed ${3:-24} && $PY pick.py $id" || { echo "$id keeps its hero"; exit 1; }
     aside $W; rm -f $L/blocked-$id $L/fail-$id-*; echo "proposed $id again from the face of cand-$seed (awaits approval)" ;;
+  hair)
+    id=$1; seed=$2; hex=${3#\#}; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
+    held $id
+    export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+    slot sh -c "$PY hero_hair.py $id $seed $hex ${4:-6} && $PY pick.py $id" || { echo "$id keeps its hero"; exit 1; }
+    aside $W; rm -f $L/blocked-$id $L/fail-$id-*; echo "proposed $id again with the hair of cand-$seed repainted #$hex (awaits approval)" ;;
   rebuild)
     for id in "$@"; do
       W=$(wdir $id); [ -n "$W" ] && [ -f $W/anchors/approved ] || { echo "$id has no approved hero"; continue; }
