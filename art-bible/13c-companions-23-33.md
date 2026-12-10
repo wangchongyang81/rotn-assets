@@ -46,10 +46,11 @@ See 13-companions.md for rules and the field guide.
 - **Anchor tokens:** + `long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall
   commanding full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender,
   cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini,
-  blonde hair, golden hair, brown hair` / signature `a long sea-blue linen judge's gown with long
+  blonde hair, golden hair, brown hair, baby face, round childish cheeks, teenage, adolescent,
+  girlish` / signature `a long sea-blue linen judge's gown with long
   sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare
   feet` / evening `a deep-blue silk gown with a high collar and long sleeves, deep blue scales
-  showing at the nape of her neck above the collar, a coral necklace`.
+  showing at the nape of her neck above the collar, a coral necklace` / prompt age `27`.
 
 ---
 
@@ -178,12 +179,12 @@ See 13-companions.md for rules and the field guide.
   collarbones.
 - **Habits & quirks:** faces the sun.
 - **Anchor tokens:** + `deep bronze golden-brown skin, Egyptian features, dark brown eyes lined with
-  black eyeliner, waist-length straight golden blonde hair, gold freckles on her shoulders,
-  long-limbed poised build` / − `South Asian features, cool shadow, matte, dark brown hair, black
-  hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes` /
+  black eyeliner, waist-length straight golden blonde hair, long-limbed poised build` / − `South Asian features, cool shadow, matte, dark brown hair, black
+  hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes,
+  freckles, baby face, round childish cheeks, teenage, adolescent, girlish` /
   signature `a white pleated linen dress with short sleeves and a round neckline, a broad gold
   collar necklace, a round polished mirror fan in her hand` / evening `a long pleated gold linen
-  gown with elbow-length sleeves, a broad gold collar necklace`.
+  gown with elbow-length sleeves, a broad gold collar necklace` / prompt age `27`.
 
 ---
 

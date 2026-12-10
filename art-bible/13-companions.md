@@ -55,6 +55,9 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   candidates and 15 of Raudri's 22. Such a dossier's token line carries `prompt age`, a number in
   the twenties above the design age, and `baby face, round childish cheeks, teenage, adolescent,
   girlish` in the negative. The design age does not change: the hero must still read 24–25.
+  With them Bhavani's next pool kept 15 of its first 18 candidates. Varuni and Varchas carry them
+  too (their re-picked heroes read 0.31 and 0.42 under 20), and Varchas's gold shoulder freckles
+  left her lock tokens, because the model put freckles on her face: scene CGs add them.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and
   light, never as horns-and-latex cliché.
