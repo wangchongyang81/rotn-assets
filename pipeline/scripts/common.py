@@ -424,6 +424,18 @@ class Outfit:
         ok, bad = self.sets[bool(strict)]
         return round((self.scale * f @ self.text.T).float()[0, ok + bad].softmax(-1)[:len(ok)].sum().item(), 3)
 
+# The match to the hero a kept set image had to reach in the first run, by the engine that drew the
+# set (dataset.py BARS): (close framing, body shot). The identity extension holds its new set images
+# to the same two numbers, per character. (The pilot of 2026-12-10 held all three of its characters
+# to the newer engine's pair; 02 Nila's set was drawn by the older one.)
+SET_BARS = {"ipadapter": (0.50, 0.40), "instantid": (0.60, 0.45)}
+
+def set_bars(c):
+    """(close, far): the first run's set bars for this character's engine."""
+    dj = cdir(c, "dataset") / "dataset.json"
+    engine = json.loads(dj.read_text()).get("engine", "ipadapter") if dj.exists() else "ipadapter"
+    return SET_BARS[engine]
+
 def cos(a, b):
     import numpy as np
     return float(np.dot(a, b))

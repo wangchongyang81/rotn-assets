@@ -16,8 +16,9 @@ lock the rest:
          fear. The strength steps down when a try keeps the face and loses the expression, and up
          when it is the other way round.
 Every image passes gate 0, shows one figure, wears what its caption says and matches the hero at
-the face set's own bars (0.45 for a body shot, 0.60 for a close one). An expression image must also
-read as its expression and not as a calm face. What does not pass is left out: no bar moves.
+her face set's own bars (common.set_bars: 0.60 for a close frame and 0.45 for a body shot where the
+set engine drew her first set, 0.50 and 0.40 where the older engine did). An expression image must
+also read as its expression and not as a calm face. What does not pass is left out: no bar moves.
 The face of a body image is painted again at full size where it stands (refit.py), and that painted
 face must clear the close-up bar as well as the whole image the body-shot bar: a body set of loose
 small faces loosened the retrained lock's face at that size (02 Nila, 2026-12-10).
@@ -38,7 +39,7 @@ lora = cdir(c, "lora") / f"{c['trigger']}.safetensors"
 if not lora.exists():
     sys.exit("no locked LoRA")
 N = int(os.environ.get("ROTN_IDSET_N", "24" if kind == "body" else "16"))
-FAR, CLOSE = 0.45, 0.60                  # dataset.py's bars for the InstantID engine
+CLOSE, FAR = set_bars(c)                 # the first run's bars for her set's engine
 out = cdir(c, "idset", kind); dj = cdir(c, "idset") / f"{kind}.json"
 if not FIX:
     for stale in out.glob("*"):          # a run that was cut short starts clean: the tries replay the same seeds
@@ -85,7 +86,7 @@ def fitted(img, f, wear, seed):
     """The image with its face painted again, its face record and both matches; None when the painted
     face misses the close-up bar at full size or the whole image no longer passes."""
     # Half strength keeps the most of the picture; where that leaves the face short of the bar, a
-    # stronger pass lets the lock draw more of it (02 Nila: 12 of 24 cleared 0.60 at half strength).
+    # stronger pass lets the lock draw more of it.
     for strength in (0.5, 0.65):
         new, square = refit(inpaint, c, img, f, seed, strength)
         e = face.embed(square)

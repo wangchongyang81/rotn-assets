@@ -53,9 +53,9 @@ READS, TRIES = 12, 18
 NEED = 6          # readable figures a lock's median needs
 GAP = 0.10        # two to three times the error of a difference of two medians of twelve
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
-CLOSE = 0.60      # the close-up bar of the set engine (dataset.py)
 HELD = 5
 c = character(sys.argv[1]); t0 = time.time()
+CLOSE = set_bars(c)[0]      # the close-up bar her face set was built to
 live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
 # The first lock, for comparison: where a retrained lock was accepted before (the pilot's 18), it is the -v1 file.
 v1 = cdir(c, "lora") / f"{c['trigger']}-v1.safetensors"; first = v1 if v1.exists() else live
