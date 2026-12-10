@@ -100,6 +100,10 @@ def use(lora):
 # The body check.
 lead, against = push(c)
 unread = {}
+turned = {}      # whole figures gate 0 would turn down, per pass: [turned down, drawn]. Recorded, not yet a check:
+                 # 18 Vama's retrained lock had 10 of 12 such figures turned down on the age read against 3 of 8 for her first.
+def gated(key, img):
+    t = turned.setdefault(key, [0, 0]); t[1] += 1; t[0] += 0 if gate.check(img)[0] else 1
 def figures(told):
     """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read.
     Why the others could not be read is counted in `unread`."""
@@ -111,6 +115,7 @@ def figures(told):
                 + f"{his_her(c, MEASURE)}")
         img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "") + f"cropped, close-up, {HAIR_NEG}",
                    width=832, height=1216, num_inference_steps=30, guidance_scale=5.5, generator=G(62000 + i)).images[0]
+        gated("told" if told else "alone", img)
         found = face.all(img); r, w = shape.read(img, found[0] if len(found) == 1 else None)
         if r:
             reads.append(r)
@@ -156,6 +161,7 @@ def necks():
                 "slim trousers, in a plain sunlit courtyard, overcast diffuse light, neutral expression, fully clothed, sharp focus")
         img = pipe(text, negative_prompt=f"{negative(c)}, cropped, close-up, {HAIR_NEG}", width=832, height=1216,
                    num_inference_steps=30, guidance_scale=5.5, generator=G(62500 + i)).images[0]
+        gated("necks", img)
         found = face.all(img); r = shape.neck(img, found[0] if len(found) == 1 else None)[0]
         if r:
             reads.append(r["neck"])
@@ -165,7 +171,10 @@ for stale in proof.glob("*"):
     stale.unlink()
 use(first); ref = figures(True); alone = figures(False); x_first = faces(None); n_first = necks()
 not_read = {"reference": dict(unread.get("told", {})), "first": dict(unread.get("alone", {}))}; unread.clear()
+gate_first = {k: list(v) for k, v in turned.items()}; turned.clear()
 use(new); got = figures(False); x_new = faces(proof); n_new = necks(); not_read["new"] = dict(unread.get("alone", {}))
+gate_new = {k: list(v) for k, v in turned.items()}
+share = lambda g: (sum(v[0] for k, v in g.items() if k != "told"), sum(v[1] for k, v in g.items() if k != "told"))
 m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
 w_ref, w_first, w_new = width(ref), width(alone), width(got)
 if None in (w_ref, w_first, w_new):
@@ -187,6 +196,8 @@ log(c, f"idcheck body: first lock alone W {w_first} {m_first}")
 log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'passed' if body_ok else 'NOT passed'}")
 log(c, f"idcheck neck: first lock {k_first} over {len(n_first)} figures, new lock {k_new} over {len(n_new)}; her cap {cap}; "
        f"neck check {'passed' if neck_fine else 'NOT passed'}")
+log(c, "idcheck gate 0 on the whole figures drawn with nothing named (measured, not kept): first lock turned down "
+       f"{share(gate_first)[0]} of {share(gate_first)[1]}, new lock {share(gate_new)[0]} of {share(gate_new)[1]} {gate_first} {gate_new}")
 log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
        f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); expression check {'passed' if expr_ok else 'NOT passed'}")
 
@@ -227,6 +238,7 @@ report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_o
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
           "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
           "reads": {"reference": ref, "first": alone, "new": got}, "not_read": not_read,
+          "gate_turned_down": {"first": gate_first, "new": gate_new},
           "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,
           "proof_body": body_rows, "minutes": round((time.time() - t0) / 60, 1)}
 (where / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
