@@ -90,17 +90,22 @@ def finish(base, s):
         ImageDraw.Draw(mask).ellipse(((x0 - left - 0.35 * fw) * k, (y0 - top - 0.55 * fh) * k,
                                       (x1 - left + 0.35 * fw) * k, (y1 - top + 0.30 * fh) * k), fill=255)
         mask = mask.filter(ImageFilter.GaussianBlur(24)); use(c, 0.9)
-        # Only her own pixels are set back: the ellipse reaches past the hair into the sky, and a
-        # repainted patch of sky around the head is the same halo again.
         cx, cy = int((x0 + x1) / 2), int((y0 + y1) / 2)
         own = next((q for q in figures if q[min(cy, H - 1), min(cx, W - 1)]), None)
-        back = mask
-        if own is not None:
-            fig = Image.fromarray((own * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).crop((left, top, left + side, top + side))
-            back = ImageChops.multiply(mask, fig.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4)))
         new = paint(f"{c['trigger']}, close-up portrait photograph of {subject(c)}, {c['pos']}, {LOOK}, {c['heritage']} face, {HOUSE_POS}",
                     negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", image=crop, mask_image=mask, strength=0.6,
                     width=1024, height=1024, num_inference_steps=30, guidance_scale=5.0, generator=G(s + 100)).images[0]
+        # Only her own pixels are set back: the ellipse reaches past the hair into the sky, and a
+        # repainted patch of sky around the head is the same halo again. "Her own" is her outline
+        # before this pass and her outline after it, together (a head painted a little larger must
+        # keep its hair; held to the old outline alone it came out cropped at the crown).
+        back = mask
+        if own is not None:
+            trial = img.copy(); trial.paste(Image.composite(new, crop, mask).resize((side, side), Image.LANCZOS), (left, top))
+            after = next((q for q in outlines(trial) if q[min(cy, H - 1), min(cx, W - 1)]), None)
+            both = own if after is None else (own | after)
+            fig = Image.fromarray((both * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).crop((left, top, left + side, top + side))
+            back = ImageChops.multiply(mask, fig.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(5)))
         new = Image.composite(new, crop, back).resize((side, side), Image.LANCZOS)
         img.paste(new, (left, top))
     pipe.unload_lora_weights()
