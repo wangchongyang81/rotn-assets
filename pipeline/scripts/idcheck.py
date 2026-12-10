@@ -21,8 +21,10 @@ verify.py's and were applied before this step.
 A lock that passes takes the first lock's place; the first lock stays beside it as
 <trigger>-v1.safetensors, and the anchors made with it are set aside so the lane renders them again.
 A lock that does not pass changes nothing: exit 3, and the first lock stands.
+ROTN_IDCHECK_DRY=<lora file> reads that file the same way and writes the proof sheets and
+idset/check-dry.json, and replaces nothing: for looking at a lock that missed the face bars.
 Usage: idcheck.py <id>"""
-import json, random, shutil, sys, time, torch
+import json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
 from body import Body, profile, apart, build_words, RATIOS
@@ -32,6 +34,9 @@ TOL = {"hip_shoulder": 0.10, "head_torso": 0.12, "leg_torso": 0.12}
 BUILD = 0.25
 c = character(sys.argv[1]); t0 = time.time()
 first = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
+DRY = os.environ.get("ROTN_IDCHECK_DRY")
+if DRY:
+    new = pathlib.Path(DRY)
 if not new.exists():
     sys.exit("no retrained lock; run verify.py with ROTN_STAGE=2 first")
 pipe = load_sdxl(); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
@@ -126,8 +131,10 @@ del pipe; torch.cuda.empty_cache()
 report = {"accepted": body_ok, "bars": {"need": NEED, "tol": TOL, "build": BUILD}, "reference": ref,
           "first_alone": alone, "new_alone": got, "apart_first": d_first, "apart_new": d_new, "fit": fit, "proof": rows,
           "minutes": round((time.time() - t0) / 60, 1)}
-(cdir(c, "idset") / "check.json").write_text(json.dumps(report, indent=1))
+(cdir(c, "idset") / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
 log(c, f"idcheck: body check {'passed' if body_ok else 'NOT passed'}; proof match to hero: body {rows['body']}, expressions {rows['expr']}")
+if DRY:
+    sys.exit(0)
 if not body_ok:
     print("body check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
 # The new lock takes the first one's place. The first is kept beside it; what was rendered with it
