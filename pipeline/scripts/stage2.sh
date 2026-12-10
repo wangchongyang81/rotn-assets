@@ -28,10 +28,18 @@ train() {
   train_busy && return 2
   try $1 train2 bash train.sh $1
 }
+# tidy <id>: a retrain leaves four epoch files of 170 MB; once the character is settled only the one
+# the lock test chose is of use (the volume filled up on 2026-12-10). The first lock is not touched.
+tidy() {
+  local W best; W=$(wdir $1); [ -d $W/lora2 ] || return 0
+  best=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['best']['lora'])" $W/verify2/report.json 2>/dev/null)
+  [ -n "$best" ] && [ -f "$W/lora2/$best" ] || return 0
+  for f in $W/lora2/lora-$1*.safetensors; do [ "$(basename $f)" = "$best" ] || rm -f $f; done
+}
 # settled <id> <report> <text> <reason>: the step ended with exit 3 and its report says why
 settled() {
   [ -f $L/blocked-$1 ] && grep -q "$3" "$2" 2>/dev/null || return 1
-  rm -f $L/blocked-$1; echo "$4" > $(wdir $1)/kept-v1; touch $(wdir $1)/done2
+  rm -f $L/blocked-$1; echo "$4" > $(wdir $1)/kept-v1; touch $(wdir $1)/done2; tidy $1
   say "$1 keeps her first lock: $4"
 }
 close() {
@@ -44,5 +52,5 @@ close() {
   fi
   [ -f $W/anchors/anchors.json ] || try $ID anchors $PY anchors.py $ID || return 1
   try $ID export $PY export.py $ID || return 1
-  touch $W/done2; say "$ID done (full identity)"
+  touch $W/done2; tidy $ID; say "$ID done (full identity)"
 }
