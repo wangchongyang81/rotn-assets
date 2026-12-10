@@ -137,7 +137,7 @@ if FIX:
            f"{mean([m['arc_close'] for m in items])} (bar {CLOSE}); {len(outfits)} outfits")
     N = old["kept"]; enough = len(items) >= 18 and len(outfits) >= 4
 elif kind == "body":
-    from body import Body, Shape, profile, apart, build_words, push, neck_ok, neck_cap, NECK_CAP, NECK_NEG, RATIOS
+    from body import Body, Shape, profile, apart, build_words, push, neck_taught, neck_cap, NECK_CAP, NECK_NEG, RATIOS
     body = Body(c); built = build_words(c); shape = Shape(); lost.update(neck=0)
     # The dossier's build named twice at the head of the prompt, and its opposite in the negative
     # (body.push): named once, Vidhi's "broad-shouldered solid build" came out slender in the pilot.
@@ -223,8 +223,8 @@ elif kind == "body":
         if done is None:
             continue
         img, f, arc, close = done
-        fine, nk = neck_ok(c, shape, img, f)
-        if not fine:                      # a neck that reads stretched is not taught
+        fine, nk = neck_taught(c, shape, img, f)
+        if not fine:                      # a neck over what may be taught (body.NECK_TEACH): the lock would draw it longer still
             lost["neck"] += 1; continue
         name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))

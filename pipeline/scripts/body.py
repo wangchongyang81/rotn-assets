@@ -273,9 +273,24 @@ SHAPE = ("chest", "waist", "hip", "shoulder", "waist_hip")
 # collar, a scarf or raised shoulders, not from a short neck.
 NECK_CAP, NECK_CAP_LONG = 0.68, 0.82
 NECK_NEG = "elongated neck, stretched neck, very long neck, giraffe neck"
+# What a body set may teach sits under what is accepted. A lock draws its necks 0.05 to 0.09 above the
+# middle of the necks it was taught (three retrains: Nila's set 0.45, her lock 0.55; Vidhi's 0.56 and
+# 0.60; Vama's 0.60 and 0.69, over her cap although no image of her set was). So a body image is
+# taught only up to NECK_TEACH: a set capped there has its middle near 0.55 and its lock near 0.62.
+NECK_TEACH = 0.60
 
 def neck_cap(c):
     return NECK_CAP_LONG if re.search(r"\blong neck\b", c.get("pos") or "", re.I) else NECK_CAP
+
+def neck_teach(c):
+    """The longest neck a body-set image of hers may show: NECK_TEACH, or as far under the long cap
+    for the dossier that names a long neck."""
+    return round(neck_cap(c) - (NECK_CAP - NECK_TEACH), 2)
+
+def neck_taught(c, shape, img, face):
+    """(False only when the neck can be read and is over what a body set may teach, the read or None)."""
+    r = shape.neck(img, face)[0]
+    return (r is None or r["neck"] <= neck_teach(c)), (None if r is None else r["neck"])
 
 def neck_ok(c, shape, img, face):
     """(False only when the neck can be read and is over her cap, the read or None)."""

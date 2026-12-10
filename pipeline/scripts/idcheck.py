@@ -44,6 +44,14 @@ from 0.70 up a neck looks stretched), or, where the first lock's own necks are o
 is no longer than the first lock's: a retrain must not lengthen a neck. Fewer than four readable
 necks is not a pass.
 
+The age check asks: does the retrained lock read younger? Gate 0 is put to every whole figure the
+body check and the neck check draw with nothing named (drafts at body size, measured and thrown
+away). About half of them read 21 where the gate asks 22 with either lock, which is why a delivered
+body shot gets a second pass and a gate after it. The retrained lock must not be turned down on
+more than AGE_MORE of its figures above the first lock's share: 18 Vama's retrain lost 19 of 25
+against 9 of 20 and read 21 in the middle against 22. With some twenty figures a side the share is
+good to about 0.11, so a difference of 0.25 is not chance. Fewer than twelve figures a side is no test.
+
 The proof sheets come from the new lock: a body sheet (three outfits by three poses, with the hires
 pass every delivered body shot gets) and the expression sheet (the better render of each expression).
 A cell that fails gate 0 is a grey tile and is never kept.
@@ -68,6 +76,7 @@ NEED = 6          # readable figures a lock's median needs
 GAP = 0.10        # two to three times the error of a difference of two medians of twelve
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
 HELD = 5
+AGE_MORE = 0.25   # see the age check below
 c = character(sys.argv[1]); t0 = time.time()
 CLOSE = set_bars(c)[0]      # the close-up bar her face set was built to
 live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
@@ -201,7 +210,9 @@ log(c, f"idcheck body: first lock alone W {w_first} {m_first}")
 log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'passed' if body_ok else 'NOT passed'}")
 log(c, f"idcheck neck: first lock {k_first} over {len(n_first)} figures, new lock {k_new} over {len(n_new)}; her cap {cap}; "
        f"neck check {'passed' if neck_fine else 'NOT passed'}")
-log(c, "idcheck gate 0 on the whole figures drawn with nothing named (measured, not kept): first lock turned down "
+g0, g1 = share(gate_first), share(gate_new)
+age_fine = not (g0[1] >= 12 and g1[1] >= 12 and g1[0] / g1[1] - g0[0] / g0[1] > AGE_MORE)
+log(c, f"idcheck age: {'passed' if age_fine else 'NOT passed'}; gate 0 on the whole figures drawn with nothing named (measured, not kept): first lock turned down "
        f"{share(gate_first)[0]} of {share(gate_first)[1]} (age read, middle: {age(gate_first)}), new lock {share(gate_new)[0]} of "
        f"{share(gate_new)[1]} (age read, middle: {age(gate_new)})")
 log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
@@ -237,10 +248,11 @@ for i, wear in enumerate(WEAR):
 contact_sheet(sorted(proof.glob("body-*.png")), cdir(c, "review") / f"{tag}proof-body.jpg", cols=3)
 contact_sheet([best[n] for n in EXPR], cdir(c, "review") / f"{tag}proof-expr.jpg", cols=4)
 del pipe; torch.cuda.empty_cache()
-accepted = bool(body_ok and expr_ok and neck_fine)
-report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok), "neck_ok": bool(neck_fine),
+accepted = bool(body_ok and expr_ok and neck_fine and age_fine)
+report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok), "neck_ok": bool(neck_fine), "age_ok": bool(age_fine),
           "neck": {"cap": cap, "first": k_first, "new": k_new, "reads_first": n_first, "reads_new": n_new},
-          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD},
+          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD,
+                   "age_more": AGE_MORE},
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
           "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
           "reads": {"reference": ref, "first": alone, "new": got}, "not_read": not_read,
@@ -248,12 +260,12 @@ report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_o
           "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,
           "proof_body": body_rows, "minutes": round((time.time() - t0) / 60, 1)}
 (where / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
-log(c, f"idcheck: {'accepted' if accepted else 'NOT accepted'} (body {body_ok}, neck {neck_fine}, expressions {expr_ok}); "
+log(c, f"idcheck: {'accepted' if accepted else 'NOT accepted'} (body {body_ok}, neck {neck_fine}, expressions {expr_ok}, age {age_fine}); "
        f"proof body match to hero {body_rows}")
 if DRY:
     sys.exit(0)
 if not accepted:
-    print("body, neck or expression check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
+    print("body, neck, expression or age check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
 # The new lock takes the first one's place. The first is kept beside it; what was rendered with it
 # is set aside, so the lane renders the anchors again and nothing of the first lock ships with the second.
 if not v1.exists():

@@ -34,6 +34,10 @@ from body import Shape, neck_ok, hero_source
 
 c = character(sys.argv[1]); parts = (sys.argv[2] if len(sys.argv) > 2 else "face,hero,body,expr").split(",")
 LAB = os.environ.get("ROTN_LAB"); TRUTH = os.environ.get("ROTN_TRUTH", "1") != "0"
+# ROTN_HERO_CUT=wide keeps the first run's hero crop even where the hero's neck reads over the cap: 18 Vama's
+# retrain on the tighter cut read a year younger at body size, and her first lock, taught on the wide
+# crop of the same hero, drew necks at 0.62. An audit run tells the two apart.
+HERO_CUT = os.environ.get("ROTN_HERO_CUT", "auto")
 out = cdir(c, "lab", LAB, "set") if LAB else cdir(c, "dataset2")
 REPEATS = {"hero": int(os.environ.get("ROTN_HERO_REPEATS", "100")), "body": int(os.environ.get("ROTN_BODY_REPEATS", "6")),
            "expr": int(os.environ.get("ROTN_EXPR_REPEATS", "5"))}
@@ -138,7 +142,7 @@ for d in sorted(cdir(c, "dataset").glob("*_*")):
     is_hero = not d.name.startswith("10_")
     if is_hero and "hero" in parts:
         name = f"{REPEATS['hero']}_{c['trigger']}"; copy(d, name, False)
-        cut, hero_neck = hero_source(c, shape, face) if TRUTH else (None, None)
+        cut, hero_neck = hero_source(c, shape, face) if TRUTH and HERO_CUT != "wide" else (None, None)
         if cut is not None and cut.name != "hero-face.png":          # the hero's neck reads long: the tighter cut
             for q in (out / name).glob("*.png"):
                 Image.open(cut).convert("RGB").save(q)
