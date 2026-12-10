@@ -4,7 +4,8 @@ face bars. Why each check is what it is: pipeline/AUDIT-IDENTITY-2026-12-10.md.
 
 The body check asks one question: does the lock draw her body without being told what it is?
 Figures are rendered three ways with the same seeds, all in the measuring pose (upright, facing the
-camera, arms raised, fitted clothes), until READS of each can be read or TRIES are spent:
+camera, arms raised, fitted clothes), until READS of each can be read or TRIES are spent (TRIES_TOLD
+for the first of them: a pushed build takes the pose less often):
   told    the first lock, with the dossier's build named and pushed (body.push), as the body set was
           drawn: the body the set shows. This is the reference.
   first   the first lock with nothing named: what that lock holds by itself.
@@ -62,6 +63,7 @@ import numpy as np
 from expr import EXPR, Reader, SHOWN, expressive
 
 READS, TRIES = 12, 18
+TRIES_TOLD = 36   # a pushed build is read less often (18 Vama's "generous hips": 4 of 18, and no reference)
 NEED = 6          # readable figures a lock's median needs
 GAP = 0.10        # two to three times the error of a difference of two medians of twelve
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
@@ -97,19 +99,23 @@ def use(lora):
 
 # The body check.
 lead, against = push(c)
+unread = {}
 def figures(told):
-    """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read."""
-    reads = []
-    for i in range(TRIES):
+    """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read.
+    Why the others could not be read is counted in `unread`."""
+    reads = []; why = unread.setdefault("told" if told else "alone", {})
+    for i in range(TRIES_TOLD if told else TRIES):
         if len(reads) >= READS:
             break
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told and lead else "")
                 + f"{his_her(c, MEASURE)}")
         img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "") + f"cropped, close-up, {HAIR_NEG}",
                    width=832, height=1216, num_inference_steps=30, guidance_scale=5.5, generator=G(62000 + i)).images[0]
-        found = face.all(img); r = shape.read(img, found[0] if len(found) == 1 else None)[0]
+        found = face.all(img); r, w = shape.read(img, found[0] if len(found) == 1 else None)
         if r:
             reads.append(r)
+        else:
+            why[w] = why.get(w, 0) + 1
     return reads
 def width(reads):
     """The lock's W: the median over its figures of chest + waist + hip; None under NEED figures."""
@@ -158,7 +164,8 @@ def necks():
 for stale in proof.glob("*"):
     stale.unlink()
 use(first); ref = figures(True); alone = figures(False); x_first = faces(None); n_first = necks()
-use(new); got = figures(False); x_new = faces(proof); n_new = necks()
+not_read = {"reference": dict(unread.get("told", {})), "first": dict(unread.get("alone", {}))}; unread.clear()
+use(new); got = figures(False); x_new = faces(proof); n_new = necks(); not_read["new"] = dict(unread.get("alone", {}))
 m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
 w_ref, w_first, w_new = width(ref), width(alone), width(got)
 if None in (w_ref, w_first, w_new):
@@ -175,7 +182,7 @@ expr_ok = len(h_new) >= HELD and len(h_new) >= len(h_first)
 cap = neck_cap(c); mid = lambda v: round(float(np.median(v)), 3) if len(v) >= 4 else None
 k_first, k_new = mid(n_first), mid(n_new)
 neck_fine = k_new is not None and k_new <= max(cap, k_first or 0.0)
-log(c, f"idcheck body: build pushed '{lead}' against '{against}'; reference W {w_ref} {m_ref}")
+log(c, f"idcheck body: build pushed '{lead}' against '{against}'; reference W {w_ref} {m_ref}; figures not read: {not_read}")
 log(c, f"idcheck body: first lock alone W {w_first} {m_first}")
 log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'passed' if body_ok else 'NOT passed'}")
 log(c, f"idcheck neck: first lock {k_first} over {len(n_first)} figures, new lock {k_new} over {len(n_new)}; her cap {cap}; "
@@ -219,7 +226,7 @@ report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_o
           "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD},
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
           "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
-          "reads": {"reference": ref, "first": alone, "new": got},
+          "reads": {"reference": ref, "first": alone, "new": got}, "not_read": not_read,
           "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,
           "proof_body": body_rows, "minutes": round((time.time() - t0) / 60, 1)}
 (where / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
