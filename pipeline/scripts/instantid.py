@@ -137,7 +137,7 @@ class InstantID:
         return {(height // s) * (width // s): F.interpolate(m, size=(height // s, width // s), mode="area").reshape(1, 1, -1, 1)
                 for s in (16, 32)}
 
-    def render(self, prompt, negative_prompt, width, height, seed, scale=0.8, steps=30, accept=None):
+    def render(self, prompt, negative_prompt, width, height, seed, scale=0.8, steps=30, accept=None, guidance=GUIDANCE):
         """One image. None when the draft shows no face or more than one; False when accept(draft, box)
         turns the draft down, which saves the face pass (two thirds of a try) on a composition the
         caller would drop anyway."""
@@ -154,7 +154,7 @@ class InstantID:
         self.state.update(on=True, scale=scale * ADAPTER, mask=self.head_mask(box, width, height))
         try:
             return self.pipe(prompt, image=vendor.draw_kps(draft, kps), image_embeds=self.emb,
-                             controlnet_conditioning_scale=scale, num_inference_steps=steps, guidance_scale=GUIDANCE,
+                             controlnet_conditioning_scale=scale, num_inference_steps=steps, guidance_scale=guidance,
                              generator=torch.Generator("cuda").manual_seed(seed), **kw).images[0]
         finally:
             self.state["on"] = False
