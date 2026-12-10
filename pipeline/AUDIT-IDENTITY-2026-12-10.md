@@ -416,6 +416,70 @@ bare backs (it is CLIP's, and was known to miss two of three) and gate 0 has no 
 is clothed and no rule on nudity is touched, but a set must not teach a cut its caption denies.
 A body set now keeps no view from behind (`body.Shape.shows`), and that image is out of her set.
 
+**Can a body set teach Vidhi's build?** No. Her body set was drawn again as whole figures in
+fitted, covering clothes (`ROTN_BODY_FIT=1`: 21 kept of 46 tries, every one to the hips or knees,
+necks 0.45 to 0.68) and her lock retrained on it twice:
+
+| retrain | lock test, best epoch | W with nothing named (2.14 needed) | neck | expressions shown / held at 0.60 / at 0.50 |
+|---|---|---|---|---|
+| the re-test (old body set, 19 of 24 cut above the hips) | 0.680 / 0.480 / 0.540 | 2.02 | 0.62 | 7 / 4 / 6 |
+| `fit`: the new body set, same weights | 0.690 / 0.605 / 0.542 | 2.04 | 0.60 | 8 / 1 / 5 |
+| `fit2x`: the new body set at twice the weight, read at half its training (pod B restarted under it) | 0.641 / 0.450 / 0.508 | 1.99 | 0.61 | 7 / 3 / 5 |
+
+Told and pushed, her first lock draws 2.21; alone it draws 2.07. No retrain moved toward 2.21.
+18 Vama's acceptance read was repeated with 36 tries for the reference: her build pushed reads 2.14
+(12 figures of 36; in 21 the figure would not raise its arms), her first lock alone 2.005 and her
+retrained lock alone 2.001. So her body check fails on the measure itself, as Vidhi's does.
+
+What this says: a build that is not the checkpoint's default is drawn when the prompt names it and
+is not learned by the lock, in any of four retrains on body sets drawn with that build named. The
+checkpoint draws three builds from words (2.5); a body set drawn with it shows its own slim build a
+little widened, and that is not enough for a lock to take. The body check as written (section 5)
+can therefore only be passed by a character whose dossier build her first lock already draws.
+`tools/buildsurvey.py` is counting how many of the 34 that is.
+
+**The neck follows the body set.** With three characters retrained, the neck a lock draws sits
+0.05 to 0.09 above the middle of the necks it was taught:
+
+| | first set | first lock draws | body set | retrained lock draws |
+|---|---|---|---|---|
+| 02 Nila | 0.45 | 0.49 | 0.45 | 0.55 |
+| 10 Vidhi (`fit`) | 0.59 | 0.63 | 0.56 | 0.60 |
+| 18 Vama | 0.56 | 0.62 | 0.60 | 0.69 |
+
+Vama's body set held longer necks than her first set, all of them under the cap, and her retrained
+lock went over it. The necks the rule could not read are not the cause: measured loosely they sit
+at 0.59 to 0.69 for her five and 0.50 to 0.63 for Vidhi's five. So the cap that decides what may be
+taught has to sit under the cap that decides what is accepted: a body image over 0.60 is to be
+left out of training (a stricter rule, to be coded with the owner's answers).
+
+**The age read at body size.** Gate 0 on the whole figures each lock draws with nothing named
+(drafts without the second pass, measured and thrown away):
+
+| | first lock: turned down, age read | retrained lock: turned down, age read |
+|---|---|---|
+| 10 Vidhi (`fit`) | 11 of 23, 22 | 12 of 22, 22 |
+| 18 Vama | 9 of 20, 22 | 19 of 25, 21 |
+
+About half of all whole-figure drafts read 21 where the gate asks 22, with either lock: a face 100
+to 160 px high reads young, which is why every delivered body shot gets a second pass and a gate
+after it. Vama's retrain reads a year younger again and loses three in four. A retrain that the
+gate turns down clearly more often than her first lock is not to be accepted (stricter; to be
+coded with the owner's answers). Why hers does and Vidhi's does not is not known; hers is the only
+one trained on the tighter cut of the hero.
+
+**Pose control and the two-character cutscene** (owed from the first order):
+
+- `tools/posedemo.py`: three poses taken as skeletons from kept body images, drawn for 02, 10 and
+  18 with their live locks through the pose ControlNet, then the second pass, then the face painted
+  again at full size (`refit.py`). Eight of nine cells kept; one had no try that passed gate 0.
+  The face's match to the hero was 0.35 to 0.61 before the repaint and 0.57 to 0.75 after it.
+- `scripts/duo.py 02 18`: the scene is drawn without a lock, each figure is painted again in her
+  own outline with her lock (hair and clothes), then each face. The first version painted the faces
+  only and gave Nila brown curls, because a scene drawn from words mixes the two descriptions. Kept
+  scene: Nila matches her own hero at 0.63 and Vama's at 0.04; Vama hers at 0.73 and Nila's at 0.15.
+  Nila's coat kept the scene's white where hers is blue: colour survives a repaint at 0.7.
+
 ## 5. The three acceptance checks
 
 **Body.** Figures are rendered in the measuring pose three ways: her first lock with the build
@@ -494,3 +558,20 @@ one epoch file each, and their share of the hub), so nothing of the first run ha
    favourable results, which is taken to mean: all three accepted by the checks of section 5 and
    their sheets right to the eye. If any of the three is not accepted, nothing starts and the owner
    is shown the numbers.
+
+**Open with the owner since 20:50 UTC** (asked with the sheets and the numbers of 4.4 and 4.5;
+nothing below is changed until the owner answers):
+
+4. **The expression check's identity bar**: one bar for all 34, 0.50, the lock test's bar against
+   the hero, in place of each character's set bar (0.50 for fourteen, 0.60 for twenty).
+5. **The body check**: "the retrain must not change her body" (with the build named it draws what
+   her first lock draws; with nothing named it does not drift) in place of "the lock draws her
+   build without being told", which no retrain has met where the build is not the checkpoint's
+   default. The build would then be carried by naming it in every prompt, as the pipeline does and
+   as the Venice briefing would say.
+6. **The neck check**: its figures drawn as every set image and anchor is drawn, with the
+   stretched neck named in the negative prompt.
+
+Two stricter rules will be added with those answers and need none: a body-set image with a neck
+over 0.60 is not taught, and a retrain that gate 0 turns down clearly more often than the first
+lock is not accepted.
