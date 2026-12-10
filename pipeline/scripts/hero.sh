@@ -5,7 +5,8 @@
 #   hero.sh repick NN [SEED]       propose again (cand-SEED, or the best-ranked candidate); what the old hero built is set aside
 #   hero.sh face NN SEED [COUNT]   render new candidates with cand-SEED's face under the dossier's hair (hero_from_face.py),
 #                                  then propose again from the whole pool; waits in line for a GPU slot
-#   hero.sh hair NN SEED '#rrggbb' [COUNT]   repaint cand-SEED's hair in that colour, the face untouched (hero_hair.py),
+#   hero.sh hair NN SEED '#rrggbb' [COUNT] ['#now']   repaint cand-SEED's hair in that colour, the face untouched
+#                                  (hero_hair.py; '#now' names the hair's present colour where a crown hides the hairline),
 #                                  then propose again from the whole pool; waits in line for a GPU slot
 #   hero.sh rebuild NN [NN ...]    keep the approved hero; set aside its set, lock and anchors so the lane builds them again
 #   hero.sh retire NN              move the whole work folder to work/_retired (after a token fix: fresh candidates)
@@ -79,7 +80,8 @@ case $cmd in
     id=$1; seed=$2; hex=${3#\#}; W=$(wdir $id); [ -n "$W" ] || { echo "$id has no work folder"; exit 1; }
     held $id
     export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-    slot sh -c "$PY hero_hair.py $id $seed $hex ${4:-6} && $PY pick.py $id" || { echo "$id keeps its hero"; exit 1; }
+    now=${5:-}; now=${now#\#}
+    slot sh -c "$PY hero_hair.py $id $seed $hex ${4:-6} $now && $PY pick.py $id" || { echo "$id keeps its hero"; exit 1; }
     aside $W; rm -f $L/blocked-$id $L/fail-$id-*; echo "proposed $id again with the hair of cand-$seed repainted #$hex (awaits approval)" ;;
   rebuild)
     for id in "$@"; do

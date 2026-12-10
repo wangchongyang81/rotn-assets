@@ -7,7 +7,11 @@ rendered again inside that mask by the project checkpoint. Outside the mask the 
 candidate's own pixels, so the face that was chosen is the face that is kept.
 The new images join the pool as cand-4000 and up; pick.py ranks them with the rest, and the lead
 approves as always. review/hair-<seed>.jpg shows the mask and the tint for that review.
-Usage: hero_hair.py <id> <seed of the candidate> <#rrggbb> [count=6]   (count 0: the review image only)"""
+The hair's present colour is read from the strip above the forehead. Under a crown that strip is the
+crown (Varuni's coral: the mask became the crown's shadow line), so the colour to replace can be
+named instead: with her dark roots named, only the roots are repainted to match her white curls.
+Usage: hero_hair.py <id> <seed of the candidate> <#rrggbb> [count=6] [#rrggbb of the hair now]
+       (count 0: the review image only)"""
 import re, sys
 import cv2
 import numpy as np
@@ -16,8 +20,10 @@ from diffusers import StableDiffusionXLInpaintPipeline
 from common import *
 
 c = character(sys.argv[1]); pool = cdir(c, "candidates"); src = pool / f"cand-{sys.argv[2]}.png"
-hexa = sys.argv[3].lstrip("#"); colour = np.array([int(hexa[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
+rgb = lambda h: np.array([int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
+hexa = sys.argv[3].lstrip("#"); colour = rgb(hexa)
 count = int(sys.argv[4]) if len(sys.argv) > 4 else 6
+now = rgb(sys.argv[5]) if len(sys.argv) > 5 else None
 if not src.exists():
     sys.exit(f"{src.name}: no such candidate")
 img = Image.open(src).convert("RGB"); f = Face().find(img)
@@ -25,7 +31,7 @@ if f is None:
     sys.exit(f"{src.name}: not exactly one face")
 
 
-def hair_mask(img, box, up):
+def hair_mask(img, box, up, now=None):
     """The hair as a float map in 0..1. Tone alone cannot find it: behind Savitri's head the garden
     was as dark as her hair, a mask grown on tone took the whole background, and GrabCut, which
     models colour, gave her loose curls to the garden. Three things tell hair from what is behind
@@ -40,25 +46,33 @@ def hair_mask(img, box, up):
     x0, y0, x1, y1 = (float(v) * s for v in box); bw, bh = x1 - x0, y1 - y0
     lab = cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
     grain = cv2.GaussianBlur(np.abs(cv2.Laplacian(lab[:, :, 0], cv2.CV_32F, ksize=3)), (0, 0), 3)
-    strip = (slice(max(0, int(y0 - 0.30 * bh)), max(1, int(y0 - 0.05 * bh))), slice(int(x0 + 0.2 * bw), int(x1 - 0.2 * bw)))
-    if lab[strip].size == 0:
-        sys.exit("hero hair: the head touches the top of the frame; no hair to sample")
-    tone = np.median(lab[strip].reshape(-1, 3), 0); rough = float(np.median(grain[strip]))
-    dist = np.linalg.norm((lab - tone) * np.array([0.35, 2.0, 1.5], np.float32), axis=2)
     yy, xx = np.mgrid[0:h, 0:w]
-    # Pinned-up hair ends at the nape and loose hair at the chest. The tighter frame matters: the line
-    # of a shoulder against a dark garden has the hair's tone and an edge's grain.
-    side, down = (0.8, 0.3) if up else (1.0, 2.5)
-    near = (xx > x0 - side * bw) & (xx < x1 + side * bw) & (yy > y0 - 1.0 * bh) & (yy < y1 + down * bh)
     brow = y0 + 0.18 * bh                                          # a fringe above it is hair; below it, the face
     # A squared-off oval (fourth powers): an ellipse narrows toward the brow line and left the brows' ends out.
     inner = (((xx - (x0 + x1) / 2) / (0.50 * bw)) ** 4
              + ((yy - (brow + y1 + 0.06 * bh) / 2) / ((y1 + 0.06 * bh - brow) / 2)) ** 4) < 1
+    root = ~inner & (xx > x0 - 0.2 * bw) & (xx < x1 + 0.2 * bw) & (yy > y0 - 0.3 * bh) & (yy < y0 + 0.5 * bh)
+    weigh = np.array([0.35, 2.0, 1.5], np.float32)
+    if now is None:
+        strip = (slice(max(0, int(y0 - 0.30 * bh)), max(1, int(y0 - 0.05 * bh))), slice(int(x0 + 0.2 * bw), int(x1 - 0.2 * bw)))
+        if lab[strip].size == 0:
+            sys.exit("hero hair: the head touches the top of the frame; no hair to sample")
+        tone = np.median(lab[strip].reshape(-1, 3), 0); rough = float(np.median(grain[strip]))
+        dist = np.linalg.norm((lab - tone) * weigh, axis=2)
+    else:
+        tone = cv2.cvtColor(np.ascontiguousarray(now[::-1]).reshape(1, 1, 3), cv2.COLOR_BGR2LAB)[0, 0]
+        dist = np.linalg.norm((lab - tone) * weigh, axis=2)
+        if (root & (dist < 25)).sum() < 50:
+            sys.exit("hero hair: no hair of the named colour at the hairline")
+        rough = float(np.median(grain[root & (dist < 25)]))
+    # Pinned-up hair ends at the nape and loose hair at the chest. The tighter frame matters: the line
+    # of a shoulder against a dark garden has the hair's tone and an edge's grain.
+    side, down = (0.8, 0.3) if up else (1.0, 2.5)
+    near = (xx > x0 - side * bw) & (xx < x1 + side * bw) & (yy > y0 - 1.0 * bh) & (yy < y1 + down * bh)
     hair = (near & ~inner & (dist < 25) & (grain > 0.3 * rough)).astype(np.uint8)
     hair = cv2.morphologyEx(hair, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))      # a necklace or a neckline is a line; hair is a mass
     hair = cv2.morphologyEx(hair, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))     # strands with the background between them
     n, labels = cv2.connectedComponents(hair)
-    root = ~inner & (xx > x0 - 0.2 * bw) & (xx < x1 + 0.2 * bw) & (yy > y0 - 0.3 * bh) & (yy < y0 + 0.5 * bh)
     keep = [i for i in range(1, n) if (labels[root] == i).sum() > 30]             # what grows from the hairline and the temples
     hair = np.isin(labels, keep).astype(np.float32)
     return cv2.GaussianBlur(cv2.resize(hair, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2.5)
@@ -66,14 +80,16 @@ def hair_mask(img, box, up):
 
 hair = ", ".join(t for t in c["pos"].split(", ") if "hair" in t)
 UP = re.compile(r"pinned up|bun\b|topknot|chignon|coiled|crown braid|cropped|shaved|bob\b|short", re.I)
-mask = hair_mask(img, f.bbox, bool(UP.search(hair))); share = float((mask > 0.5).mean())
-if not 0.01 < share < 0.40:
+mask = hair_mask(img, f.bbox, bool(UP.search(hair)), now); share = float((mask > 0.5).mean())
+if not 0.003 < share < 0.40:
     sys.exit(f"hero hair: the mask covers {share:.1%} of the frame; not a head of hair")
 a = np.asarray(img).astype(np.float32) / 255
 # The tint keeps the hair's own light and shade: its darkest strands become a deep tone of the
 # colour and its highlights the full colour, so the checkpoint is handed strands, not a flat patch.
+# A pale colour gets a paler floor: white hair's shadows are light grey, not charcoal.
 lum = a @ np.array([0.299, 0.587, 0.114], np.float32); lo, hi = np.percentile(lum[mask > 0.5], [5, 95])
-shade = 0.45 + 0.65 * np.clip((lum - lo) / max(hi - lo, 1e-3), 0, 1)
+floor = 0.45 + 0.3 * float(colour.min())
+shade = floor + (1.1 - floor) * np.clip((lum - lo) / max(hi - lo, 1e-3), 0, 1)
 tinted = a * (1 - mask[..., None]) + np.clip(colour * shade[..., None], 0, 1) * mask[..., None]
 tinted = Image.fromarray((tinted * 255).round().astype(np.uint8))
 # The render takes in a margin around the hair, so loose strands and the hairline are redrawn too.
