@@ -8,12 +8,13 @@ first lock taken. On the first InstantID set it fell: 0.518, 0.483, 0.495, 0.476
 and only epoch 2 locked, 0.042 above the last one. A rule that skipped the earlier epochs when the
 last sat 0.05 under the floor would have missed such a lock, so it is gone.)
 A cell whose face is narrower than SMALL is measured after the 1.5x refine every anchor gets
-(anchors.py): that is how a body shot is delivered, and under that width ArcFace reads pixels its
-own resize made. The first lock on an InstantID set (18 Vama) scored 0.67-0.82 to its set on every
-face of 144 px or more and 0.34, 0.39 and 0.27 on the three full-body cells, whose faces were 79 to
-90 px wide; refined, the same three cells showed faces of 119 to 135 px and scored 0.47, 0.61 and
-0.57. The earlier locks passed those cells without rendering them: they pulled every framing in to
-their set's, and 25 Bhagya's "full body" cells show faces 143 to 218 px wide. No bar moves.
+(anchors.py), because that is how a body shot is delivered. A lock from an InstantID set follows
+the framing it is asked for and loses the face where the face has few pixels: 18 Vama scored
+0.67-0.82 to her set on every face of 144 px or more and 0.34, 0.39 and 0.27 on her three
+full-body cells (faces 79 to 90 px); refined, those cells showed faces of 119 to 135 px and scored
+0.47, 0.61 and 0.57. The IP-Adapter locks did not show this. They repeat their set's one look at
+any size (13 Gauri: 0.75-0.84 on faces of 94 to 107 px) or pull the framing in (25 Bhagya's "full
+body" cells have no face under 143 px), and sit further from their heroes for it. No bar moves.
 Usage: verify.py <id>"""
 import json, random, shutil, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
@@ -35,7 +36,7 @@ for i in range(12):
         o = rng.choice(others); pick["place"] = o["land"]; pick["light"] = o["light"]
     tests.append(pick)
 HERO = 0.50
-SMALL = 112     # the width of ArcFace's own input
+SMALL = 112     # px, the width of ArcFace's input: 18's faces of 79-90 px lost her, those of 144 px held her
 W, H = 896, 1152
 def locks(r):
     return r["mean"] >= 0.55 and r["min"] >= 0.40 and r["faces"] >= 9 and r["hero_mean"] >= HERO

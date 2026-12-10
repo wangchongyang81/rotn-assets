@@ -52,6 +52,10 @@ sampler    : DPM++ 2M Karras, 30–35 steps, CFG 4.5–5.5, 1024×1536 portrait 
 hires      : img2img ×1.5, denoise 0.30–0.40, same prompt and seed
 ```
 
+The hires pass is part of the recipe. In a full-body frame the face is about 80 px wide before it,
+too small to carry the identity; after it the face holds (measured on 18 Vama: 0.27–0.39 before,
+0.47–0.61 after, against her set).
+
 The player uses `rotn00, ... adult Chinese man age 25`. `<heritage>` is the companion's
 `Heritage` field (art-bible 13a-c; map in 13-companions.md): every face has its own heritage from
 across the world and none is modelled on Indian or South Asian looks, though the myth is Vedic. The trigger carries the face, body and hair, so you do not
