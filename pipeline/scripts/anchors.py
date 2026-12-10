@@ -105,7 +105,9 @@ for i, (name, desc) in enumerate(shots.items()):
     text = (f"{c['trigger']}, {desc}, {subject(c)}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
     # Body shots run with the face small or hidden, so the lock's hair cue fades: Vasha's back and
     # three-quarter shots went black-haired against her snow-white dossier. Name the look there too.
-    if name.startswith("body-") and c.get("pos"):
+    # Scene portraits run the lock lighter still (0.65) and lost it the same way: Vama's evening shot
+    # came out brown-haired twice against her teal.
+    if (name.startswith("body-") or scene) and c.get("pos"):
         text += f", {c['pos']}"
     W, H = (1024, 1280) if close else (1024, 1536)
     best = None
