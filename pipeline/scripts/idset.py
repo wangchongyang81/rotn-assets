@@ -6,7 +6,8 @@ lock the rest:
   body   24 full-body and three-quarter images in six outfits and varied poses. The dossier's look
          tokens (hair, skin, build, marks) are in every prompt and in no caption, as in the face
          set: what stays the same across the outfits is learned as the character, and what the
-         caption names (outfit, pose, place) stays free.
+         caption names (outfit, pose, place) stays free. The build leads the prompt, and of the
+         images that pass, those that fit the dossier's build best are the ones kept (body.py).
   expr   16 close-ups, two for each of eight named expressions. The caption names the expression.
 Every image passes gate 0, shows one figure, wears what its caption says and matches the hero at
 the face set's own bars (0.45 for a body shot, 0.60 for a close one). An expression image must also
@@ -65,8 +66,8 @@ def passes(img, wear, bar):
 
 items = []
 if kind == "body":
-    from body import Body, profile, apart, RATIOS
-    body = Body(c)
+    from body import Body, profile, apart, build_words, RATIOS
+    body = Body(c); built = build_words(c)
     OUTFITS = ["signature", "a simple long-sleeved linen travel outfit", "a loose long-sleeved silk tunic and wide trousers",
                "long-sleeved riding clothes", "a light summer dress with short sleeves and a round neckline",
                "a formal court gown with long sleeves and a high neckline"]
@@ -78,7 +79,7 @@ if kind == "body":
               ("low angle full body", (832, 1216))]
     # Light that changes the colour of skin (candles, moonlight, fire) is left out: the skin is to hold.
     LIGHTS = [c["light"] or "warm key light", "soft window light", "overcast diffuse light", "golden hour backlight"]
-    SPARE = 6                             # extra images, so the ones furthest from the set's own middle can go
+    SPARE = 8                             # extra images, so the ones that fit the build least can go
     tries = 0; asked = {o: 0 for o in OUTFITS}
     while len(items) < N + SPARE and tries < N * 6:
         tries += 1
@@ -93,28 +94,40 @@ if kind == "body":
         pick = {"framing": frame, "pose": pose, "place": place(rng), "prop": "no prop", "light": rng.choice(LIGHTS),
                 "wardrobe": choice, "wardrobe_text": wardrobe_text(c, choice, rng),
                 "expression": rng.choice(["neutral", "soft smile", "serious"])}
-        img = shot(variation_prompt(c, pick), w, h, 60000 + tries, True)
+        text = variation_prompt(c, pick)
+        if built:                         # right after the subject, where the prompt weighs most
+            text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {built}, ", 1)
+        img = shot(text, w, h, 60000 + tries, True)
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
         f, arc = got; name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
         items.append({"file": name, "arc": round(arc, 3), "try": tries, "read": body.read(img, f), **pick})
-    # The set's own middle is the reference for "the same body". An image whose read sits far from
-    # it goes first; the spares go next, furthest first.
+    # "The same body": an image whose proportions sit far from the set's own middle goes first (down
+    # to three quarters of the set at most). The spares go next: the ones that fit the dossier's
+    # build least, or, where the dossier names none, the ones furthest from the middle.
     ref = profile([m["read"] for m in items])
     def off(m):
-        return max(apart(m["read"], ref).values(), default=0.0) if m["read"] else 0.0
-    for m in sorted(items, key=off, reverse=True):
-        if len(items) <= N * 3 // 4 or (off(m) <= 0.25 and len(items) <= N):
-            break
+        return max((v for k, v in apart(m["read"], ref).items() if k != "build"), default=0.0) if m["read"] else 0.0
+    def drop(m):
         items.remove(m); (out / f"{m['file']}.png").unlink(); (out / f"{m['file']}.txt").unlink()
+    for m in sorted(items, key=off, reverse=True):
+        if off(m) <= 0.25 or len(items) <= N * 3 // 4:
+            break
+        drop(m)
+    fit = lambda m: (m["read"] or {}).get("own", 1.0) if built else -off(m)
+    for m in sorted(items, key=fit):
+        if len(items) <= N:
+            break
+        drop(m)
     ref = profile([m["read"] for m in items])
     outfits = sorted({m["wardrobe"] for m in items})
     result = {"kept": len(items), "tries": tries, "lost": lost, "outfits": len(outfits), "ref": ref}
     log(c, f"idset body: kept {len(items)}/{N} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
            f"{len(outfits)} outfits; lost {lost}; "
-           + ", ".join(f"{k} {ref[k]} (spread {ref[k + '_spread']}, n {ref[k + '_n']})" for k in RATIOS if k in ref))
+           + ", ".join(f"{k} {ref[k]} (spread {ref[k + '_spread']}, n {ref[k + '_n']})" for k in RATIOS if k in ref)
+           + (f"; fit to '{built}' {ref.get('own')}" if built else "; the dossier names no build"))
     enough = len(items) >= N * 3 // 4 and len(outfits) >= 4
 else:
     EXPR = {"joy": "a joyful expression, smiling warmly with bright eyes",

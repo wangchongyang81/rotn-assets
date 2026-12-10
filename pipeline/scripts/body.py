@@ -8,7 +8,14 @@ A face has ArcFace; a body has no such score, so this is a coarse read built fro
     crop of the figure. It describes the flesh the keypoints miss (slim against full), and it
     moves with the clothes, so the body check reads it only on fitted outfits.
 It can tell a lean build from a full one and a long torso from a short one. It cannot tell two
-similar builds apart, and it does not see skin marks. idcheck.py says what it is used for."""
+similar builds apart, and it does not see skin marks. idcheck.py says what it is used for.
+
+A third read, "own", is how well the figure fits the build the dossier names (CLIP similarity to
+that phrase). The checkpoint draws most women slim whatever the prompt says: Vama's dossier says
+"soft figure with generous hips" and her first body renders were slender. So the body set is not
+simply whatever the first lock draws; of the images that pass, the ones closest to the dossier's
+build are kept (idset.py)."""
+import re
 import numpy as np, torch
 from common import *
 
@@ -16,6 +23,14 @@ BUILDS = ["slim and slender with narrow hips", "tall, lean and long-limbed", "pe
           "athletic and toned", "broad-shouldered, muscular and powerful", "sturdy, solid and stocky",
           "soft and curvy with full hips", "full-figured and heavyset"]
 RATIOS = ("hip_shoulder", "head_torso", "leg_torso")
+_BUILD = re.compile(r"\b(build|figure|frame|shoulders?|shouldered|limbed|hips|petite|tall|sturdy|athletic|muscular|"
+                    r"wiry|compact|sinewy|proportions|waisted)\b", re.I)
+_NOT = re.compile(r"hair|skin|eyes|scar|freckle|wings", re.I)
+
+def build_words(c):
+    """The part of the dossier's look tokens that names the build ("tall lean long-limbed build"), or ""."""
+    return ", ".join(p.strip() for p in c["pos"].split(",") if _BUILD.search(p) and not _NOT.search(p))
+
 L_SH, R_SH, L_HIP, R_HIP, L_KNEE, R_KNEE, L_ANK, R_ANK = 5, 6, 11, 12, 13, 14, 15, 16
 
 class Body:
@@ -31,9 +46,12 @@ class Body:
         self.clip = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to("cuda").eval()
         self.proc = CLIPProcessor.from_pretrained(MODELS / "clip")
         with torch.no_grad():
-            t = self.proc(text=[f"a full-length photo of a {who} who is {b}" for b in BUILDS],
+            own = build_words(c)
+            t = self.proc(text=[f"a full-length photo of a {who} who is {b}" for b in BUILDS]
+                          + ([f"a full-length photo of a {who}, {own}"] if own else []),
                           return_tensors="pt", padding=True).to("cuda")
-            f = self.clip.text_projection(self.clip.text_model(**t)[1]); self.text = f / f.norm(dim=-1, keepdim=True)
+            f = self.clip.text_projection(self.clip.text_model(**t)[1]); f = f / f.norm(dim=-1, keepdim=True)
+            self.text = f[:len(BUILDS)]; self.own = f[len(BUILDS)] if own else None
             self.scale = self.clip.logit_scale.exp().item()
 
     @torch.no_grad()
@@ -65,6 +83,8 @@ class Body:
         f = self.clip.visual_projection(self.clip.vision_model(pixel_values=px.to("cuda", self.clip.dtype))[1])
         f = f / f.norm(dim=-1, keepdim=True)
         r["build"] = [round(v, 4) for v in (self.scale * f @ self.text.T).float().softmax(-1)[0].tolist()]
+        if self.own is not None:
+            r["own"] = round(float((f @ self.own).float().item()), 4)
         return r
 
 def profile(reads):
@@ -79,6 +99,8 @@ def profile(reads):
             out[f"{k}_spread"] = round(float(np.median(np.abs(np.array(v) - np.median(v))) / np.median(v)), 3)
     if reads:
         out["build"] = [round(float(x), 4) for x in np.mean([r["build"] for r in reads], axis=0)]
+        if "own" in reads[0]:
+            out["own"] = round(float(np.mean([r["own"] for r in reads])), 4)
     return out
 
 def apart(a, b):

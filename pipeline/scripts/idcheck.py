@@ -25,7 +25,7 @@ Usage: idcheck.py <id>"""
 import json, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
-from body import Body, profile, apart, RATIOS
+from body import Body, profile, apart, build_words, RATIOS
 
 NEED = 6
 TOL = {"hip_shoulder": 0.10, "head_torso": 0.12, "leg_torso": 0.12}
@@ -64,6 +64,8 @@ def stand(told):
                 + his_her(c, "arms relaxed at her sides") + f", wearing {FITTED[i % 4]}, in a sunlit courtyard, "
                 f"overcast diffuse light, neutral expression" + (f", {c['pos']}" if told else "")
                 + f", {LOOK}, {c['heritage']} face, {HOUSE_POS}")
+        if told and build_words(c):       # the build leads, as in the body set
+            text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {build_words(c)}, ", 1)
         img = shot(text, 832, 1216, 62000 + i)
         if not gate.check(img)[0]:
             continue
@@ -74,6 +76,7 @@ def stand(told):
 use(first); ref = stand(True); alone = stand(False)
 use(new); got = stand(False)
 d_new, d_first = apart(got, ref), apart(alone, ref)
+fit = {"dossier build": build_words(c), "told": ref.get("own"), "first": alone.get("own"), "new": got.get("own")}
 missing = [k for k in ("hip_shoulder", "head_torso") if k not in d_new]
 over = {k: v for k, v in d_new.items() if v > (BUILD if k == "build" else TOL[k])}
 body_ok = got["n"] >= NEED and ref["n"] >= NEED and not missing and not over
@@ -81,6 +84,7 @@ log(c, f"idcheck body: reference {ref}")
 log(c, f"idcheck body: first lock alone {alone} apart {d_first}")
 log(c, f"idcheck body: new lock alone {got} apart {d_new}"
        + (f"; over the bar: {over}" if over else "") + (f"; not read: {missing}" if missing else ""))
+log(c, f"idcheck body: fit to the dossier's build {fit}")
 
 # Proof sheets from the new lock. A cell that fails gate 0 is a grey tile and is never kept.
 proof = cdir(c, "idset", "proof")
@@ -120,7 +124,7 @@ contact_sheet(sorted(proof.glob("body-*.png")), cdir(c, "review") / "proof-body.
 contact_sheet(sorted(proof.glob("expr-*.png")), cdir(c, "review") / "proof-expr.jpg", cols=4)
 del pipe; torch.cuda.empty_cache()
 report = {"accepted": body_ok, "bars": {"need": NEED, "tol": TOL, "build": BUILD}, "reference": ref,
-          "first_alone": alone, "new_alone": got, "apart_first": d_first, "apart_new": d_new, "proof": rows,
+          "first_alone": alone, "new_alone": got, "apart_first": d_first, "apart_new": d_new, "fit": fit, "proof": rows,
           "minutes": round((time.time() - t0) / 60, 1)}
 (cdir(c, "idset") / "check.json").write_text(json.dumps(report, indent=1))
 log(c, f"idcheck: body check {'passed' if body_ok else 'NOT passed'}; proof match to hero: body {rows['body']}, expressions {rows['expr']}")
