@@ -62,11 +62,24 @@ A lock that does not pass changes nothing: exit 3, and the first lock stands.
 ROTN_IDCHECK_DRY=<lora file> reads that file the same way and writes the proof sheets and
 idset/check-dry.json, and replaces nothing: for looking at a lock that missed the face bars.
 ROTN_LAB=<name> does the same for the audit run in lab/<name>/ (its best epoch).
+
+AS DECIDED BY THE OWNER ON 2026-12-10 ("Accept your recommendations and continue with pipeline
+production", in answer to the three questions of AUDIT-IDENTITY-2026-12-10.md, section 8), three of
+the checks above now read:
+  expressions  "still her" is 0.50 for every character, the lock test's bar against the hero, in
+               place of each character's set bar (0.50 for fourteen, 0.60 for twenty).
+  body         the retrain must not change her body. A build that is not the checkpoint's default
+               is drawn when it is named and is not learned by the lock (four retrains), so the
+               build is carried by naming it in every prompt and the check asks two things: with
+               nothing named the new lock's W is within DRIFT of the first lock's, and with the
+               build named and pushed it is within DRIFT of what the first lock draws so named.
+  neck         its figures are drawn as every set image and anchor is drawn, with the stretched
+               neck named in the negative prompt (not for the dossier that names a long neck).
 Usage: idcheck.py <id>"""
 import json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
-from body import Shape, MEASURE, MEASURE_NEG, push, middle, neck_cap
+from body import Shape, MEASURE, MEASURE_NEG, push, middle, neck_cap, NECK_CAP, NECK_NEG
 import numpy as np
 from expr import EXPR, Reader, SHOWN, expressive
 
@@ -77,6 +90,7 @@ GAP = 0.10        # two to three times the error of a difference of two medians 
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
 HELD = 5
 AGE_MORE = 0.25   # see the age check below
+STILL_HER = 0.50  # the lock test's bar against the hero, for all 34 (the owner, 2026-12-10 21:40 UTC)
 c = character(sys.argv[1]); t0 = time.time()
 CLOSE = set_bars(c)[0]      # the close-up bar her face set was built to
 live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
@@ -155,7 +169,7 @@ def faces(save):
                 e = fs[0].normed_embedding; row["arc_hero"] = round(float(cos(hero_emb, e)), 3)
                 row["arc"] = round(max([row["arc_hero"]] + [float(cos(x, e)) for x in refs.get(name, [])]), 3)
                 row["shows"], row["reads"] = reader.shows(name, img, fs[0].bbox)
-            row["held"] = bool(ok and row["arc"] is not None and row["arc"] >= CLOSE and row["shows"] >= SHOWN)
+            row["held"] = bool(ok and row["arc"] is not None and row["arc"] >= STILL_HER and row["shows"] >= SHOWN)
             if save is not None:
                 if not ok:
                     log(c, f"idcheck gate0 reject expr {name} {j + 1} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
@@ -171,8 +185,8 @@ def necks():
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, standing facing the camera, "
                 + his_her(c, "arms relaxed at her sides") + ", wearing a fitted long-sleeved top with a round neckline and "
                 "slim trousers, in a plain sunlit courtyard, overcast diffuse light, neutral expression, fully clothed, sharp focus")
-        img = pipe(text, negative_prompt=f"{negative(c)}, cropped, close-up, {HAIR_NEG}", width=832, height=1216,
-                   num_inference_steps=30, guidance_scale=5.5, generator=G(62500 + i)).images[0]
+        img = pipe(text, negative_prompt=f"{negative(c)}, cropped, close-up, {HAIR_NEG}" + (f", {NECK_NEG}" if neck_cap(c) == NECK_CAP else ""),
+                   width=832, height=1216, num_inference_steps=30, guidance_scale=5.5, generator=G(62500 + i)).images[0]
         gated("necks", img)
         found = face.all(img); r = shape.neck(img, found[0] if len(found) == 1 else None)[0]
         if r:
@@ -184,23 +198,27 @@ for stale in proof.glob("*"):
 use(first); ref = figures(True); alone = figures(False); x_first = faces(None); n_first = necks()
 not_read = {"reference": dict(unread.get("told", {})), "first": dict(unread.get("alone", {}))}; unread.clear()
 gate_first = {k: list(v) for k, v in turned.items()}; turned.clear()
-use(new); got = figures(False); x_new = faces(proof); n_new = necks(); not_read["new"] = dict(unread.get("alone", {}))
+use(new); got = figures(False); got_told = figures(True) if lead else []; x_new = faces(proof); n_new = necks()
+not_read["new"] = dict(unread.get("alone", {})); not_read["new_told"] = dict(unread.get("told", {}))
 gate_new = {k: list(v) for k, v in turned.items()}
 share = lambda g: (sum(v[0] for k, v in g.items() if k != "told"), sum(v[1] for k, v in g.items() if k != "told"))
 def age(g):
     v = [a for k, t in g.items() if k != "told" for a in t[2] if a is not None]
     return round(float(np.median(v)), 1) if v else None
 m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
-w_ref, w_first, w_new = width(ref), width(alone), width(got)
-if None in (w_ref, w_first, w_new):
-    body_ok, why = False, "too few figures could be read"
-elif abs(w_ref - w_first) >= GAP:
-    closed = (w_new - w_first) / (w_ref - w_first)
-    body_ok = closed >= 0.5; why = f"the dossier's build sits {abs(w_ref - w_first):.3f} from the first lock's own; the new lock closed {closed:.0%} of it"
+w_ref, w_first, w_new = width(ref), width(alone), width(got); w_new_told = width(got_told) if lead else None
+if None in (w_first, w_new):
+    body_ok, why = False, "too few figures could be read with nothing named"
+elif lead and None in (w_ref, w_new_told):
+    body_ok, why = False, "too few figures could be read with her build named"
 else:
-    body_ok = abs(w_new - w_ref) <= DRIFT
-    why = (f"the first lock's own build is {abs(w_ref - w_first):.3f} from the dossier's, under what this read can tell; "
-           f"the new lock sits {abs(w_new - w_ref):.3f} from it")
+    d_alone = abs(w_new - w_first); d_told = abs(w_new_told - w_ref) if lead else 0.0
+    body_ok = d_alone <= DRIFT and d_told <= DRIFT
+    why = (f"with nothing named the new lock sits {d_alone:.3f} from the first lock"
+           + (f"; with her build named it draws {w_new_told} where the first lock draws {w_ref} ({d_told:.3f} apart)" if lead
+              else "; her dossier names no build")
+           + f"; allowed {DRIFT}"
+           + (f" (the build named sits {abs(w_ref - w_first):.3f} from the first lock's own and is carried by the prompt)" if lead else ""))
 h_first, h_new = held(x_first), held(x_new)
 expr_ok = len(h_new) >= HELD and len(h_new) >= len(h_first)
 cap = neck_cap(c); mid = lambda v: round(float(np.median(v)), 3) if len(v) >= 4 else None
@@ -252,10 +270,10 @@ del pipe; torch.cuda.empty_cache()
 accepted = bool(body_ok and expr_ok and neck_fine and age_fine)
 report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok), "neck_ok": bool(neck_fine), "age_ok": bool(age_fine),
           "neck": {"cap": cap, "first": k_first, "new": k_new, "reads_first": n_first, "reads_new": n_new},
-          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD,
+          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": STILL_HER, "shown": SHOWN, "held": HELD,
                    "age_more": AGE_MORE},
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
-          "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
+          "width": {"reference": w_ref, "first": w_first, "new": w_new, "new_told": w_new_told}, "body": why,
           "reads": {"reference": ref, "first": alone, "new": got}, "not_read": not_read,
           "gate_turned_down": {"first": gate_first, "new": gate_new},
           "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,

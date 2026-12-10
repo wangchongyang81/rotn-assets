@@ -563,8 +563,8 @@ one epoch file each, and their share of the hub), so nothing of the first run ha
    their sheets right to the eye. If any of the three is not accepted, nothing starts and the owner
    is shown the numbers.
 
-**Open with the owner since 20:50 UTC** (asked with the sheets and the numbers of 4.4 and 4.5;
-nothing below is changed until the owner answers):
+**Asked at 20:50 UTC and accepted by the owner at 21:40 UTC** ("Accept your recommendations and
+continue with pipeline production"); all three are in `idcheck.py` since then:
 
 4. **The expression check's identity bar**: one bar for all 34, 0.50, the lock test's bar against
    the hero, in place of each character's set bar (0.50 for fourteen, 0.60 for twenty).
@@ -576,6 +576,20 @@ nothing below is changed until the owner answers):
 6. **The neck check**: its figures drawn as every set image and anchor is drawn, with the
    stretched neck named in the negative prompt.
 
-Two stricter rules will be added with those answers and need none: a body-set image with a neck
-over 0.60 is not taught, and a retrain that gate 0 turns down clearly more often than the first
-lock is not accepted.
+Two stricter rules went in with them: a body-set image with a neck over 0.60 is not taught
+(`body.NECK_TEACH`), and a retrain that gate 0 turns down on a quarter more of its whole figures
+than the first lock is not accepted (the age check). Three defaults changed as well: the body set
+is drawn as whole figures in fitted clothes and keeps no view from behind (2.10, 4.5); every
+measuring figure has the lowered arms named in its negative, so a build that names hips or
+shoulders can still be read; and the lock trains on the first run's hero crop again, not the
+tighter cut (4.5: the neck follows the body set, and the one retrain on the tighter cut read
+younger).
+
+**The build survey** (`tools/buildsurvey.py`, first locks, stopped at 21:40 with 16 of the other 31
+read): with 10 and 18, four characters have a build their lock does not draw by itself (10, 16, 17,
+18; gaps 0.11 to 0.20), eleven do not, three could not be read with the build named (09, 11, 15)
+and one dossier names none (08). 01 Mitali's first lock draws her fuller build untold (2.17): a
+lock holds a build its set showed, and a set shows only what the checkpoint can draw.
+
+Production order: 10 and 18 are run again under these checks; the other 31 start when both are
+accepted.

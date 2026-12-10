@@ -310,7 +310,10 @@ def hero_source(c, shape, face):
     if len(fs) != 1:
         return wide, None
     ok, read = neck_ok(c, shape, img, fs[0])
-    if ok:
+    # The tighter cut is no longer the default (ROTN_HERO_CUT=tight asks for it). A lock's neck follows its
+    # body set and not its hero (18 Vama's first lock, taught on the wide crop of a hero that reads 0.77,
+    # drew 0.62), and her retrain on the tighter cut read a year younger at body size.
+    if ok or os.environ.get("ROTN_HERO_CUT", "wide") != "tight":
         return wide, read
     x0, y0, x1, y1 = (float(v) for v in fs[0].bbox); fh = y1 - y0
     side = min(1.7 * max(x1 - x0, fh), img.width, img.height); bottom = y1 + 0.18 * fh; cx = (x0 + x1) / 2

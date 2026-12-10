@@ -45,7 +45,7 @@ if not lora.exists():
     sys.exit("no locked LoRA")
 N = int(os.environ.get("ROTN_IDSET_N", "24" if kind == "body" else "16"))
 CLOSE, FAR = set_bars(c)                 # the first run's bars for her set's engine
-LAB = os.environ.get("ROTN_LAB"); FIT = os.environ.get("ROTN_BODY_FIT") == "1"
+LAB = os.environ.get("ROTN_LAB"); FIT = os.environ.get("ROTN_BODY_FIT", "1") != "0"      # the default since 2026-12-10 21:40 UTC
 if LAB and FIX:
     sys.exit("bodyfix repairs the live set; it has no audit mode")
 home = cdir(c, "lab", LAB) if LAB else cdir(c, "idset")

@@ -37,7 +37,7 @@ LAB = os.environ.get("ROTN_LAB"); TRUTH = os.environ.get("ROTN_TRUTH", "1") != "
 # ROTN_HERO_CUT=wide keeps the first run's hero crop even where the hero's neck reads over the cap: 18 Vama's
 # retrain on the tighter cut read a year younger at body size, and her first lock, taught on the wide
 # crop of the same hero, drew necks at 0.62. An audit run tells the two apart.
-HERO_CUT = os.environ.get("ROTN_HERO_CUT", "auto")
+HERO_CUT = os.environ.get("ROTN_HERO_CUT", "wide")
 out = cdir(c, "lab", LAB, "set") if LAB else cdir(c, "dataset2")
 REPEATS = {"hero": int(os.environ.get("ROTN_HERO_REPEATS", "100")), "body": int(os.environ.get("ROTN_BODY_REPEATS", "6")),
            "expr": int(os.environ.get("ROTN_EXPR_REPEATS", "5"))}
