@@ -8,6 +8,7 @@ Usage:
   exprlab.py <id> epochs                                          the saved epochs of the first lock
   exprlab.py <id> repaint                                         draw without a lock, then paint her in
   exprlab.py <id> iid                                             the set engine, loosened in four ways
+  exprlab.py <id> edit                                            change the expression of her own pictures
 Writes logs/audit/exprlab-<id>-<mode>.json and .jpg; prints one line per render."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
@@ -134,5 +135,28 @@ elif mode == "iid":
                 print(tag, name, "the draft shows no single face", flush=True); continue
             note(tag, name, img)
     finish(8)
+elif mode == "edit":
+    # Her own pictures already hold her face: the hero crop and the two closest close-ups of her set.
+    # The checkpoint alone (the lock at 0) redraws them toward the expression; the lock then goes over
+    # the result lightly. A third way lets a weak lock take part in the redraw.
+    pipe = load_sdxl(); paint = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
+    pipe.load_lora_weights(str(cdir(c, "lora") / f"{c['trigger']}.safetensors"), adapter_name="id")
+    items = json.loads((cdir(c, "dataset") / "dataset.json").read_text())["items"]
+    close = sorted((m for m in items if m.get("close") and m.get("arc")), key=lambda m: -m["arc"])[:2]
+    sources = [("hero", hero_img.resize((1024, 1024)))] + [
+        (m["file"], Image.open(cdir(c, "dataset", f"10_{c['trigger']}") / f"{m['file']}.png").convert("RGB")) for m in close]
+    def redraw(name, img, strength, weight, seed):
+        pipe.set_adapters(["id"], adapter_weights=[weight])
+        return paint(prompt(name, weight > 0), negative_prompt=NEG, image=img, strength=strength, num_inference_steps=30,
+                     guidance_scale=6.0, generator=G(seed)).images[0]
+    for si, (label, src) in enumerate(sources):
+        for i, name in enumerate(EXPR):
+            seed = 61800 + 10 * si + i
+            a = redraw(name, src, 0.50, 0.0, seed); note("1 redraw 0.50, no lock", name, a)
+            note("2 redraw 0.50, then the lock at 0.30", name, redraw(name, a, 0.30, 0.85, seed + 100))
+            b = redraw(name, src, 0.62, 0.0, seed); note("3 redraw 0.62, no lock", name, b)
+            note("4 redraw 0.62, then the lock at 0.30", name, redraw(name, b, 0.30, 0.85, seed + 100))
+            note("5 redraw 0.55 with the lock at 0.35", name, redraw(name, src, 0.55, 0.35, seed))
+    finish(5 * len(EXPR))
 else:
     sys.exit(__doc__)
