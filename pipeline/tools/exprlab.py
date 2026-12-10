@@ -10,6 +10,7 @@ Usage:
   exprlab.py <id> iid                                             the set engine, loosened in four ways
   exprlab.py <id> edit                                            change the expression of her own pictures
   exprlab.py <id> iid2 [seeds]                                    the set engine without the head picture, at three strengths
+  exprlab.py <id> words [seeds]                                   which wording the checkpoint draws as each expression (no lock)
 Writes logs/audit/exprlab-<id>-<mode>.json and .jpg; prints one line per render."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
@@ -185,6 +186,49 @@ elif mode == "iid2":
             finally:
                 engine.draft.pipe.unload_lora_weights()
     finish(4 * len(EXPR))
+elif mode == "words":
+    # No lock and no identity: what the checkpoint itself draws for each wording, read by both readers
+    # (scripts/expr.py). The wording that shows most often is the one the set and the check should ask with.
+    from expr import Reader, FAMILY, SHOWN
+    WORDS = {"joy": ["smiling broadly with delight, eyes bright"],
+             "laughter": ["laughing out loud, mouth wide open, eyes squeezed nearly shut"],
+             "anger": ["furious, shouting angrily, teeth bared, brows knotted, glaring",
+                       "scowling with rage, brows pulled low and together, jaw clenched, lips pressed thin"],
+             "sorrow": ["crying, tears running down her cheeks, face crumpled in grief",
+                        "weeping, eyes red and wet with tears, mouth turned down, brows drawn up in anguish"],
+             "fear": ["terrified, staring at the camera with eyes wide with fear, brows raised and drawn together, mouth open in a gasp",
+                      "screaming in terror, eyes wide, mouth wide open",
+                      "frightened, wide fearful eyes, trembling parted lips, brows pinched upward"],
+             "surprise": ["gasping in surprise, jaw dropped, eyebrows raised high, eyes wide open",
+                          "shocked and amazed, mouth hanging open, eyebrows shot up, wide-eyed stare",
+                          "a look of sudden astonishment, open-mouthed, wide eyes, raised eyebrows"],
+             "contempt": ["a scornful sneer, one corner of her mouth pulled up, eyes narrowed, looking down her nose at the camera",
+                          "a disgusted sneer, nose wrinkled, upper lip raised, glaring with disdain",
+                          "smirking with disdain, one eyebrow raised, lip curled"],
+             "tenderness": ["smiling softly and tenderly with her lips closed, eyes warm and gentle",
+                            "a gentle loving closed-mouth smile, soft affectionate gaze, head tilted slightly"]}
+    reader = Reader(); pipe = load_sdxl(); SEEDS = int(sys.argv[3]) if len(sys.argv) > 3 else 3; table = []
+    for name, ways in WORDS.items():
+        for wi, phrase in enumerate(ways):
+            n = 0; ages = []
+            for k in range(SEEDS):
+                text = (f"close-up portrait photograph of {subject(c)} {his_her(c, phrase)}, {c['pos']}, wearing a plain high-necked "
+                        f"long-sleeved top, plain dark background, candid documentary photograph, sharp focus")
+                img = pipe(text, negative_prompt=NEG, width=1024, height=1024, num_inference_steps=30, guidance_scale=6.0,
+                           generator=G(62100 + 100 * wi + 10 * k + list(WORDS).index(name))).images[0]
+                ok, g = gate.check(img); fs = face.all(img); row = {"tag": f"{name} {wi + 1}", "expr": name, "gate": ok, "age_est": g["age_est"]}
+                if len(fs) == 1:
+                    row["shows"], row["reads"] = reader.shows(name, img, fs[0].bbox)
+                    n += row["shows"] >= SHOWN; ages.append(g["age_est"])
+                rows.append(row); tiles.append(img.resize((256, 256)) if ok else Image.new("RGB", (256, 256), (70, 70, 70)))
+                print(name, wi + 1, {k2: v for k2, v in row.items() if k2 not in ("tag", "expr")}, flush=True)
+            table.append((name, wi + 1, n, SEEDS, ages, phrase)); print("WORDS", name, wi + 1, f"shown {n} of {SEEDS}", "ages", ages, "|", phrase, flush=True)
+    sheet = Image.new("RGB", (SEEDS * 256, len(table) * 256), "black")
+    for i, t in enumerate(tiles):
+        sheet.paste(t, ((i % SEEDS) * 256, (i // SEEDS) * 256))
+    sheet.save(out / f"exprlab-{c['id']}-words.jpg", quality=88)
+    (out / f"exprlab-{c['id']}-words.json").write_text(json.dumps({"rows": rows, "table": table}, indent=1))
+    print("EXPRLAB DONE")
 elif mode == "edit":
     # Her own pictures already hold her face: the hero crop and the two closest close-ups of her set.
     # The checkpoint alone (the lock at 0) redraws them toward the expression; the lock then goes over
