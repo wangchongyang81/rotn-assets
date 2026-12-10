@@ -1,67 +1,105 @@
 """A cutscene with two locked characters.
-Two locks loaded together blend their faces, so the scene is drawn without any lock and each face
-is then painted again in its own region with its own lock:
+Two locks loaded together blend their faces, so the scene is drawn without any lock and each
+character is then painted again in her own region with her own lock:
   1. the scene, from the prompt alone: two figures, each described by her dossier's look and outfit;
-  2. the faces are found and ordered left to right; for each, the square around the head is cut out,
-     painted again at 1024 px with that character's lock (the outline of the head and the light stay,
-     the face becomes hers) and blended back through a soft mask.
-The finished picture passes gate 0 or is not kept. Each face's match to its own hero is printed, and
-its match to the other's, which must be the lower one.
+  2. each figure, in her own outline (Mask R-CNN), painted again with her lock, her look and her
+     signature outfit: a scene drawn from words alone mixes the two descriptions (the first try gave
+     02 Nila brown curls and the other's beads, 2026-12-10), and this is what makes the hair and the
+     clothes hers;
+  3. each face, in the square around the head, painted again at 1024 px with her lock (the outline of
+     the head and the light stay, the face becomes hers) and blended back through a soft mask.
+The finished picture is kept only when it passes gate 0, shows two faces, and each face matches its
+own hero at her body-shot bar and better than it matches the other's. Up to eight scenes are tried.
 Usage: duo.py <left id> <right id> "<what they are doing, where, in what light>" <out.png> [seed]"""
 import sys, numpy as np, torch
 from diffusers import StableDiffusionXLInpaintPipeline
 from PIL import ImageDraw, ImageFilter
+from torchvision.transforms.functional import to_tensor
 from common import *
-from body import neck_cap, NECK_CAP, NECK_NEG
+from body import Shape, neck_cap, NECK_CAP, NECK_NEG
 
 a, b = character(sys.argv[1]), character(sys.argv[2]); scene, out = sys.argv[3], sys.argv[4]
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 66000
-gate, face = Gate(), Face()
+gate, face, shape = Gate(), Face(), Shape()
 heroes = [face.embed(hero_face(c, face))[0] for c in (a, b)]
 who = lambda c: "man" if c["kind"] == "player" else "woman"
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
-neg = f"{HOUSE_NEG}, {a['neg']}, {b['neg']}, {LOOK_NEG}, {HAIR_NEG}, three people, crowd, extra person"
-if all(neck_cap(c) == NECK_CAP for c in (a, b)):      # necks (body.py): the stretched neck is named, as in every set image and anchor
-    neg += f", {NECK_NEG}"
+necks = lambda c: f", {NECK_NEG}" if neck_cap(c) == NECK_CAP else ""     # the stretched neck is named, as in every set image and anchor
+neg = f"{HOUSE_NEG}, {a['neg']}, {b['neg']}, {LOOK_NEG}, {HAIR_NEG}, three people, crowd, extra person" + (necks(a) and necks(b))
 text = (f"wide photograph of two adults, {scene}, on the left an adult {a['heritage']} {who(a)} with {a['pos']}, "
         f"wearing {a['signature']}, on the right an adult {b['heritage']} {who(b)} with {b['pos']}, wearing {b['signature']}, "
         f"both faces clearly visible, three-quarter body, {LOOK}, {HOUSE_POS}")
 pipe = load_sdxl(); paint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
-W, H = 1216, 832; base = None
-for s in range(seed, seed + 8):           # a scene with exactly two faces, large enough to paint
-    img = pipe(text, negative_prompt=neg, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
-               generator=torch.Generator("cuda").manual_seed(s)).images[0]
-    found = face.all(img)
-    if len(found) == 2 and min(f.bbox[2] - f.bbox[0] for f in found) >= 60 and gate.check(img)[0]:
-        base = img; break
-if base is None:
-    sys.exit("no scene with two clear faces passed gate 0 in eight tries")
-img = base.copy(); boxes = [f.bbox for f in sorted(found, key=lambda f: f.bbox[0])]
-for c, box in zip((a, b), boxes):
-    x0, y0, x1, y1 = (float(v) for v in box); fw, fh = x1 - x0, y1 - y0
-    side = int(min(2.6 * max(fw, fh), W, H)); left = int(min(max((x0 + x1) / 2 - side / 2, 0), W - side))
-    top = int(min(max((y0 + y1) / 2 - 0.15 * fh - side / 2, 0), H - side))
-    crop = img.crop((left, top, left + side, top + side)).resize((1024, 1024), Image.LANCZOS)
-    k = 1024 / side; mask = Image.new("L", (1024, 1024), 0)      # the face and a margin of hair, soft at the edge
-    ImageDraw.Draw(mask).ellipse(((x0 - left - 0.35 * fw) * k, (y0 - top - 0.55 * fh) * k,
-                                  (x1 - left + 0.35 * fw) * k, (y1 - top + 0.30 * fh) * k), fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(24))
+W, H = 1216, 832
+G = lambda s: torch.Generator("cuda").manual_seed(s)
+
+@torch.no_grad()
+def outlines(img):
+    """The outlines of the figures in the picture, left to right."""
+    m = shape.seg([to_tensor(img.convert("RGB")).to("cuda")])[0]
+    idx = [i for i, (s, l) in enumerate(zip(m["scores"].tolist(), m["labels"].tolist())) if l == 1 and s >= 0.9]
+    masks = [(m["masks"][i, 0] > 0.5).cpu().numpy() for i in idx]
+    return sorted(masks, key=lambda k: float(np.argwhere(k)[:, 1].mean()))
+
+def use(c, weight):
     pipe.unload_lora_weights(); pipe.load_lora_weights(str(cdir(c, "lora") / f"{c['trigger']}.safetensors"), adapter_name="id")
-    pipe.set_adapters(["id"], adapter_weights=[0.9])
-    new = paint(f"{c['trigger']}, close-up portrait photograph of {subject(c)}, {c['pos']}, {LOOK}, {c['heritage']} face, {HOUSE_POS}",
-                negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", image=crop, mask_image=mask, strength=0.6,
-                width=1024, height=1024, num_inference_steps=30, guidance_scale=5.0,
-                generator=torch.Generator("cuda").manual_seed(seed + 100)).images[0]
-    new = Image.composite(new, crop, mask).resize((side, side), Image.LANCZOS)
-    img.paste(new, (left, top))
-pipe.unload_lora_weights()
-ok, g = gate.check(img)
-if not ok:
-    sys.exit(f"gate 0 turned the finished scene down {g}; nothing kept")
-got = sorted(face.all(img), key=lambda f: f.bbox[0])
-if len(got) != 2:
-    sys.exit(f"the finished scene shows {len(got)} faces; nothing kept")
-img.save(out)
-for c, f, own, other in zip((a, b), got, heroes, heroes[::-1]):
-    print(f"duo {c['id']} {c['name']}: match to her own hero {cos(own, f.normed_embedding):.3f}, to the other's {cos(other, f.normed_embedding):.3f}")
-print(f"duo: kept {out}")
+    pipe.set_adapters(["id"], adapter_weights=[weight])
+
+def finish(base, s):
+    """The scene with both figures and both faces painted again, and the two face records; None with
+    the reason printed when it cannot be kept."""
+    img = base.copy(); shapes = outlines(img)
+    if len(shapes) != 2:
+        print(f"scene {s}: {len(shapes)} outlines"); return None
+    for c, k in zip((a, b), shapes):              # 2. the figure: her hair and her clothes
+        m = Image.fromarray((k * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.GaussianBlur(10))
+        use(c, 0.85)
+        new = paint(f"{c['trigger']}, three-quarter body photograph of {subject(c)}, wearing {c['signature']}, {c['pos']}, {LOOK}, "
+                    f"{c['heritage']} face, {HOUSE_POS}", negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}{necks(c)}",
+                    image=img, mask_image=m, strength=0.7, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
+                    generator=G(s + 50)).images[0]
+        img = Image.composite(new, img, m)
+    found = sorted(face.all(img), key=lambda f: f.bbox[0])
+    if len(found) != 2:
+        print(f"scene {s}: {len(found)} faces after the figures were painted"); return None
+    for c, f in zip((a, b), found):               # 3. the face
+        x0, y0, x1, y1 = (float(v) for v in f.bbox); fw, fh = x1 - x0, y1 - y0
+        side = int(min(2.6 * max(fw, fh), W, H)); left = int(min(max((x0 + x1) / 2 - side / 2, 0), W - side))
+        top = int(min(max((y0 + y1) / 2 - 0.15 * fh - side / 2, 0), H - side))
+        crop = img.crop((left, top, left + side, top + side)).resize((1024, 1024), Image.LANCZOS)
+        k = 1024 / side; mask = Image.new("L", (1024, 1024), 0)      # the face and a margin of hair, soft at the edge
+        ImageDraw.Draw(mask).ellipse(((x0 - left - 0.35 * fw) * k, (y0 - top - 0.55 * fh) * k,
+                                      (x1 - left + 0.35 * fw) * k, (y1 - top + 0.30 * fh) * k), fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(24)); use(c, 0.9)
+        new = paint(f"{c['trigger']}, close-up portrait photograph of {subject(c)}, {c['pos']}, {LOOK}, {c['heritage']} face, {HOUSE_POS}",
+                    negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}", image=crop, mask_image=mask, strength=0.6,
+                    width=1024, height=1024, num_inference_steps=30, guidance_scale=5.0, generator=G(s + 100)).images[0]
+        new = Image.composite(new, crop, mask).resize((side, side), Image.LANCZOS)
+        img.paste(new, (left, top))
+    pipe.unload_lora_weights()
+    ok, g = gate.check(img)
+    if not ok:
+        print(f"scene {s}: gate 0 turned the finished scene down {g}"); return None
+    got = sorted(face.all(img), key=lambda f: f.bbox[0])
+    if len(got) != 2:
+        print(f"scene {s}: the finished scene shows {len(got)} faces"); return None
+    rows = [(c, round(float(cos(own, f.normed_embedding)), 3), round(float(cos(other, f.normed_embedding)), 3))
+            for c, f, own, other in zip((a, b), got, heroes, heroes[::-1])]
+    for c, own, other in rows:
+        if own < set_bars(c)[1] or own <= other:
+            print(f"scene {s}: {c['id']} matches her own hero at {own} (bar {set_bars(c)[1]}) and the other's at {other}"); return None
+    return img, rows
+
+for s in range(seed, seed + 8):           # a scene with exactly two faces, large enough to paint
+    pipe.unload_lora_weights()
+    base = pipe(text, negative_prompt=neg, width=W, height=H, num_inference_steps=30, guidance_scale=5.0, generator=G(s)).images[0]
+    found = face.all(base)
+    if len(found) != 2 or min(f.bbox[2] - f.bbox[0] for f in found) < 60 or not gate.check(base)[0]:
+        print(f"scene {s}: not two clear faces, or gate 0 turned it down"); continue
+    done = finish(base, s)
+    if done:
+        img, rows = done; img.save(out)
+        for c, own, other in rows:
+            print(f"duo {c['id']} {c['name']}: match to her own hero {own}, to the other's {other}")
+        print(f"duo: kept {out} (scene {s})"); sys.exit(0)
+sys.exit("no scene could be kept in eight tries; nothing kept")
