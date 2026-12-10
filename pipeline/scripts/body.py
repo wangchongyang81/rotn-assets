@@ -111,3 +111,82 @@ def apart(a, b):
     if "build" in a and "build" in b:
         out["build"] = round(float(np.abs(np.array(a["build"]) - np.array(b["build"])).sum() / 2), 3)
     return out
+
+
+class Shape:
+    """The silhouette read (identity audit, 2026-12-10). The keypoint ratios above describe the
+    skeleton and came out the same for three builds chosen to differ (hip to shoulder 0.62 to 0.65).
+    A build is flesh: how wide the torso is for its length. This reads the figure's outline (Mask
+    R-CNN) across the torso, between the shoulder line and the hip line the keypoints give:
+      chest   the median width between 20% and 40% of the way down the torso
+      waist   the narrowest width between 50% and 85%
+      hip     the widest width between 90% and 120%
+    each as a share of the torso's length, with the shoulder span (joint to joint) beside them.
+    Arms hanging at the sides join the outline and widen it, so the read is only given for the
+    measuring pose: a figure upright, turned to the camera, with both wrists above the shoulders
+    (hands on the head). Clothes change an outline too: it is meant for fitted clothes."""
+    def __init__(self):
+        os.environ.setdefault("TORCH_HOME", str(MODELS / "torch"))
+        from torchvision.models.detection import (keypointrcnn_resnet50_fpn, KeypointRCNN_ResNet50_FPN_Weights,
+                                                  maskrcnn_resnet50_fpn, MaskRCNN_ResNet50_FPN_Weights)
+        self.kp = keypointrcnn_resnet50_fpn(weights=KeypointRCNN_ResNet50_FPN_Weights.DEFAULT).eval().to("cuda")
+        self.seg = maskrcnn_resnet50_fpn(weights=MaskRCNN_ResNet50_FPN_Weights.DEFAULT).eval().to("cuda")
+
+    @torch.no_grad()
+    def read(self, img, face=None):
+        """{"chest", "waist", "hip", "shoulder", "waist_hip"[, "head"]} or (None, why)."""
+        from torchvision.transforms.functional import to_tensor
+        x = to_tensor(img.convert("RGB")).to("cuda")
+        k = self.kp([x])[0]; who = [i for i, s in enumerate(k["scores"].tolist()) if s >= 0.9]
+        if len(who) != 1:
+            return None, f"{len(who)} figures"
+        p = k["keypoints"][who[0]].cpu().numpy()[:, :2]
+        m = self.seg([x])[0]
+        idx = [i for i, (s, l) in enumerate(zip(m["scores"].tolist(), m["labels"].tolist())) if l == 1 and s >= 0.9]
+        if len(idx) != 1:
+            return None, f"{len(idx)} outlines"
+        mask = (m["masks"][idx[0], 0] > 0.5).cpu().numpy()
+        sh, hip = (p[L_SH] + p[R_SH]) / 2, (p[L_HIP] + p[R_HIP]) / 2
+        torso = float(np.linalg.norm(sh - hip)); span = float(np.linalg.norm(p[L_SH] - p[R_SH]))
+        if torso < 60:
+            return None, "figure too small"
+        if abs(sh[0] - hip[0]) > 0.2 * torso or hip[1] <= sh[1]:
+            return None, "not upright"
+        if span < 0.5 * torso:
+            return None, "turned away from the camera"
+        if max(p[9][1], p[10][1]) > sh[1]:
+            return None, "arms not raised"
+
+        def width(t):
+            y = int(round(sh[1] + t * (hip[1] - sh[1]))); cx = int(round(sh[0] + t * (hip[0] - sh[0])))
+            if not (0 <= y < mask.shape[0] and 0 <= cx < mask.shape[1]) or not mask[y, cx]:
+                return None
+            row = mask[y]; a = cx
+            while a > 0 and row[a - 1]:
+                a -= 1
+            b = cx
+            while b < len(row) - 1 and row[b + 1]:
+                b += 1
+            return (b - a + 1) / torso
+        def over(t0, t1, pick):
+            v = [w for w in (width(t) for t in np.linspace(t0, t1, 15)) if w is not None]
+            return round(float(pick(v)), 3) if len(v) >= 8 else None
+        r = {"chest": over(0.20, 0.40, np.median), "waist": over(0.50, 0.85, min), "hip": over(0.90, 1.20, max),
+             "shoulder": round(span / torso, 3)}
+        if None in r.values():
+            return None, "outline broken across the torso"
+        r["waist_hip"] = round(r["waist"] / r["hip"], 3)
+        if face is not None:
+            r["head"] = round(float(face.bbox[3] - face.bbox[1]) / torso, 3)
+        return r, ""
+
+SHAPE = ("chest", "waist", "hip", "shoulder", "waist_hip")
+
+def spread(reads):
+    """Mean and standard deviation of each silhouette measure over a list of reads."""
+    out = {"n": len(reads)}
+    for k in SHAPE + ("head",):
+        v = [r[k] for r in reads if k in r]
+        if v:
+            out[k] = (round(float(np.mean(v)), 3), round(float(np.std(v)), 3))
+    return out
