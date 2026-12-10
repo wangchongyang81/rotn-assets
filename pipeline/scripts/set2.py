@@ -19,12 +19,16 @@ the signature's colour all the same (325 of 911 such images, 183 of 335 in the o
 where a caption's outfit names no colour and the colour of the clothes can be read, it is named.
 The read is taken against her own resting face: a class her hero already reads as is "neutral" for
 her, so a face that rests sad or stern is not captioned as sorrow or anger in every image.
+Necks (body.py): a first-set image whose neck can be read and reads over her cap is left out of
+this set (the first set keeps it), and where the hero's own neck reads over the cap the hero folder
+gets the tighter cut of the hero, which ends under the chin.
 With ROTN_LAB=<name> the set is written to work/NN/lab/<name>/set for an audit run; otherwise to
 dataset2/. ROTN_TRUTH=0 copies the captions as they are (the pilot's set, for comparison).
 Usage: set2.py <id> [face,hero,body,expr]"""
 import json, re, shutil, sys
 from transformers import CLIPModel, CLIPProcessor, pipeline as hf_pipeline
 from common import *
+from body import Shape, neck_ok, hero_source
 
 c = character(sys.argv[1]); parts = (sys.argv[2] if len(sys.argv) > 2 else "face,hero,body,expr").split(",")
 LAB = os.environ.get("ROTN_LAB"); TRUTH = os.environ.get("ROTN_TRUTH", "1") != "0"
@@ -68,6 +72,7 @@ def worn(img, box):
     return COLOURS[int(p.argmax())] if float(p.max()) >= 0.5 else None
 
 face = Face(); fer = hf_pipeline("image-classification", model=str(MODELS / "gate" / "expression"), device=0, top_k=7)
+shape = Shape()
 def probs(img, bbox):
     return {x["label"]: x["score"] for x in fer(head_crop(img.convert("RGB"), bbox, 1.4, 0.0))}
 hero_img = hero_face(c, face); found = face.all(hero_img)
@@ -83,7 +88,7 @@ def shown(img, fs):
         return None
     return "neutral" if top in ("neutral", resting) else top
 
-count = {"kept": 0, "corrected": 0, "dropped": 0, "unreadable": 0, "colour_named": 0, "colour_unread": 0}
+count = {"kept": 0, "corrected": 0, "dropped": 0, "unreadable": 0, "colour_named": 0, "colour_unread": 0, "neck_left_out": 0}
 def truthful(text, path):
     if not TRUTH:
         return text
@@ -111,12 +116,16 @@ def truthful(text, path):
 if out.exists():
     shutil.rmtree(out)
 out.mkdir(parents=True); made = {}
-def copy(src, name, fix):
+def copy(src, name, fix, necks=False):
     dst = out / name; dst.mkdir(); n = 0
     for p in sorted(src.glob("*.png")):
         t = p.with_suffix(".txt")
         if not t.exists():
             continue
+        if necks and TRUTH:
+            img = Image.open(p).convert("RGB"); fs = face.all(img)
+            if not neck_ok(c, shape, img, fs[0] if len(fs) == 1 else None)[0]:
+                count["neck_left_out"] += 1; continue
         shutil.copy(p, dst / p.name); text = t.read_text()
         (dst / t.name).write_text(truthful(text, p) if fix else text); n += 1
     made[name] = n
@@ -126,9 +135,14 @@ for d in sorted(cdir(c, "dataset").glob("*_*")):
         continue
     is_hero = not d.name.startswith("10_")
     if is_hero and "hero" in parts:
-        copy(d, f"{REPEATS['hero']}_{c['trigger']}", False)
+        name = f"{REPEATS['hero']}_{c['trigger']}"; copy(d, name, False)
+        cut, hero_neck = hero_source(c, shape, face) if TRUTH else (None, None)
+        if cut is not None and cut.name != "hero-face.png":          # the hero's neck reads long: the tighter cut
+            for q in (out / name).glob("*.png"):
+                Image.open(cut).convert("RGB").save(q)
+            count["hero_cut"] = hero_neck
     elif not is_hero and "face" in parts:
-        copy(d, d.name, True)
+        copy(d, d.name, True, necks=True)
 for kind in ("body", "expr"):
     src = cdir(c, "idset", kind)
     if kind in parts and any(src.glob("*.png")):
@@ -137,7 +151,8 @@ for kind in ("body", "expr"):
                                            "resting_read": {k: round(v, 3) for k, v in rest.items()}, "captions": count}, indent=1))
 log(c, f"set2{' lab ' + LAB if LAB else ''}: {made}; her resting face reads {resting} ({rest[resting]:.2f}); "
        + (f"expression true as written {count['kept']}, corrected {count['corrected']}, face too small to read "
-          f"{count['unreadable']}; outfit colour named {count['colour_named']}, not readable {count['colour_unread']}"
+          f"{count['unreadable']}; outfit colour named {count['colour_named']}, not readable {count['colour_unread']}; "
+          f"left out for a long neck {count['neck_left_out']}" + (f"; the hero's neck reads {count['hero_cut']}, tighter cut used" if "hero_cut" in count else "")
           if TRUTH else "captions copied as written"))
 if not any(k.startswith("10_") for k in made) and "face" in parts:
     sys.exit("no face set")

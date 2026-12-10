@@ -232,6 +232,47 @@ class Shape:
         return r, ""
 
 SHAPE = ("chest", "waist", "hip", "shoulder", "waist_hip")
+
+# Necks (the owner, 2026-12-10: "take extra care about neck proportions for all characters").
+# Shape.neck gives the neck's length as a share of the face's height. Over every kept first-run image
+# and anchor of the cast the middle is about 0.5; set against the eye (tools/necklab.py), necks from
+# 0.55 to 0.65 look natural and long, and from 0.70 up they look stretched, which is the checkpoint's
+# habit in tall frames and not any dossier's wish. So a picture whose neck can be read and reads
+# over NECK_CAP is not used to teach a lock and is not chosen as an anchor. One dossier names a long
+# neck (03 Chandini): hers may go to NECK_CAP_LONG. A short read is left alone: it comes from a high
+# collar, a scarf or raised shoulders, not from a short neck.
+NECK_CAP, NECK_CAP_LONG = 0.68, 0.82
+NECK_NEG = "elongated neck, stretched neck, very long neck, giraffe neck"
+
+def neck_cap(c):
+    return NECK_CAP_LONG if re.search(r"\blong neck\b", c.get("pos") or "", re.I) else NECK_CAP
+
+def neck_ok(c, shape, img, face):
+    """(False only when the neck can be read and is over her cap, the read or None)."""
+    r = shape.neck(img, face)[0]
+    return (r is None or r["neck"] <= neck_cap(c)), (None if r is None else r["neck"])
+
+def hero_source(c, shape, face):
+    """The hero crop the identity extension trains on and moves expressions onto. It is
+    anchors/hero-face.png, which runs from above the hair to about the collarbones. Where the hero's
+    own neck reads over her cap, that crop would teach the long neck a hundred times an epoch, so a
+    tighter cut of the hero is used instead: the same face, ending just under the chin
+    (idset/hero-tight.png). The approved hero itself is not touched."""
+    wide = cdir(c, "anchors") / "hero-face.png"; hero = cdir(c, "anchors") / "hero.png"
+    if not hero.exists():
+        return wide, None
+    img = Image.open(hero).convert("RGB"); fs = face.all(img)
+    if len(fs) != 1:
+        return wide, None
+    ok, read = neck_ok(c, shape, img, fs[0])
+    if ok:
+        return wide, read
+    x0, y0, x1, y1 = (float(v) for v in fs[0].bbox); fh = y1 - y0
+    side = min(1.7 * max(x1 - x0, fh), img.width, img.height); bottom = y1 + 0.18 * fh; cx = (x0 + x1) / 2
+    left = min(max(cx - side / 2, 0), img.width - side); top = min(max(bottom - side, 0), img.height - side)
+    tight = cdir(c, "idset") / "hero-tight.png"
+    img.crop((int(left), int(top), int(left + side), int(top + side))).resize((1024, 1024), Image.LANCZOS).save(tight)
+    return tight, read
 # The measuring pose (tools/bodylab.py): arms up so they leave the torso's outline, fitted clothes.
 MEASURE = ("standing upright facing the camera with both arms raised and her hands resting on top of her head, "
            "wearing a fitted long-sleeved jersey top tucked into slim trousers, in a plain sunlit courtyard, "

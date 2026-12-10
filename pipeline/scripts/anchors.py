@@ -5,6 +5,7 @@ Masters are 1.5x hires-fixed PNGs. Usage: anchors.py <id>"""
 import json, pathlib, re, shutil, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
+from body import Shape, neck_ok, neck_cap, NECK_CAP, NECK_NEG
 
 # A redo with an unchanged prompt must not replay the same seeds (Raudri's evening redo came back
 # pixel for pixel). redo_anchors.sh moves the seeds on by 100 for each earlier version it set aside.
@@ -14,6 +15,7 @@ c = character(sys.argv[1]); lora = cdir(c, "lora") / f"{c['trigger']}.safetensor
 if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
 pipe = load_sdxl(lora, 0.85); gate, face, outfit = Gate(), Face(), Outfit(c)
+shape = Shape()      # necks (body.py): a try whose neck reads over her cap ranks behind one that does not
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(hero_face(c, face))[0]
 who = f"{c['trigger']}, {subject(c)}"
@@ -91,6 +93,8 @@ for i, (name, desc) in enumerate(shots.items()):
     neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}, {HAIR_NEG}"
     if name == "face-profile":
         neg += ", looking at camera, frontal view, three-quarter view"
+    if neck_cap(c) == NECK_CAP:
+        neg += f", {NECK_NEG}"
     if name == "body-back":
         neg += ", face, looking at camera, front view, facing the viewer"
         # A token describes a garment from the front, and the back the model then invents is often cut
@@ -132,6 +136,8 @@ for i, (name, desc) in enumerate(shots.items()):
         f = face.find(img); arc = cos(hero_emb, f.normed_embedding) if f is not None else None
         gr["covered"] = outfit.covered(img, None if f is None else f.bbox, strict=False)
         fine = not ranked or gr["covered"] >= Outfit.COVERED
+        necked, gr["neck"] = neck_ok(c, shape, img, f)
+        fine = fine and necked
         if name == "body-back":
             # "No face detected" also passes a small front-facing figure (Bhagya v1's back shot faced the
             # camera). CLIP must read the view as from behind; the best-scoring clean image is the fallback.
@@ -163,7 +169,8 @@ for i, (name, desc) in enumerate(shots.items()):
     img, arc, seed, gr, _, fine = best; img.save(out / f"{name}.png")
     rows[name] = {"seed": seed, "arc": round(arc, 3), **gr}
     if not fine:
-        log(c, f"anchor {name}: outfit reads barer than its token ({gr['covered']}) on every clean try; review it")
+        log(c, f"anchor {name}: on every clean try the outfit reads barer than its token ({gr['covered']}) or the neck "
+               f"reads over her cap ({gr.get('neck')}); review it")
     if name in deliver:
         rel, size = deliver[name]; p = dl / rel; p.parent.mkdir(parents=True, exist_ok=True)
         img.resize(size, Image.LANCZOS).save(p, "WEBP", quality=90, method=6)

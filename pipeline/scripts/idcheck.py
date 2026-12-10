@@ -35,11 +35,19 @@ lock that laughs as her expression set does would otherwise be marked down for l
 when it holds at least HELD of the eight and no fewer than the first lock, which is rendered the same
 way beside it. The first locks hold a smile and a laugh: their sets were nine tenths calm faces.
 
+The neck check asks: does the lock draw her neck in proportion? Eight figures standing to the camera
+with their arms down are rendered with the first lock and with the new one, same seeds, and each
+neck that can be read is measured (body.Shape.neck: chin to the shoulder line, as a share of the
+face's height). The new lock passes when its median neck is not over her cap (body.neck_cap: 0.68;
+from 0.70 up a neck looks stretched), or, where the first lock's own necks are over the cap, when it
+is no longer than the first lock's: a retrain must not lengthen a neck. Fewer than four readable
+necks is not a pass.
+
 The proof sheets come from the new lock: a body sheet (three outfits by three poses, with the hires
 pass every delivered body shot gets) and the expression sheet (the better render of each expression).
 A cell that fails gate 0 is a grey tile and is never kept.
 
-A lock that passes both checks takes the first lock's place; the first lock stays beside it as
+A lock that passes all three checks takes the first lock's place; the first lock stays beside it as
 <trigger>-v1.safetensors, and the anchors made with it are set aside so the lane renders them again.
 A lock that does not pass changes nothing: exit 3, and the first lock stands.
 ROTN_IDCHECK_DRY=<lora file> reads that file the same way and writes the proof sheets and
@@ -49,7 +57,7 @@ Usage: idcheck.py <id>"""
 import json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
-from body import Shape, MEASURE, push, middle
+from body import Shape, MEASURE, push, middle, neck_cap
 import numpy as np
 from expr import EXPR, Reader, SHOWN, expressive
 
@@ -133,10 +141,24 @@ def faces(save):
     return rows
 held = lambda rows: sorted(n for n, two in rows.items() if any(r["held"] for r in two))
 
+# The neck check: eight figures standing to the camera with their arms down, with the lock now loaded.
+def necks():
+    reads = []
+    for i in range(8):
+        text = (f"{c['trigger']}, full body photograph of {subject(c)}, standing facing the camera, "
+                + his_her(c, "arms relaxed at her sides") + ", wearing a fitted long-sleeved top with a round neckline and "
+                "slim trousers, in a plain sunlit courtyard, overcast diffuse light, neutral expression, fully clothed, sharp focus")
+        img = pipe(text, negative_prompt=f"{negative(c)}, cropped, close-up, {HAIR_NEG}", width=832, height=1216,
+                   num_inference_steps=30, guidance_scale=5.5, generator=G(62500 + i)).images[0]
+        found = face.all(img); r = shape.neck(img, found[0] if len(found) == 1 else None)[0]
+        if r:
+            reads.append(r["neck"])
+    return reads
+
 for stale in proof.glob("*"):
     stale.unlink()
-use(first); ref = figures(True); alone = figures(False); x_first = faces(None)
-use(new); got = figures(False); x_new = faces(proof)
+use(first); ref = figures(True); alone = figures(False); x_first = faces(None); n_first = necks()
+use(new); got = figures(False); x_new = faces(proof); n_new = necks()
 m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
 w_ref, w_first, w_new = width(ref), width(alone), width(got)
 if None in (w_ref, w_first, w_new):
@@ -150,9 +172,14 @@ else:
            f"the new lock sits {abs(w_new - w_ref):.3f} from it")
 h_first, h_new = held(x_first), held(x_new)
 expr_ok = len(h_new) >= HELD and len(h_new) >= len(h_first)
+cap = neck_cap(c); mid = lambda v: round(float(np.median(v)), 3) if len(v) >= 4 else None
+k_first, k_new = mid(n_first), mid(n_new)
+neck_fine = k_new is not None and k_new <= max(cap, k_first or 0.0)
 log(c, f"idcheck body: build pushed '{lead}' against '{against}'; reference W {w_ref} {m_ref}")
 log(c, f"idcheck body: first lock alone W {w_first} {m_first}")
 log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'passed' if body_ok else 'NOT passed'}")
+log(c, f"idcheck neck: first lock {k_first} over {len(n_first)} figures, new lock {k_new} over {len(n_new)}; her cap {cap}; "
+       f"neck check {'passed' if neck_fine else 'NOT passed'}")
 log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
        f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); expression check {'passed' if expr_ok else 'NOT passed'}")
 
@@ -186,8 +213,9 @@ for i, wear in enumerate(WEAR):
 contact_sheet(sorted(proof.glob("body-*.png")), cdir(c, "review") / f"{tag}proof-body.jpg", cols=3)
 contact_sheet([best[n] for n in EXPR], cdir(c, "review") / f"{tag}proof-expr.jpg", cols=4)
 del pipe; torch.cuda.empty_cache()
-accepted = bool(body_ok and expr_ok)
-report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok),
+accepted = bool(body_ok and expr_ok and neck_fine)
+report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok), "neck_ok": bool(neck_fine),
+          "neck": {"cap": cap, "first": k_first, "new": k_new, "reads_first": n_first, "reads_new": n_new},
           "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": CLOSE, "shown": SHOWN, "held": HELD},
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
           "width": {"reference": w_ref, "first": w_first, "new": w_new}, "body": why,
@@ -195,12 +223,12 @@ report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_o
           "held_first": h_first, "held_new": h_new, "expressions_first": x_first, "expressions_new": x_new,
           "proof_body": body_rows, "minutes": round((time.time() - t0) / 60, 1)}
 (where / ("check-dry.json" if DRY else "check.json")).write_text(json.dumps(report, indent=1))
-log(c, f"idcheck: {'accepted' if accepted else 'NOT accepted'} (body {body_ok}, expressions {expr_ok}); "
+log(c, f"idcheck: {'accepted' if accepted else 'NOT accepted'} (body {body_ok}, neck {neck_fine}, expressions {expr_ok}); "
        f"proof body match to hero {body_rows}")
 if DRY:
     sys.exit(0)
 if not accepted:
-    print("body or expression check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
+    print("body, neck or expression check not passed; the first lock stands", file=sys.stderr); sys.exit(3)
 # The new lock takes the first one's place. The first is kept beside it; what was rendered with it
 # is set aside, so the lane renders the anchors again and nothing of the first lock ships with the second.
 if not v1.exists():

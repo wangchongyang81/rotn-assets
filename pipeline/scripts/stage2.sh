@@ -48,7 +48,7 @@ close() {
     try $ID verify2 $PY verify.py $ID || { settled $ID $W/verify2/report.json '"locked": false' "the retrained lock misses the face bars"; return 1; }
   fi
   if [ ! -f $W/idset/check.json ] || grep -q '"accepted": false' $W/idset/check.json; then
-    try $ID idcheck $PY idcheck.py $ID || { settled $ID $W/idset/check.json '"accepted": false' "the retrained lock misses the body check or the expression check"; return 1; }
+    try $ID idcheck $PY idcheck.py $ID || { settled $ID $W/idset/check.json '"accepted": false' "the retrained lock misses the body, neck or expression check"; return 1; }
   fi
   [ -f $W/anchors/anchors.json ] || try $ID anchors $PY anchors.py $ID || return 1
   try $ID export $PY export.py $ID || return 1

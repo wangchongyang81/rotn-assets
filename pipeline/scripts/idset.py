@@ -125,11 +125,14 @@ if FIX:
            f"{mean([m['arc_close'] for m in items])} (bar {CLOSE}); {len(outfits)} outfits")
     N = old["kept"]; enough = len(items) >= 18 and len(outfits) >= 4
 elif kind == "body":
-    from body import Body, profile, apart, build_words, push, RATIOS
-    body = Body(c); built = build_words(c)
+    from body import Body, Shape, profile, apart, build_words, push, neck_ok, neck_cap, NECK_CAP, NECK_NEG, RATIOS
+    body = Body(c); built = build_words(c); shape = Shape(); lost.update(neck=0)
     # The dossier's build named twice at the head of the prompt, and its opposite in the negative
     # (body.push): named once, Vidhi's "broad-shouldered solid build" came out slender in the pilot.
     lead, against = push(c); neg_b = f"{neg}, {against}" if against else neg
+    # Necks (body.py): the stretched neck is named in the negative, and a kept image's neck is read.
+    if neck_cap(c) == NECK_CAP:
+        neg_b += f", {NECK_NEG}"
     OUTFITS = ["signature", "a simple long-sleeved linen travel outfit", "a loose long-sleeved silk tunic and wide trousers",
                "long-sleeved riding clothes", "a light summer dress with short sleeves and a round neckline",
                "a formal court gown with long sleeves and a high neckline"]
@@ -169,10 +172,14 @@ elif kind == "body":
         done = fitted(img, got[0], pick["wardrobe_text"], 60500 + tries)
         if done is None:
             continue
-        img, f, arc, close = done; name = f"{c['id']}-body-{len(items) + 1:03d}"
+        img, f, arc, close = done
+        fine, nk = neck_ok(c, shape, img, f)
+        if not fine:                      # a neck that reads stretched is not taught
+            lost["neck"] += 1; continue
+        name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
         items.append({"file": name, "arc": round(arc, 3), "arc_first": round(got[1], 3), "arc_close": close, "try": tries,
-                      "read": body.read(img, f), **pick})
+                      "neck": nk, "read": body.read(img, f), **pick})
     # "The same body": an image whose proportions sit far from the set's own middle goes first (down
     # to three quarters of the set at most). The spares go next: the ones that fit the dossier's
     # build least, or, where the dossier names none, the ones furthest from the middle.
@@ -210,7 +217,8 @@ else:
         # bar and show the expression to the readers.
         import re
         from livep import Mover
-        mover = Mover(); lib = MODELS / "liveportrait" / "drivers"
+        from body import Shape, neck_ok, hero_source
+        mover = Mover(); lib = MODELS / "liveportrait" / "drivers"; shape = Shape(); lost.update(neck=0)
         drivers = {}
         for d in json.loads((lib / "drivers.json").read_text())["drivers"]:
             if (lib / d["file"]).exists():      # a driver the lead's eye turned down has been deleted
@@ -226,6 +234,8 @@ else:
             a, _ = reader.probs(img, f.bbox)
             if width < 0.15 * img.width or yaw > 25 or a.get("neutral", 0.0) < 0.5:
                 continue                        # a near, frontal, calm face: what a move starts from
+            if not neck_ok(c, shape, img, f)[0]:
+                lost["neck"] += 1; continue     # a moved picture keeps its source's neck
             sources.append((float(cos(hero_emb, f.normed_embedding)), q))
         sources = [q for _, q in sorted(sources, reverse=True)][:12]
         log(c, f"idset expr: {len(sources)} calm close-ups to move; drivers " + str({k: len(v) for k, v in drivers.items()}))
@@ -236,7 +246,9 @@ else:
         # expression (it starts at 1.0, so it carries the strongest moves); the second image of an
         # expression comes from her close-ups in turn.
         STRENGTHS = (1.0, 0.85, 0.7, 0.55)
-        hero_png = cdir(c, "anchors") / "hero-face.png"
+        hero_png, hero_neck = hero_source(c, shape, face)       # the tighter cut where the hero's neck reads long
+        if hero_png.name != "hero-face.png":
+            log(c, f"idset expr: the hero's neck reads {hero_neck}; the tighter hero cut is the source")
         hero_cap = (f"{c['trigger']}, close-up head and shoulders photograph of {subject(c)}, facing the camera, "
                     f"calm expression, {LOOK_POS}, {c['heritage']} face")             # hero_set.py's caption
         count = {"tries": 0}
@@ -264,10 +276,13 @@ else:
             kept = 0; steps[name] = []; said = his_her(c, phrase); ds = drivers.get(name, [])
             turn = sources[i % max(1, len(sources)):] + sources[:i % max(1, len(sources))]
             close = [(q, q.with_suffix(".txt").read_text()) for q in turn[:6]]
+            used = set()
             for slot in range(PER):
-                pool = [(hero_png, hero_cap)] if slot == 0 else close + [(hero_png, hero_cap)]
+                pool = [(hero_png, hero_cap)] + close if slot == 0 else close + [(hero_png, hero_cap)]
                 done = None
                 for src, text in pool:
+                    if src in used:
+                        continue
                     for driver in ds[slot % max(1, len(ds)):] + ds[:slot % max(1, len(ds))]:
                         done = moved(src, driver, name)
                         if done:
@@ -276,7 +291,7 @@ else:
                         break
                 if not done:
                     continue
-                img, arc, shows, tops, st = done; steps[name].append(st)
+                img, arc, shows, tops, st = done; steps[name].append(st); used.add(src)
                 cap = said_as.sub(f", {said},", text, count=1) if said_as.search(text) else text.replace(", wearing ", f", {said}, wearing ", 1)
                 kept += 1; fn = f"{c['id']}-expr-{name}-{kept}"
                 img.save(out / f"{fn}.png"); (out / f"{fn}.txt").write_text(cap)
