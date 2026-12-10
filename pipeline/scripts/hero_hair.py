@@ -11,7 +11,7 @@ The hair's present colour is read from the strip above the forehead. Under a cro
 crown (Varuni's coral: the mask became the crown's shadow line), so the colour to replace can be
 named instead: with her dark roots named, only the roots are repainted to match her white curls.
 Usage: hero_hair.py <id> <seed of the candidate> <#rrggbb> [count=6] [#rrggbb of the hair now]
-       (count 0: the review image only)"""
+       (count 0: the review image only; ROTN_HAIR_ZONE=top keeps the repaint above the eyes)"""
 import re, sys
 import cv2
 import numpy as np
@@ -69,6 +69,8 @@ def hair_mask(img, box, up, now=None):
     # of a shoulder against a dark garden has the hair's tone and an edge's grain.
     side, down = (0.8, 0.3) if up else (1.0, 2.5)
     near = (xx > x0 - side * bw) & (xx < x1 + side * bw) & (yy > y0 - 1.0 * bh) & (yy < y1 + down * bh)
+    if os.environ.get("ROTN_HAIR_ZONE") == "top":                  # dark roots only: the lengths are already right,
+        near &= yy < y0 + 0.45 * bh                                # and in shadow they have the roots' tone
     hair = (near & ~inner & (dist < 25) & (grain > 0.3 * rough)).astype(np.uint8)
     hair = cv2.morphologyEx(hair, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))      # a necklace or a neckline is a line; hair is a mass
     hair = cv2.morphologyEx(hair, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))     # strands with the background between them
