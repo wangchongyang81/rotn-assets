@@ -1,0 +1,286 @@
+# Identity audit, 2026-12-10
+
+The owner's question: how must the process change so that all 34 characters get a lock that holds
+face, body and expressions, with outfit and pose left free?
+
+Short answer. The pilot failed for three reasons that are now measured, and each has a fix in the
+pipeline:
+
+1. **The locks hold one calm face because their training sets taught them to.** Nine set images in
+   ten show a calm face, under captions that often say otherwise. Captions now say what each image
+   shows, and each character gets a set of real expressions of her own face.
+2. **The lock cannot draw the expressions its expression set was meant to hold**, so that set came
+   out empty for all three characters and the lanes trained anyway. The set now comes from the set
+   engine with its calm-face picture switched off, and an empty or thin set stops the character.
+3. **The body check could not tell builds apart**, and the body set did not show the dossier's
+   build. The check now measures the torso's outline, and the body set pushes the build.
+
+What is still limited is in section 6. The test results of the fixes are in section 4.
+
+## 1. The pilot
+
+Three characters with different builds, 12:42 to 14:35 UTC on two pods.
+
+| | body set | expression set | retrained lock, face bars (mean / lowest / to hero) | result |
+|---|---|---|---|---|
+| 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
+| 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
+| 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
+
+All three proof sheets show the same thing in the expression row: a smile, a laugh, and six calm
+faces. 18's acceptance does not stand under the checks below (section 5): her retrained lock holds
+no more expressions than her first, and the new body measure cannot yet say that it holds her
+build (2.5). Her first lock was put back at 15:32 UTC and the pilot's lock is kept beside it
+(`work/18-vama/pilot1/`). 02 and 10 never lost theirs.
+
+## 2. What was found
+
+### 2.1 The sets are calm faces under captions that say otherwise
+
+`tools/setaudit.py` read all 34 first-run sets (1,328 images) with an expression classifier and set
+each read against the image's caption.
+
+| | images | calm | smiling | other | captions asking for a smile, a laugh or surprise | of those, shown |
+|---|---|---|---|---|---|---|
+| all 34 | 1,328 | 1,195 (90%) | 78 | 55 | 535 | 63 (12%) |
+| 14 sets from the older engine | 528 | 490 | 0 | 38 | 200 | 0 |
+| 20 sets from the set engine | 800 | 705 | 78 | 17 | 335 | 63 |
+
+The captions draw one of ten expression words at random; the engines that built the sets hold the
+hero's calm face whatever the prompt says. A lock trained on this learns two things: her face is
+the calm face, and "laughing" or "surprised" next to her trigger also means the calm face.
+
+The same mechanism leaks the outfit colour. Eight of the ten set outfits name no colour ("a simple
+linen travel outfit"), yet 325 of those 911 images are in the signature outfit's colour (183 of 335
+in the older engine's sets). 02 Nila's retrained lock drew her travel outfit, her summer dress and
+her coat all in the same blue.
+
+### 2.2 The lock shows a smile and a laugh, and nothing changes that at render time
+
+Measured on 10 Vidhi with `tools/exprlab.py`. "Good" means the render passes gate 0, matches her
+hero at her close-up bar (0.60) and the classifier reads the expression asked for.
+
+| what was tried | renders | good | which |
+|---|---|---|---|
+| her lock at full weight, each of its four saved epochs | 8 each | 0, 0, 2, 2 | joy, laughter |
+| draw with no lock, then paint her lock over it (four ways) | 16 each | 0, 1, 1, 1 | sorrow twice, joy once |
+| redraw her own pictures toward the expression (five ways) | 24 each | 0, 1, 0, 2, 0 | joy, laughter |
+| the set engine with its head picture on (two ways) | 8 each | 0, 2 | joy, laughter |
+| the set engine, head picture off, IdentityNet at 0.25, 0.35, 0.45 | 16 each | 4, 4, 5 | joy, laughter, anger |
+
+Without the lock the checkpoint draws a laugh, anger and sorrow plainly (the classifier reads 0.87
+to 0.99 on the first seed) and a frightened face to the eye, at a match to her hero of 0.13 to
+0.32: the expressions exist, and the identity is what removes them. The epoch and the lock's weight
+are not the lever. The set engine with its head picture off is the only route that kept her face
+(0.61 to 0.73 on the renders that counted) under more than a smile.
+
+### 2.3 The expression set was empty and the lanes trained on
+
+`idset.py expr` kept 0 of 16 for all three characters after 80 tries each. Two causes: it asked the
+lock for expressions the lock cannot draw (2.2), and its two reads were wrong for close-ups (a CLIP
+expression read that was never calibrated, and the strict outfit read, which turned down 56 of 80
+of Vidhi's tries on a close frame). The lane treated an empty set as "what does not pass is left
+out" and trained on face and body alone. That was a design error: 127 GPU minutes were spent on
+three retrains that could not have held expressions.
+
+### 2.4 The expression reader
+
+Three classifiers were set side by side on about a hundred lab tiles and against the eye
+(`tools/readerlab.py`). The one in use is right on a smile, a laugh, anger and sorrow; it called
+frightened faces "angry". A second (Apache-2.0) reads those as "surprise" or "fear" but calls a
+shouting face "happy". A third, larger one called smiles "surprise" and was dropped. None has a
+class for contempt or tenderness. `scripts/expr.py` now uses the first two together and says in
+its header what each expression's read can and cannot tell.
+
+Fear and surprise also lower the age estimate (wide eyes): several such renders read 20 or 21 and
+were turned down by gate 0, which stays as it is. They are left out.
+
+### 2.5 The body
+
+The pilot's body check compared keypoint ratios (hip to shoulder, head to torso). They describe the
+skeleton and came out the same for three builds chosen to differ (0.61 to 0.65).
+
+`body.Shape` reads the figure's outline across the torso in a measuring pose (arms raised, fitted
+clothes): chest, waist and hip widths as shares of the torso's length; their sum is W.
+
+| build named to the checkpoint alone (5 figures each) | W, median |
+|---|---|
+| slim, lean, petite, athletic, muscular, sturdy | 1.97 to 2.02 (all 26 figures: 2.01, spread 0.07) |
+| curvy | 2.12 |
+| full-figured | 2.75 |
+
+So from words alone the checkpoint draws three builds: its own, a slightly curvier one and a
+plus-size one. "Muscular", "sturdy", "petite" and "lean" come out as the first, to the measure and
+to the eye.
+
+With a lock loaded, a build named twice and its opposite put in the negative does move the figure:
+
+| | told, pushed | nothing named | the opposite named |
+|---|---|---|---|
+| 10 Vidhi, first lock (dossier: broad-shouldered solid build) | 2.23 (3 figures) | 2.00 (6) | 1.95 (5) |
+| 18 Vama, the pilot's retrained lock (soft figure with generous hips) | 2.18 (3) | 2.07 (5) | 1.91 (6) |
+
+Two things follow. The pilot's body sets named the build once and Vidhi's came out slender; the
+build has to be pushed. And 18's retrained lock, the one the pilot accepted, sits at 2.07 with
+nothing named: a third of the way from the checkpoint's default (2.01) to her pushed build, which
+five figures cannot tell from either. The pilot's check had no way to see whether it holds a build.
+
+### 2.6 The body set's faces
+
+A body shot's face matches the hero less well than a close-up's. 02's 24 body images sat at 0.56
+on average (their faces are 200 to 410 px wide, so size is not the reason), her close-ups at 0.67
+to 0.78, and the body set is a quarter of what the retrained lock sees. Her retrained lock drew the
+test cell "from behind, looking over the shoulder" at 0.40, 0.34, 0.31 and 0.29 over its four saved
+epochs, with the figure further from the camera and the head turned further each time; her first
+lock had 0.53 there. `refit.py` now paints each body image's face again at full size with the lock,
+and that painted face must clear her close-up bar. Test: 4.3.
+
+### 2.7 Bars per character
+
+The pilot held every new set image to 0.60 (close) and 0.45 (body shot). Those are the first-run
+bars of the set engine. The 14 characters whose first sets the older engine drew were built to 0.50
+and 0.40, and their locks sit 0.51 to 0.60 from their heroes. Holding 02 to 0.60 was my error; it
+left 9 of her 24 repainted body faces out at a bar her own first set never had. `common.set_bars`
+now gives each character her own first-run pair. No bar is under its first-run value, and the lock
+test's bars are untouched.
+
+### 2.8 Process
+
+- The volume reached its 150 GB quota at 14:50 UTC and stopped two runs. 20.8 GB of intermediate
+  epoch files of superseded builds were removed (list: `logs/prune-2026-12-10.txt` on the volume;
+  every final weight file is kept). A retrain now leaves one epoch file, not four.
+- The pilot's body check took its reference from a single render pass and failed 10 on "2 readable
+  figures of 8". The new check renders until twelve figures can be read.
+- An audit run now has its own place (`ROTN_LAB=<name>`, `work/NN/lab/<name>/`), so a test never
+  touches a lock, a set or a lane.
+
+## 3. The pipeline now
+
+Per character, after her first lock:
+
+| step | what it does | what changed |
+|---|---|---|
+| body set (`idset.py NN body`) | 24 body images in six outfits, with her first lock | the dossier's build is pushed; each face is painted again at full size and held to her close-up bar |
+| expression set (`idset.py NN expr`) | up to 16 portraits, two per named expression | drawn by the set engine with its head picture off and its face conditioning (the IdentityNet) stepping between 0.15 and 0.55 of full strength; read by two classifiers; fewer than four expressions stops the character |
+| training set (`set2.py NN`) | her first face set, the hero crop, the body set, the expression set | every caption says the expression its image shows and names the colour of an outfit that had none |
+| retrain (`train.sh`, stage 2) | the first run's recipe on that set | unchanged |
+| lock test (`verify.py`, stage 2) | the first run's twelve cells and bars | unchanged |
+| acceptance (`idcheck.py NN`) | body check, expression check, proof sheets | both checks are new (section 5) |
+| anchors, export | her anchor sheet again from the new lock | a settled retrain leaves one epoch file |
+
+A character whose body set or expression set comes out too thin, or whose retrained lock misses
+the face bars, the body check or the expression check, keeps her first lock, and the reason is
+written to `work/NN/kept-v1`.
+
+## 4. Tests of the fixes
+
+### 4.1 True captions alone do not give expressions
+
+10 Vidhi's lock was retrained on her first face set with the captions corrected (16 of 40) and
+nothing else changed. Her first lock and epoch 6 of that retrain then drew each expression twice,
+same seeds, same words.
+
+| | shows the expression (of 16) | and is still her at 0.60 | which |
+|---|---|---|---|
+| first lock | 4 | 1 | joy and laughter show; anger, sorrow, fear, surprise, contempt, tenderness read calm |
+| captions corrected, epoch 6 | 5 | 0 | joy and laughter show; one surprise shows at 0.47 to her hero |
+
+A caption cannot teach what no image shows. Correct captions stay in the pipeline because the
+expression set depends on them (a set that says "laughing" over forty calm faces and over two
+laughing ones teaches nothing), but the gain has to come from the expression images.
+
+### 4.2 Where expression images can come from
+
+See 2.2: the set engine with its head picture off gave 4 to 5 usable images in 16 tries for Vidhi,
+all joy, laughter or anger; sorrow came within 0.01 of her bar once, and of the two frightened
+faces that showed, one failed the age gate and one was read as surprise by the single reader then
+in use. A wording test without any lock (17 wordings, 3 renders each) then fixed the words: the
+checkpoint draws joy, laughter, anger, sorrow, fear and tenderness plainly, surprise with the right
+words, and contempt only as a mild sneer.
+
+What the three re-test characters' expression sets actually hold is in 4.4.
+
+### 4.3 02 Nila's body set with its faces painted again
+
+At her own bars all 24 body images were kept; their faces' match to her hero rose from 0.56 to
+0.60. A retrain on her first set (captions corrected) and that body set is running; its lock test
+will show whether the test cell that failed (2.6) recovers. RESULT PENDING.
+
+### 4.4 The re-test of 02, 10 and 18 under the pipeline of section 3
+
+Running since 15:25 UTC; expected by about 17:45. RESULT PENDING.
+
+## 5. The two acceptance checks
+
+**Body.** Figures are rendered in the measuring pose three ways: her first lock with the build
+pushed (the reference: the body her body set shows), her first lock with nothing named, and the
+retrained lock with nothing named, until twelve of each can be read. W moves by 0.07 to 0.09 from
+seed to seed, so a median of twelve is good to about 0.03.
+
+- Where the reference and the first lock alone are 0.10 or more apart, the dossier's build is one
+  the first lock does not hold, and the retrained lock passes when it has closed at least half
+  that distance with nothing named.
+- Where they are closer, there is nothing for this read to see (either the first lock's own build
+  is already the dossier's, or the checkpoint cannot draw the dossier's build). The retrained lock
+  passes when it has not moved more than 0.15 away.
+
+**Expressions.** Each of the eight is rendered twice as a head-and-shoulders portrait, with the
+retrained lock and with the first lock. An expression is held when one of its two renders shows it, matches the hero
+at her close-up bar and passes gate 0. The retrained lock passes when it holds at least five of
+the eight and no fewer than the first lock.
+
+The face bars are the first run's and come before both.
+
+## 6. What this will not do
+
+- **A build is pushed, not guaranteed.** Named once to the checkpoint alone, "muscular", "sturdy",
+  "petite" and "lean" came out as its default build. Named twice with a lock and with the opposite
+  in the negative, Vidhi's "solid build" moved 0.23, a third of the way to plus-size. Full and soft
+  figures (about sixteen dossiers) move most. How far each dossier's build moved is the reference
+  W in her body check; a build that did not move is reported there, and her lock then holds the
+  default build, not the dossier's.
+- **Contempt and tenderness** have no class in any reader found. A strong sneer is read as disgust
+  and a soft smile as a smile; a mild one cannot be told from a calm face and is left out.
+- **Fear and surprise** are read as one family, and many of them fail the age gate.
+- **Height, skin and marks** are not measured by anything here. They are in the proof sheets for
+  the eye.
+- **A small face turned fully away** is still not held (the first run's limit).
+
+## 7. Cost, time and storage
+
+**Spent.** The extension had cost $4.05 by 15:26 UTC (baseline $48.28 at 12:45; both pods at
+$1.44 an hour plus the volume). The pilot was $2.70 of that, and 127 of its GPU minutes went to
+the three retrains that could not have held expressions.
+
+**The pilot's steps, measured** (minutes per character): body set 12 to 21, expression set 10 to 20,
+retrain 35 to 47, lock test 8 to 14, acceptance 9 to 17, anchors 7.
+
+**Ahead.**
+
+| | time | cost |
+|---|---|---|
+| this audit and the re-test of 02, 10 and 18 | to about 17:45 UTC | $3.50 |
+| the other 31: per character about 65 min of rendering and 40 min of training; a pod runs one of each at a time, so rendering sets the pace | 15 to 17 h on two pods | $22 to $25 |
+| export, re-gate, upload, briefing | 1 h | $1.50 |
+| **the extension in all** | | **$31 to $34** |
+
+That is inside the $35 cap only if nothing has to be run twice. A crash, or a second change after
+the re-test, would take it a few dollars over; the owner has offered $50 more, and it would be
+used for that and nothing else.
+
+**Storage.** The volume is 150 GB and was full. About 18 GB are free now. The other 31 characters add
+about 30 GB (sets, proofs, one epoch file each, and their share of the hub). The plan: when the
+rollout starts, remove the epoch files of the first run that no lock uses (three or four of 170 MB
+per character, about 20 GB; every lock and every `-v1` copy stays). If the owner would rather keep
+them, the volume has to grow by 50 GB instead: $3.50 a month, and a volume cannot be shrunk.
+
+## 8. For the owner to decide
+
+1. **LivePortrait.** An MIT-licensed tool that moves an expression from one face picture onto
+   another and keeps the second face's identity. It is the direct way to get all eight expressions
+   of each character's own face, including the ones the set engine seldom yields (fear, surprise,
+   contempt). Its code and weights are on the volume; the step that would have tried it was refused
+   by the permission system, so it has not run and nothing here depends on it. Without it, an
+   expression set holds what the set engine yields: a smile and a laugh reliably, anger and sorrow
+   sometimes, the others seldom.
+2. **The rollout** to the other 31 starts only on the owner's word, after the re-test's sheets.
