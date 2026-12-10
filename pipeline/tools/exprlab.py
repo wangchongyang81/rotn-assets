@@ -9,6 +9,7 @@ Usage:
   exprlab.py <id> repaint                                         draw without a lock, then paint her in
   exprlab.py <id> iid                                             the set engine, loosened in four ways
   exprlab.py <id> edit                                            change the expression of her own pictures
+  exprlab.py <id> iid2 [seeds]                                    the set engine without the head picture, at three strengths
 Writes logs/audit/exprlab-<id>-<mode>.json and .jpg; prints one line per render."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
@@ -21,10 +22,13 @@ EXPR = {"joy": "smiling broadly with delight, eyes bright",
         "laughter": "laughing out loud, head tilted back, mouth wide open, eyes squeezed nearly shut",
         "anger": "furious, shouting angrily, teeth bared, brows knotted, glaring",
         "sorrow": "crying, tears running down her cheeks, face crumpled in grief",
-        "fear": "terrified, eyes wide with fear, mouth open in a gasp, recoiling",
-        "surprise": "astonished, eyebrows raised high, eyes wide, mouth open in an O",
-        "contempt": "sneering with contempt, upper lip curled, eyes narrowed, chin lifted",
+        "fear": "terrified, staring at the camera with eyes wide with fear, brows raised and drawn together, mouth open in a gasp",
+        "surprise": "gasping in surprise, jaw dropped, eyebrows raised high, eyes wide open",
+        "contempt": "a scornful sneer, one corner of her mouth pulled up, eyes narrowed, looking down her nose at the camera",
         "tenderness": "gazing tenderly with a soft closed-mouth smile, eyes gentle"}
+# (Until 15:05 UTC on 2026-12-10 "surprise" asked for a "mouth open in an O", which the checkpoint drew as a
+# woman putting on lipstick, "fear" ended in "recoiling", which turned the head away, and "contempt" was milder.
+# The epochs, repaint, iid and edit runs of that day used those words.)
 # The classifier's classes that count as the expression being shown.
 SHOWN = {"joy": ("happy",), "laughter": ("happy",), "anger": ("angry",), "sorrow": ("sad",), "fear": ("fear",),
          "surprise": ("surprise",), "contempt": ("disgust", "angry"), "tenderness": ("happy",)}
@@ -135,6 +139,52 @@ elif mode == "iid":
                 print(tag, name, "the draft shows no single face", flush=True); continue
             note(tag, name, img)
     finish(8)
+elif mode == "iid2":
+    # Way A of "iid" kept her face (0.59 to 0.69) and let four expressions through: the IdentityNet at a
+    # quarter strength and no head picture (the picture is of her calm face). Here: how the yield moves
+    # with that strength, and whether her lock, painted over lightly, lifts the match without calming the face.
+    from instantid import InstantID, vendor, DRAFT_STEPS
+    engine = InstantID(hero_img); SEEDS = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+    paint = Long(StableDiffusionXLImg2ImgPipeline(**engine.draft.pipe.components))
+    def render(name, seed, scale):
+        kw = dict(negative_prompt=NEG, width=1024, height=1024); engine.state["on"] = False
+        draft = engine.draft(prompt(name, False), num_inference_steps=DRAFT_STEPS, guidance_scale=5.0, generator=G(seed), **kw).images[0]
+        found = engine.face(draft)
+        if found is None:
+            return None
+        box, kps = found
+        engine.state.update(on=True, scale=0.0, look=0.0, mask=engine.head_mask(box, 1024, 1024))
+        try:
+            return engine.pipe(prompt(name, False), image=vendor.draw_kps(draft, kps), image_embeds=engine.emb,
+                               controlnet_conditioning_scale=scale, num_inference_steps=30, guidance_scale=5.0,
+                               generator=G(seed), **kw).images[0]
+        finally:
+            engine.state["on"] = False
+    lock = cdir(c, "lora") / f"{c['trigger']}.safetensors"
+    for s in range(SEEDS):
+        for i, name in enumerate(EXPR):
+            seed = 61900 + 10 * s + i; kept = None
+            for scale in (0.25, 0.35, 0.45):
+                img = render(name, seed, scale)
+                if img is None:
+                    rows.append({"tag": f"identity {scale}", "expr": name, "gate": False})
+                    tiles.append(Image.new("RGB", (256, 256), (20, 20, 20)))
+                    print(f"identity {scale}", name, "the draft shows no single face", flush=True); continue
+                note(f"identity {scale}", name, img)
+                if scale == 0.25:
+                    kept = img
+            if kept is None:
+                rows.append({"tag": "identity 0.25, then the lock at 0.25", "expr": name, "gate": False})
+                tiles.append(Image.new("RGB", (256, 256), (20, 20, 20))); continue
+            # The attention processors of the set engine stay in place with the engine off; the lock is a LoRA beside them.
+            engine.draft.pipe.load_lora_weights(str(lock), adapter_name="id"); engine.draft.pipe.set_adapters(["id"], adapter_weights=[0.85])
+            try:
+                note("identity 0.25, then the lock at 0.25", name,
+                     paint(prompt(name), negative_prompt=NEG, image=kept, strength=0.25, num_inference_steps=30,
+                           guidance_scale=6.0, generator=G(seed + 100)).images[0])
+            finally:
+                engine.draft.pipe.unload_lora_weights()
+    finish(4 * len(EXPR))
 elif mode == "edit":
     # Her own pictures already hold her face: the hero crop and the two closest close-ups of her set.
     # The checkpoint alone (the lock at 0) redraws them toward the expression; the lock then goes over
