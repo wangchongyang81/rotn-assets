@@ -5,15 +5,16 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 23 Varuni — the tide-judge · Varuna (water, Aditya)
-- **Snapshot:** reads 37 · 1.79 m · tall, commanding, full-figured, swimmer's
+- **Snapshot:** reads 25 · 1.79 m · tall, commanding, full-figured, swimmer's
   shoulders · V1 plains, naga · All-enemy attack (Tide-Judge's Verdict) · gift:
   gem · succubus lineage.
 - **Persona:** a Tongan noblewoman presiding over a fono; a Bajau free-diver who
   holds her breath for five minutes; a Malabar dhow-captain's widow who now runs
   the fleet; a maritime-court judge.
-- **Appearance:** warm teal-brown skin; deep-blue scales along the spine, ribs
-  and outer thighs (practical-effect quality); seafoam-white hair in heavy
-  loose waves, always damp; slit-pupilled sea-green eyes; a coral tide-judge
+- **Heritage:** `Tongan` — Polynesian look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** warm brown skin with teal undertone; deep-blue scales along
+  the spine, ribs and outer thighs (practical-effect quality); seafoam-white hair in
+  heavy loose waves, always damp; slit-pupilled sea-green eyes; a coral tide-judge
   crown; salt crystals on the lashes; shell earrings.
 - **Stature & demeanor:** stands like a lighthouse; commanding stare; slow,
   certain movement; a sudden salty laugh.
@@ -42,19 +43,24 @@ See 13-companions.md for rules and the field guide.
   caustics, damp seafoam hair across a shoulder.
 - **Habits & quirks:** licks salt from her lip; taps the coral crown when she
   rules.
-- **Anchor tokens:** + `tall commanding woman, teal-brown skin, deep blue scales
-  along spine and outer thighs, seafoam white wet wavy hair, slit-pupil sea-green
-  eyes, coral crown, sea-blue linen robe, island lagoon` / − `pale, slender,
-  cartoon mermaid`.
+- **Anchor tokens:** + `long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall
+  commanding full-figured build with swimmer's shoulders` / − `South Asian features, pale, slender,
+  cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini,
+  blonde hair, golden hair, brown hair, baby face, round childish cheeks, teenage, adolescent,
+  girlish` / signature `a long sea-blue linen judge's gown with long
+  sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare
+  feet` / evening `a deep-blue silk gown with a high collar and long sleeves, deep blue scales
+  showing at the nape of her neck above the collar, a coral necklace` / prompt age `27`.
 
 ---
 
 ## 24 Sachi — the storm-sovereign · Indra (air, Aditya)
-- **Snapshot:** reads 32 · 1.77 m · regal, long-waisted, strong · V9 day · All-enemy
+- **Snapshot:** reads 25 · 1.77 m · regal, long-waisted, strong · V9 day · All-enemy
   attack (Storm-Sovereign's Descent) · gift: flower.
 - **Persona:** a Bhutanese queen at a tsechu; a Svaneti tower-matriarch; an Andean
   storm-priestess; a modern test-pilot's nerve.
-- **Appearance:** sun-bleached golden skin with white-gold highlights and a sunburn
+- **Heritage:** `Irish` — Celtic look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** sun-kissed fair skin with white-gold highlights and a sunburn
   blush; narrow amber eyes; lightning-white hair in a long sleek fall; a thunder
   crown of copper and quartz; a branching lichtenberg scar down one arm.
 - **Stature & demeanor:** regal, daring, electric; stands at edges in storms.
@@ -86,22 +92,27 @@ See 13-companions.md for rules and the field guide.
   flaring on bleached skin, a crown set aside.
 - **Habits & quirks:** counts seconds between flash and thunder; never carries an
   umbrella.
-- **Anchor tokens:** + `sun-bleached golden skin, white-gold highlights, narrow amber
-  eyes, lightning-white sleek hair, copper quartz thunder crown, lichtenberg scar,
-  storm-grey mantle with feathers, thunder peaks` / − `cool shadow, matte skin`.
+- **Anchor tokens:** + `long sleek straight snow-white hair, sun-kissed fair skin, narrow amber
+  eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build` / − `South
+  Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman` / signature
+  `a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle
+  trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high
+  boots` / evening `a white-gold silk gown with a high neckline, long sleeves and a high slit, a
+  copper lightning-bolt necklace`.
 
 ---
 
 ## 25 Bhagya — the fortune-weigher · Bhaga (earth, Aditya)
-- **Snapshot:** reads 35 · 1.64 m · voluptuous, soft-bellied · V1 plains ·
+- **Snapshot:** reads 25 · 1.64 m · voluptuous, soft-bellied · V1 plains ·
   Attack & life transfer (Fortune's Due) · gift: gem.
 - **Persona:** a Johari Bazaar gem-dealer who reads buyers better than stones; a
   Grand Bazaar carpet-trader; a Macau croupier who knows every cheat; a
   microfinance banker who actually lends to the poor.
-- **Appearance:** warm brown skin; coin-bright curls piled high with gold coin
-  pins; shrewd dark eyes rimmed in kohl; a beauty spot above the lip; gold rings
-  on every finger; henna on her palms; fortune-scale earrings that tilt when she
-  turns her head.
+- **Heritage:** `Cantonese Chinese` — Macau look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** warm ivory skin; glossy black hair piled high with gold coin pins;
+  shrewd dark eyes with a sharp winged liner; a beauty spot above the lip; gold rings on every
+  finger; fortune-scale earrings that tilt when she turns her
+  head.
 - **Stature & demeanor:** settles into a seat as if she owns it; leans in to
   haggle; laughs with her whole body; never seems to hurry and is never late.
 - **Wardrobe:** Signature — a merchant's veil of gold-shot chiffon, a warm brown
@@ -129,17 +140,19 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** lantern gold on coin-work, a veil lifted, rings on a hand
   at your collar.
 - **Habits & quirks:** rolls a coin over her knuckles; weighs things in her palm.
-- **Anchor tokens:** + `warm brown skin, coin-pinned piled curls, kohl, beauty spot,
-  gold rings, henna, gold-shot chiffon veil, coin-work lehenga, lantern-lit bazaar`
-  / − `pale, plain`.
+- **Anchor tokens:** + `Cantonese Chinese woman, warm ivory skin, coin-pinned piled
+  black hair, winged eyeliner, beauty spot, gold rings, gold-shot chiffon veil,
+  coin-work flared silk skirt, lantern-lit bazaar` / − `South Asian features, pale,
+  plain`.
 
 ---
 
 ## 26 Varchas — the sun-witness · Vivasvan (fire, Aditya)
-- **Snapshot:** reads 30 · 1.74 m · long-limbed, poised · V9 day · Focused attack
+- **Snapshot:** reads 24 · 1.74 m · long-limbed, poised · V9 day · Focused attack
   (Sun-Witness's Revelation) · gift: flower.
 - **Persona:** an Amarna priestess of the Aten; a Konark temple dancer; a modern
   investigative photojournalist who never retouches.
+- **Heritage:** `Egyptian` — Nile look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** sun-bleached golden-brown skin with white-gold highlights;
   straight golden hair to the waist; narrow kohl-lined eyes; a solar halo; freckles
   of gold on the shoulders; a calm, open face.
@@ -165,22 +178,27 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sunlight through pleated linen, gold collar on bare
   collarbones.
 - **Habits & quirks:** faces the sun.
-- **Anchor tokens:** + `sun-bleached golden-brown skin, white-gold highlights,
-  straight golden waist-length hair, kohl, solar halo, pleated linen, gold
-  collar, mirror desert` / − `cool shadow, matte`.
+- **Anchor tokens:** + `deep bronze golden-brown skin, Egyptian features, dark brown eyes lined with
+  black eyeliner, waist-length straight golden blonde hair, long-limbed poised build` / − `South Asian features, cool shadow, matte, dark brown hair, black
+  hair, black wig, pharaoh headdress, pale skin, fair skin, European features, blue eyes,
+  freckles, baby face, round childish cheeks, teenage, adolescent, girlish` /
+  signature `a white pleated linen dress with short sleeves and a round neckline, a broad gold
+  collar necklace, a round polished mirror fan in her hand` / evening `a long pleated gold linen
+  gown with elbow-length sleeves, a broad gold collar necklace` / prompt age `27`.
 
 ---
 
 ## 27 Pushpa — the road-shepherd · Pushan (earth, Aditya)
-- **Snapshot:** reads 31 · 1.67 m · sturdy, travel-strong legs, full figure ·
+- **Snapshot:** reads 24 · 1.67 m · sturdy, travel-strong legs, full figure ·
   V1 plains · Protection (Road-Shepherd's Refuge) · gift: silk.
 - **Persona:** a Banjara woman whose mirror-work skirt is a map of every road her
   clan has walked; a Samarkand caravanserai keeper; a Camino hospitalera; an
   oral historian who records travellers' stories.
+- **Heritage:** `Uzbek` — Samarkand look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** warm tan, travel-weathered skin; map-marks hennaed along her
   forearms and collarbone, refreshed at every crossroads; thick black hair in a
-  heavy plait wound with cowries and silver; warm crinkled brown eyes; dust on
-  her knees and sandals.
+  heavy plait wound with cowries and silver; warm crinkled brown eyes; dust on her
+  knees and sandals.
 - **Stature & demeanor:** walks with a long easy stride; leans on her staff; sits
   wherever there's a fire; tells stories with her hands.
 - **Wardrobe:** Signature — an indigo and saffron Banjara skirt heavy with mirror
@@ -209,21 +227,25 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** firelight on a bare back above a mirror-work skirt, map
   henna on collarbones, dust on bare ankles.
 - **Habits & quirks:** leaves a stone at every crossroads.
-- **Anchor tokens:** + `warm tan weathered skin, henna map marks on forearms and
-  collarbone, heavy black plait with cowries, Banjara mirror-work skirt, map scarf,
-  guide staff, crossroads caravanserai` / − `pale, pristine`.
+- **Anchor tokens:** + `thick black hair in one heavy plait wound with cowrie shells and silver,
+  warm tan skin, warm brown eyes, sturdy full figure` / − `South Asian features, pale, skullcap` /
+  signature `an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a
+  fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden
+  walking staff` / evening `a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl
+  around her shoulders, silver cuffs`.
 
 ---
 
 ## 28 Savitri — the life-priestess · Savitr (holy, Aditya)
-- **Snapshot:** reads 29 · 1.68 m · soft-bellied, full-figured · V1 plains ·
+- **Snapshot:** reads 24 · 1.68 m · soft-bellied, full-figured · V1 plains ·
   Healing (Life-Priestess's Defiance) · gift: flower.
 - **Persona:** a Balinese subak water-temple priestess; an Inca acllakuna of the
   sun; a Gujarati temple-dancer at Modhera; an ER doctor who refuses to lose
   anyone.
+- **Heritage:** `Maya Mexican` — Yucatec look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** red-brown skin glowing in sunlight; marigold-orange hair in a
-  coiled crown; fervent dark eyes; a marigold sun-thread crown; life-threads
-  knotted at the wrists — one per life saved.
+  coiled crown; fervent dark eyes; a marigold sun-thread crown; life-threads knotted
+  at the wrists — one per life saved.
 - **Stature & demeanor:** fervent, tender; prays standing; refuses to sit while
   anyone is suffering.
 - **Wardrobe:** Signature — marigold and vermilion silk sari, life-thread sash,
@@ -246,22 +268,29 @@ See 13-companions.md for rules and the field guide.
 - **Realm relations:** sister to Ushasvi (7); healer-bond with Vama (18).
 - **Sensual register:** warm sun on bare arms, marigolds against red silk.
 - **Habits & quirks:** counts life-threads.
-- **Anchor tokens:** + `red-brown sunlit skin, marigold-orange coiled hair,
-  marigold sun-thread crown, life threads at wrists, marigold and vermilion silk,
-  sun temple steps` / − `pale, grey`.
+- **Anchor tokens:** + `deep reddish-brown skin, Indigenous Yucatec Maya features with a broad face
+  and high cheekbones, dark eyes, her hair dyed vivid tangerine orange from root to tip in a thick
+  braid pinned up around her head, soft full figure` / − `South Asian features, pale, grey, light
+  skin, European features, black hair, dark brown hair, feather headdress, flower crown, flowers in
+  her hair, fair skin, brown hair, natural hair colour, dark roots, ginger, freckles, marigolds` /
+  signature `a saffron-orange and vermilion layered silk gown with short sleeves and a round
+  neckline, a red thread sash, knotted red threads at her wrists, a slim gold sun-ray circlet` /
+  evening `a sleeveless vermilion silk gown with gold embroidery and a round neckline, gold bangles`
+  / place `wide grey stone temple steps among green fruit orchards and stepped turquoise pools`.
 
 ---
 
 ## 29 Takshi — the master artificer · Tvashtr (earth, Aditya)
-- **Snapshot:** reads 30 · 1.66 m · sinewy, compact, strong hands · V6 kiln ·
+- **Snapshot:** reads 24 · 1.66 m · sinewy, compact, strong hands · V6 kiln ·
   Attack & guard break (Artificer's Masterwork) · gift: gem · succubus lineage.
 - **Persona:** a Swamimalai bronze-caster from a hereditary sthapati family; a
   Sheffield "little mester" who grinds blades in a rented wheel-room; a Meiji
   workshop mechanist; a modern robotics engineer who still hand-files parts.
+- **Heritage:** `Ethiopian Habesha` — East African highland look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** deep brown skin with an ash undertone; grease streaks on the
-  forearms and one cheek; a mechanical braid — black hair braided around a
-  flexible brass spine; brass goggles pushed up into it; sharp dark eyes that
-  narrow at flaws; small burn scars on the fingers; a dimple when she grins.
+  forearms and one cheek; a mechanical braid — black hair braided around a flexible
+  brass spine; brass goggles pushed up into it; sharp dark eyes that narrow at
+  flaws; small burn scars on the fingers; a dimple when she grins.
 - **Stature & demeanor:** compact, efficient, always fiddling with something;
   blunt; stands too close to inspect things — including people.
 - **Wardrobe:** Signature — a leather artisan apron over a fitted sleeveless linen
@@ -290,21 +319,26 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** forge-gold light on grease-streaked bare arms, a corset of
   her own making, goggles pushed up into a braid.
 - **Habits & quirks:** takes things apart; hums to machines.
-- **Anchor tokens:** + `deep brown skin ash undertone, grease streaks, black braid
-  around brass spine, brass goggles, leather artisan apron over sleeveless linen,
-  foundry city` / − `pale clean skin`.
+- **Anchor tokens:** + `long black hair in one thick braid woven around a slim brass spine, deep
+  brown skin, sharp dark eyes, compact sinewy build, small burn scars on her fingers` / − `South
+  Asian features, pale skin, netela, shaved head, apron over bare skin, bare back` / signature `a
+  fitted sleeveless linen shirt with a high neckline under a leather artisan apron, a tool belt,
+  brass goggles hanging around her neck` / evening `a bronze satin dress with a high round neckline
+  and short sleeves, closed at the back, a brass belt at the waist, a brass comb in her hair`.
 
 ---
 
 ## 30 Vaishnavi — the dream-keeper · Vishnu (aether, Aditya)
-- **Snapshot:** reads 33 · 1.72 m · long, languid, softly curved · V8 moon ·
+- **Snapshot:** reads 25 · 1.72 m · long, languid, softly curved · V8 moon ·
   Attack & control (Dream-Keeper's Sanctuary) · gift: silk.
 - **Persona:** a Kerala temple-lamp keeper at Padmanabhaswamy; a Khmer apsara
   dancer; a sleep scientist who studies lucid dreaming; a Hangzhou poet of the
   West Lake.
-- **Appearance:** cool-toned brown skin, bleached on the lit flank with a cold
-  shadow side; starry indigo hair in a heavy loose fall flecked with tiny lights;
-  drowsy heavy-lidded dark eyes; a dream-lotus crown; a serene, surprising smile.
+- **Heritage:** `Khmer Cambodian` — Khmer look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** cool-toned golden-brown skin, bleached on the lit flank with a
+  cold shadow side; starry indigo hair in a heavy loose fall flecked with tiny
+  lights; drowsy heavy-lidded dark eyes; a dream-lotus crown; a serene, surprising
+  smile.
 - **Stature & demeanor:** languid; reclines; moves as if underwater; says
   profound things at odd moments.
 - **Wardrobe:** Signature — indigo and lotus-pink silk drapes that pool around her,
@@ -329,22 +363,26 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** silk pooling around a reclining figure, dream light on a
   bare back, starry veil.
 - **Habits & quirks:** naps anywhere.
-- **Anchor tokens:** + `cool-toned brown skin, bleached lit flank, cold shadow,
-  starry indigo loose hair, drowsy heavy-lidded eyes, dream-lotus crown, indigo
-  and lotus silk, lotus sea` / − `warm saturated tone, tense`.
+- **Anchor tokens:** + `very long loose indigo-blue hair, golden-brown skin, dark eyes, long languid
+  softly curved figure` / − `South Asian features, tense, black hair, dark brown hair, strapless,
+  teenager, swimsuit, bikini` / signature `an indigo silk dress with short sleeves and a round
+  neckline, a lotus-pink silk shawl worn around both shoulders, a crown of pale lotus buds, bare
+  feet` / evening `a lotus-pink silk gown with a high neckline and long sleeves that pools at her
+  feet, closed at the back, tiny star pins in her indigo hair`.
 
 ---
 
 ## 31 Vamika — the stride-keeper · Vamana (air, Aditya)
-- **Snapshot:** reads 36 · 1.50 m · petite adult woman, compact and strong,
+- **Snapshot:** reads 25 · 1.50 m · petite adult woman, compact and strong,
   adult proportions throughout · V5 forest · All-enemy attack (Three-Stride
   Reprise) · gift: flower.
 - **Persona:** a Kandyan court minister who out-negotiated empires; a Pahari
   miniature painter with a single-hair brush; a Japanese bonsai master; a modern
   stand-up comedian who skewers the powerful.
-- **Appearance:** golden-brown skin; a mature face with laugh-lines, a strong jaw
-  and a knowing smile; flower-studded dark hair in an adult updo; a small royal
-  flower crown; sharp, witty dark eyes; reading glasses on a cord.
+- **Heritage:** `Afro-Caribbean Jamaican` — Caribbean look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** deep brown skin; a mature face with laugh-lines, a strong jaw and
+  a knowing smile; flower-studded dark hair in an adult updo; a small royal flower
+  crown; sharp, witty dark eyes; reading glasses on a cord.
 - **Stature & demeanor:** small and absolutely unintimidated; stands on the
   mushroom throne to make a point; walks with enormous strides.
   Framing rule: always shot at her own eye level or from slightly below, never
@@ -372,22 +410,26 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** emerald silk, a high slit, a sly adult smile over reading
   glasses, flowers in an elegant updo.
 - **Habits & quirks:** counts strides.
-- **Anchor tokens:** + `petite adult woman age 36, mature face with laugh lines,
-  strong jaw, golden-brown skin, flower-studded dark updo, small flower crown,
-  leaf-green garden silk sari, miniature kingdom garden` / − `child, childlike,
-  teen, chibi, round baby face, oversized eyes`.
+- **Anchor tokens:** + `dark hair in an elegant updo studded with small flowers, deep brown skin,
+  strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions` / − `South
+  Asian features, child, childlike, teen, chibi, round baby face, oversized eyes, strapless,
+  off-shoulder, plunging neckline, ball gown` / signature `a leaf-green and buttercup-yellow silk
+  sari, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a
+  small flower crown, sturdy leather boots` / place `a formal garden of bonsai trees, tiny streams
+  and model castles on mossy hills`.
 
 ---
 
 ## 32 Prakriti — the shape-keeper · Prajapati (aether, Primal)
-- **Snapshot:** reads 38 · 1.80 m · heavy-shouldered, statuesque, full figure ·
+- **Snapshot:** reads 25 · 1.80 m · heavy-shouldered, statuesque, full figure ·
   V7 earth · All-enemy attack (First Shape Unbound) · gift: gem.
 - **Persona:** a Kumartuli clay-idol sculptor; a Bankura terracotta potter; a
   Mesopotamian priestess of clay; a modern sculptor working in raw earth.
-- **Appearance:** blue-grey undertone skin with cloud banding, and living clay
-  arms — clay-skinned from fingertips to elbows, wet and workable (prosthetic
-  quality); clay-coloured hair in a heavy sculpted coil; a creation-clay halo;
-  curious, absolute dark eyes.
+- **Heritage:** `Pueblo Native American` — Acoma potter's look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** copper-brown skin with blue-grey undertone and cloud banding, and
+  living clay arms — clay-skinned from fingertips to elbows, wet and workable
+  (prosthetic quality); clay-coloured hair in a heavy sculpted coil; a creation-clay
+  halo; curious, absolute dark eyes.
 - **Stature & demeanor:** heavy, grounded, statuesque; studies everything as raw
   material; shapes clay while talking.
 - **Wardrobe:** Signature — clay-stained ochre wrap, sleeves rolled to the
@@ -421,22 +463,28 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** wet clay sliding on bare forearms, ochre silk off one
   shoulder, primordial gold light on a statuesque silhouette.
 - **Habits & quirks:** shapes clay while talking; leaves tiny figures everywhere.
-- **Anchor tokens:** + `statuesque adult woman, blue-grey undertone skin with cloud
-  banding, living clay forearms, clay-coloured sculpted coil hair, fired clay halo,
-  ochre wrap, genesis garden clay pits` / − `slender, warm tone`.
+- **Anchor tokens:** + `deep copper-brown skin, Indigenous Pueblo features with high broad
+  cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape,
+  tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands
+  covered in wet grey clay` / − `South Asian features, slender, war bonnet, feather headdress,
+  feathers, headband, clay on the face, pale skin, fair skin, light skin, loose hair, wavy hair` /
+  signature `a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the
+  waist, grey clay stains on the skirt` / evening `a sleeveless ochre silk gown with a high
+  neckline, her clay-coated forearms gleaming` / place `a sunlit adobe-walled orchard courtyard with
+  clay pits, potter's wheels and rows of unfired clay pots`.
 
 ---
 
 ## 33 Vasha — the offering-bearer · Vashatkara (dark, Primal)
-- **Snapshot:** reads 42 (is ancient) · 1.73 m · sinewy, long-limbed, full bust ·
+- **Snapshot:** reads 25 (is ancient) · 1.73 m · sinewy, long-limbed, full bust ·
   V6 kiln · Attack & life transfer (Offering at the Last Fire) · gift: silk.
 - **Persona:** a Vedic hotri priestess at the Agnicayana altar; a Tibetan
   butter-lamp nun who has tended one hall for fifty years; a hospice chaplain
   who sits with the dying; a sovereign who knows the cost of every throne.
-- **Appearance:** deep brown skin with an ash undertone; white hair, long and
+- **Heritage:** `Inuit Greenlandic` — Arctic look, keeper of the qulliq lamp. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** warm tan skin with an ash undertone; white hair, long and
   straight, worn loose; solemn dark eyes with fine lines; a blue-flame offering
-  crown; ash on the brow; silver bangles that chime; firelit, never fully in
-  shadow.
+  crown; ash on the brow; silver bangles that chime; firelit, never fully in shadow.
 - **Stature & demeanor:** still, solemn, hopeful; moves with ritual precision;
   listens without blinking; a rare smile that changes the whole room.
 - **Wardrobe:** Signature — white and violet offering robes, layered, with a
@@ -466,7 +514,11 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** blue flame on deep skin, white hair across a bare back,
   violet silk, the stillness of someone fully present.
 - **Habits & quirks:** lights lamps; counts realms.
-- **Anchor tokens:** + `mature adult woman, deep brown skin ash undertone, long
-  straight white hair, ash on brow, blue-flame offering crown, white and violet
-  layered robes, thirty-three lamps, cosmic nexus throne with Earth below` /
-  − `pale clean skin, youthful`.
+- **Anchor tokens:** + `long straight snow-white hair worn loose, warm tan skin, dark eyes, broad
+  cheekbones, tall full figure with a calm regal bearing` / − `South Asian features, teenager, black
+  hair, dark hair, braids, grey hair, elderly, old woman, fur hood, crop top, cropped sweater, bare
+  midriff` / signature `layered white and
+  violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her
+  waist, a slim silver crown set with blue stones` / evening `a violet silk gown with long sleeves
+  and an open back, a single small blue flame in her palm` / place `a stone platform among the stars
+  with the blue Earth far below, ringed by small coloured lamps`.

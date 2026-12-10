@@ -5,15 +5,16 @@ See 13-companions.md for rules and the field guide.
 ---
 
 ## 12 Mahati — the ossuary monk · Mahan (aether, Rudra)
-- **Snapshot:** reads 38 · 1.86 m · tall and broad, a muscled back, big hands,
+- **Snapshot:** reads 25 · 1.86 m · tall and broad, a muscled back, big hands,
   full figure · V7 earth · Attack & life transfer (Ossuary Remembrance) · gift: gem.
 - **Persona:** a scholar-nun of the Dunhuang cave libraries; a Tuareg
   caravan-matriarch who reads the desert like scripture; a paleontologist who
   laughs at her own field notes.
-- **Appearance:** weathered tan skin with blue-grey undertone and faint cloud
-  banding across the shoulders; shaved head with a fine dark stubble; strong
-  brows; laughing brown eyes; deep laugh-lines; a necklace and wrist-wraps of
-  polished titan-bone beads; ink on her fingertips from marrow-reading.
+- **Heritage:** `Tuareg Amazigh` — Saharan North African look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** weathered brown skin with blue-grey undertone and faint cloud
+  banding across the shoulders; shaved head with a fine dark stubble; strong brows;
+  laughing brown eyes; deep laugh-lines; a necklace and wrist-wraps of polished
+  titan-bone beads; ink on her fingertips from marrow-reading.
 - **Stature & demeanor:** the largest person in most rooms and the gentlest;
   ducks through doors; sits on the ground cross-legged; touches bones the way
   others touch cats.
@@ -44,20 +45,25 @@ See 13-companions.md for rules and the field guide.
   shoulder, a bone bead rolled between fingers, laughter close to the lens.
 - **Habits & quirks:** reads bones aloud; hums through her nose; laughs at her own
   punchlines.
-- **Anchor tokens:** + `tall broad strong woman, weathered tan with blue-grey
-  undertone, shaved head, bone bead necklace, saffron wrap one shoulder bare,
-  indigo mantle, titan bone desert` / − `slender, timid`.
+- **Anchor tokens:** + `completely shaved bald head with fine dark stubble on her bare scalp, brown
+  skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure` / − `South
+  Asian features, slender, timid, long hair, curly hair, braids, dreadlocks, hair bun, tagelmust,
+  head wrap, cloth on her head` / signature `a sleeveless saffron dress with a high round neckline,
+  an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps` /
+  evening `a floor-length saffron silk gown with a high halter neckline, a bone brooch at the
+  collar, an indigo silk sash at the waist`.
 
 ---
 
 ## 13 Gauri — the balance-keeper · Shiva (holy, Rudra)
-- **Snapshot:** reads 33 · 1.70 m · balanced athletic build, strong core · V8 moon
+- **Snapshot:** reads 25 · 1.70 m · balanced athletic build, strong core · V8 moon
   · Protection (Equal Measure) · gift: flower.
 - **Persona:** a Himalayan yogini; a yamabushi mountain ascetic; a Bhutanese dzong
   scholar — and, in modern terms, a free-solo climber who meditates on the wall.
-- **Appearance:** grey-brown skin lit bleached on one flank with a hard
+- **Heritage:** `Japanese` — Japanese look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** pale skin with a grey cast lit bleached on one flank with a hard
   terminator in shadow; still, symmetrical face; dark grave eyes; centre-parted
-  black hair falling straight to the waist; crescent bindi; balanced jewels —
+  black hair falling straight to the waist; crescent mark on brow; balanced jewels —
   identical earrings, identical cuffs.
 - **Stature & demeanor:** perfectly balanced stance; moves only when necessary;
   a stillness that is warm, not cold; sudden merry laugh.
@@ -84,25 +90,28 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** split light on a calm face, wet hair after a waterfall
   bath, silk falling symmetrical over the shoulders.
 - **Habits & quirks:** stands on one leg when thinking.
-- **Anchor tokens:** + `grey-brown skin, bleached lit flank, hard terminator, still
-  symmetric face, centre-parted waist-length black hair, crescent bindi,
-  ash-grey drape, snow peak hermitage` / − `warm saturated tone`.
+- **Anchor tokens:** + `very long straight black hair worn loose down to her waist with a centre
+  parting, pale skin, dark eyes, balanced athletic build` / − `South Asian features, shaved head,
+  nun, short hair, bob haircut, hair bun, updo, ponytail` / signature `a long ash-grey cotton tunic
+  with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark
+  wooden beads, a small silver crescent pendant` / evening `an ivory silk gown with a high neckline,
+  one long sleeve and one bare arm`.
 
 ---
 
 ## 14 Rutu — the season-turner · Rtudhvaja (air, Rudra)
-- **Snapshot:** reads 28 · 1.60 m · compact and broad, thick forearms, strong
+- **Snapshot:** reads 24 · 1.60 m · compact and broad, thick forearms, strong
   legs from walking the wheel · V5 forest · All-enemy attack (Turning of
   Seasons) · gift: silk.
 - **Persona:** a Kashmiri gardener who knows each chinar by name; a Kyoto
   garden-keeper who changes dress with the kigo of the week; a Persian charbagh
   designer who quarters gardens with water.
-- **Appearance:** freckled light-olive skin with a green undertone; bark texture
-  at the wrists and knees (subtle, prosthetic quality); leaf-green hair in a
-  layered shag whose tips shift tint with the quarter she stands in — pink in
-  spring, gold in summer, rust in autumn, frost-white in winter; bright hazel
-  eyes; a four-season crown of plum blossom, oak leaf, red maple and frosted
-  pine.
+- **Heritage:** `Korean` — Korean look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** freckled light skin with a green undertone; bark texture at the
+  wrists and knees (subtle, prosthetic quality); leaf-green hair in a layered shag
+  whose tips shift tint with the quarter she stands in — pink in spring, gold in
+  summer, rust in autumn, frost-white in winter; bright hazel eyes; a four-season
+  crown of plum blossom, oak leaf, red maple and frosted pine.
 - **Stature & demeanor:** quick, vivid, restless; changes mood like weather and
   apologises for none of it; walks in spirals.
 - **Wardrobe:** Signature — a quartered drape, each quarter a season's colour and
@@ -137,18 +146,22 @@ See 13-companions.md for rules and the field guide.
   slipping in autumn light, frost on her lashes, breath warm in winter.
 - **Habits & quirks:** changes clothes several times a day; keeps a seed in her
   pocket; counts days in blossoms.
-- **Anchor tokens:** + `freckled light-olive skin with green undertone, subtle bark
-  texture at wrists, leaf-green layered shag with seasonal tips, hazel eyes,
-  four-season crown, quartered seasonal drape, spiral four-season valley` /
-  − `slender, pale, monochrome`.
+- **Anchor tokens:** + `vivid leaf-green hair in a layered shag cut, light freckled skin, bright
+  hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists` / − `South
+  Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair`
+  / signature `a long-sleeved gown closed at the collar in four colour panels of blossom pink,
+  summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak
+  leaves, red maple and pine` / evening `a silk kimono-style gown dyed in a gradient from spring
+  pink to winter white, closed at the collar, a wide gold leaf obi`.
 
 ---
 
 ## 15 Ugra — the spark-smith · Ugraretas (fire, Rudra)
-- **Snapshot:** reads 31 · 1.69 m · sinewy, wide shoulders, heavy bust, scarred
+- **Snapshot:** reads 24 · 1.69 m · sinewy, wide shoulders, heavy bust, scarred
   knuckles · V6 kiln · Focused attack (Spark-Smith's Temper) · gift: gem.
 - **Persona:** a Bastar dhokra lost-wax caster; a wootz-steel smith of the old
   Deccan; a Japanese tatara master who sleeps beside the furnace for three days.
+- **Heritage:** `Yoruba Nigerian` — West African look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
 - **Appearance:** deep brown skin with an ash undertone, soot streaked along the
   collarbones; heavy black braid wrapped in copper coils; burn-flecked forearms;
   scarred knuckles; bright amber eyes that go soft when she's handed something
@@ -184,23 +197,28 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** forge light on sweat-damp collarbones, copper silk under
   leather, a braid loosened, scarred hands handing over a gift.
 - **Habits & quirks:** taps metal to hear it; carries a tiny hammer.
-- **Anchor tokens:** + `deep brown skin ash undertone, soot on collarbones, black
-  braid wrapped in copper coils, scarred knuckles, healed broken nose, leather
-  forge apron, forge canyon sparks` / − `clean, delicate`.
+- **Anchor tokens:** + `long black hair in one heavy braid wound with copper wire, deep brown skin,
+  bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles` / −
+  `South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides` /
+  signature `a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest
+  laced over it, copper coil cuffs, a leather forearm guard` / evening `a copper silk dress with a
+  high round neckline and short sleeves, closed at the back, a tooled leather belt at the waist,
+  copper coils in her loosened braid`.
 
 ---
 
 ## 16 Bhavani — the becoming-gardener · Bhava (earth, Rudra)
-- **Snapshot:** reads 29 · 1.62 m · compact, soft-bellied, strong shoulders · V5
+- **Snapshot:** reads 24 · 1.62 m · compact, soft-bellied, strong shoulders · V5
   forest, moth-winged · Healing (Wild Becoming) · gift: flower.
 - **Persona:** a Khasi root-bridge builder who trains living fig roots over
   decades; a Dayak longhouse healer; a botanist who has spent ten years in one
   rainforest canopy and sleeps better in hammocks.
-- **Appearance:** deep olive skin with a green undertone and moss at the
-  shoulders; large soft moth wings in dusk-brown and eye-spot gold that fold
-  like a cloak (practical-effect quality, not glossy CG); vines and orchids
-  woven through thick dark curls; wide brown eyes; a broad generous smile;
-  freckle-like spore marks across the nose.
+- **Heritage:** `Indigenous Amazonian Brazilian` — Amazon rainforest look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** copper-brown skin with a green undertone and moss at the
+  shoulders; large soft moth wings in dusk-brown and eye-spot gold that fold like a
+  cloak (practical-effect quality, not glossy CG); vines and orchids woven through
+  thick dark curls; wide brown eyes; a broad generous smile; freckle-like spore
+  marks across the nose.
 - **Stature & demeanor:** barefoot, earthy, joyful; touches everything that
   grows; laughs loudly; sits in the mud without thinking.
 - **Wardrobe:** Signature — a leaf-print batik sarong knotted at one hip, a short
@@ -231,24 +249,32 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** humidity on bare shoulders, wings half-open in green
   light, silk clinging after rain, mud on her ankles.
 - **Habits & quirks:** plants seeds wherever she sits; names moths.
-- **Anchor tokens:** + `deep olive skin green undertone, moss at shoulders,
-  practical moth wings dusk brown with gold eye-spots, dark curls with vines and
-  orchids, batik sarong, jungle with root bridges` / − `slender, pale, glossy
-  fairy wings`.
+- **Anchor tokens:** + `thick dark curly hair with small orchids and vine leaves woven in,
+  copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft
+  figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders` / −
+  `South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings,
+  feather headdress, feathers, bandeau, strapless, bikini top, baby face, round childish cheeks,
+  teenage, adolescent, girlish` / signature `a moss-green sleeveless
+  cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living
+  vines, large soft dusk-brown moth wings folded behind her back` / evening `a moss-green silk
+  sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her
+  moth wings, orchids in her hair` / place `a lush rainforest of giant root bridges, pale moths in
+  the air, soft warm rain` / prompt age `27`.
 
 ---
 
 ## 17 Kalyani — the hour-keeper · Kala (dark, Rudra)
-- **Snapshot:** reads 40 (is far older) · 1.74 m · square-set, thick neck,
+- **Snapshot:** reads 25 (is far older) · 1.74 m · square-set, thick neck,
   planted feet · V10 pole · Attack & control (Stolen Hour) · gift: gem ·
   succubus lineage.
 - **Persona:** a Jantar Mantar astronomer-mathematician; a Prague clockmaker; a
   Victorian widow who runs a horology guild; and the composure of a career
   diplomat who has outlived three kings.
-- **Appearance:** light-brown skin with fine lines at the eyes that she wears
-  proudly; black hair with a single silver streak, pinned in a sleek chignon;
-  unreadable dark eyes that seem to see a little ahead in time; a clock-face
-  halo of thin brass that ticks; brass and onyx earrings.
+- **Heritage:** `English` — British look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** fair skin with fine lines at the eyes that she wears proudly;
+  black hair with a single silver streak, pinned in a sleek chignon; unreadable dark
+  eyes that seem to see a little ahead in time; a clock-face halo of thin brass that
+  ticks; brass and onyx earrings.
 - **Stature & demeanor:** stands like a monument; never hurries; finishes your
   sentences; very still hands.
 - **Wardrobe:** Signature — fitted dark violet velvet coat with a high collar,
@@ -277,21 +303,24 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** velvet in lavender moonlight, a chignon unpinned, a hand
   stopping your watch.
 - **Habits & quirks:** winds her watch; checks clocks against each other.
-- **Anchor tokens:** + `light-brown skin, mature adult woman, fine eye lines,
-  black chignon with single silver streak, brass clock halo, violet velvet high
-  collar coat, time chain, brass clockwork ruins` / − `youthful, slouch`.
+- **Anchor tokens:** + `black hair in a sleek low chignon with a single silver streak at the temple,
+  fair skin, dark eyes, square-set sturdy build` / − `South Asian features, teenager, slouch, grey
+  hair, elderly, old woman` / signature `a fitted dark violet velvet coat with a high collar and
+  brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass
+  clock-face halo behind her head`.
 
 ---
 
 ## 18 Vama — the spring-sister · Vamadeva (water, Rudra)
-- **Snapshot:** reads 34 · 1.67 m · soft, generous hips, strong calves from
+- **Snapshot:** reads 25 · 1.67 m · soft, generous hips, strong calves from
   climbing terraces · V4 wet lowland · Healing (Spring-Sister's Balm) · gift: silk.
 - **Persona:** a Japanese onsen okami who runs the inn and knows every guest's
   ache; a Turkish hammam natır; a Kerala Ayurvedic vaidya who prescribes with
   her hands.
-- **Appearance:** warm brown skin, always faintly damp; teal-blue hair in a heavy
-  wave, wet at the ends; frank dark eyes; a full mouth; a pearl spring-veil over
-  her hair; oil-softened hands with short nails.
+- **Heritage:** `Turkish` — Anatolian look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** warm olive skin, always faintly damp; teal-blue hair in a heavy
+  wave, wet at the ends; frank dark eyes; a full mouth; a pearl spring-veil over her
+  hair; oil-softened hands with short nails.
 - **Stature & demeanor:** relaxed, open, frank; leans in to listen; touches
   shoulders and wrists to read pulse without asking (and then asks).
 - **Wardrobe:** Signature — a sage-green linen healer's wrap, damp at the hem,
@@ -316,21 +345,26 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** steam, damp silk at the collarbone, wet hair over a
   shoulder, hands working oil into a stranger's knot.
 - **Habits & quirks:** checks pulses; hums while bathing.
-- **Anchor tokens:** + `warm brown skin with damp sheen, teal-blue heavy wave hair,
-  pearl veil, sage linen healer wrap, frank dark eyes, white travertine hot
-  springs` / − `dry skin, narrow hip`.
+- **Anchor tokens:** + `long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full
+  mouth, soft figure with generous hips` / − `South Asian features, narrow hip, black hair, dark
+  brown hair, towel, swimsuit, bikini, bathing, brown hair` / signature `a sage-green linen healer's
+  dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls
+  woven into her hair, wooden sandals` / evening `a pearl-white silk gown with long sleeves and a
+  crossover neckline, a wide sash at the waist` / place `white travertine terraces with pools of
+  mint-green water and drifting steam`.
 
 ---
 
 ## 19 Vrata — the vow-keeper · Dhrtavrata (holy, Rudra)
-- **Snapshot:** reads 36 · 1.71 m · straight-shouldered, full-figured · V1 plains
+- **Snapshot:** reads 25 · 1.71 m · straight-shouldered, full-figured · V1 plains
   · Protection (Unbroken Vow) · gift: flower.
 - **Persona:** a Jain sadhvi's discipline (without the renunciation of dress — her
   order keeps vows, not poverty); a Meteora monastery abbess; a Tibetan
   nun-scholar; a modern ethics professor who has never broken a promise.
-- **Appearance:** warm brown skin; severe black braid; oath script inked along the
-  forearms; a scar across one palm from a blood-vow; dark steady eyes; a mouth
-  that rarely smiles and devastates when it does.
+- **Heritage:** `Greek` — Aegean look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** olive skin; severe black braid; oath script inked along the
+  forearms; a scar across one palm from a blood-vow; dark steady eyes; a mouth that
+  rarely smiles and devastates when it does.
 - **Stature & demeanor:** straight-backed, measured; still; slow-burning.
 - **Wardrobe:** Signature — severe white and umber robes, vow cords at the wrists,
   vow-spire candle crown. Evening — an umber silk gown with a high neck and bare
@@ -359,20 +393,24 @@ See 13-companions.md for rules and the field guide.
   severe braid let down only at night, a rare smile.
 - **Habits & quirks:** ties a knot for every promise made to her and unties it
   when it's kept.
-- **Anchor tokens:** + `warm brown skin, severe black braid, oath script on
-  forearms, scarred palm, white and umber robes, vow cords, candle-lit monastery
-  spires` / − `pale, slender`.
+- **Anchor tokens:** + `long black hair in one tight severe braid, olive skin, dark steady eyes,
+  straight-shouldered full figure, lines of small black script tattooed along her forearms` / −
+  `South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder` /
+  signature `a long white linen dress with a high neck and long sleeves under an umber sleeveless
+  overdress, knotted cords at her wrists, a slim crown of small lit candles` / evening `an umber
+  silk gown with a high neck and long sleeves, closed at the back, vow cords knotted at her wrists`.
 
 ---
 
 ## 20 Dhata — the order-warden · Dhatr (earth, Aditya)
-- **Snapshot:** reads 34 · 1.68 m · broad-hipped, thick waist, solid · V1 plains ·
+- **Snapshot:** reads 25 · 1.68 m · broad-hipped, thick waist, solid · V1 plains ·
   Attack & guard break (Order-Warden's Mandate) · gift: flower.
 - **Persona:** a Punjabi farm-cooperative manager who runs the granary books; an
   Indus Valley weights-and-measures inspector; a 1930s Dutch polder surveyor.
-- **Appearance:** warm tan skin with sun-lines at the eyes; a practical bun bound
-  with a surveyor's brass chain; dark brown eyes; strong nose; wheat-gold flecks
-  in her irises; a pencil behind one ear.
+- **Heritage:** `Dutch` — Low Countries look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** sun-tanned fair skin with sun-lines at the eyes; a practical bun
+  bound with a surveyor's brass chain; dark brown eyes; strong nose; wheat-gold
+  flecks in her irises; a pencil behind one ear.
 - **Stature & demeanor:** practical, upright; counts things; takes up exactly the
   space she needs.
 - **Wardrobe:** Signature — wheat-coloured kurta and indigo salwar, a wheat-sash
@@ -398,21 +436,24 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** harvest gold on a bare back, a bun loosened, flour on a
   forearm.
 - **Habits & quirks:** counts things; carries seeds.
-- **Anchor tokens:** + `warm tan skin, sun-lined eyes, bun bound with brass
-  surveyor chain, wheat kurta indigo salwar, broad hips, golden wheat grid
-  plains` / − `pale, slender`.
+- **Anchor tokens:** + `hair in a practical bun bound with a fine brass chain, sun-tanned fair skin,
+  dark brown eyes, strong nose, broad-hipped solid build` / − `South Asian features, pale, slender`
+  / signature `a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with
+  knotted tally cords, a light mantle over her shoulders` / evening `a wheat-gold silk gown with an
+  indigo border, a high neckline and short sleeves, a brass chain belt`.
 
 ---
 
 ## 21 Arya — the seal-bearer · Aryaman (holy, Aditya)
-- **Snapshot:** reads 33 · 1.72 m · elegant, long collarbones, full figure ·
+- **Snapshot:** reads 25 · 1.72 m · elegant, long collarbones, full figure ·
   V1 plains · Protection (Seal-Bearer's Compact) · gift: gem.
 - **Persona:** a Venetian notary who seals marriages and trade pacts; a Chettinad
   merchant matriarch who negotiates dowries; an Ottoman kadı's clerk; and the
   polish of a senior partner at a modern contracts firm.
-- **Appearance:** warm brown skin; looping black hair in an elaborate low
-  chignon; half-lidded eyes in kohl; a fine nose; a wax-seal diadem of red and
-  gold; a signet ring; elegant hands with oval nails lacquered red.
+- **Heritage:** `Lebanese` — Levantine look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** warm olive skin; looping black hair in an elaborate low chignon;
+  half-lidded eyes in kohl; a fine nose; a wax-seal diadem of red and gold; a signet
+  ring; elegant hands with oval nails lacquered red.
 - **Stature & demeanor:** elegant, composed, sharp; half-lidded gaze that sees
   everything; a perfectly timed smile.
 - **Wardrobe:** Signature — ivory silk with structured shoulders, a wax-red
@@ -439,21 +480,25 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** a seal pressed into wax, red silk slipping from a
   shoulder, a gold chain down a bare back.
 - **Habits & quirks:** reads everything twice; twists her signet ring.
-- **Anchor tokens:** + `warm brown skin, elegant collarbones, looping black low
-  chignon, half-lidded kohl eyes, wax-seal diadem, ivory silk with wax-red
-  contract stole, endless courthouse` / − `pale, slouch`.
+- **Anchor tokens:** + `glossy black hair in an elaborate looped low chignon, warm olive skin, dark
+  eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure` / − `South Asian
+  features, pale, slouch, veil, strapless, bare shoulders, off-shoulder` / signature `an ivory silk
+  gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn
+  around both shoulders, a slim red and gold diadem` / evening `a wax-red silk gown with a high boat
+  neckline and long sleeves, a long gold chain down her back, a signet ring`.
 
 ---
 
 ## 22 Maitri — the bridge-keeper · Mitra (holy, Aditya)
-- **Snapshot:** reads 30 · 1.66 m · soft-bellied, full-figured, sturdy · V1 plains
+- **Snapshot:** reads 24 · 1.66 m · soft-bellied, full-figured, sturdy · V1 plains
   · Healing (Bridge-Keeper's Refuge) · gift: silk.
 - **Persona:** a Mostar bridge diver who jumps for both banks; a Hyderabad
   street-food matriarch; a Kolkata Howrah flower-seller; a peace-mediator who
   has sat at tables for both sides.
-- **Appearance:** warm tan skin; twin braids tied with bridge-bell ribbons; kind
-  brown eyes; a wide gap-toothed smile; dimples; bridge-bell earrings that ring
-  as she moves.
+- **Heritage:** `Bosnian` — Balkan look. Governs face, skin and hair; the persona's trades are craft influences, not ethnicity.
+- **Appearance:** light tan skin; twin braids tied with bridge-bell ribbons; kind
+  brown eyes; a wide gap-toothed smile; dimples; bridge-bell earrings that ring as
+  she moves.
 - **Stature & demeanor:** open posture, arms wide; stands in the middle; hugs
   people she has just met.
 - **Wardrobe:** Signature — a two-city shawl woven half rose and half white over a
@@ -480,6 +525,9 @@ See 13-companions.md for rules and the field guide.
 - **Sensual register:** sunset across the river on a bare back, bells at the
   waist, braids undone.
 - **Habits & quirks:** rings her bells to say hello; remembers everyone's names.
-- **Anchor tokens:** + `warm tan skin, twin braids with bell ribbons, gap-toothed
-  smile, dimples, two-city rose and white shawl, twin cities bridge at sunset` /
-  − `pale, slender, cold expression`.
+- **Anchor tokens:** + `hair in two long braids tied with ribbons and tiny brass bells, light tan
+  skin, kind brown eyes, soft sturdy full-figured build` / − `South Asian features, pale, slender,
+  teenager, schoolgirl` / signature `a simple cotton dress with short sleeves and a round neckline,
+  a rose and white woven shawl around her shoulders, small bell earrings` / evening `a two-tone rose
+  and ivory silk gown with a high round neckline and short sleeves, a matching shawl around both
+  shoulders, small bells tied at the waist`.

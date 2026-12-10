@@ -9,6 +9,9 @@ worldly, contemporary eye. Realms are places with weather and work, not dioramas
 Ethnic variety is a floor, not a garnish: every realm's people are specific, and
 each realm is grounded in a named set of real-world cultures, eras and crafts
 (12-realm-atlas.md).
+Faces are all-embracing: the myth is Vedic and Puranic, but the companions are
+not modelled on Indian or South Asian looks. Each has a distinct heritage from
+across the world (13-companions.md, Heritage map); the player is Chinese (13d).
 
 ## Two registers, one world
 - Gameplay: HD-2D. Layered depth, parallax, fog, light shafts, readable ground.
