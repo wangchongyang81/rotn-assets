@@ -529,4 +529,5 @@ See 13-companions.md for rules and the field guide.
   skin, kind brown eyes, soft sturdy full-figured build` / − `South Asian features, pale, slender,
   teenager, schoolgirl` / signature `a simple cotton dress with short sleeves and a round neckline,
   a rose and white woven shawl around her shoulders, small bell earrings` / evening `a two-tone rose
-  and ivory silk sari and a sleeveless fitted blouse tied with small bells at the back`.
+  and ivory silk gown with a high round neckline and short sleeves, a matching shawl around both
+  shoulders, small bells tied at the waist`.
