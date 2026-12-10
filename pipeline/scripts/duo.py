@@ -31,6 +31,9 @@ text = (f"wide photograph of two adults, {scene}, on the left an adult {a['herit
         f"both faces clearly visible, three-quarter body, {LOOK}, {HOUSE_POS}")
 pipe = load_sdxl(); paint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
 W, H = 1216, 832
+# How far a figure is painted again. At 0.7 the hair became hers and the coat kept the scene's colour
+# (02 Nila's blue coat stayed white); ROTN_DUO_FIGURE sets it for a try.
+FIGURE = float(os.environ.get("ROTN_DUO_FIGURE", "0.7"))
 G = lambda s: torch.Generator("cuda").manual_seed(s)
 
 @torch.no_grad()
@@ -56,7 +59,7 @@ def finish(base, s):
         use(c, 0.85)
         new = paint(f"{c['trigger']}, three-quarter body photograph of {subject(c)}, wearing {c['signature']}, {c['pos']}, {LOOK}, "
                     f"{c['heritage']} face, {HOUSE_POS}", negative_prompt=f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}{necks(c)}",
-                    image=img, mask_image=m, strength=0.7, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
+                    image=img, mask_image=m, strength=FIGURE, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
                     generator=G(s + 50)).images[0]
         img = Image.composite(new, img, m)
     found = sorted(face.all(img), key=lambda f: f.bbox[0])
