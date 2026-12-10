@@ -42,7 +42,9 @@ print(f"pulled {n} of {len(want)} files")
 if n:
     api.upload_large_folder(repo_id=REPO, repo_type="model", folder_path=str(dst))
 # The repo mirrors the hub: a character taken off the hub, or a file a later export no longer writes, goes.
-gone = sorted(set(have) - {m["path"] for m in want} - {".gitattributes"})
+# base/ is the exception. The checkpoint's card, licence note and checksum went up with it from its
+# source repo and exist only on the Hub; the hub mirror holds the checkpoint alone.
+gone = sorted(p for p in set(have) - {m["path"] for m in want} - {".gitattributes"} if not p.startswith("base/"))
 if gone:
     for p in gone:
         print("removing", p)
