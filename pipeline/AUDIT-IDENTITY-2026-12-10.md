@@ -328,24 +328,42 @@ The retrained locks:
 |---|---|---|---|
 | lock test, first lock (mean / lowest cell / to hero) | 0.727 / 0.533 / 0.513 | 0.720 / 0.634 / 0.559 | 0.718 / 0.539 / 0.622 |
 | lock test, retrained lock | 0.735 / 0.540 / 0.503, epoch 6 | 0.680 / 0.480 / 0.540, epoch 8 | 0.698 / 0.476 / 0.592, epoch 8 |
-| body: W told / first lock alone / retrained alone | 2.13 / 2.14 / 2.12 | 2.21 / 2.07 / 2.02 | pending |
-| body check | passed: no gap to close, and it did not move | **failed**: a gap of 0.14, none of it closed | pending |
-| neck: first lock / retrained (cap 0.68) | 0.49 / 0.55, passed | 0.63 / 0.62, passed | pending |
-| expressions held: first lock / retrained | 2 / 6, passed | 0 / 4, **failed** (5 needed) | pending |
-| outcome | accepted 17:37 UTC | first lock stands | in its checks at 18:00 UTC |
+| body: W told / first lock alone / retrained alone | 2.13 / 2.14 / 2.12 | 2.21 / 2.07 / 2.02 | not read (4 figures of 18) / 2.01 / 2.00 |
+| body check | passed: no gap to close, and it did not move | **failed**: a gap of 0.14, none of it closed | **failed**: no reference to compare with |
+| neck: first lock / retrained (cap 0.68) | 0.49 / 0.55, passed | 0.63 / 0.62, passed | 0.62 / 0.69, **failed** |
+| expressions held: first lock / retrained | 2 / 6, passed | 0 / 4, **failed** (5 needed) | 4 / 3, **failed** |
+| outcome | accepted 17:37 UTC | first lock stands | first lock stands |
 
 What the numbers say:
 
-- **The expression sets work.** The first locks held none to two of the eight expressions.
-  02's retrained lock holds six (joy, laughter, anger, fear, surprise, tenderness; sorrow and
-  contempt are not shown) and 10's shows seven to the readers.
-- **Vidhi's expressions miss on the identity bar, not on the expression.** Her retrained lock shows
-  seven of eight. Joy, sorrow, surprise and tenderness are held. Laughter, anger and fear are shown
-  and match her at 0.58, 0.59 and 0.49 at best, under the 0.60 the check asks (the close-up bar of
-  her training set). The lock test asks her renders for 0.50 against the hero on average and 0.40 at
-  the lowest. Whether 0.60 is the right bar for a render with a strong expression is the owner's
-  decision (asked 17:50 UTC); it has not been changed.
+- **The expression sets work.** 02's retrained lock holds six (joy, laughter, anger, fear,
+  surprise, tenderness; sorrow and contempt are not shown) where her first held two (laughter and
+  anger). 10's shows seven to the readers where her first showed two (joy and laughter). 18's shows
+  all eight; her first lock shows joy, laughter, anger and tenderness and nothing of sorrow, fear,
+  surprise or contempt.
+- **10 and 18 miss the expression check on the identity bar, not on the expression.** Vidhi's
+  joy, sorrow, surprise and tenderness are held; her laughter, anger and fear are shown and match
+  her at 0.58, 0.59 and 0.49 at best. Vama's joy, surprise and tenderness are held; her laughter,
+  anger, sorrow, fear and contempt are shown and match her at 0.51, 0.55, 0.56, 0.56 and 0.57. The
+  check asks 0.60 of them, the close-up bar of their training sets.
+- **That bar is not the same for every character, which is a fault in the check as I wrote it.**
+  It takes each character's set bar: 0.50 for the fourteen whose first sets the older engine drew
+  (02 among them) and 0.60 for the twenty others (10 and 18). 02 was judged at 0.50 and passed with
+  six; she holds the same six at 0.60, so it did not decide her case. At 0.50 Vidhi holds six and
+  Vama eight. The lock test itself has one set of bars for all 34
+  and asks a lock's renders for 0.50 against the hero on average. Whether the expression check
+  should do the same is the owner's decision (asked 17:50 and 18:13 UTC); nothing was changed.
 - **Vidhi's body did not move, and 2.10 says why**: her body set showed her hips in 5 of 24 images.
+- **Vama's body could not be judged.** With "soft figure with generous hips" named twice the
+  measuring figure took the pose in 4 of 18 tries, under the six a reference needs. Those four read
+  2.06 against 2.01 for her first lock with nothing named, so there may be no gap to close at all.
+  The check now gives the reference 36 tries and records why a figure could not be read.
+- **Two of the three retrains lengthened the neck**: Vama's from 0.62 to 0.69, one hundredth over
+  her cap, and Nila's from 0.49 to 0.55. Vidhi's stayed (0.63, 0.62). The necks in their training
+  sets are not longer than their first locks draw (Vama's body set: 0.60 in the middle, none over
+  0.64). Vidhi's body set was the one that showed almost no whole figures, so the likelier cause
+  is the framing: a lock that has learned whole figures draws them smaller in the frame, and the
+  checkpoint stretches the necks of small figures. `tools/neckframe.py` tests that (4.5).
 - **The face is held a little less tightly after a retrain** (mean down 0.02 to 0.04 for 10 and 18,
   lowest cell down 0.06 to 0.15), and all three still clear every face bar.
 - **The watched cells** (4.2): the three lock-test cells that ask for a laugh came out at 0.71, 0.54
@@ -354,7 +372,7 @@ What the numbers say:
 - **Gate 0** turned down the same lock-test cell of 18 in three of her four epochs (age read 21)
   and three cells in epoch 4, which left that epoch two faces short. The gate is unchanged.
 
-By the owner's rule (section 8, point 3) the other 31 were not started.
+One of three accepted. By the owner's rule (section 8, point 3) the other 31 were not started.
 
 ## 5. The three acceptance checks
 
