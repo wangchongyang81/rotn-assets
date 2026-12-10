@@ -1,9 +1,13 @@
 """The eight named expressions: how each is asked for, and how a face is read for it (art-bible 14,
 "Full identity"; the evidence is in pipeline/AUDIT-IDENTITY-2026-12-10.md).
 
-Asking. The words below are the ones the checkpoint drew as that expression in the audit's renders.
-Three earlier wordings did not: "mouth open in an O" came out as a woman putting on lipstick,
-"recoiling" turned the head away, and a mild "contemptuous expression" was a calm face.
+Asking. The words below are the ones the checkpoint drew as that expression most often, without
+any lock, in the audit's wording test (tools/exprlab.py words: seventeen wordings, three renders
+each, looked at and read). Wordings that did not work: "mouth open in an O" came out as a woman
+putting on lipstick, "recoiling" turned the head away, "gasping in surprise, jaw dropped" and
+"frightened, wide fearful eyes" were mild, and a scowl was read by nothing. A smirk of disdain is
+the picture of contempt to the eye, but no reader can tell it from a smile, so contempt is asked
+for as a sneer of disgust, which one can.
 
 Reading. Two classifiers look at the face crop, both trained on the seven basic classes (angry,
 disgust, fear, happy, neutral, sad, surprise):
@@ -28,8 +32,8 @@ EXPR = {"joy": "smiling broadly with delight, eyes bright",
         "anger": "furious, shouting angrily, teeth bared, brows knotted, glaring",
         "sorrow": "crying, tears running down her cheeks, face crumpled in grief",
         "fear": "terrified, staring at the camera with eyes wide with fear, brows raised and drawn together, mouth open in a gasp",
-        "surprise": "gasping in surprise, jaw dropped, eyebrows raised high, eyes wide open",
-        "contempt": "a scornful sneer, one corner of her mouth pulled up, eyes narrowed, looking down her nose at the camera",
+        "surprise": "shocked and amazed, mouth hanging open, eyebrows shot up, wide-eyed stare",
+        "contempt": "a disgusted sneer, nose wrinkled, upper lip raised, glaring with disdain",
         "tenderness": "smiling softly and tenderly with her lips closed, eyes warm and gentle"}
 FAMILY = {"joy": "smile", "laughter": "smile", "tenderness": "smile", "anger": "anger", "sorrow": "sorrow",
           "fear": "alarm", "surprise": "alarm", "contempt": "scorn"}

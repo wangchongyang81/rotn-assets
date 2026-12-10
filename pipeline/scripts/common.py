@@ -302,17 +302,35 @@ class Gate:
                     "face20": round(face20, 4), "age_est": est}
 
 class Face:
-    """ArcFace identity embeddings (insightface buffalo_l)."""
-    def __init__(self):
+    """ArcFace identity embeddings (insightface buffalo_l).
+    The detector misses a face that fills the frame: of 51 tight close-ups drawn for the identity
+    audit it found a face in 35. With wide=True a picture in which it finds nothing is looked at
+    again with a border around it, and what it finds is given in the picture's own coordinates.
+    The expression set and the expression check use that; the lock test does not, so it reads what
+    it read in the first run."""
+    def __init__(self, wide=False):
         from insightface.app import FaceAnalysis
         self.app = FaceAnalysis(name="buffalo_l", root=str(MODELS / "insightface"),
                                 providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
-        self.app.prepare(ctx_id=0, det_size=(640, 640))
+        self.app.prepare(ctx_id=0, det_size=(640, 640)); self.wide = wide
 
     def all(self, img: Image.Image):
         """Every face in the image (insightface's records: bbox, kps, embedding)."""
         import numpy as np
-        return self.app.get(np.array(img.convert("RGB"))[:, :, ::-1])
+        rgb = np.array(img.convert("RGB"))[:, :, ::-1]; faces = self.app.get(rgb)
+        if not faces and self.wide:
+            pad = int(0.4 * max(rgb.shape[:2]))
+            big = np.full((rgb.shape[0] + 2 * pad, rgb.shape[1] + 2 * pad, 3), 127, dtype=rgb.dtype)
+            big[pad:pad + rgb.shape[0], pad:pad + rgb.shape[1]] = rgb
+            faces = self.app.get(big)
+            for f in faces:
+                f["bbox"] = f["bbox"] - pad
+                for k in ("kps", "landmark_2d_106"):
+                    if f.get(k) is not None:
+                        f[k] = f[k] - pad
+                if f.get("landmark_3d_68") is not None:
+                    f["landmark_3d_68"][:, :2] -= pad
+        return faces
 
     def find(self, img: Image.Image):
         """The face when the image shows exactly one, else None."""

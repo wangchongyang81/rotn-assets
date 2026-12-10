@@ -47,7 +47,7 @@ if not FIX:
 if kind == "body":
     pipe = load_sdxl(lora, 0.85); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
     inpaint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
-gate, face, outfit = Gate(), Face(), Outfit(c)
+gate, face, outfit = Gate(), Face(wide=kind == "expr"), Outfit(c)
 hero_img = hero_face(c, face); hero_emb = face.embed(hero_img)[0]
 v = variations(); t0 = time.time(); who = "man" if c["kind"] == "player" else "woman"
 rng = random.Random(int(c["id"]) * 104729 + (1 if kind == "body" else 2))
@@ -212,7 +212,8 @@ else:
             if kept >= PER:
                 break
             tries += 1; steps[name].append(scale)
-            frame, (w, h) = (("head and shoulders", (896, 1152)), ("close-up portrait", (1024, 1024)))[t % 2]
+            # Head and shoulders, not a tight close-up: a face that fills the frame is missed by the detector.
+            frame, (w, h) = "head and shoulders portrait", ((896, 1152), (1024, 1024))[t % 2]
             wear = rng.choice(WEAR); spot = place(rng); light = rng.choice(v["light"][1:5])
             said = his_her(c, phrase)
             cap = (f"{c['trigger']}, {frame} photograph of {subject(c)}, {said}, wearing {wear}, "

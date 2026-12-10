@@ -26,7 +26,7 @@ What the check cannot see: builds the checkpoint draws alike, height, skin and m
 are measured and thrown away; nothing of them is written.
 
 The expression check asks: can the lock show the eight named expressions and still be her? Each is
-rendered twice as a close-up with the lock and read (expr.Reader). An expression is held when one of
+rendered twice as a head-and-shoulders portrait with the lock and read (expr.Reader). An expression is held when one of
 its two renders shows it, matches the hero at the close-up bar and passes gate 0. The new lock passes
 when it holds at least HELD of the eight and no fewer than the first lock, which is rendered the same
 way beside it. The first locks hold a smile and a laugh: their sets were nine tenths calm faces.
@@ -69,7 +69,7 @@ if not new.exists():
 where = cdir(c, "lab", LAB) if LAB else cdir(c, "idset"); tag = f"lab-{LAB}-" if LAB else ""
 proof = cdir(c, "lab", LAB, "proof") if LAB else cdir(c, "idset", "proof")
 pipe = load_sdxl(); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
-gate, face, shape, reader = Gate(), Face(), Shape(), Reader()
+gate, face, shape, reader = Gate(), Face(wide=True), Shape(), Reader()
 hero_emb = face.embed(hero_face(c, face))[0]
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{negative(c)}, {LOOK_NEG}, {HAIR_NEG}"; neg_x = f"{expressive(negative(c))}, {LOOK_NEG}, {HAIR_NEG}"
@@ -105,7 +105,7 @@ def faces(save):
     for i, (name, phrase) in enumerate(EXPR.items()):
         rows[name] = []
         for j in range(2):
-            text = (f"{c['trigger']}, close-up portrait photograph of {subject(c)} {his_her(c, phrase)}, "
+            text = (f"{c['trigger']}, head and shoulders portrait photograph of {subject(c)} {his_her(c, phrase)}, "
                     f"wearing a plain high-necked long-sleeved top, plain dark background, soft key light, {LOOK}, "
                     f"{c['heritage']} face, candid documentary photograph, sharp focus")
             img = pipe(text, negative_prompt=neg_x, width=1024, height=1024, num_inference_steps=30, guidance_scale=6.0,

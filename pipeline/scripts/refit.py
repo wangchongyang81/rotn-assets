@@ -1,10 +1,9 @@
 """A face painted again in its own region (art-bible 14, "Full identity").
 
-A lock holds a face that has pixels. On a body shot the face is 60 to 110 px wide even after the
-hires pass, and it matched the hero at 0.25 to 0.58 on 02 Nila's body proofs while her close-ups sat at
-0.67 to 0.78. Her body set was made of such images (kept at 0.45 or more), and the lock retrained on
-it drew her "from behind" test cell at 0.40, 0.34, 0.31 and 0.29 over its four saved epochs, where
-her first lock had 0.53 (pipeline/AUDIT-IDENTITY-2026-12-10.md has the test of that link).
+A body shot's face matches the hero less well than a close-up's: 02 Nila's body set sat at 0.56 on
+average (faces 200 to 410 px wide after the hires pass, kept at her body-shot bar) while her
+close-ups sat at 0.67 to 0.78, and a body set is a quarter of what the retrained lock sees. Painted
+again at full size by the lock, the same 24 faces sat at 0.60.
 So the face of a body image is painted again where it stands: the square around the head is cut out,
 painted at 1024 px with the lock (only an ellipse over the face and the hair beside it, soft at its
 edge, so the head's outline, the light and the rest of the picture stay) and set back. The painted
