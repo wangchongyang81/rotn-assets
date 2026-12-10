@@ -253,8 +253,23 @@ What the three re-test characters' expression sets actually hold is in 4.4.
 ### 4.3 02 Nila's body set with its faces painted again
 
 At her own bars all 24 body images were kept; their faces' match to her hero rose from 0.56 to
-0.60. A retrain on her first set (captions corrected) and that body set is running; its lock test
-will show whether the test cell that failed (2.6) recovers. RESULT PENDING.
+0.60. A side run retrained her lock on her first set (captions corrected) and that body set, with
+no expression set, and put its saved epochs through the lock test:
+
+| epoch | mean | lowest cell | to hero | faces scored | |
+|---|---|---|---|---|---|
+| 8 | 0.739 | 0.589 | 0.518 | 10 | locks |
+| 6 | 0.706 | 0.389 | 0.501 | 11 | misses the lowest-cell bar (0.40) by 0.011 |
+| 4 | 0.694 | 0.369 | 0.487 | 10 | misses the lowest-cell bar and the hero bar |
+
+(The pilot's retrain, at the same epochs: lowest cell 0.289, 0.306, 0.342; none locked.)
+
+So she can pass, but the cell that failed her is not cured. In epochs 6 and 4 the "from behind,
+looking over the shoulder" cell shows a face turned 80 degrees and 121 to 134 px wide, a few pixels
+over the size under which a turned face is left unscored, and it scores 0.39 and 0.37. In epoch 8
+the cell shows no face and is not scored. That is the first run's known limit (a face turned fully
+away is not held), not something the body set causes or cures; whether one of her epochs locks
+depends on how that single cell is drawn. Nothing in the test was changed for it.
 
 ### 4.4 The re-test of 02, 10 and 18 under the pipeline of section 3
 
