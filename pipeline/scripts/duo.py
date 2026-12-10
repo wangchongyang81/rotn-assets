@@ -12,6 +12,7 @@ import sys, numpy as np, torch
 from diffusers import StableDiffusionXLInpaintPipeline
 from PIL import ImageDraw, ImageFilter
 from common import *
+from body import neck_cap, NECK_CAP, NECK_NEG
 
 a, b = character(sys.argv[1]), character(sys.argv[2]); scene, out = sys.argv[3], sys.argv[4]
 seed = int(sys.argv[5]) if len(sys.argv) > 5 else 66000
@@ -20,6 +21,8 @@ heroes = [face.embed(hero_face(c, face))[0] for c in (a, b)]
 who = lambda c: "man" if c["kind"] == "player" else "woman"
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
 neg = f"{HOUSE_NEG}, {a['neg']}, {b['neg']}, {LOOK_NEG}, {HAIR_NEG}, three people, crowd, extra person"
+if all(neck_cap(c) == NECK_CAP for c in (a, b)):      # necks (body.py): the stretched neck is named, as in every set image and anchor
+    neg += f", {NECK_NEG}"
 text = (f"wide photograph of two adults, {scene}, on the left an adult {a['heritage']} {who(a)} with {a['pos']}, "
         f"wearing {a['signature']}, on the right an adult {b['heritage']} {who(b)} with {b['pos']}, wearing {b['signature']}, "
         f"both faces clearly visible, three-quarter body, {LOOK}, {HOUSE_POS}")
