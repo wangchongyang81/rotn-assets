@@ -168,10 +168,9 @@ and set the longest and the shortest against the eye:
 - from 0.55 to 0.65 a neck looks natural; from about 0.70 up it looks stretched, which is the
   checkpoint's habit in tall frames;
 - a short read (0.25 to 0.40) is a high collar, a scarf or raised shoulders, not a short neck;
-- across the first eighteen characters read so far the middle of a first set is 0.30 to 0.59 and
-  of an anchor set 0.33 to 0.69, with 03 Chandini at 0.66 and 0.77 (her dossier names a long neck);
-- 18 Vama's approved hero reads 0.77 and her anchors 0.67; 07 Ushasvi's anchors read 0.69 and one of
-  them 1.10; 13 Gauri has an anchor at 0.78.
+- across the whole cast (1,131 necks that could be read) the middle is 0.50, nine in ten are under
+  0.65 and one in fifty is over 0.76;
+- the middle of a first set runs from 0.30 to 0.66 and of a first lock's anchors from 0.33 to 0.83.
 
 So a neck that can be read and reads over 0.68 (0.82 for 03) is no longer taught and no longer
 chosen:
@@ -184,8 +183,49 @@ chosen:
 - the acceptance check has a neck check (section 5);
 - an anchor try with a neck over the cap ranks behind one without.
 
-A first lock whose necks run long is only corrected if its retrain is accepted. Which of the 34
-those are is listed when the survey of the whole cast has finished.
+First locks whose anchors run long (the middle of the anchors that can be read):
+
+| | anchors, middle (range) | first set, middle | |
+|---|---|---|---|
+| 30 Vaishnavi | 0.83 (0.81 to 0.97) | 0.50 | three anchors; the set itself is not long |
+| 03 Chandini | 0.77 (0.50 to 0.96) | 0.66 | her dossier names a long neck (cap 0.82); one anchor is over that too |
+| 26 Varchas | 0.72 (0.63 to 0.91) | 0.60 | |
+| 07 Ushasvi | 0.69 (0.66 to 1.10) | 0.54 | the 1.10 is her approved hero |
+| 19 Vrata | 0.68 (0.61 to 0.79) | 0.51 | at the cap |
+| 18 Vama | 0.67 (0.55 to 0.77) | 0.56 | her approved hero reads 0.77 |
+
+Single anchors over the cap in an anchor set that is otherwise in proportion: 23 Varuni (0.80),
+13 Gauri (0.78), 22 Maitri (0.75), 17 Kalyani (0.73), 08 Prabha (0.70).
+
+An accepted retrain renders its anchors again under the neck rule. A character who keeps her first
+lock would keep its anchors, so at the end of the rollout every character with an anchor over her
+cap has her anchors rendered again with the lock that stands, under the same rule. The approved
+heroes of 07 and 18 are not touched: a hero is the owner's choice, and the locks now train on a cut
+of it that ends under the chin.
+
+### 2.10 The body set showed little of the body
+
+Found after the re-test (4.4), when 10 Vidhi's retrained lock drew her first lock's build.
+`tools/setshape.py` reads how far down the figure in each body-set image runs (the shoulder, hip,
+knee and ankle joints found inside the frame):
+
+| | body images | cut above the hips | to the hips | to the knees | to the feet |
+|---|---|---|---|---|---|
+| 10 Vidhi | 24 | 19 | 3 | 2 | 0 |
+| 02 Nila | 23 | 10 | 10 | 2 | 1 |
+| 18 Vama | 19 | 2 | 6 | 7 | 4 |
+
+Every one of these was asked for as "full body" or "three-quarter body". A first lock was taught on
+faces and pulls each frame toward one, more for some characters than for others, and the house
+style's "beauty photograph, 85mm lens" pulls the same way. Vidhi's body set was in effect 19
+half-length portraits in loose shirts and five figures: there was little build in it to learn.
+18's set shows her body; what her retrain made of it is in 4.4.
+
+The body set is therefore drawn differently in the side run of 4.5 (`ROTN_BODY_FIT=1`): fitted,
+fully covering outfits; full-length words in place of the portrait ones; the cropped frame named in
+the negative; and no image kept unless the figure runs at least to the hips. The measuring outfit
+and the measuring pose are kept out of the set, so the body check reads the lock on a picture it
+was not taught.
 
 ## 3. The pipeline now
 
@@ -274,7 +314,47 @@ depends on how that single cell is drawn. Nothing in the test was changed for it
 
 ### 4.4 The re-test of 02, 10 and 18 under the pipeline of section 3
 
-Running since 15:25 UTC; expected by about 17:45. RESULT PENDING.
+The sets:
+
+| | body set | expression set | its images' match to her hero |
+|---|---|---|---|
+| 02 Nila | 23 of 24 | 15 of 16, all eight expressions | 0.50 to 0.84 |
+| 10 Vidhi | 24 of 24 | 14 of 16, seven (no contempt) | 0.60 to 0.87 |
+| 18 Vama | 19 (22 less 3 with a stretched neck) | 14 of 16, seven (no contempt) | 0.60 to 0.90 |
+
+The retrained locks:
+
+| | 02 Nila | 10 Vidhi | 18 Vama |
+|---|---|---|---|
+| lock test, first lock (mean / lowest cell / to hero) | 0.727 / 0.533 / 0.513 | 0.720 / 0.634 / 0.559 | 0.718 / 0.539 / 0.622 |
+| lock test, retrained lock | 0.735 / 0.540 / 0.503, epoch 6 | 0.680 / 0.480 / 0.540, epoch 8 | 0.698 / 0.476 / 0.592, epoch 8 |
+| body: W told / first lock alone / retrained alone | 2.13 / 2.14 / 2.12 | 2.21 / 2.07 / 2.02 | pending |
+| body check | passed: no gap to close, and it did not move | **failed**: a gap of 0.14, none of it closed | pending |
+| neck: first lock / retrained (cap 0.68) | 0.49 / 0.55, passed | 0.63 / 0.62, passed | pending |
+| expressions held: first lock / retrained | 2 / 6, passed | 0 / 4, **failed** (5 needed) | pending |
+| outcome | accepted 17:37 UTC | first lock stands | in its checks at 18:00 UTC |
+
+What the numbers say:
+
+- **The expression sets work.** The first locks held none to two of the eight expressions.
+  02's retrained lock holds six (joy, laughter, anger, fear, surprise, tenderness; sorrow and
+  contempt are not shown) and 10's shows seven to the readers.
+- **Vidhi's expressions miss on the identity bar, not on the expression.** Her retrained lock shows
+  seven of eight. Joy, sorrow, surprise and tenderness are held. Laughter, anger and fear are shown
+  and match her at 0.58, 0.59 and 0.49 at best, under the 0.60 the check asks (the close-up bar of
+  her training set). The lock test asks her renders for 0.50 against the hero on average and 0.40 at
+  the lowest. Whether 0.60 is the right bar for a render with a strong expression is the owner's
+  decision (asked 17:50 UTC); it has not been changed.
+- **Vidhi's body did not move, and 2.10 says why**: her body set showed her hips in 5 of 24 images.
+- **The face is held a little less tightly after a retrain** (mean down 0.02 to 0.04 for 10 and 18,
+  lowest cell down 0.06 to 0.15), and all three still clear every face bar.
+- **The watched cells** (4.2): the three lock-test cells that ask for a laugh came out at 0.71, 0.54
+  and 0.72 for 02's retrained lock against 0.79, 0.69 and 0.79 for her first, because the lock now
+  laughs there. It cost no lock a bar.
+- **Gate 0** turned down the same lock-test cell of 18 in three of her four epochs (age read 21)
+  and three cells in epoch 4, which left that epoch two faces short. The gate is unchanged.
+
+By the owner's rule (section 8, point 3) the other 31 were not started.
 
 ## 5. The three acceptance checks
 
