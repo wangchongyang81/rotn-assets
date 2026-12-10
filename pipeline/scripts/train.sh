@@ -7,6 +7,10 @@ DIR=$(ls -d $R/work/${ID}-*); NAME=lora-${ID}; OUT=$DIR/lora; SET=$DIR/dataset; 
 # Stage 2 (the identity extension): the same recipe on the face set plus the body and expression
 # sets (idset.py), into lora2/. The first lock and its set are not touched.
 [ "$STAGE" = 2 ] && { OUT=$DIR/lora2; SET=$DIR/dataset2; }
+# An audit run (ROTN_LAB=<name>) trains the set that set2.py wrote to lab/<name>/set into lab/<name>/lora
+# and touches nothing else.
+LAB=${ROTN_LAB:-}
+[ -n "$LAB" ] && { OUT=$DIR/lab/$LAB/lora; SET=$DIR/lab/$LAB/set; }
 mkdir -p $OUT
 # One training at a time per pod (one card each). The lock is taken first and without waiting: two
 # lanes that reach this step in the same minute both saw it free, and the second then sat on its GPU
@@ -15,15 +19,15 @@ exec 8>$R/logs/train${ROTN_POD:-}.lock
 flock -n 8 || { echo "training lock is held; deferred"; exit 75; }
 # The approved hero's face joins the set (hero_set.py), so the lock cannot drift to its lookalikes.
 # A set whose mean ArcFace to the hero is under its target is topped up first (dataset.py --topup).
-if [ "$STAGE" = 2 ]; then
-  # Copies, not links: kohya reads a folder as <repeats>_<name>. The face set keeps its repeats (10,
-  # and the hero crop's 100); a body image is seen 6 times an epoch and an expression image 5, so the
-  # two new sets together are a third of an epoch and the face stays the larger part.
+if [ -n "$LAB" ]; then
+  [ -f $SET/set2.json ] || { echo "no lab set; run set2.py with ROTN_LAB=$LAB first"; exit 3; }
+elif [ "$STAGE" = 2 ]; then
+  # set2.py writes the set: copies, since kohya reads a folder as <repeats>_<name>. The face set keeps
+  # its repeats (10, and the hero crop's 100); a body image is seen 6 times an epoch and an expression
+  # image 5, so the two new sets together are a third of an epoch and the face stays the larger part.
+  # Every caption says what its image shows (set2.py).
   [ -f $DIR/idset/body.json ] && [ -f $DIR/idset/expr.json ] || { echo "no body or expression set"; exit 3; }
-  rm -rf $SET; mkdir -p $SET
-  for d in $DIR/dataset/*_*/; do cp -r $d $SET/; done
-  cp -r $DIR/idset/body $SET/${ROTN_BODY_REPEATS:-6}_body
-  [ -n "$(ls $DIR/idset/expr/*.png 2>/dev/null)" ] && cp -r $DIR/idset/expr $SET/${ROTN_EXPR_REPEATS:-5}_expr
+  (cd $R/rotn-assets/pipeline/scripts && $R/venv/bin/python set2.py $ID)
 else
   (cd $R/rotn-assets/pipeline/scripts && $R/venv/bin/python dataset.py $ID --topup && $R/venv/bin/python hero_set.py $ID)
 fi
@@ -38,5 +42,5 @@ $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_prec
   --mixed_precision bf16 --save_precision fp16 --gradient_checkpointing --sdpa --cache_latents \
   --noise_offset 0.03 --min_snr_gamma 5 --seed 42 \
   --output_dir $OUT --output_name $NAME --save_model_as safetensors --logging_dir $DIR/train-logs
-[ "$STAGE" = 2 ] && rm -rf $SET
-echo "trained $NAME (stage $STAGE)" | tee -a $R/logs/${ID}.log
+[ "$STAGE" = 2 ] && [ -z "$LAB" ] && rm -rf $SET
+echo "trained $NAME (stage $STAGE${LAB:+, lab $LAB})" | tee -a $R/logs/${ID}.log
