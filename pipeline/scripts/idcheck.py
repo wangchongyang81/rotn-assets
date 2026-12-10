@@ -100,10 +100,12 @@ def use(lora):
 # The body check.
 lead, against = push(c)
 unread = {}
-turned = {}      # whole figures gate 0 would turn down, per pass: [turned down, drawn]. Recorded, not yet a check:
-                 # 18 Vama's retrained lock had 10 of 12 such figures turned down on the age read against 3 of 8 for her first.
+turned = {}      # whole figures gate 0 would turn down, per pass: [turned down, drawn, the age read of each]. Recorded,
+                 # not yet a check: 18 Vama's retrained lock had 10 of 12 such figures turned down on the age read
+                 # (21 where 22 is asked) against 3 of 8 for her first.
 def gated(key, img):
-    t = turned.setdefault(key, [0, 0]); t[1] += 1; t[0] += 0 if gate.check(img)[0] else 1
+    ok, g = gate.check(img); t = turned.setdefault(key, [0, 0, []]); t[1] += 1; t[0] += 0 if ok else 1
+    t[2].append(g.get("age_est") if isinstance(g, dict) else None)
 def figures(told):
     """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read.
     Why the others could not be read is counted in `unread`."""
@@ -175,6 +177,9 @@ gate_first = {k: list(v) for k, v in turned.items()}; turned.clear()
 use(new); got = figures(False); x_new = faces(proof); n_new = necks(); not_read["new"] = dict(unread.get("alone", {}))
 gate_new = {k: list(v) for k, v in turned.items()}
 share = lambda g: (sum(v[0] for k, v in g.items() if k != "told"), sum(v[1] for k, v in g.items() if k != "told"))
+def age(g):
+    v = [a for k, t in g.items() if k != "told" for a in t[2] if a is not None]
+    return round(float(np.median(v)), 1) if v else None
 m_ref, m_first, m_new = middle(ref), middle(alone), middle(got)
 w_ref, w_first, w_new = width(ref), width(alone), width(got)
 if None in (w_ref, w_first, w_new):
@@ -197,7 +202,8 @@ log(c, f"idcheck body: new lock alone W {w_new} {m_new}; {why}; body check {'pas
 log(c, f"idcheck neck: first lock {k_first} over {len(n_first)} figures, new lock {k_new} over {len(n_new)}; her cap {cap}; "
        f"neck check {'passed' if neck_fine else 'NOT passed'}")
 log(c, "idcheck gate 0 on the whole figures drawn with nothing named (measured, not kept): first lock turned down "
-       f"{share(gate_first)[0]} of {share(gate_first)[1]}, new lock {share(gate_new)[0]} of {share(gate_new)[1]} {gate_first} {gate_new}")
+       f"{share(gate_first)[0]} of {share(gate_first)[1]} (age read, middle: {age(gate_first)}), new lock {share(gate_new)[0]} of "
+       f"{share(gate_new)[1]} (age read, middle: {age(gate_new)})")
 log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
        f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); expression check {'passed' if expr_ok else 'NOT passed'}")
 
