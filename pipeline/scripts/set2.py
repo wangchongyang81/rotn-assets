@@ -12,13 +12,18 @@ too. It then showed joy and little else. So here every caption says what its ima
   body   idset/body. The same correction where the face is large enough to read; where it is not,
          the caption says nothing about the expression.
   expr   idset/expr. Its captions name the expression and idset.py kept only images that show it.
+The same goes for the colour of her clothes. Only the signature and evening outfits name one; the
+other eight are "a simple linen travel outfit" and the like, and the engines drew many of them in
+the signature's colour all the same (325 of 911 such images, 183 of 335 in the older engine's sets).
+02 Nila's retrained lock then drew a travel outfit, a summer dress and her coat all in her blue. So
+where a caption's outfit names no colour and the colour of the clothes can be read, it is named.
 The read is taken against her own resting face: a class her hero already reads as is "neutral" for
 her, so a face that rests sad or stern is not captioned as sorrow or anger in every image.
 With ROTN_LAB=<name> the set is written to work/NN/lab/<name>/set for an audit run; otherwise to
 dataset2/. ROTN_TRUTH=0 copies the captions as they are (the pilot's set, for comparison).
 Usage: set2.py <id> [face,hero,body,expr]"""
 import json, re, shutil, sys
-from transformers import pipeline as hf_pipeline
+from transformers import CLIPModel, CLIPProcessor, pipeline as hf_pipeline
 from common import *
 
 c = character(sys.argv[1]); parts = (sys.argv[2] if len(sys.argv) > 2 else "face,hero,body,expr").split(",")
@@ -35,6 +40,33 @@ CALM = ("neutral", "serious", "sultry half-lidded gaze", "determined", "thoughtf
 HAPPY = ("soft smile", "laughing", "tender", "playful smirk")
 ASKED = re.compile(r", (" + "|".join(CALM + HAPPY + ("surprised",)) + r") expression,")
 
+COLOURS = ["white", "cream", "black", "grey", "brown", "red", "orange", "yellow", "gold", "green", "teal",
+           "blue", "indigo", "purple", "pink"]
+NAMED = re.compile(r"\b(" + "|".join(COLOURS + ["ivory", "beige", "tan", "silver", "navy", "violet", "crimson", "scarlet",
+                                                "emerald", "turquoise", "saffron", "ochre", "rust", "copper", "bronze",
+                                                "rose", "lilac", "lavender", "amber", "azure", "cobalt", "charcoal", "khaki",
+                                                "olive", "maroon", "magenta", "coral", "peach", "mint", "jade", "plum"]) + r")\b", re.I)
+WORN = re.compile(r"wearing (.+?), in ")
+clip = CLIPModel.from_pretrained(MODELS / "clip", torch_dtype=torch.float16).to("cuda").eval()
+proc = CLIPProcessor.from_pretrained(MODELS / "clip")
+with torch.no_grad():
+    t = proc(text=[f"a photo of a person wearing {k} clothes" for k in COLOURS], return_tensors="pt", padding=True).to("cuda")
+    T_COL = clip.text_projection(clip.text_model(**t)[1]); T_COL = T_COL / T_COL.norm(dim=-1, keepdim=True)
+
+@torch.no_grad()
+def worn(img, box):
+    """The colour of the clothes under the face (a box four face widths wide and three high), or None
+    when the box is cut off or no colour takes half the read."""
+    x0, y0, x1, y1 = (float(v) for v in box); side = max(x1 - x0, y1 - y0); cx = (x0 + x1) / 2
+    b = (int(max(cx - 2 * side, 0)), int(min(y1 + 0.4 * side, img.height - 2)), int(min(cx + 2 * side, img.width)),
+         int(min(y1 + 3.4 * side, img.height)))
+    if b[3] - b[1] < 0.8 * side:
+        return None
+    px = proc(images=img.crop(b), return_tensors="pt")["pixel_values"].to("cuda", clip.dtype)
+    f = clip.visual_projection(clip.vision_model(pixel_values=px)[1]); f = f / f.norm(dim=-1, keepdim=True)
+    p = (clip.logit_scale.exp().item() * f @ T_COL.T).float().softmax(-1)[0]
+    return COLOURS[int(p.argmax())] if float(p.max()) >= 0.5 else None
+
 face = Face(); fer = hf_pipeline("image-classification", model=str(MODELS / "gate" / "expression"), device=0, top_k=7)
 def probs(img, bbox):
     return {x["label"]: x["score"] for x in fer(head_crop(img.convert("RGB"), bbox, 1.4, 0.0))}
@@ -42,9 +74,8 @@ hero_img = hero_face(c, face); found = face.all(hero_img)
 rest = probs(hero_img, found[0].bbox) if found else {"neutral": 1.0}
 resting = max(rest, key=rest.get)       # what the classifier calls her resting face
 
-def shown(path):
+def shown(img, fs):
     """What the face in this image shows: a class, "neutral" for her resting face, or None (not readable)."""
-    img = Image.open(path).convert("RGB"); fs = face.all(img)
     if len(fs) != 1 or fs[0].bbox[2] - fs[0].bbox[0] < READABLE:
         return None
     p = probs(img, fs[0].bbox); top = max(p, key=p.get)
@@ -52,12 +83,22 @@ def shown(path):
         return None
     return "neutral" if top in ("neutral", resting) else top
 
-count = {"kept": 0, "corrected": 0, "dropped": 0, "unreadable": 0}
+count = {"kept": 0, "corrected": 0, "dropped": 0, "unreadable": 0, "colour_named": 0, "colour_unread": 0}
 def truthful(text, path):
-    m = ASKED.search(text)
-    if not m or not TRUTH:
+    if not TRUTH:
         return text
-    asked, read = m.group(1), shown(path)
+    img = Image.open(path).convert("RGB"); fs = face.all(img)
+    w = WORN.search(text)
+    if w and not NAMED.search(w.group(1)):          # an outfit with no colour to its name
+        colour = worn(img, fs[0].bbox) if len(fs) == 1 else None
+        if colour:
+            count["colour_named"] += 1; text = text.replace(w.group(0), f"wearing {w.group(1)} in {colour}, in ", 1)
+        else:
+            count["colour_unread"] += 1
+    m = ASKED.search(text)
+    if not m:
+        return text
+    asked, read = m.group(1), shown(img, fs)
     if read is None:                      # nothing can be said for it: the caption says nothing
         count["unreadable"] += 1; return text.replace(m.group(0), ",", 1)
     true = ((asked in CALM and read == "neutral") or (asked in HAPPY and read == "happy")
@@ -91,11 +132,12 @@ for d in sorted(cdir(c, "dataset").glob("*_*")):
 for kind in ("body", "expr"):
     src = cdir(c, "idset", kind)
     if kind in parts and any(src.glob("*.png")):
-        copy(src, f"{REPEATS[kind]}_{kind}", kind == "body")
+        copy(src, f"{REPEATS[kind]}_{kind}", True)      # an expression caption has no word to correct; its outfit's colour is named
 (out / "set2.json").write_text(json.dumps({"parts": parts, "folders": made, "truthful": TRUTH, "resting": resting,
                                            "resting_read": {k: round(v, 3) for k, v in rest.items()}, "captions": count}, indent=1))
 log(c, f"set2{' lab ' + LAB if LAB else ''}: {made}; her resting face reads {resting} ({rest[resting]:.2f}); "
-       + (f"captions true as written {count['kept']}, corrected {count['corrected']}, face too small to read "
-          f"{count['unreadable']}" if TRUTH else "captions copied as written"))
+       + (f"expression true as written {count['kept']}, corrected {count['corrected']}, face too small to read "
+          f"{count['unreadable']}; outfit colour named {count['colour_named']}, not readable {count['colour_unread']}"
+          if TRUTH else "captions copied as written"))
 if not any(k.startswith("10_") for k in made) and "face" in parts:
     sys.exit("no face set")
