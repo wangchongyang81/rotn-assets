@@ -10,8 +10,9 @@ pipeline:
    ten show a calm face, under captions that often say otherwise. Captions now say what each image
    shows, and each character gets a set of real expressions of her own face.
 2. **The lock cannot draw the expressions its expression set was meant to hold**, so that set came
-   out empty for all three characters and the lanes trained anyway. The set now comes from the set
-   engine with its calm-face picture switched off, and an empty or thin set stops the character.
+   out empty for all three characters and the lanes trained anyway. The set is now made from her
+   own calm pictures with the face moved to each expression (LivePortrait, allowed by the owner at
+   15:45 UTC), and an empty or thin set stops the character.
 3. **The body check could not tell builds apart**, and the body set did not show the dossier's
    build. The check now measures the torso's outline, and the body set pushes the build.
 
@@ -161,7 +162,7 @@ Per character, after her first lock:
 | step | what it does | what changed |
 |---|---|---|
 | body set (`idset.py NN body`) | 24 body images in six outfits, with her first lock | the dossier's build is pushed; each face is painted again at full size and held to her close-up bar |
-| expression set (`idset.py NN expr`) | up to 16 portraits, two per named expression | drawn by the set engine with its head picture off and its face conditioning (the IdentityNet) stepping between 0.15 and 0.55 of full strength; read by two classifiers; fewer than four expressions stops the character |
+| expression set (`idset.py NN expr`) | up to 16 portraits, two per named expression | her hero crop and her calm close-ups with the face moved to a driver's expression (`livep.py`, `drivers.py`), each at the strongest move that still clears her close-up bar; read by two classifiers; fewer than four expressions stops the character |
 | training set (`set2.py NN`) | her first face set, the hero crop, the body set, the expression set | every caption says the expression its image shows and names the colour of an outfit that had none |
 | retrain (`train.sh`, stage 2) | the first run's recipe on that set | unchanged |
 | lock test (`verify.py`, stage 2) | the first run's twelve cells and bars | unchanged |
@@ -191,12 +192,29 @@ laughing ones teaches nothing), but the gain has to come from the expression ima
 
 ### 4.2 Where expression images can come from
 
-See 2.2: the set engine with its head picture off gave 4 to 5 usable images in 16 tries for Vidhi,
-all joy, laughter or anger; sorrow came within 0.01 of her bar once, and of the two frightened
-faces that showed, one failed the age gate and one was read as surprise by the single reader then
-in use. A wording test without any lock (17 wordings, 3 renders each) then fixed the words: the
-checkpoint draws joy, laughter, anger, sorrow, fear and tenderness plainly, surprise with the right
-words, and contempt only as a mild sneer.
+The set engine with its head picture off gave 4 to 5 usable images in 16 tries for Vidhi, all joy,
+laughter or anger; sorrow came within 0.01 of her bar once, and of the two frightened faces that
+showed, one failed the age gate and one was read as surprise by the single reader then in use. A
+wording test without any lock (17 wordings, 3 renders each) fixed the words: the checkpoint draws
+joy, laughter, anger, sorrow, fear and tenderness plainly, surprise with the right words, and
+contempt only as a mild sneer.
+
+**LivePortrait** (allowed by the owner at 15:45 UTC) does not draw a face: it warps a picture of
+her to the expression of another face. The first trial moved a broad smile from three driver faces
+onto Vidhi's two best close-ups: all twelve results show the smile (the readers: 0.99) and are her
+own picture with her own hair, clothes and background. One finding matters for every bar that
+follows: the match to her calm hero fell from 0.77 and 0.78 to 0.52 to 0.60 at full strength, and
+to 0.44 to 0.52 at 1.3 times, although the picture is hers. The number measures a calm face
+against a calm face; a broad smile costs it about 0.2. So:
+
+- the expression set moves each picture as far as it can go and still clear her bar (full
+  strength first, then less), and uses her hero crop as the first source of every expression;
+- the expression check measures "still her" against her hero and her own kept images of that
+  expression, whichever is nearer;
+- the lock test is unchanged, and its cells whose caption asks for a smile or a laugh are watched
+  in the re-test: a retrained lock that obeys those words may score lower there than a first lock
+  that ignored them. If that costs a lock its bars, it is reported with the cell numbers before
+  anything is changed.
 
 What the three re-test characters' expression sets actually hold is in 4.4.
 
@@ -225,8 +243,9 @@ seed to seed, so a median of twelve is good to about 0.03.
   passes when it has not moved more than 0.15 away.
 
 **Expressions.** Each of the eight is rendered twice as a head-and-shoulders portrait, with the
-retrained lock and with the first lock. An expression is held when one of its two renders shows it, matches the hero
-at her close-up bar and passes gate 0. The retrained lock passes when it holds at least five of
+retrained lock and with the first lock. An expression is held when one of its two renders shows
+it, is still her at her close-up bar and passes gate 0. "Still her" is measured against her hero
+and against her own kept images of that expression, whichever is nearer (see 4.2 for why). The retrained lock passes when it holds at least five of
 the eight and no fewer than the first lock.
 
 The face bars are the first run's and come before both.
@@ -268,19 +287,17 @@ That is inside the $35 cap only if nothing has to be run twice. A crash, or a se
 the re-test, would take it a few dollars over; the owner has offered $50 more, and it would be
 used for that and nothing else.
 
-**Storage.** The volume is 150 GB and was full. About 18 GB are free now. The other 31 characters add
-about 30 GB (sets, proofs, one epoch file each, and their share of the hub). The plan: when the
-rollout starts, remove the epoch files of the first run that no lock uses (three or four of 170 MB
-per character, about 20 GB; every lock and every `-v1` copy stays). If the owner would rather keep
-them, the volume has to grow by 50 GB instead: $3.50 a month, and a volume cannot be shrunk.
+**Storage.** The volume was 150 GB and full. The owner had it grown to 200 GB at 15:47 UTC ($3.50
+a month more; a volume cannot be shrunk). The other 31 characters add about 30 GB (sets, proofs,
+one epoch file each, and their share of the hub), so nothing of the first run has to be removed.
 
-## 8. For the owner to decide
+## 8. Decided by the owner on 2026-12-10
 
-1. **LivePortrait.** An MIT-licensed tool that moves an expression from one face picture onto
-   another and keeps the second face's identity. It is the direct way to get all eight expressions
-   of each character's own face, including the ones the set engine seldom yields (fear, surprise,
-   contempt). Its code and weights are on the volume; the step that would have tried it was refused
-   by the permission system, so it has not run and nothing here depends on it. Without it, an
-   expression set holds what the set engine yields: a smile and a laugh reliably, anger and sorrow
-   sometimes, the others seldom.
-2. **The rollout** to the other 31 starts only on the owner's word, after the re-test's sheets.
+1. **LivePortrait** may be used for the expression images (15:45 UTC). It is an MIT-licensed tool
+   that moves an expression from one face picture onto another and keeps the second face's
+   identity; see 4.2.
+2. **The volume** was grown by 50 GB (15:47 UTC).
+3. **The rollout** to the other 31 starts without further asking once 02, 10 and 18 are back with
+   favourable results, which is taken to mean: all three accepted by the checks of section 5 and
+   their sheets right to the eye. If any of the three is not accepted, nothing starts and the owner
+   is shown the numbers.
