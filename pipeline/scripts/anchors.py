@@ -123,7 +123,9 @@ for i, (name, desc) in enumerate(shots.items()):
         text = text.replace(f"wearing {base_ward}", f"wearing {base_ward}" + his_her(c, text_back), 1)
     W, H = (1024, 1280) if close else (1024, 1536)
     best = None
-    tries = 10 if name in ("face-profile", "body-back") else 6   # the hard angles get more seeds
+    # The hard angles get more seeds, and so does the evening shot: at the lighter lock weight a
+    # retrained lock drew 10 Vidhi's high-necked gown as a plunging halter on all six tries (2026-12-10).
+    tries = 10 if name in ("face-profile", "body-back") else 14 if name == "evening" else 6
     for seed in range(7000 + 10 * i + SHIFT, 7000 + 10 * i + SHIFT + tries):
         g = torch.Generator("cuda").manual_seed(seed)
         img = pipe(text, negative_prompt=neg, width=W, height=H,
