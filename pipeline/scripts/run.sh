@@ -122,6 +122,9 @@ work() {
   done
   return 1
 }
+# Stage 2, the identity extension (ROTN_STAGE=2): the same lane, slots and order of work; stage2.sh
+# swaps in what a character's state means and what its three steps are.
+[ "${ROTN_STAGE:-1}" = 2 ] && . $S/stage2.sh
 IDS=("$@"); last=""
 while :; do
   take_slot

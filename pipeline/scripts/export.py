@@ -56,12 +56,16 @@ for cid in ids:
     for p in sorted((w / "dataset").rglob("*")):
         if p.is_file():
             copy(p, d / "dataset" / p.name)
+    for p in sorted((w / "idset").glob("*/*")):          # the body and expression sets and the proof cells
+        if p.is_file():
+            copy(p, d / "idset" / p.parent.name / p.name)
     for p in sorted((w / "review").glob("*.jpg")):
         copy(p, d / "review" / p.name)
     for p in sorted((w / "deliver").rglob("*.webp")):
         copy(p, d / "deliver" / p.relative_to(w / "deliver"))
     rep = {}
-    for k, f in (("pick", "anchors/pick.json"), ("anchors", "anchors/anchors.json"), ("verify", "verify/report.json")):
+    for k, f in (("pick", "anchors/pick.json"), ("anchors", "anchors/anchors.json"), ("verify", "verify/report.json"),
+                 ("identity", "idset/check.json")):
         if (w / f).exists():
             rep[k] = json.loads((w / f).read_text())
     if "verify" in rep:

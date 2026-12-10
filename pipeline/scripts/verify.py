@@ -15,12 +15,15 @@ full-body cells (faces 79 to 90 px); refined, those cells showed faces of 119 to
 0.47, 0.61 and 0.57. The IP-Adapter locks did not show this. They repeat their set's one look at
 any size (13 Gauri: 0.75-0.84 on faces of 94 to 107 px) or pull the framing in (25 Bhagya's "full
 body" cells have no face under 143 px), and sit further from their heroes for it. No bar moves.
+With ROTN_STAGE=2 the same test, cells and bars are applied to the retrained lock of the identity
+extension (lora2/, reports in verify2/); a lock that passes is left in lora2/ for idcheck.py.
 Usage: verify.py <id>"""
 import json, random, shutil, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
 
 c = character(sys.argv[1]); face, gate = Face(), Gate()
+S2 = os.environ.get("ROTN_STAGE") == "2"; LORA, VERIFY = ("lora2", "verify2") if S2 else ("lora", "verify")
 hero_emb = face.embed(hero_face(c, face))[0]
 # Dataset images sit only >= 0.55 from the hero (mean ~0.59), so a LoRA that copies them perfectly
 # still scores ~0.53 against the hero. Score identity against the dataset centroid instead.
@@ -45,7 +48,7 @@ report = {"tests": tests, "epochs": []}
 # "lora-NN.safetensors" (the last epoch) sorts after "lora-NN-000006.safetensors".
 pipe = load_sdxl()                       # one checkpoint load; each epoch's LoRA is swapped in
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))    # the same UNet, so the same LoRA
-for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
+for lora in sorted(cdir(c, LORA).glob("lora-*.safetensors"), reverse=True):
     pipe.load_lora_weights(str(lora), adapter_name="id"); pipe.set_adapters(["id"], adapter_weights=[0.85])
     arcs = []; heros = []; files = []; refined = []
     for i, pick in enumerate(tests):
@@ -61,28 +64,28 @@ for lora in sorted(cdir(c, "lora").glob("lora-*.safetensors"), reverse=True):
         ok, g = gate.check(img); e = face.embed(img)
         arcs.append(None if (e is None or not ok) else round(cos(ident, e[0]), 3))
         heros.append(None if (e is None or not ok) else round(cos(hero_emb, e[0]), 3))
-        f = cdir(c, "verify", lora.stem) / f"t{i:02d}.png"
+        f = cdir(c, VERIFY, lora.stem) / f"t{i:02d}.png"
         if not ok:      # a gate-0 reject is never kept: the sheets are exported, so its cell is a grey tile
-            log(c, f"verify gate0 reject {lora.stem} t{i:02d} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
+            log(c, f"{VERIFY} gate0 reject {lora.stem} t{i:02d} {g}"); img = Image.new("RGB", img.size, (70, 70, 70))
         img.save(f); files.append(f)
     got = [a for a in arcs if a is not None]; gh = [a for a in heros if a is not None]
     row = {"lora": lora.name, "arcs": arcs, "mean": round(sum(got) / max(1, len(got)), 3),
            "hero_mean": round(sum(gh) / max(1, len(gh)), 3),
            "min": min(got) if got else 0, "faces": len(got), "refined": refined}
-    report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"verify-{lora.stem}.jpg", cols=6)
+    report["epochs"].append(row); contact_sheet(files, cdir(c, "review") / f"{VERIFY}-{lora.stem}.jpg", cols=6)
     pipe.unload_lora_weights()
-    log(c, f"verify: {lora.stem} mean {row['mean']} min {row['min']} hero {row['hero_mean']} faces {row['faces']}"
+    log(c, f"{VERIFY}: {lora.stem} mean {row['mean']} min {row['min']} hero {row['hero_mean']} faces {row['faces']}"
            + (f" (small faces refined: cells {refined})" if refined else ""))
 del pipe; torch.cuda.empty_cache()
 best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["hero_mean"]))
 report["best"] = best; report["dataset_faces"] = len(embs)
 report["locked"] = locks(best)
-(cdir(c, "verify") / "report.json").write_text(json.dumps(report, indent=1))
+(cdir(c, VERIFY) / "report.json").write_text(json.dumps(report, indent=1))
 if report["locked"]:
     # Under a new name, then renamed: a copy cut short would leave a broken file that reads as a lock,
     # and the hub's link to an earlier lock must keep the earlier file.
-    tmp = cdir(c, "lora") / f"{c['trigger']}.safetensors.part"
-    shutil.copy(cdir(c, "lora") / best["lora"], tmp); os.replace(tmp, cdir(c, "lora") / f"{c['trigger']}.safetensors")
-log(c, f"verify: best {best['lora']} mean {best['mean']} min {best['min']} hero {best['hero_mean']} faces {best['faces']} locked {report['locked']}")
+    tmp = cdir(c, LORA) / f"{c['trigger']}.safetensors.part"
+    shutil.copy(cdir(c, LORA) / best["lora"], tmp); os.replace(tmp, cdir(c, LORA) / f"{c['trigger']}.safetensors")
+log(c, f"{VERIFY}: best {best['lora']} mean {best['mean']} min {best['min']} hero {best['hero_mean']} faces {best['faces']} locked {report['locked']}")
 if not report["locked"]:
     print("not locked", file=sys.stderr); sys.exit(3)        # 3: a result, not a crash; run.sh parks the character
