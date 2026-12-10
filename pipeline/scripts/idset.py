@@ -84,9 +84,14 @@ def passes(img, wear, bar):
 def fitted(img, f, wear, seed):
     """The image with its face painted again, its face record and both matches; None when the painted
     face misses the close-up bar at full size or the whole image no longer passes."""
-    new, square = refit(inpaint, c, img, f, seed)
-    e = face.embed(square)
-    if e is None or cos(hero_emb, e[0]) < CLOSE:
+    # Half strength keeps the most of the picture; where that leaves the face short of the bar, a
+    # stronger pass lets the lock draw more of it (02 Nila: 12 of 24 cleared 0.60 at half strength).
+    for strength in (0.5, 0.65):
+        new, square = refit(inpaint, c, img, f, seed, strength)
+        e = face.embed(square)
+        if e is not None and cos(hero_emb, e[0]) >= CLOSE:
+            break
+    else:
         lost["fit"] += 1; return None
     got = passes(new, wear, FAR)
     return None if got is None else (new, got[0], got[1], round(float(cos(hero_emb, e[0])), 3))
@@ -98,6 +103,9 @@ if FIX:
         for q in out.glob("*"):
             shutil.copy2(q, keep / q.name)
         shutil.copy2(dj, keep / "body.json")
+    old = json.loads((keep / "body.json").read_text())      # a second run starts from the first set again
+    for q in keep.glob("*.txt"):
+        shutil.copy2(q, out / q.name)
     for m in old["items"]:
         src = keep / f"{m['file']}.png"; img = Image.open(src).convert("RGB"); f = face.find(img)
         done = None if f is None else fitted(img, f, m["wardrobe_text"], 60500 + m["try"])
