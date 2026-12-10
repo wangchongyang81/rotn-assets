@@ -141,7 +141,10 @@ elif kind == "body":
               ("low angle full body", (832, 1216))]
     # Light that changes the colour of skin (candles, moonlight, fire) is left out: the skin is to hold.
     LIGHTS = [c["light"] or "warm key light", "soft window light", "overcast diffuse light", "golden hour backlight"]
-    SPARE = 8                             # extra images, so the ones that fit the build least can go
+    # Extra images, so the ones that fit the build least could go. The fit was CLIP's, which the audit
+    # found cannot tell builds apart, and each extra image costs over a minute beside a training: none
+    # by default. An image with proportions far from the set's own middle is still dropped below.
+    SPARE = int(os.environ.get("ROTN_BODY_SPARE", "0"))
     tries = 0; asked = {o: 0 for o in OUTFITS}
     while len(items) < N + SPARE and tries < N * 6:
         tries += 1
