@@ -67,10 +67,13 @@ lost = {"gate": 0, "face": 0, "match": 0, "outfit": 0, "read": 0, "fit": 0, "cut
 def place(rng):
     return his_her(c, rng.choice(v["place"]).replace("%LAND%", c["land"] or "a nexus stone circle"))
 
-def shot(text, w, h, seed, hires, neg=neg):
+def shot(text, w, h, seed, hires, neg=neg, keep=None):
+    """One render; None when `keep` turns the draft down (so a draft that is no use costs no second pass)."""
     g = torch.Generator("cuda").manual_seed(seed)
     img = pipe(text, negative_prompt=neg, width=w, height=h, num_inference_steps=30, guidance_scale=5.0,
                generator=g).images[0]
+    if keep is not None and not keep(img):
+        return None
     if hires:   # a body shot's face is small: the pass every delivered body shot gets (anchors.py)
         img = refine(text, negative_prompt=neg, image=img.resize((w * 3 // 2, h * 3 // 2), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
@@ -171,8 +174,15 @@ elif kind == "body":
                  "climbing stone steps", "standing with one hand on her hip",
                  "standing in three-quarter view, hands clasped behind her back",
                  "standing side-on to the camera, looking over her shoulder"]
-        FRAMES = [("full body, head to feet in frame", (832, 1216)), ("full body, head to feet in frame", (768, 1344)),
-                  ("three-quarter body from head to mid-thigh", (832, 1216)), ("full body, head to feet in frame", (832, 1216))]
+        FRAMES = [("full body", (832, 1216)), ("full body", (768, 1344))]      # those cut at the thigh are the three-quarter ones
+        # The first lock was taught on faces and pulls every frame toward one: of Vidhi's 24 "full
+        # body" and "three-quarter" images 19 were cut above the hips (tools/setshape.py). So the
+        # portrait words of the house style give way to full-length ones, the cropped frame is named
+        # in the negative, and a draft that does not run to the hips is dropped before its second pass.
+        FULL_POS = ("full-length fashion photograph, 35mm lens, whole figure in frame from head to feet, soft flattering light, hyperrealistic, "
+                    "smooth clear skin with natural texture, fine fabric weave, sharp focus")
+        neg_b += ", cropped, close-up, head and shoulders portrait, half-length portrait, figure cut off at the waist"
+    REACH = ("hips", "knees", "feet")
     # Light that changes the colour of skin (candles, moonlight, fire) is left out: the skin is to hold.
     LIGHTS = [c["light"] or "warm key light", "soft window light", "overcast diffuse light", "golden hour backlight"]
     # Extra images, so the ones that fit the build least could go. The fit was CLIP's, which the audit
@@ -196,12 +206,16 @@ elif kind == "body":
         text = variation_prompt(c, pick)
         if lead:                          # right after the subject, where the prompt weighs most
             text = text.replace(f"{subject(c)}, ", f"{subject(c)}, {lead}, ", 1)
-        img = shot(text, w, h, 60000 + tries, True, neg_b)
+        if FIT:
+            text = text.replace(HOUSE_POS, FULL_POS)
+        img = shot(text, w, h, 60000 + tries, True, neg_b, (lambda d: shape.shows(d)[0] in REACH) if FIT else None)
+        if img is None:                   # cut above the hips: not a picture of her body
+            lost["cut"] += 1; continue
         got = passes(img, pick["wardrobe_text"], FAR)
         if got is None:
             continue
         reach = shape.shows(img)[0] if FIT else None
-        if FIT and reach not in ("hips", "knees", "feet"):       # cut above the hips: not a picture of her body
+        if FIT and reach not in REACH:
             lost["cut"] += 1; continue
         done = fitted(img, got[0], pick["wardrobe_text"], 60500 + tries)
         if done is None:
@@ -212,6 +226,7 @@ elif kind == "body":
             lost["neck"] += 1; continue
         name = f"{c['id']}-body-{len(items) + 1:03d}"
         img.save(out / f"{name}.png"); (out / f"{name}.txt").write_text(caption(c, pick))
+        print(f"kept {len(items) + 1} at try {tries}: {choice[:30]} | {reach or frame} | lost {lost}", flush=True)
         items.append({"file": name, "arc": round(arc, 3), "arc_first": round(got[1], 3), "arc_close": close, "try": tries,
                       "neck": nk, "read": body.read(img, f), **({"shows": reach} if FIT else {}), **pick})
     # "The same body": an image whose proportions sit far from the set's own middle goes first (down
