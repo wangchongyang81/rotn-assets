@@ -155,22 +155,54 @@ test's bars are untouched.
 - An audit run now has its own place (`ROTN_LAB=<name>`, `work/NN/lab/<name>/`), so a test never
   touches a lock, a set or a lane.
 
+### 2.9 Necks
+
+The owner, 16:09 UTC: "Take extra care about neck proportions for all characters during the
+character and body identity lock."
+
+`body.Shape.neck` reads the neck's length, from the chin to the line through the shoulder joints,
+as a share of the face's height. It is read only where it means something: one upright figure,
+facing the camera, arms down. `tools/necklab.py` read it off the kept first-run images and anchors
+and set the longest and the shortest against the eye:
+
+- from 0.55 to 0.65 a neck looks natural; from about 0.70 up it looks stretched, which is the
+  checkpoint's habit in tall frames;
+- a short read (0.25 to 0.40) is a high collar, a scarf or raised shoulders, not a short neck;
+- across the first eighteen characters read so far the middle of a first set is 0.30 to 0.59 and
+  of an anchor set 0.33 to 0.69, with 03 Chandini at 0.66 and 0.77 (her dossier names a long neck);
+- 18 Vama's approved hero reads 0.77 and her anchors 0.67; 07 Ushasvi's anchors read 0.69 and one of
+  them 1.10; 13 Gauri has an anchor at 0.78.
+
+So a neck that can be read and reads over 0.68 (0.82 for 03) is no longer taught and no longer
+chosen:
+
+- the body set drops such an image and names the stretched neck in its negative prompt;
+- the training set leaves out first-set images over the cap, and where the hero's own neck reads
+  over it the lock trains on a tighter cut of the hero that ends under the chin (the approved hero
+  is not touched);
+- the expression set does not move a source over the cap and uses the same tighter cut;
+- the acceptance check has a neck check (section 5);
+- an anchor try with a neck over the cap ranks behind one without.
+
+A first lock whose necks run long is only corrected if its retrain is accepted. Which of the 34
+those are is listed when the survey of the whole cast has finished.
+
 ## 3. The pipeline now
 
 Per character, after her first lock:
 
 | step | what it does | what changed |
 |---|---|---|
-| body set (`idset.py NN body`) | 24 body images in six outfits, with her first lock | the dossier's build is pushed; each face is painted again at full size and held to her close-up bar |
+| body set (`idset.py NN body`) | 24 body images in six outfits, with her first lock | the dossier's build is pushed; each face is painted again at full size and held to her close-up bar; an image with a stretched neck is dropped |
 | expression set (`idset.py NN expr`) | up to 16 portraits, two per named expression | her hero crop and her calm close-ups with the face moved to a driver's expression (`livep.py`, `drivers.py`), each at the strongest move that still clears her close-up bar; read by two classifiers; fewer than four expressions stops the character |
-| training set (`set2.py NN`) | her first face set, the hero crop, the body set, the expression set | every caption says the expression its image shows and names the colour of an outfit that had none |
+| training set (`set2.py NN`) | her first face set, the hero crop, the body set, the expression set | every caption says the expression its image shows and names the colour of an outfit that had none; first-set images with a stretched neck are left out |
 | retrain (`train.sh`, stage 2) | the first run's recipe on that set | unchanged |
 | lock test (`verify.py`, stage 2) | the first run's twelve cells and bars | unchanged |
-| acceptance (`idcheck.py NN`) | body check, expression check, proof sheets | both checks are new (section 5) |
+| acceptance (`idcheck.py NN`) | body check, neck check, expression check, proof sheets | all three checks are new (section 5) |
 | anchors, export | her anchor sheet again from the new lock | a settled retrain leaves one epoch file |
 
 A character whose body set or expression set comes out too thin, or whose retrained lock misses
-the face bars, the body check or the expression check, keeps her first lock, and the reason is
+the face bars, the body check, the neck check or the expression check, keeps her first lock, and the reason is
 written to `work/NN/kept-v1`.
 
 ## 4. Tests of the fixes
@@ -228,7 +260,7 @@ will show whether the test cell that failed (2.6) recovers. RESULT PENDING.
 
 Running since 15:25 UTC; expected by about 17:45. RESULT PENDING.
 
-## 5. The two acceptance checks
+## 5. The three acceptance checks
 
 **Body.** Figures are rendered in the measuring pose three ways: her first lock with the build
 pushed (the reference: the body her body set shows), her first lock with nothing named, and the
@@ -242,13 +274,18 @@ seed to seed, so a median of twelve is good to about 0.03.
   is already the dossier's, or the checkpoint cannot draw the dossier's build). The retrained lock
   passes when it has not moved more than 0.15 away.
 
+**Neck.** Eight figures standing to the camera with their arms down are rendered with the first
+lock and with the retrained one, same seeds. The retrained lock passes when its median neck is not
+over her cap (0.68; 0.82 for 03), or, where the first lock's own necks are over the cap, when it is
+no longer than the first lock's. Fewer than four readable necks is not a pass.
+
 **Expressions.** Each of the eight is rendered twice as a head-and-shoulders portrait, with the
 retrained lock and with the first lock. An expression is held when one of its two renders shows
 it, is still her at her close-up bar and passes gate 0. "Still her" is measured against her hero
 and against her own kept images of that expression, whichever is nearer (see 4.2 for why). The retrained lock passes when it holds at least five of
 the eight and no fewer than the first lock.
 
-The face bars are the first run's and come before both.
+The face bars are the first run's and come before all three.
 
 ## 6. What this will not do
 
