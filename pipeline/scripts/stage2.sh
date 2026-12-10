@@ -17,10 +17,12 @@ stage() {
   [ -f $W/idset/body.json ] && [ -f $W/idset/expr.json ] || { echo set; return; }
   [ -f $W/lora2/lora-$1.safetensors ] && echo close || echo train
 }
-build() {
+build() {   # a set that comes out too thin is a result: her first lock stands and nothing is trained
   local W; W=$(wdir $1)
-  [ -f $W/idset/body.json ] || try $1 idset-body $PY idset.py $1 body || return 1
-  [ -f $W/idset/expr.json ] || try $1 idset-expr $PY idset.py $1 expr
+  [ -f $W/idset/body.json ] || try $1 idset-body $PY idset.py $1 body \
+    || { settled $1 $W/idset/body-failed.json '"kept"' "the body set came out too small or with too few outfits"; return 1; }
+  [ -f $W/idset/expr.json ] || try $1 idset-expr $PY idset.py $1 expr \
+    || { settled $1 $W/idset/expr-failed.json '"kept"' "the expression set shows fewer than four expressions"; return 1; }
 }
 train() {
   train_busy && return 2

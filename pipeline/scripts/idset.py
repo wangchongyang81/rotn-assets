@@ -9,6 +9,12 @@ lock the rest:
          caption names (outfit, pose, place) stays free. The build leads the prompt, and of the
          images that pass, those that fit the dossier's build best are the ones kept (body.py).
   expr   16 close-ups, two for each of eight named expressions. The caption names the expression.
+         These are not drawn with the lock: it holds her calm face and shows a smile at most (in the
+         pilot it gave 0 of 16 for all three characters). They come from the set engine with its
+         head picture off (the picture is of her calm face) and its IdentityNet turned down until
+         the face moves, which kept Vidhi's face at 0.57 to 0.73 under a smile, a laugh, sorrow and
+         fear. The strength steps down when a try keeps the face and loses the expression, and up
+         when it is the other way round.
 Every image passes gate 0, shows one figure, wears what its caption says and matches the hero at
 the face set's own bars (0.45 for a body shot, 0.60 for a close one). An expression image must also
 read as its expression and not as a calm face. What does not pass is left out: no bar moves.
@@ -37,10 +43,11 @@ out = cdir(c, "idset", kind); dj = cdir(c, "idset") / f"{kind}.json"
 if not FIX:
     for stale in out.glob("*"):          # a run that was cut short starts clean: the tries replay the same seeds
         stale.unlink()
-pipe = load_sdxl(lora, 0.85); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
-inpaint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
+if kind == "body":
+    pipe = load_sdxl(lora, 0.85); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
+    inpaint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
 gate, face, outfit = Gate(), Face(), Outfit(c)
-hero_emb = face.embed(hero_face(c, face))[0]
+hero_img = hero_face(c, face); hero_emb = face.embed(hero_img)[0]
 v = variations(); t0 = time.time(); who = "man" if c["kind"] == "player" else "woman"
 rng = random.Random(int(c["id"]) * 104729 + (1 if kind == "body" else 2))
 LOOK = "attractive, healthy clear skin, well-groomed, fully clothed"
@@ -177,56 +184,68 @@ elif kind == "body":
            + (f"; fit to '{built}' {ref.get('own')}" if built else "; the dossier names no build"))
     enough = len(items) >= N * 3 // 4 and len(outfits) >= 4
 else:
-    EXPR = {"joy": "a joyful expression, smiling warmly with bright eyes",
-            "laughter": "laughing openly with her mouth open and her eyes crinkled",
-            "anger": "an angry expression, brows furrowed, jaw set, glaring",
-            "sorrow": "a sorrowful expression, eyes downcast, brows drawn together, close to tears",
-            "fear": "a frightened expression, eyes wide, lips parted, brows raised and tense",
-            "surprise": "a surprised expression, eyebrows raised, eyes wide, mouth slightly open",
-            "contempt": "a contemptuous expression, one corner of the mouth raised, eyes narrowed, chin lifted",
-            "tenderness": "a tender expression, soft gaze, a gentle closed-mouth smile"}
-    SHOWS = {"joy": "a happy, smiling face", "laughter": "a laughing face with an open mouth", "anger": "an angry, glaring face",
-             "sorrow": "a sad, grieving face", "fear": "a frightened face", "surprise": "a surprised, astonished face",
-             "contempt": "a sneering, contemptuous face", "tenderness": "a tender, gently smiling face"}
-    read = Checks([{"name": k, "ok": [f"a photo of {s}"], "bad": ["a photo of a calm face with a neutral expression"],
-                    "crop": "face"} for k, s in SHOWS.items()])
-    WEAR = ["signature", "a simple long-sleeved linen travel outfit", "a loose long-sleeved silk tunic and wide trousers",
-            "a formal court gown with long sleeves and a high neckline"]
-    PER = max(1, N // len(EXPR)); TRIES = 10; tries = 0; short = {}
+    from expr import EXPR, Reader, SHOWN, expressive
+    from instantid import InstantID
+    engine = InstantID(hero_img); engine.state["look"] = 0.0        # no head picture: it is of her calm face
+    reader = Reader(); neg_x = f"{expressive(negative(c))}, {LOOK_NEG}, {HAIR_NEG}"
+    # Plain covered clothes, so the outfit read has something to read on a close frame and a caption
+    # never names a cut the picture does not show. The signature stays in the face and body sets.
+    WEAR = ["a plain high-necked long-sleeved wool sweater", "a long-sleeved linen shirt buttoned to the collar",
+            "a long-sleeved travel coat closed at the neck", "a high-necked long-sleeved silk tunic"]
+    PER = max(1, N // len(EXPR)); TRIES = int(os.environ.get("ROTN_EXPR_TRIES", "10")); tries = 0; short = {}; steps = {}
+    lost.update(shown=0)
     for name, phrase in EXPR.items():
-        kept = 0
+        kept = 0; scale = 0.35; steps[name] = []
         for t in range(TRIES):
             if kept >= PER:
                 break
-            tries += 1
-            # The lock leans to its hero's calm face. After six tries it is loosened a step, so the
-            # prompt can move the face further; the match to the hero is asked of every image all the same.
-            pipe.set_adapters(["id"], adapter_weights=[0.85 if t < 6 else 0.70])
-            frame, (w, h) = (("close-up portrait", (1024, 1024)), ("head and shoulders", (896, 1152)))[t % 2]
-            wear = wardrobe_text(c, rng.choice(WEAR), rng); spot = place(rng); light = rng.choice(v["light"][1:5])
-            cap = (f"{c['trigger']}, {frame} photograph of {subject(c)}, {his_her(c, phrase)}, wearing {wear}, "
+            tries += 1; steps[name].append(scale)
+            frame, (w, h) = (("head and shoulders", (896, 1152)), ("close-up portrait", (1024, 1024)))[t % 2]
+            wear = rng.choice(WEAR); spot = place(rng); light = rng.choice(v["light"][1:5])
+            said = his_her(c, phrase)
+            cap = (f"{c['trigger']}, {frame} photograph of {subject(c)}, {said}, wearing {wear}, "
                    f"in {spot}, {light}, {LOOK}, {c['heritage']} face")
-            img = shot(f"{cap}, {c['pos']}, {HOUSE_POS}", w, h, 61000 + tries, False)
-            got = passes(img, wear, CLOSE)
-            if got is None:
-                continue
-            f, arc = got; p = read.probs(img.convert("RGB"), f.bbox)[read.names.index(name)]
-            if p < 0.60:
-                lost["read"] += 1; continue
+            text = (f"{frame} photograph of {subject(c)} {said}, {c['pos']}, wearing {wear}, in {spot}, {light}, "
+                    f"{LOOK}, {c['heritage']} face, candid documentary photograph, sharp focus")
+            img = engine.render(text, neg_x, w, h, 61000 + tries, scale=scale, guidance=5.0)
+            if not img:                       # the draft showed no single face
+                lost["face"] += 1; continue
+            ok, g = gate.check(img)
+            if not ok:
+                lost["gate"] += 1; log(c, f"idset expr gate0 reject {name} {g}"); continue
+            found = face.all(img)
+            if len(found) != 1:
+                lost["face"] += 1; continue
+            f = found[0]; arc = float(cos(hero_emb, f.normed_embedding)); shows, tops = reader.shows(name, img, f.bbox)
+            # The next try's strength, from this one: more identity when the face was lost and the
+            # expression held, less when the face held and the expression did not.
+            if arc < CLOSE and shows >= SHOWN:
+                scale = min(0.55, round(scale + 0.10, 2))
+            elif arc >= CLOSE and shows < SHOWN:
+                scale = max(0.15, round(scale - 0.10, 2))
+            if arc < CLOSE:
+                lost["match"] += 1; continue
+            if shows < SHOWN:
+                lost["shown"] += 1; continue
+            if outfit.covered(img, f.bbox, True) < Outfit.COVERED:
+                lost["outfit"] += 1; continue
             kept += 1; fn = f"{c['id']}-expr-{name}-{kept}"
             img.save(out / f"{fn}.png"); (out / f"{fn}.txt").write_text(cap)
-            items.append({"file": fn, "expression": name, "arc": round(arc, 3), "shows": p, "try": tries,
-                          "weight": 0.85 if t < 6 else 0.70})
+            items.append({"file": fn, "expression": name, "arc": round(arc, 3), "shows": shows, "reads": tops, "try": tries,
+                          "identity": steps[name][-1]})
         if kept < PER:
             short[name] = kept
-    result = {"kept": len(items), "tries": tries, "lost": lost, "short": short}
+    names = sorted({m["expression"] for m in items})
+    result = {"kept": len(items), "tries": tries, "lost": lost, "short": short, "expressions": names, "strengths": steps}
     arcs = [m["arc"] for m in items]
     log(c, f"idset expr: kept {len(items)}/{PER * len(EXPR)} after {tries} tries in {(time.time() - t0) / 60:.0f} min; "
-           f"lost {lost}; short of two: {short or 'none'}; match to hero "
-           + (f"{min(arcs)}-{max(arcs)}" if arcs else "n/a"))
-    enough = True                         # what does not pass is left out; the proof sheet shows what the lock can do
+           f"{len(names)} of {len(EXPR)} expressions ({', '.join(names) or 'none'}); lost {lost}; short of {PER}: {short or 'none'}; "
+           "match to hero " + (f"{min(arcs)}-{max(arcs)}" if arcs else "n/a"))
+    # A set that shows fewer than four expressions would teach the lock little more than it has, and
+    # an empty one nothing: the character stops here and keeps her first lock (the pilot trained on).
+    enough = len(names) >= 4
 contact_sheet(sorted(out.glob("*.png")), cdir(c, "review") / f"idset-{kind}-sheet.jpg")
 if not enough:
     (cdir(c, "idset") / f"{kind}-failed.json").write_text(json.dumps({**result, "items": items}, indent=1))
-    print(f"{kind} set too small or too few outfits", file=sys.stderr); sys.exit(3)
+    print(f"{kind} set too small, too few outfits or too few expressions", file=sys.stderr); sys.exit(3)
 dj.write_text(json.dumps({**result, "minutes": round((time.time() - t0) / 60, 1), "items": items}, indent=1))
