@@ -6,13 +6,16 @@ character is then painted again in her own region with her own lock:
      signature outfit: a scene drawn from words alone mixes the two descriptions (the first try gave
      02 Nila brown curls and the other's beads, 2026-12-10), and this is what makes the hair and the
      clothes hers;
-  3. each face, in the square around the head, painted again at 1024 px with her lock (the outline of
+  3. the whole picture once more, lightly and with no lock: a figure painted in at the strength that
+     gives her own clothes (0.85; at 0.7 Nila's blue coat stayed the scene's white) stands in a pale
+     halo against a plain sky, and this pass closes the seams;
+  4. each face, in the square around the head, painted again at 1024 px with her lock (the outline of
      the head and the light stay, the face becomes hers) and blended back through a soft mask.
 The finished picture is kept only when it passes gate 0, shows two faces, and each face matches its
 own hero at her body-shot bar and better than it matches the other's. Up to eight scenes are tried.
 Usage: duo.py <left id> <right id> "<what they are doing, where, in what light>" <out.png> [seed]"""
 import sys, numpy as np, torch
-from diffusers import StableDiffusionXLInpaintPipeline
+from diffusers import StableDiffusionXLImg2ImgPipeline, StableDiffusionXLInpaintPipeline
 from PIL import ImageDraw, ImageFilter
 from torchvision.transforms.functional import to_tensor
 from common import *
@@ -30,10 +33,12 @@ text = (f"wide photograph of two adults, {scene}, on the left an adult {a['herit
         f"wearing {a['signature']}, on the right an adult {b['heritage']} {who(b)} with {b['pos']}, wearing {b['signature']}, "
         f"both faces clearly visible, three-quarter body, {LOOK}, {HOUSE_POS}")
 pipe = load_sdxl(); paint = Long(StableDiffusionXLInpaintPipeline(**pipe.components))
+blend = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 W, H = 1216, 832
 # How far a figure is painted again. At 0.7 the hair became hers and the coat kept the scene's colour
-# (02 Nila's blue coat stayed white); ROTN_DUO_FIGURE sets it for a try.
-FIGURE = float(os.environ.get("ROTN_DUO_FIGURE", "0.7"))
+# (02 Nila's blue coat stayed white); at 0.85 the coat is hers. ROTN_DUO_FIGURE sets it for a try,
+# ROTN_DUO_BLEND the strength of the pass that closes the seams (0 leaves it out).
+FIGURE = float(os.environ.get("ROTN_DUO_FIGURE", "0.85")); BLEND = float(os.environ.get("ROTN_DUO_BLEND", "0.3"))
 G = lambda s: torch.Generator("cuda").manual_seed(s)
 
 @torch.no_grad()
@@ -62,10 +67,14 @@ def finish(base, s):
                     image=img, mask_image=m, strength=FIGURE, width=W, height=H, num_inference_steps=30, guidance_scale=5.0,
                     generator=G(s + 50)).images[0]
         img = Image.composite(new, img, m)
+    if BLEND > 0:                                  # 3. the seams
+        pipe.unload_lora_weights()
+        img = blend(text, negative_prompt=neg, image=img, strength=BLEND, num_inference_steps=30, guidance_scale=5.0,
+                    generator=G(s + 75)).images[0]
     found = sorted(face.all(img), key=lambda f: f.bbox[0])
     if len(found) != 2:
         print(f"scene {s}: {len(found)} faces after the figures were painted"); return None
-    for c, f in zip((a, b), found):               # 3. the face
+    for c, f in zip((a, b), found):               # 4. the face
         x0, y0, x1, y1 = (float(v) for v in f.bbox); fw, fh = x1 - x0, y1 - y0
         side = int(min(2.6 * max(fw, fh), W, H)); left = int(min(max((x0 + x1) / 2 - side / 2, 0), W - side))
         top = int(min(max((y0 + y1) / 2 - 0.15 * fh - side / 2, 0), H - side))
