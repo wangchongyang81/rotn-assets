@@ -127,7 +127,8 @@ Two lanes share a card: `run.sh <ids>` and `ROTN_SIDE=1 run.sh <ids reversed>`. 
 proposes a hero for any character that has none (five minutes, then it waits on the lead), then
 finishes approved heroes, and waits when there is nothing to do. Two GPU slots keep a third job
 off the 32 GB card (two set builds use 26.6 GB); one-off jobs (`hero.sh face`, `hero.sh hair`,
-`redo_anchors.sh`) wait in line for a slot. A step that crashes twice, or reports a result a
+`redo_anchors.sh`) wait on both slots at once and take the first a lane frees (`slot.py`). A
+step that crashes twice, or reports a result a
 rerun cannot change (no usable candidate, a hero that does not carry, a lock that failed, an
 incomplete anchor set), parks the character in `logs/lane/blocked-NN` until `hero.sh` clears it.
 `hero.sh status` lists every character; `hold NN` stops the lanes at the character's next step,

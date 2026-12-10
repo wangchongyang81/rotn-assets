@@ -9,31 +9,25 @@ R=/workspace/rotn; ID=$1; ONLY=${2:-}; PY=$R/venv/bin/python
 export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd $R/rotn-assets/pipeline/scripts
 W=$(ls -d $R/work/${ID}-*)
-exec 7>$R/logs/id-$ID.lock; flock 7
-while :; do
-  for s in 1 2; do
-    exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
-    # Wait in line for the slot. A lane frees its slot and takes it again within milliseconds between
-    # steps, so a poll every 20 s starved behind two busy lanes; a waiter is served at the hand-over.
-    if flock -w 20 6; then
-      echo "[$(date -u +%FT%TZ)] $ID anchors redo ${ONLY:-all} (slot $s)"
-      old=$W/anchors/v-$(date -u +%m%d%H%M%S); mkdir -p $old
-      export ROTN_ANCHOR_SEED_SHIFT=$(( 100 * $(ls -d $W/anchors/v-* | wc -l) ))   # fresh seeds for each redo
-      export ROTN_ANCHOR_OLD=$old
-      for k in face-front face-34 face-profile body-front body-34 body-back evening $(ls $W/anchors | grep '^class-' | sed 's/.png$//'); do
-        [ -n "$ONLY" ] && [ "${k#$ONLY}" = "$k" ] && continue
-        [ -f $W/anchors/$k.png ] && mv $W/anchors/$k.png $old/
-      done
-      if [ -n "$ONLY" ]; then cp $W/anchors/anchors.json $old/ 2>/dev/null; else
-        [ -f $W/anchors/anchors.json ] && mv $W/anchors/anchors.json $old/; fi
-      $PY anchors.py $ID $ONLY; rc=$?
-      exec 6>&-
-      # A run that crashed part-way leaves no anchors.json: the lane finishes the set from what is there.
-      [ -f $W/anchors/anchors.json ] || { rm -f $W/done; echo "[$(date -u +%FT%TZ)] $ID redo crashed (exit $rc); handed back to the lane"; exit $rc; }
-      $PY export.py $ID
-      [ $rc -eq 0 ] && echo "[$(date -u +%FT%TZ)] $ID redo done" || echo "[$(date -u +%FT%TZ)] $ID redo incomplete (exit $rc): see logs/$ID.log"
-      exit $rc
-    fi
-    exec 6>&-
+if [ -n "${ROTN_REDO_SLOT:-}" ]; then     # the second pass: slot.py runs it once a GPU slot is ours
+  echo "[$(date -u +%FT%TZ)] $ID anchors redo ${ONLY:-all}"
+  old=$W/anchors/v-$(date -u +%m%d%H%M%S); mkdir -p $old
+  export ROTN_ANCHOR_SEED_SHIFT=$(( 100 * $(ls -d $W/anchors/v-* | wc -l) ))   # fresh seeds for each redo
+  export ROTN_ANCHOR_OLD=$old
+  for k in face-front face-34 face-profile body-front body-34 body-back evening $(ls $W/anchors | grep '^class-' | sed 's/.png$//'); do
+    [ -n "$ONLY" ] && [ "${k#$ONLY}" = "$k" ] && continue
+    [ -f $W/anchors/$k.png ] && mv $W/anchors/$k.png $old/
   done
-done
+  if [ -n "$ONLY" ]; then cp $W/anchors/anchors.json $old/ 2>/dev/null; else
+    [ -f $W/anchors/anchors.json ] && mv $W/anchors/anchors.json $old/; fi
+  exec $PY anchors.py $ID $ONLY
+fi
+exec 7>$R/logs/id-$ID.lock; flock 7
+# The slot comes from slot.py, which waits on both and takes the first a lane frees. The old images
+# are set aside only in the second pass, under the slot, so a redo that is still waiting has changed nothing.
+ROTN_REDO_SLOT=1 $PY slot.py bash redo_anchors.sh "$ID" $ONLY; rc=$?
+# A run that crashed part-way leaves no anchors.json: the lane finishes the set from what is there.
+[ -f $W/anchors/anchors.json ] || { rm -f $W/done; echo "[$(date -u +%FT%TZ)] $ID redo crashed (exit $rc); handed back to the lane"; exit $rc; }
+$PY export.py $ID
+[ $rc -eq 0 ] && echo "[$(date -u +%FT%TZ)] $ID redo done" || echo "[$(date -u +%FT%TZ)] $ID redo incomplete (exit $rc): see logs/$ID.log"
+exit $rc

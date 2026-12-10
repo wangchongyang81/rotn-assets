@@ -19,15 +19,8 @@ export HF_HOME=$R/models/.hf-cache PYTHONUNBUFFERED=1
 mkdir -p $L $R/work/_retired
 wdir() { ls -d $R/work/$1-* 2>/dev/null | head -1; }
 held() { exec 7>$R/logs/id-$1.lock; flock -n 7 || { echo "$1 is being worked by a lane; try again when its step ends"; exit 1; }; }
-slot() {    # run a command under one of the pod's two GPU slots, waiting in line with the lanes (as redo_anchors.sh does)
-  local s r
-  while :; do
-    for s in 1 2; do
-      exec 6>$R/logs/gpu${ROTN_POD:-}-$s.lock
-      if flock -w 20 6; then (cd $S && "$@"); r=$?; exec 6>&-; return $r; fi
-      exec 6>&-
-    done
-  done
+slot() {    # run a command under one of the pod's two GPU slots: whichever a lane frees first (slot.py)
+  (cd $S && $PY slot.py "$@")
 }
 aside() {   # move everything built on a hero into _old-<time>; the hero, its crop, the pick and the approval stay
   local W=$1 old=$1/_old-$(date -u +%m%d%H%M); mkdir -p $old
