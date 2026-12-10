@@ -97,7 +97,8 @@ and skips finished steps. No real-person image is used anywhere: identities come
    sat 0.53-0.68 from their heroes, too loose for 18 of the 34 faces to lock from.)
 5. **Train** (`train.sh`). SDXL LoRA, UNet only, rank 32, alpha 16, AdamW, lr 1e-4,
    cosine with restarts, batch 2, 8 epochs saved every 2, bf16, trigger `rotnNN`. One training
-   per card: the lock is taken first, and a lane that finds it held does other work meanwhile.
+   per card: the lock is taken first, and a lane that finds it held does other work meanwhile
+   (see Lanes: a free training lock is the first thing a lane looks for).
    Before training, `dataset.py --topup` raises a set whose mean ArcFace is under its target
    (0.65) by swapping its weakest images, a set whose centroid is under 0.75 from the hero is
    parked, and `hero_set.py` adds the hero's face crop with 100 repeats (about a fifth of an
@@ -126,12 +127,16 @@ and skips finished steps. No real-person image is used anywhere: identities come
    character owns.
 
 ### Lanes
-Two lanes share a card: `run.sh <ids>` and `ROTN_SIDE=1 run.sh <ids reversed>`. A lane first
-proposes a hero for any character that has none (five minutes, then it waits on the lead), then
-finishes approved heroes, and waits when there is nothing to do. Two GPU slots keep a third job
-off the 32 GB card (two set builds use 26.6 GB); one-off jobs (`hero.sh face`, `hero.sh hair`,
-`redo_anchors.sh`) wait on both slots at once and take the first a lane frees (`slot.py`). A
-step that crashes twice, or reports a result a
+Two lanes share a card: `run.sh <ids>` and `ROTN_SIDE=1 run.sh <ids reversed>`. Two GPU slots
+keep a third job off the 32 GB card (two set builds use 26.6 GB). A lane takes a slot and then
+chooses its next piece of work, in this order: propose a hero for a character that has none
+(five minutes, then it waits on the lead); train a set that is waiting, if the card's training
+lock is free; close a trained character (lock test, anchors, export); build the next set. It
+waits when there is nothing to do. Training comes before the rest because it is the one step
+that cannot run twice on a card and is as long as the other three together; a lane that walked
+one character from set to export left the training lock free for 25 minutes at a time with sets
+waiting. One-off jobs (`hero.sh face`, `hero.sh hair`, `redo_anchors.sh`) wait on both slots at
+once and take the first a lane frees (`slot.py`). A step that crashes twice, or reports a result a
 rerun cannot change (no usable candidate, a hero that does not carry, a lock that failed, an
 incomplete anchor set), parks the character in `logs/lane/blocked-NN` until `hero.sh` clears it.
 `hero.sh status` lists every character; `hold NN` stops the lanes at the character's next step,
