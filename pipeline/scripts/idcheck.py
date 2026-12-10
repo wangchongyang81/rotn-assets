@@ -66,7 +66,7 @@ Usage: idcheck.py <id>"""
 import json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
-from body import Shape, MEASURE, push, middle, neck_cap
+from body import Shape, MEASURE, MEASURE_NEG, push, middle, neck_cap
 import numpy as np
 from expr import EXPR, Reader, SHOWN, expressive
 
@@ -124,7 +124,8 @@ def figures(told):
             break
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told and lead else "")
                 + f"{his_her(c, MEASURE)}")
-        img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "") + f"cropped, close-up, {HAIR_NEG}",
+        img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "")
+                   + f"{his_her(c, MEASURE_NEG)}, cropped, close-up, {HAIR_NEG}",
                    width=832, height=1216, num_inference_steps=30, guidance_scale=5.5, generator=G(62000 + i)).images[0]
         gated("told" if told else "alone", img)
         found = face.all(img); r, w = shape.read(img, found[0] if len(found) == 1 else None)

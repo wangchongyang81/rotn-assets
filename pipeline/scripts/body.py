@@ -322,6 +322,11 @@ def hero_source(c, shape, face):
 MEASURE = ("standing upright facing the camera with both arms raised and her hands resting on top of her head, "
            "wearing a fitted long-sleeved jersey top tucked into slim trousers, in a plain sunlit courtyard, "
            "overcast diffuse light, neutral expression, fully clothed, sharp focus, full body photograph from head to feet")
+# A build that names hips or shoulders draws the hands to them: with "soft figure with full hips"
+# pushed, 11 Nishitha's figure took the measuring pose once in 36 tries, 09 Raudri's five times and
+# 18 Vama's twelve, and a reference that cannot be read is no reference. So every measuring figure,
+# told or not and whichever lock draws it, has the lowered arms named in its negative.
+MEASURE_NEG = "hands on hips, hand on hip, arms lowered, arms at her sides, arms crossed"
 THIN = "slim, slender, skinny, thin, narrow shoulders, narrow hips, petite"
 HEAVY = "heavy, plus-size, wide hips, broad shoulders, muscular, stocky"
 _HEAVY = re.compile(r"full|sturdy|solid|broad|muscular|hips|soft|curv|square|powerful|generous|hourglass", re.I)

@@ -12,9 +12,13 @@ import json, pathlib, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 import numpy as np, torch
 from common import *
-from body import Shape, MEASURE, push, build_words
+from body import Shape, MEASURE, MEASURE_NEG, push, build_words
 
 READS, TRIES, TRIES_TOLD, NEED, GAP = 12, 18, 36, 6, 0.10       # idcheck.py's
+# ROTN_SURVEY_ARMS=1 names the lowered arms in the negative (body.MEASURE_NEG), as idcheck.py does since
+# the first pass of this survey could not read the pushed figures of 09 and 11; rows then carry "arms": true
+# and go to buildsurvey-arms.jsonl.
+ARMS = os.environ.get("ROTN_SURVEY_ARMS") == "1"
 out = ROOT / "logs" / "audit"; out.mkdir(parents=True, exist_ok=True)
 pipe = load_sdxl(); shape, face, gate = Shape(), Face(), Gate()
 for cid in sys.argv[1:]:
@@ -31,7 +35,8 @@ for cid in sys.argv[1:]:
                 break
             n += 1
             text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told else "") + f"{his_her(c, MEASURE)}")
-            img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "") + f"cropped, close-up, {HAIR_NEG}",
+            img = pipe(text, negative_prompt=f"{negative(c)}, " + (f"{against}, " if told and against else "")
+                       + (f"{his_her(c, MEASURE_NEG)}, " if ARMS else "") + f"cropped, close-up, {HAIR_NEG}",
                        width=832, height=1216, num_inference_steps=30, guidance_scale=5.5,
                        generator=torch.Generator("cuda").manual_seed(62000 + i)).images[0]
             ok, g = gate.check(img); turned += 0 if ok else 1; ages.append(g.get("age_est"))
@@ -48,7 +53,8 @@ for cid in sys.argv[1:]:
     row["gap"] = None if t is None or a is None else round(t - a, 3)
     row["has_gap"] = None if row["gap"] is None else bool(abs(row["gap"]) >= GAP)
     row["minutes"] = round((time.time() - t0) / 60, 1)
-    with (out / "buildsurvey.jsonl").open("a") as f:
+    row["arms"] = ARMS
+    with (out / ("buildsurvey-arms.jsonl" if ARMS else "buildsurvey.jsonl")).open("a") as f:
         f.write(json.dumps(row) + "\n")
     print("SURVEY", cid, c["name"], "| build:", row["build"] or "none named", "| told", row.get("told"), "| alone", row["alone"],
           "| gap", row["gap"], "| has gap", row["has_gap"], flush=True)
