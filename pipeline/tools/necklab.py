@@ -23,8 +23,11 @@ for cid in ids:
         for f in files:
             if f.name in ("hero-face.png",):
                 continue
-            img = Image.open(f).convert("RGB"); fs = face.all(img)
-            r, why = shape.neck(img, fs[0] if len(fs) == 1 else None)
+            try:
+                img = Image.open(f).convert("RGB")
+            except FileNotFoundError:        # a lane moved it meanwhile
+                continue
+            fs = face.all(img); r, why = shape.neck(img, fs[0] if len(fs) == 1 else None)
             if r:
                 mine.append({"id": cid, "group": g, "file": str(f), **r})
     rows += mine
@@ -41,6 +44,8 @@ out = ROOT / "logs" / "audit"; out.mkdir(parents=True, exist_ok=True)
 order = sorted(rows, key=lambda m: m["neck"]); pick = order[-24:][::-1] + order[:8]
 tiles = []
 for m in pick:
+    if not pathlib.Path(m["file"]).exists():
+        continue
     img = Image.open(m["file"]).convert("RGB"); fs = face.all(img)
     tiles.append(head_crop(img, fs[0].bbox, 4.2, -0.55).resize((256, 256)) if len(fs) == 1 else img.resize((256, 256)))
 sheet = Image.new("RGB", (8 * 256, 4 * 256), "black")
