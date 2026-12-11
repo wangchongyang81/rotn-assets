@@ -28,6 +28,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 | 14 Rutu | new | 0.775 / 0.601 / 0.539 | 2.056 to 2.115 | 2.202 to 2.240 | 0.441 to 0.450 | 1/20 to 1/22 | 2 to 7 |
 | 16 Bhavani | first (owner's decision: the retrain passed the checks but reads older, see the notes) | 0.681 / 0.590 / 0.528 | 2.022 to 2.064 | 2.224 to 2.276 | 0.605 to 0.552 | 2/23 to 0/22 | 3 to 7 |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
+| 09 Raudri | first (expressions: four held, five needed) | 0.747 / 0.632 / 0.548 | 2.034 to 2.035 | 1.949 to 1.929 | 0.487 to 0.495 | 3/22 to 4/23 | 4 to 4 |
 | 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
 | 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
 
