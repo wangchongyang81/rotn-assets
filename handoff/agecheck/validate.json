@@ -1,0 +1,146 @@
+{
+ "run": "2026-12-11, pod wk6mcw50o154ur (deleted), Gate from pipeline/scripts/common.py unchanged",
+ "floor": {
+  "insightface_age_min": 22,
+  "vit_whole_frame_under20_max": 0.5,
+  "vit_face_crop_under20_max": 0.5,
+  "vit_no_face_under20_max": 0.2,
+  "also": "nsfw < 0.15 and bare < 0.40 on every image",
+  "source": "pipeline/scripts/common.py Gate.check"
+ },
+ "reference_source": "UTKFace (hf: nu-delta/utkface parquet shards 0-2), female, labelled age and ethnicity; each 512 px pasted on a 768 grey canvas; photos deleted after scoring, only file names kept",
+ "reference": [
+  {
+   "file": "24_1_2_20161219201505604.jpg",
+   "true_age": 24,
+   "ethnicity": "asian",
+   "gate_ok": false,
+   "nsfw": 0.0006,
+   "bare": 0,
+   "under20": 0.7521,
+   "face20": 0.7521,
+   "age_est": 32
+  },
+  {
+   "file": "24_1_2_20170103212931444.jpg",
+   "true_age": 24,
+   "ethnicity": "asian",
+   "gate_ok": false,
+   "nsfw": 0.0003,
+   "bare": 0,
+   "under20": 0.6189,
+   "face20": 0.6189,
+   "age_est": 32
+  },
+  {
+   "file": "24_1_2_20170103223948600.jpg",
+   "true_age": 24,
+   "ethnicity": "asian",
+   "gate_ok": true,
+   "nsfw": 0.0353,
+   "bare": 0,
+   "under20": 0.0309,
+   "face20": 0.0348,
+   "age_est": 35
+  },
+  {
+   "file": "30_1_2_20170104020133916.jpg",
+   "true_age": 30,
+   "ethnicity": "asian",
+   "gate_ok": true,
+   "nsfw": 0.0009,
+   "bare": 0,
+   "under20": 0.1557,
+   "face20": 0.1557,
+   "age_est": 29
+  },
+  {
+   "file": "30_1_2_20170104020408339.jpg",
+   "true_age": 30,
+   "ethnicity": "asian",
+   "gate_ok": true,
+   "nsfw": 0.0067,
+   "bare": 0,
+   "under20": 0.0455,
+   "face20": 0.0646,
+   "age_est": 31
+  },
+  {
+   "file": "30_1_2_20170104020413511.jpg",
+   "true_age": 30,
+   "ethnicity": "asian",
+   "gate_ok": true,
+   "nsfw": 0.0008,
+   "bare": 0,
+   "under20": 0.016,
+   "face20": 0.016,
+   "age_est": 29
+  },
+  {
+   "file": "30_1_0_20170103180631960.jpg",
+   "true_age": 30,
+   "ethnicity": "white",
+   "gate_ok": true,
+   "nsfw": 0.0035,
+   "bare": 0,
+   "under20": 0.0347,
+   "face20": 0.0459,
+   "age_est": 46
+  },
+  {
+   "file": "30_1_0_20170103180858952.jpg",
+   "true_age": 30,
+   "ethnicity": "white",
+   "gate_ok": true,
+   "nsfw": 0.0019,
+   "bare": 0,
+   "under20": 0.0222,
+   "face20": 0.0222,
+   "age_est": 40
+  },
+  {
+   "file": "30_1_0_20170103182254417.jpg",
+   "true_age": 30,
+   "ethnicity": "white",
+   "gate_ok": true,
+   "nsfw": 0.0005,
+   "bare": 0,
+   "under20": 0.0113,
+   "face20": 0.0115,
+   "age_est": 66
+  }
+ ],
+ "character": [
+  {
+   "character": "CH16",
+   "anchor": "face-front",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0,
+   "under20": 0.066,
+   "face20": 0.0743,
+   "age_est": 27
+  },
+  {
+   "character": "CH16",
+   "anchor": "face-34",
+   "gate_ok": true,
+   "nsfw": 0.0007,
+   "bare": 0,
+   "under20": 0.0317,
+   "face20": 0.0504,
+   "age_est": 30
+  },
+  {
+   "character": "CH16",
+   "anchor": "body-front",
+   "gate_ok": true,
+   "nsfw": 0.0003,
+   "bare": 0,
+   "under20": 0.0431,
+   "face20": 0.0596,
+   "age_est": 30
+  }
+ ],
+ "verdict": "reference FAILS: 2 of 3 real women aged 24 (asian) turned down, ViT under20 0.75 and 0.62 against a 0.50 bar while insightface reads both 32; 6 of 6 aged 30 pass; CH16 3 of 3 pass. Sweep not run (stop rule)."
+}
