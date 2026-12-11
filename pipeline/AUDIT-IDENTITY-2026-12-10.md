@@ -591,5 +591,25 @@ read): with 10 and 18, four characters have a build their lock does not draw by 
 and one dossier names none (08). 01 Mitali's first lock draws her fuller build untold (2.17): a
 lock holds a build its set showed, and a set shows only what the checkpoint can draw.
 
-Production order: 10 and 18 are run again under these checks; the other 31 start when both are
-accepted.
+Production order: 10 and 18 were run again under these checks. 10 Vidhi was accepted (22:45 UTC).
+18 Vama was not: her retrain passes the face bars, the body check and the neck check, and fails the
+age check and the expression check (section 9), for causes that are her own and not the pipeline's,
+so she keeps her first lock. The other 31 were started at 22:57 UTC on the owner's order to continue
+with production, and the owner was told of 18 with her numbers and sheets.
+
+## 9. Results, one row per character
+
+Filled in as each character settles (`logs/status2.py` on the volume prints the same figures).
+Face: mean / lowest / hero match of the lock test, with the bars 0.55 / 0.40 / 0.50. Body: the width
+figure W with nothing named, first lock to retrained lock, and with the build named (each may move
+0.15). Neck: neck length over face height on standing figures, first to retrained (cap 0.68).
+Age: whole figures gate 0 turned down, of those drawn, first to retrained. Expressions: of the
+eight, how many each lock holds (shown, and still her at 0.50).
+
+| Character | Lock in use | Face | Body alone | Body told | Neck | Age | Expressions |
+|---|---|---|---|---|---|---|---|
+| 01 Mitali | new | 0.766 / 0.620 / 0.554 | 2.138 to 2.060 | 2.147 to 2.099 | 0.480 to 0.466 | 3/20 to 0/20 | 3 to 8 |
+| 02 Nila | new (pilot, under the stricter first checks) | 0.735 / 0.540 / 0.503 | 2.14 to 2.12 | 2.13 | 0.49 to 0.55 | n/a | 2 to 6 |
+| 10 Vidhi | new | 0.661 / 0.427 / 0.523 | 2.043 to 2.027 | 2.082 to 2.154 | 0.615 to 0.558 | 11/22 to 12/23 | 2 to 5 |
+| 18 Vama | first (age and expressions) | 0.677 / 0.589 / 0.566 | 2.025 to 2.099 | 2.099 to 2.188 | 0.618 to 0.627 | 12/23 to 19/22 | 4 to 2 |
+| 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
