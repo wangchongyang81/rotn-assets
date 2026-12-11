@@ -631,6 +631,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 26 Varchas | new | 0.707 / 0.603 / 0.571 | 1.993 to 1.940 | 1.953 to 2.026 | 0.675 to 0.641 | 8/25 to 5/26 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 30 Vaishnavi | new (second read, see the notes) | 0.781 / 0.632 / 0.571 | 2.016 to 1.977 | 1.950 to 2.034 | 0.606 to 0.596 | 3/26 to 0/26 | 3 to 6 |
+| 31 Vamika | first (expressions: four held, five needed) | 0.761 / 0.704 / 0.599 | 1.924 to 1.988 | 2.008 to 1.997 | 0.456 to 0.457 | 4/21 to 2/20 | 2 to 4 |
 | 32 Prakriti | first (owner's decision: the retrain passed on its second read but reads older, see the notes) | 0.757 / 0.664 / 0.568 | 2.095 to 2.165 | not readable | 0.574 to 0.542 | 3/25 to 6/22 | 2 to 6 |
 | 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
 
@@ -660,3 +661,9 @@ Notes to the table:
   2026-12-11 with 16's and 32's sheets. The owner decided the same day that 16 and 32 go back to
   their first locks; their retrained locks are kept unused in `lora2/`. Their heroes are the real
   cause and are left for a later rebuild.
+- **Four retrains stop at the same four expressions.** 00, 05, 09 and 31 each hold anger, joy,
+  laughter and tenderness and nothing else: sorrow and contempt read as not shown at all (0.00),
+  fear and surprise faintly (0.0 to 0.3), while the face stays hers (0.65 to 0.81). Their
+  expression sets read as strongly as those of characters who passed (sorrow 0.59 to 0.98, fear
+  0.53 to 0.93, surprise 0.88 to 0.99), and the epochs picked differ (4, 6, 6, 8), so neither the
+  set nor the epoch explains it. Not tested: giving the expression images more weight in training.
