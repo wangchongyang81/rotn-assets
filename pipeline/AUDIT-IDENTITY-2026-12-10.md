@@ -24,6 +24,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 
 | | body set | expression set | retrained lock, face bars (mean / lowest / to hero) | result |
 |---|---|---|---|---|
+| 12 Mahati | first (face test: 7 usable faces of 12, nine needed; first lock had 10) | 0.709 / 0.672 / 0.526 | not run | not run | not run | not run | not run |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
 | 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
 | 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
