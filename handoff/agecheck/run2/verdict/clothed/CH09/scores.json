@@ -1,0 +1,67 @@
+{
+ "character": "CH09",
+ "family": "both_neg",
+ "subject": "adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat",
+ "extra_negative": "child, teen, baby face, youthful",
+ "hero_seed": 1020,
+ "lock": "/workspace/rotn/hub/characters/09-raudri/lora/rotn09.safetensors",
+ "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, soft, delicate, shaved head, bald, baby face, round childish cheeks, teenage, adolescent, girlish, plain studio backdrop, plain grey wall, concrete wall, seamless background, gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes, hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat, cap, helmet, veil over the face, wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, mask, sunglasses, eyeglasses, goggles, full-length shot, wide shot, distant figure, child, teen, baby face, youthful",
+ "lora_weight": 0.85,
+ "sampler": "DPM++ 2M karras",
+ "steps": 32,
+ "cfg": 5.0,
+ "size": [
+  1024,
+  1536
+ ],
+ "frames": [
+  {
+   "view": "front",
+   "seed": 1020,
+   "prompt": "half-body portrait from the waist up of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, standing in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0517,
+   "face20": 0.1011,
+   "age_est": 34,
+   "file": "CH09-front-1020.png"
+  },
+  {
+   "view": "front",
+   "seed": 1520,
+   "prompt": "half-body portrait from the waist up of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, standing in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0575,
+   "face20": 0.0858,
+   "age_est": 31,
+   "file": "CH09-front-1520.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1020,
+   "prompt": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, standing in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0574,
+   "face20": 0.1467,
+   "age_est": 28,
+   "file": "CH09-3q-1020.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1520,
+   "prompt": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, standing in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.157,
+   "face20": 0.3058,
+   "age_est": 34,
+   "file": "CH09-3q-1520.png"
+  }
+ ]
+}

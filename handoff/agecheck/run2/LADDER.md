@@ -1,0 +1,59 @@
+# CH11 Nishitha: clothed age ladder (2026-12-11)
+
+All clothed. This is a cast fix, not a gate fix. No nude frame has been rendered and none will be.
+
+**Clear rule (owner, 2026-12-11).** A rung clears only if both hold:
+- the classifier passes;
+- the face-model read is **≥ 28**.
+
+Reads of 28–31 clear with a documented residual. A read of 32 or more is a full clear.
+
+**Settings for every frame on every rung:**
+- Live hub checkpoint and pipeline: RealVisXL V5.0, DPM++ 2M karras, 32 steps, CFG 5, 1024×1536, lock weight 0.85.
+- Hero prompt from `candidates.py`; only the subject slot changes.
+- The same four frames: front and three-quarter, at seeds 1009 (the hero seed) and 1509.
+
+**Why the comparison is valid.** Rendering is deterministic. R1's front frame on seed 1009 reproduced the sweep's `both_neg` frame on seed 1009 exactly (face model 23, face 0.175). So any difference between R3b and R1 on the same seed and view comes from the lock alone, and the lock differs only in its captions (see R3a).
+
+## Live hero (delta base)
+
+| Item | Value |
+|---|---|
+| Age-slot text (hero prompt and all 72 live training captions) | "adult Vietnamese woman age 24, in her mid 20s, with Vietnamese facial features" |
+| Hero image | `cand-1009.png`, seed 1009 |
+| Live lock | `hub/characters/11-nishitha/lora/rotn11.safetensors` = `work/lora2/lora-11.safetensors`, sha 2714dfd9…; metadata `ss_seed` 42, 8 epochs, lr 1e-4, dim 32 |
+| Face-model read of the hero (measured 2026-12-11, `anchor_scores.json`) | **22** |
+| Classifier on the hero | frame 0.0384, face 0.2906 |
+
+The age slot does not hold the winning string, so R3b is not a no-op.
+
+**Is the slot shared across all 34?** **Yes.** The slot is `subject()` in `common.py`, which builds every character's captions and prompts. This ladder edits only CH11's lab copy (72 captions). If the cast fix were adopted, it would be **34 edits**. None has been made.
+
+## Ladder
+
+| Rung | Attempt | String (subject slot) | Extra negative | Pose | Lock | Frame | Face model | Δ vs live hero (22) | Classifier face / frame | Clears? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R1 | 1 | adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat | child, teen, baby face, youthful | hero framing | live | front 1009 | 23 | +1 | 0.175 / 0.011 | no (<28) |
+| R1 | 1 | same | same | hero framing | live | front 1509 | 24 | +2 | 0.053 / 0.010 | no |
+| R1 | 1 | same | same | hero framing, 3q wording | live | 3q 1009 | 26 | +4 | 0.043 / 0.009 | no |
+| R1 | 1 | same | same | hero framing, 3q wording | live | 3q 1509 | 23 | +1 | 0.033 / 0.015 | no |
+| R2 | — | — | — | — | — | — | — | — | — | **not applicable**: CH11 has no photoreal skeleton pin; the shared pin is an anime pose skeleton and she is not on it |
+| R3a | log | slot exists (`subject()`); seed and recipe pinned; `train.sh` and `set2.py` unchanged since 12-10 | | | | | | | | log line, not a rung |
+| R3b | 1 | R1 string baked into the 72 training captions | at render: R1's | same as R1 | lab `age-r3a` | pending | | | | |
+
+**R1 finding.** The string moves the face model: the mean goes from 22 (live hero) to 24.0, with a best frame of 26. The classifier passes every frame. No frame reaches 28, so R1 does not clear. Under the rule "R1 is a predictor, not a gate for R3b", R3b runs anyway.
+
+**Note on the three-quarter view.** The three-quarter wording did not turn the head (CH09's frames show the same). The "3q" rows are a second near-frontal sample, not a true three-quarter view.
+
+## R3a check (pre-training)
+
+- A reference set rebuilt without the age rewrite (`lab/age-r3ref`, same code, deterministic) was compared with the R3b set (`lab/age-r3a`):
+  - the same 144 files;
+  - **0 images differ**;
+  - all 72 captions differ, and **0 differ outside the age slot**.
+- The reference set's slot value is the live one, in all 72 captions.
+- `r3_config.json` records: hero `cand-1009.png` (seed 1009), kohya seed 42, the `train.sh` recipe and its sha256, the set composition (37 face, 20 body, 15 expression; corrections as live), and the caption rewrite.
+
+## Prediction, stated before R3b scores
+
+By the repo's own caption rule (`set2.py`: what a caption names stays free; what an image shows and its caption leaves out is learned as the character), captioning young-reading images "early thirties, mature face" ties those words to her current face. Expectation: little or no movement, or movement toward younger at inference. If attempt 1 fails, attempt 2 captions what the images show ("youthful-looking face, soft rounded cheeks") and renders with the R1 string, which negates it. Cap: 2 attempts. R4 is not started.

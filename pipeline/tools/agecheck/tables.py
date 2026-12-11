@@ -2,7 +2,9 @@ import json, sys, statistics as st, pathlib
 D = pathlib.Path(sys.argv[1]); a = json.load(open(D / "anchor_scores.json"))
 SIX = {"09": "Raudri", "21": "Arya", "16": "Bhavani", "03": "Chandini", "01": "Mitali", "27": "Pushpa"}
 out = []
-out.append("## 0a. Six characters said to share CH09's skeleton: every live clothed anchor\n")
+out.append("## 0a. Does an anime pose pin correlate with a young photoreal read? (correlation, not cause)
+
+The six characters on one anime pose-skeleton hash (tools/runpod/PODS.md, 2026-12-02): arya, bhavani, chandini, mitali, pushpa, raudri. The pins are anime ControlNet skeletons; the anchors scored here are photoreal and were not drawn from those pins, so this tests correlation only. Every live clothed anchor of the six:\n")
 out.append("| Character | Anchors | gate_ok | insightface age (min-max) | P(under20) frame max | P(under20) face max | Worst anchor (face) |")
 out.append("|---|---|---|---|---|---|---|")
 for cid, nm in SIX.items():

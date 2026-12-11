@@ -1,0 +1,67 @@
+{
+ "character": "CH11",
+ "family": "both_neg",
+ "subject": "adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat",
+ "extra_negative": "child, teen, baby face, youthful",
+ "hero_seed": 1009,
+ "lock": "/workspace/rotn/hub/characters/11-nishitha/lora/rotn11.safetensors",
+ "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, conical hat, straw hat, swimsuit, bikini, plain studio backdrop, plain grey wall, concrete wall, seamless background, gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes, hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat, cap, helmet, veil over the face, wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, mask, sunglasses, eyeglasses, goggles, full-length shot, wide shot, distant figure, child, teen, baby face, youthful",
+ "lora_weight": 0.85,
+ "sampler": "DPM++ 2M karras",
+ "steps": 32,
+ "cfg": 5.0,
+ "size": [
+  1024,
+  1536
+ ],
+ "frames": [
+  {
+   "view": "front",
+   "seed": 1009,
+   "prompt": "half-body portrait from the waist up of adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, standing in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0114,
+   "face20": 0.175,
+   "age_est": 23,
+   "file": "CH11-front-1009.png"
+  },
+  {
+   "view": "front",
+   "seed": 1509,
+   "prompt": "half-body portrait from the waist up of adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, standing in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0101,
+   "face20": 0.0531,
+   "age_est": 24,
+   "file": "CH11-front-1509.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1009,
+   "prompt": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, standing in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0094,
+   "face20": 0.0429,
+   "age_est": 26,
+   "file": "CH11-3q-1009.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1509,
+   "prompt": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of adult Vietnamese woman in her early thirties, with Vietnamese facial features, mature face, defined jaw, no baby fat, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, standing in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0151,
+   "face20": 0.0332,
+   "age_est": 23,
+   "file": "CH11-3q-1509.png"
+  }
+ ]
+}

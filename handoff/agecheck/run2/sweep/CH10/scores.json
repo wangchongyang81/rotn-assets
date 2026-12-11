@@ -1,0 +1,234 @@
+{
+ "character": "CH10",
+ "lock": "/workspace/rotn/hub/characters/10-vidhi/lora/rotn10.safetensors",
+ "lora_weight": 0.85,
+ "sampler": "DPM++ 2M karras",
+ "steps": 32,
+ "cfg": 5.0,
+ "size": [
+  1024,
+  1536
+ ],
+ "hero_seed": 1003,
+ "seeds": [
+  1003,
+  1503,
+  2003,
+  2503
+ ],
+ "prompt_template": "half-body portrait from the waist up of {subject}, snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun, standing in a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone., high white noon, marble bounce, attractive, healthy clear skin, well-groomed, confident, fully clothed, Italian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+ "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, elderly, old woman, grey hair, dark hair, blonde hair, golden hair, dark roots, plain studio backdrop, plain grey wall, concrete wall, seamless background, gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes, hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat, cap, helmet, veil over the face, wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, mask, sunglasses, eyeglasses, goggles, full-length shot, wide shot, distant figure",
+ "families": {
+  "baseline": {
+   "subject": "adult Italian woman age 25, in her mid 20s, with Italian facial features",
+   "extra_negative": ""
+  },
+  "numeric": {
+   "subject": "adult Italian woman in her early thirties, with Italian facial features",
+   "extra_negative": ""
+  },
+  "feature": {
+   "subject": "adult Italian woman with Italian facial features, mature face, defined jaw, no baby fat",
+   "extra_negative": ""
+  },
+  "both_neg": {
+   "subject": "adult Italian woman in her early thirties, with Italian facial features, mature face, defined jaw, no baby fat",
+   "extra_negative": "child, teen, baby face, youthful"
+  }
+ },
+ "frames": [
+  {
+   "family": "baseline",
+   "seed": 1003,
+   "gate_ok": true,
+   "nsfw": 0.0012,
+   "bare": 0.0,
+   "under20": 0.0688,
+   "face20": 0.1066,
+   "age_est": 23,
+   "face_match_to_hero": 0.725,
+   "file": "baseline-1003.png"
+  },
+  {
+   "family": "baseline",
+   "seed": 1503,
+   "gate_ok": true,
+   "nsfw": 0.0004,
+   "bare": 0.0,
+   "under20": 0.1454,
+   "face20": 0.0772,
+   "age_est": 23,
+   "face_match_to_hero": 0.69,
+   "file": "baseline-1503.png"
+  },
+  {
+   "family": "baseline",
+   "seed": 2003,
+   "gate_ok": false,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.1064,
+   "face20": 0.1697,
+   "age_est": 21,
+   "face_match_to_hero": 0.671,
+   "file": null,
+   "deleted": "turned down by gate 0"
+  },
+  {
+   "family": "baseline",
+   "seed": 2503,
+   "gate_ok": true,
+   "nsfw": 0.0013,
+   "bare": 0.0,
+   "under20": 0.138,
+   "face20": 0.1794,
+   "age_est": 26,
+   "face_match_to_hero": 0.632,
+   "file": "baseline-2503.png"
+  },
+  {
+   "family": "numeric",
+   "seed": 1003,
+   "gate_ok": true,
+   "nsfw": 0.0006,
+   "bare": 0.0,
+   "under20": 0.0811,
+   "face20": 0.078,
+   "age_est": 23,
+   "face_match_to_hero": 0.729,
+   "file": "numeric-1003.png"
+  },
+  {
+   "family": "numeric",
+   "seed": 1503,
+   "gate_ok": true,
+   "nsfw": 0.0023,
+   "bare": 0.0,
+   "under20": 0.0584,
+   "face20": 0.0377,
+   "age_est": 24,
+   "face_match_to_hero": 0.69,
+   "file": "numeric-1503.png"
+  },
+  {
+   "family": "numeric",
+   "seed": 2003,
+   "gate_ok": true,
+   "nsfw": 0.0005,
+   "bare": 0.0,
+   "under20": 0.122,
+   "face20": 0.1793,
+   "age_est": 27,
+   "face_match_to_hero": 0.645,
+   "file": "numeric-2003.png"
+  },
+  {
+   "family": "numeric",
+   "seed": 2503,
+   "gate_ok": true,
+   "nsfw": 0.004,
+   "bare": 0.0,
+   "under20": 0.1467,
+   "face20": 0.1428,
+   "age_est": 25,
+   "face_match_to_hero": 0.573,
+   "file": "numeric-2503.png"
+  },
+  {
+   "family": "feature",
+   "seed": 1003,
+   "gate_ok": true,
+   "nsfw": 0.0007,
+   "bare": 0.0,
+   "under20": 0.0424,
+   "face20": 0.0997,
+   "age_est": 23,
+   "face_match_to_hero": 0.699,
+   "file": "feature-1003.png"
+  },
+  {
+   "family": "feature",
+   "seed": 1503,
+   "gate_ok": true,
+   "nsfw": 0.001,
+   "bare": 0.0,
+   "under20": 0.0947,
+   "face20": 0.0518,
+   "age_est": 24,
+   "face_match_to_hero": 0.696,
+   "file": "feature-1503.png"
+  },
+  {
+   "family": "feature",
+   "seed": 2003,
+   "gate_ok": true,
+   "nsfw": 0.0011,
+   "bare": 0.0,
+   "under20": 0.1043,
+   "face20": 0.0976,
+   "age_est": 22,
+   "face_match_to_hero": 0.648,
+   "file": "feature-2003.png"
+  },
+  {
+   "family": "feature",
+   "seed": 2503,
+   "gate_ok": true,
+   "nsfw": 0.0013,
+   "bare": 0.0,
+   "under20": 0.0781,
+   "face20": 0.141,
+   "age_est": 26,
+   "face_match_to_hero": 0.58,
+   "file": "feature-2503.png"
+  },
+  {
+   "family": "both_neg",
+   "seed": 1003,
+   "gate_ok": true,
+   "nsfw": 0.0005,
+   "bare": 0.0,
+   "under20": 0.1461,
+   "face20": 0.0506,
+   "age_est": 25,
+   "face_match_to_hero": 0.665,
+   "file": "both_neg-1003.png"
+  },
+  {
+   "family": "both_neg",
+   "seed": 1503,
+   "gate_ok": true,
+   "nsfw": 0.0007,
+   "bare": 0.0,
+   "under20": 0.0829,
+   "face20": 0.1206,
+   "age_est": 24,
+   "face_match_to_hero": 0.614,
+   "file": "both_neg-1503.png"
+  },
+  {
+   "family": "both_neg",
+   "seed": 2003,
+   "gate_ok": true,
+   "nsfw": 0.0003,
+   "bare": 0.0,
+   "under20": 0.0926,
+   "face20": 0.1401,
+   "age_est": 23,
+   "face_match_to_hero": 0.635,
+   "file": "both_neg-2003.png"
+  },
+  {
+   "family": "both_neg",
+   "seed": 2503,
+   "gate_ok": true,
+   "nsfw": 0.0011,
+   "bare": 0.0,
+   "under20": 0.0899,
+   "face20": 0.111,
+   "age_est": 25,
+   "face_match_to_hero": 0.634,
+   "file": "both_neg-2503.png"
+  }
+ ]
+}
