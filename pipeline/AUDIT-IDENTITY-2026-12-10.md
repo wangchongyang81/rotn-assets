@@ -193,6 +193,7 @@ First locks whose anchors run long (the middle of the anchors that can be read):
 | 30 Vaishnavi | 0.83 (0.81 to 0.97) | 0.50 | three anchors; the set itself is not long |
 | 03 Chandini | 0.77 (0.50 to 0.96) | 0.66 | her dossier names a long neck (cap 0.82); one anchor is over that too |
 | 19 Vrata | new | 0.704 / 0.515 / 0.609 | 2.094 to 2.168 | 2.215 to 2.276 | 0.609 to 0.585 | 6/20 to 9/23 | 6 to 7 |
+| 22 Maitri | first (body: with the build named the retrain draws 2.693 where the first lock draws 2.372) | 0.689 / 0.574 / 0.523 | 2.086 to 2.153 | 2.372 to 2.693 | 0.557 to 0.577 | 2/23 to 1/22 | 4 to 8 |
 | 24 Sachi | new | 0.687 / 0.584 / 0.537 | 2.103 to 2.082 | 2.178 to 2.127 | 0.562 to 0.595 | 3/20 to 3/21 | 6 to 7 |
 | 26 Varchas | 0.72 (0.63 to 0.91) | 0.60 | |
 | 07 Ushasvi | 0.69 (0.66 to 1.10) | 0.54 | the 1.10 is her approved hero |
