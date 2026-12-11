@@ -5,12 +5,14 @@ two fixed seeds (hero seed, hero seed + 500) per character. No re-rolls: a fixed
 shown are not chosen for reading older. Gate 0 still runs (standing rule: a frame it turns down is
 deleted, never sent); every frame's scores are kept, and how many were turned down is part of the
 evidence. File names carry the character and view only: no scores, no read.
+Ladder runs: TAG=<name> writes to verdict/<name>/; LORA=<path> renders with a lab lock in place of the
+live one; EXTRA_NEG adds terms to the negative.
 Usage (pod): verdict.py <family> <id>[,<id>...]"""
 import json, pathlib, sys, torch
 sys.path.insert(0, "/workspace/rotn/rotn-assets/pipeline/scripts")
 from common import *
 FAM, IDS = sys.argv[1], sys.argv[2].split(",")
-OUT = pathlib.Path("/workspace/rotn/logs/agecheck2/verdict")
+OUT = pathlib.Path("/workspace/rotn/logs/agecheck2/verdict") / os.environ.get("TAG", "clothed")
 FEAT = "mature face, defined jaw, no baby fat"; YOUTH = "child, teen, baby face, youthful"
 FRAME = "half-body portrait from the waist up of"
 VIEWS = {"front": FRAME,
@@ -26,10 +28,12 @@ for cid in IDS:
            "feature": (f"adult {h} woman with {h} facial features, {FEAT}", ""),
            "both_neg": (f"adult {h} woman in her early thirties, with {h} facial features, {FEAT}", YOUTH)}[FAM]
     prompt0 = hero_prompt(c); assert base in prompt0 and FRAME in prompt0
-    neg = f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "")
-    pipe = load_sdxl(d0 / "lora" / f"{c['trigger']}.safetensors", 0.85)
+    neg = f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "") \
+          + (f", {os.environ['EXTRA_NEG']}" if os.environ.get("EXTRA_NEG") else "")
+    lora = pathlib.Path(os.environ["LORA"]) if os.environ.get("LORA") else d0 / "lora" / f"{c['trigger']}.safetensors"
+    pipe = load_sdxl(lora, 0.85)
     d = OUT / f"CH{cid}"; d.mkdir(parents=True, exist_ok=True)
-    rec = {"character": f"CH{cid}", "family": FAM, "subject": fam[0], "extra_negative": fam[1], "hero_seed": hs,
+    rec = {"character": f"CH{cid}", "family": FAM, "subject": fam[0], "extra_negative": fam[1], "hero_seed": hs, "lock": str(lora), "negative": neg,
            "lora_weight": 0.85, "sampler": "DPM++ 2M karras", "steps": 32, "cfg": 5.0, "size": [1024, 1536], "frames": []}
     for view, framing in VIEWS.items():
         prompt = prompt0.replace(base, fam[0]).replace(FRAME, framing)
