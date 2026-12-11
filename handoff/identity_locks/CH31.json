@@ -177,7 +177,8 @@
   }
  },
  "explicit_fields_blocked": true,
- "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "explicit_fields_status": "parked",
+ "explicit_fields_note": "Parked 2026-12-11: the nude stage is out of this project (owner). Explicit fields are kept as they stand and are not filled; nothing generates from them. Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
  "lora": {
   "id": "rotn31",
   "trigger_tokens": "rotn31",

@@ -1,6 +1,8 @@
 # UNKNOWN histogram (identity fields tri-state, 2026-12-11)
 
 Identity fields are present / absent / silent (`pipeline/tools/tristate.py`); only silent is a gap. Explicit fields keep locked / derived_pending_review / UNKNOWN.
+**Explicit columns: parked (2026-12-11).** The nude stage is out; the explicit columns are kept as they stand and not filled.
+
 Identity and explicit are separate columns on every row and are never summed.
 
 | character | name | identity present (of 18) | identity absent (of 18) | identity silent: gap (of 18) | explicit UNKNOWN (of 7) | identity fields silent |
