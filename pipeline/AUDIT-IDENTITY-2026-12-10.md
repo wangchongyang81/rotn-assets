@@ -619,6 +619,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 26 Varchas | new | 0.707 / 0.603 / 0.571 | 1.993 to 1.940 | 1.953 to 2.026 | 0.675 to 0.641 | 8/25 to 5/26 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 30 Vaishnavi | new (second read, see the notes) | 0.781 / 0.632 / 0.571 | 2.016 to 1.977 | 1.950 to 2.034 | 0.606 to 0.596 | 3/26 to 0/26 | 3 to 6 |
+| 32 Prakriti | new (second read; build-named half not measurable, see the notes) | 0.757 / 0.664 / 0.568 | 2.095 to 2.165 | not readable | 0.574 to 0.542 | 3/25 to 6/22 | 2 to 6 |
 | 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
 
 Notes to the table:
