@@ -194,6 +194,8 @@ First locks whose anchors run long (the middle of the anchors that can be read):
 | 30 Vaishnavi | 0.83 (0.81 to 0.97) | 0.50 | three anchors; the set itself is not long |
 | 03 Chandini | 0.77 (0.50 to 0.96) | 0.66 | her dossier names a long neck (cap 0.82); one anchor is over that too |
 | 19 Vrata | new | 0.704 / 0.515 / 0.609 | 2.094 to 2.168 | 2.215 to 2.276 | 0.609 to 0.585 | 6/20 to 9/23 | 6 to 7 |
+| 20 Dhata | new (age read 28 to 30) | 0.726 / 0.564 / 0.579 | 1.929 to 2.000 | 2.159 to 2.042 | 0.488 to 0.497 | 0/20 to 1/21 | 3 to 6 |
+| 21 Arya | first (face test: lowest 0.292; her first lock's own lowest was 0.420) | 0.609 / 0.292 / 0.500 | not run | not run | not run | not run | not run |
 | 22 Maitri | first (body: with the build named the retrain draws 2.693 where the first lock draws 2.372) | 0.689 / 0.574 / 0.523 | 2.086 to 2.153 | 2.372 to 2.693 | 0.557 to 0.577 | 2/23 to 1/22 | 4 to 8 |
 | 24 Sachi | new | 0.687 / 0.584 / 0.537 | 2.103 to 2.082 | 2.178 to 2.127 | 0.562 to 0.595 | 3/20 to 3/21 | 6 to 7 |
 | 26 Varchas | 0.72 (0.63 to 0.91) | 0.60 | |
@@ -615,6 +617,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 
 | Character | Lock in use | Face | Body alone | Body told | Neck | Age | Expressions |
 |---|---|---|---|---|---|---|---|
+| 00 the player | first (expressions: four held, five needed) | 0.845 / 0.748 / 0.538 | 2.074 to 2.116 | 1.938 to 2.018 | 0.615 to 0.574 | 0/25 to 0/26 | 2 to 4 |
 | 01 Mitali | new | 0.766 / 0.620 / 0.554 | 2.138 to 2.060 | 2.147 to 2.099 | 0.480 to 0.466 | 3/20 to 0/20 | 3 to 8 |
 | 02 Nila | new (pilot, under the stricter first checks) | 0.735 / 0.540 / 0.503 | 2.14 to 2.12 | 2.13 | 0.49 to 0.55 | n/a | 2 to 6 |
 | 03 Chandini | new (long-neck dossier, cap 0.82) | 0.683 / 0.576 / 0.567 | 1.932 to 2.003 | 2.014 to 2.052 | 0.751 to 0.738 | 7/26 to 11/25 | 3 to 7 |
