@@ -195,12 +195,14 @@ First locks whose anchors run long (the middle of the anchors that can be read):
 
 | | anchors, middle (range) | first set, middle | |
 |---|---|---|---|
+| 29 Takshi | first (body: with the build named the retrain draws 2.542 where the first lock draws 2.181) | 0.763 / 0.720 / 0.536 | 2.170 to 2.188 | 2.181 to 2.542 | 0.481 to 0.525 | 1/23 to 0/24 | 1 to 6 |
 | 30 Vaishnavi | 0.83 (0.81 to 0.97) | 0.50 | three anchors; the set itself is not long |
 | 03 Chandini | 0.77 (0.50 to 0.96) | 0.66 | her dossier names a long neck (cap 0.82); one anchor is over that too |
 | 19 Vrata | new | 0.704 / 0.515 / 0.609 | 2.094 to 2.168 | 2.215 to 2.276 | 0.609 to 0.585 | 6/20 to 9/23 | 6 to 7 |
 | 20 Dhata | new (age read 28 to 30) | 0.726 / 0.564 / 0.579 | 1.929 to 2.000 | 2.159 to 2.042 | 0.488 to 0.497 | 0/20 to 1/21 | 3 to 6 |
 | 21 Arya | first (face test: lowest 0.292; her first lock's own lowest was 0.420) | 0.609 / 0.292 / 0.500 | not run | not run | not run | not run | not run |
 | 22 Maitri | first (body: with the build named the retrain draws 2.693 where the first lock draws 2.372) | 0.689 / 0.574 / 0.523 | 2.086 to 2.153 | 2.372 to 2.693 | 0.557 to 0.577 | 2/23 to 1/22 | 4 to 8 |
+| 23 Varuni | first (face test: mean 0.563 at its best epoch, lowest 0.374, hero 0.461) | 0.563 / 0.374 / 0.461 | not run | not run | not run | not run | not run |
 | 24 Sachi | new | 0.687 / 0.584 / 0.537 | 2.103 to 2.082 | 2.178 to 2.127 | 0.562 to 0.595 | 3/20 to 3/21 | 6 to 7 |
 | 25 Bhagya | first (face test: one image at 0.093, bar 0.40) | 0.752 / 0.093 / 0.538 | not run | not run | not run | not run | not run |
 | 26 Varchas | 0.72 (0.63 to 0.91) | 0.60 | |
@@ -672,3 +674,8 @@ Notes to the table:
   expression sets read as strongly as those of characters who passed (sorrow 0.59 to 0.98, fear
   0.53 to 0.93, surprise 0.88 to 0.99), and the epochs picked differ (4, 6, 6, 8), so neither the
   set nor the epoch explains it. Not tested: giving the expression images more weight in training.
+- **Three retrains overdraw a named build.** 15, 22 and 29 pass the body check with nothing named
+  (0.02 to 0.07 from the first lock) and miss it with the build named: 2.262 to 2.591, 2.372 to
+  2.693 and 2.181 to 2.542, each about 0.33 wider than the first lock draws from the same words.
+  The body proofs show it to the eye. The body set is drawn with the build named in every caption,
+  so the retrain learns the build and the prompt then adds it a second time.
