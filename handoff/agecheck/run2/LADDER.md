@@ -64,6 +64,18 @@ The age slot does not hold the winning string, so R3b is not a no-op.
 - The baked string moved the read **back toward the hero**: 0 to −4 against R1 frame for frame, and the largest loss is on the 3q 1009 frame (26 → 22).
 - This matches the prediction below: the caption words were tied to her current face, so the render-time string has less to push against.
 
+**Confirmed mechanism (owner, logged 2026-12-11).** Written into the captions, both_neg became a **description** of her current face and did less work than the same words in the prompt alone. Every frame landed at or below its R1 counterpart, and 3q 1009 lost 4.
+
+**Three-quarter caveat.** The "3q" frames are near-frontal: the frozen wording does not turn the head, and 0 of 34 characters reach 30° on both anchors. So 3q deltas, including 3q 1009's −4, are reported but carry less weight until the anchors are re-posed. Not fixed mid-ladder.
+
+**Shape-word check for attempt 2.**
+- Attempt 2's captions say "youthful-looking face, soft rounded cheeks".
+- The render negative contains "youthful" and "baby face". It does **not** contain "soft", "rounded" or "cheeks"; the only "round" in it is inside "background".
+- The render positive does say "no baby fat", which opposes them only in part.
+- So the shape words are **not negated**, and they may pull the face young in form while the age words are negated. That is a confound in attempt 2.
+- Attempt 2 was already training, so it was not restarted.
+- It is scored as specified (like-for-like with R1 and attempt 1). It is also scored on the same four frames with "soft rounded cheeks, rounded cheeks, soft cheeks" added to the render negative. That second set is a **diagnostic column only** and does not decide the rung.
+
 ## Prediction, stated before R3b scores
 
 By the repo's own caption rule (`set2.py`: what a caption names stays free; what an image shows and its caption leaves out is learned as the character), captioning young-reading images "early thirties, mature face" ties those words to her current face. Expectation: little or no movement, or movement toward younger at inference. If attempt 1 fails, attempt 2 captions what the images show ("youthful-looking face, soft rounded cheeks") and renders with the R1 string, which negates it. Cap: 2 attempts. R4 is not started.

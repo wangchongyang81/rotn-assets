@@ -35,18 +35,31 @@ GPU cost is at the current pod rate ($0.72/h).
 | 7 | **Clothed verdicts** for the remaining 32, in batches of 8. | 3, 6 | ~2 h |
 | 8 | **Close-out:** handoff, Hub and continuity docs. | 7 | — |
 
-### Step 2: which route both_neg takes
+### Step 2: which route both_neg takes (decision tree, owner rev 4)
 
-- **R3b clears → captions route.** The both_neg string replaces the live slot in the captions, and the locks are retrained (steps 4a, 4b).
-- **R3b fails → prompt route, permanent.** The caption route is dead for this cast, as the caption rule predicts.
+| R3b attempt 2 | Route | Pilot | CH11 |
+|---|---|---|---|
+| any frame ≥ 28, classifier passes | **captions route, clears** | runs on CH11, CH09, CH33 | in (her lock is attempt 2's) |
+| mean > attempt 1's 22.75, but < 28 | **captions route alive** | **starts at once** on CH09 and CH33 only | **R4-pending**: she is the weakest character, not the route's verdict |
+| mean ≤ 22.75 | **captions route dead** | none | R4 |
+
+- **Route dead:** the prompt route is permanent.
   - both_neg replaces the live slot in `subject()` for render prompts: 34 slot values, one function.
   - The extra negative joins the render negative.
   - No retrain. This is logged as the **permanent** fix, not a temporary measure.
-  - CH11 then waits on the owner, with R4 as the default.
+- **Which caption wording the pilot uses.** It uses the mechanism of the better attempt.
+  - Attempt 1's mechanism is both_neg written into the captions.
+  - Attempt 2's mechanism is the truthful wording ("youthful-looking face, soft rounded cheeks") in the captions, negated at render. That wording is true only of a young-reading face.
+  - So if attempt 2 is the better one: CH33 (reads 23, like CH11) takes attempt 2's wording, and CH09 (reads 28) takes both_neg in captions, because captioning her as youthful-looking would be false.
+  - The driver takes the wording as `CAPTION_MODE` (`both_neg` or `youth`).
+
+**R4 options, if CH11 goes to R4.**
+- **(a) Rebuild on an older base model** (the original R4).
+- **(b) Caption the target, not the truth:** "mature face, defined jaw, strong cheekbones". This was not tried, because the cap is 2 attempts. It is offered here as an R4 option, not as attempt 3.
 
 ### Step 4: retrain, checkpointed, piloted
 
-**Driver:** `pipeline/tools/agecheck/retrain_batch.sh <run> <id>…`. It runs set2.py in lab mode, then `r3_captions.py <id> <run> both_neg`, then `train.sh` with the recipe unchanged (kohya seed 42). The live lock is untouched until a character is accepted.
+**Driver:** `pipeline/tools/agecheck/retrain_batch.sh <run> <id>…`. It runs set2.py in lab mode, then `r3_captions.py <id> <run> $CAPTION_MODE` (default `both_neg`), then `train.sh` with the recipe unchanged (kohya seed 42). The live lock is untouched until a character is accepted.
 
 | Defect fix | How the driver does it | Tested (stubbed, local) |
 |---|---|---|
@@ -59,40 +72,60 @@ GPU cost is at the current pod rate ($0.72/h).
 **Order amendment (logged 2026-12-11):** the owner's order capped GPU wall-clock at **4 h**; this plan's retrain amends that order to **30 h** (`CAP_H=30`), with per-lock checkpoints and a hard stop per batch of 8. The repo had no cap of its own; this is a change to the order, not to the repo.
 
 **Throwaway lock first.** The pilot is the driver's first live run, and a driver bug would look like a string failure.
-- Before the pilot, the driver trains **one throwaway lock**: CH16, the next-lowest read after the pilot picks, under run name `throwaway`.
+- Before the pilot, the driver trains **one throwaway lock**: CH16, the most mature reader (hero 24, anchors to 35), so a driver bug is attributable. Run name `throwaway`.
 - The run then repeats the same command and must skip that lock by its manifest sha. This confirms the manifest and the resume.
-- The output is then deleted.
-- If the throwaway fails, the driver is fixed and the throwaway re-run. **No pilot on a driver that has not completed one live lock.** Cost ~40 min.
+- **Kept if it passes:**
+  - gate 0 on all four frames;
+  - a face-model read of 28 or more;
+  - **and** the identity checks (`verify.py`, `idcheck.py`). The pipeline's own rule is that a retrained lock that misses the face bars does not replace the first lock.
+  - Then it is recorded as CH16's lock (saves ~40 min later). Otherwise it is deleted.
+- If the driver fails, it is fixed and the throwaway re-run. **No pilot on a driver that has not completed one live lock.**
 
-**Pilot (4a): CH11, CH09, CH33.** The pilot runs only if R3b clears. If neither attempt clears, R3b has failed: no pilot, and both_neg goes into the prompts permanently (step 2).
-- **CH11:** her pilot lock is **whichever R3b attempt clears**. Retraining it would reproduce the same lock, so she costs no GPU in the pilot.
+**Pilot (4a): CH11, CH09, CH33,** per the step-2 tree. CH11 is out of the pilot unless attempt 2 clears.
+- **CH11 (only if attempt 2 clears):** her pilot lock is attempt 2's. Retraining it would reproduce the same lock, so she costs no GPU in the pilot.
 - **CH09:** legacy v1 live lock. Her earlier stage-2 retrain failed the expression check (`kept-v1`), so her result is split; see "Two dimensions" below.
 - **CH33:** next-lowest hero read after CH11, not CH09 (hero 23; then CH16, CH19 and CH28 at 24).
 
-**Baselines before the pilot. No baseline, no pilot entry.**
-- Each pilot character's live lock is scored on the same four frames the pilot renders: front and 3q, at her hero seed and hero seed + 500, both_neg render prompt, frozen `verdict.py` wording.
-- **CH11:** R1 frames (`verdict/r1-a1`), seeds 1009 and 1509: 23 / 24 / 26 / 23, mean 24.0.
-- **CH09:** clothed-verdict frames (`verdict/clothed`), seeds 1020 and 1520: 34 / 31 / 28 / 34, mean 31.75.
-- **CH33:** no scored baseline yet. Her live lock is scored first and the result logged.
+**What is compared (owner rev 4): four columns per frame, stop on live.**
+
+Each column covers the same four frames: front and 3q, at the hero seed and the hero seed + 500.
+
+| Col | Lock | Prompt | Role |
+|---|---|---|---|
+| **A** | pilot | both_neg | the pilot render |
+| **B** | **live** | **live slot** | **what is deployed.** The front frame at the hero seed is the hero itself: 22 (CH11), 28 (CH09), 23 (CH33). **Stop condition keys on A vs B.** |
+| C | live | both_neg | diagnostic: the "string frames" (CH11's R1, CH09's clothed-verdict frames) |
+| D | pilot | live slot | diagnostic: separates the lock's effect (D − B) from the prompt's (A − D) |
+
+**Stop condition (age): A against B.**
+- No frame of A below its B counterpart.
+- The mean of A at or above the mean of B.
+- Every frame passes gate 0.
+- The absolute 28 is a report column only.
+
+**Note on what A against B measures.** It mixes a prompt change with a lock change. A lock can pass it while doing worse than the live lock on the same prompt.
+- Attempt 1 would pass (22.75 against 22) while losing to C (24.0).
+- Column C is that comparison, and C needs no retrain.
+- So where A beats B but loses to C, the owner's rule applies: the pilot lock is deployed, and C is logged as the **stronger variant**.
+
+**Baselines (B and C) are scored before the pilot. No baseline, no pilot entry.**
+- C exists for CH11 and CH09.
+- B for all three, and C for CH33, are rendered on the live locks first and logged (8 + 4 frames).
 - If a live lock cannot render, that character is dropped, replaced by the next-lowest read, and the substitution is logged.
 
-**Pass criterion: per frame, relative to her own live lock.**
-- **No frame below its live-lock counterpart** (same view, same seed).
-- **Mean at or above the live mean.**
-- **Every frame passes gate 0.**
-- The absolute 28 is a **report column, not a pass condition**: CH11 (22) and CH33 (23) would otherwise fail even if they improve.
+**Three-quarter frames are unreliable** until the anchors are re-posed (0 of 34 reach 30° on both anchors). The "3q" frames are near-frontal, so a 3q delta (e.g. attempt 1's 3q 1009, −4) is reported but carries less weight. Not fixed mid-ladder.
 
 **Two dimensions, reported per character:**
-- **Age:** the criterion above.
+- **Age:** the stop condition above (A against B), with C and D reported.
 - **Identity:** `verify.py` (face bars) and `idcheck.py` (body, neck, expression, age), run in lab mode on the pilot lock.
 
 | Age | Identity | Reading | Action |
 |---|---|---|---|
-| holds | passes | string holds | continue |
-| holds | fails (e.g. CH09's expression) | **not a string drop**; a separate defect | log it for separate repair; the pilot continues |
+| holds | passes | string holds | continue; the lock may be deployed (owner rule: CH09's lock is deployed if it beats B, even if it loses to C) |
+| holds | fails (e.g. CH09's expression) | **not a string drop**; a separate defect | log it for separate repair; the pilot continues; the lock is **not deployed** (a lock that misses the identity checks does not replace the live one) |
 | drops | any | **string drop** | **stop the pilot**, report all three on both dimensions, wait |
 
-**After the pilot:** all three hold on age → report both dimensions for all three and wait for the owner's go before the other 31. Any age drop → stop, report, wait.
+**After the pilot:** every pilot character holds on age → report both dimensions for each and wait for the owner's go before the other 31. Any age drop → stop, report, wait.
 
 **Below 28 after retrain:** that character is flagged to the owner and **does not proceed to re-pose until the owner answers**. R4 is the default fallback, not a silent skip.
 

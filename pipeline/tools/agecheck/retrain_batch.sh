@@ -3,7 +3,8 @@
 # Usage (pod): retrain_batch.sh <run> <id> [<id> ...]
 #   e.g. pilot:  retrain_batch.sh agefix 11 09 33
 # Per lock, in a lab dir (work/NN/lab/<run>; the live lock, its sets and the hub are not touched):
-#   set2.py (ROTN_LAB=<run>)  ->  r3_captions.py <id> <run> both_neg  ->  train.sh (recipe unchanged)
+#   set2.py (ROTN_LAB=<run>)  ->  r3_captions.py <id> <run> $CAPTION_MODE (both_neg | youth; default both_neg)
+#   ->  train.sh (recipe unchanged)
 # Checkpoint: when a lock is trained, its sha256 goes into logs/retrain/<run>/manifest.jsonl and is
 #   read back. On a rerun, a lock whose file still matches its manifest sha is skipped, so a pod death
 #   costs at most the lock in progress (its lab dir is cleared and it is trained again; the recipe is
@@ -38,7 +39,7 @@ for ID in "$@"; do
   fi
   rm -rf $LAB                      # a lock that died mid-train starts again from its set
   (cd $S && ROTN_LAB=$RUN $R/venv/bin/python set2.py $ID)
-  $R/venv/bin/python $TOOLS/r3_captions.py $ID $RUN both_neg
+  $R/venv/bin/python $TOOLS/r3_captions.py $ID $RUN ${CAPTION_MODE:-both_neg}
   python3 -c "import json,sys; sys.exit(json.load(open(sys.argv[1]))['without_phrase'] > 0)" $LAB/set/r3_captions.json \
     || { echo "$ID: captions without the age slot; halted"; exit 6; }
   ROTN_LAB=$RUN bash $S/train.sh $ID
