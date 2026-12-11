@@ -26,6 +26,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 |---|---|---|---|---|
 | 12 Mahati | first (face test: 7 usable faces of 12, nine needed; first lock had 10) | 0.709 / 0.672 / 0.526 | not run | not run | not run | not run | not run |
 | 14 Rutu | new | 0.775 / 0.601 / 0.539 | 2.056 to 2.115 | 2.202 to 2.240 | 0.441 to 0.450 | 1/20 to 1/22 | 2 to 7 |
+| 16 Bhavani | new (reads older than asked, see the notes) | 0.681 / 0.590 / 0.528 | 2.022 to 2.064 | 2.224 to 2.276 | 0.605 to 0.552 | 2/23 to 0/22 | 3 to 7 |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
 | 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
 | 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
@@ -640,3 +641,10 @@ Notes to the table:
   either lock), that half cannot be measured for her, and the body check is decided on the figures
   with nothing named alone (still within 0.15), with the report saying so. A retrained lock that
   cannot be read where the first lock can is still not accepted.
+- **Reading older than 24 to 25.** The age check only looks for a retrain that reads younger (more
+  figures turned down by gate 0). Nothing looks for older. The middle age read of whole figures,
+  first lock to retrained: 16 Bhavani 30 to 33 (her anchors 25 to 48, the first lock's 27 to 35),
+  32 Prakriti 27 to 28, 04 Diva 26 to 28, 30 Vaishnavi 24 to 26.5; the other settled characters
+  21 to 23 with either lock. So the retrain adds nought to three years, and the two who read
+  about 30 did so with their first locks and approved heroes already. The owner was told on
+  2026-12-11 with 16's and 32's sheets.
