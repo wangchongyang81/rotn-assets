@@ -85,6 +85,8 @@ from expr import EXPR, Reader, SHOWN, expressive
 
 READS, TRIES = 12, 18
 TRIES_TOLD = 36   # a pushed build is read less often (18 Vama's "generous hips": 4 of 18, and no reference)
+TRIES_SHORT = 96  # where a build's wording pulls the arms down (30 Vaishnavi's "languid": 4 reads in 36, every other
+                  # check passed), drawing goes on past TRIES_TOLD until NEED can be read; the bar does not move
 NEED = 6          # readable figures a lock's median needs
 GAP = 0.10        # two to three times the error of a difference of two medians of twelve
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
@@ -133,8 +135,8 @@ def figures(told):
     """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read.
     Why the others could not be read is counted in `unread`."""
     reads = []; why = unread.setdefault("told" if told else "alone", {})
-    for i in range(TRIES_TOLD if told else TRIES):
-        if len(reads) >= READS:
+    for i in range(TRIES_SHORT if told else TRIES):
+        if len(reads) >= READS or (i >= TRIES_TOLD and len(reads) >= NEED):
             break
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told and lead else "")
                 + f"{his_her(c, MEASURE)}")
