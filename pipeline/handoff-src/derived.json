@@ -1,0 +1,478 @@
+{
+ "00": {
+  "chest_size": [
+   "lean, narrow chest (read through a loose robe)",
+   "CH00-body-front"
+  ],
+  "chest_shape": [
+   "UNKNOWN (the loose robe hides the chest)",
+   "CH00-body-front"
+  ],
+  "body_hair": [
+   "UNKNOWN (robe and sleeves cover arms and legs)",
+   "CH00-body-front"
+  ]
+ },
+ "01": {
+  "breast_size": [
+   "medium",
+   "CH01-body-34"
+  ],
+  "breast_shape": [
+   "round, moderately full (read through a fitted short blouse)",
+   "CH01-body-34"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH01-body-front"
+  ]
+ },
+ "02": {
+  "breast_size": [
+   "small",
+   "CH02-evening"
+  ],
+  "breast_shape": [
+   "shallow, high-set (read through a fitted column dress)",
+   "CH02-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and full-length clothes cover arms and legs)",
+   "CH02-body-front"
+  ]
+ },
+ "03": {
+  "breast_size": [
+   "small",
+   "CH03-evening"
+  ],
+  "breast_shape": [
+   "shallow, high-set (read through a fitted gown)",
+   "CH03-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and a floor-length gown cover arms and legs)",
+   "CH03-body-front"
+  ]
+ },
+ "04": {
+  "breast_size": [
+   "small to medium",
+   "CH04-evening"
+  ],
+  "breast_shape": [
+   "UNKNOWN (a loose coat and a gathered bodice hide the shape)",
+   "CH04-evening"
+  ],
+  "body_hair": [
+   "none visible on upper arms",
+   "CH04-evening"
+  ]
+ },
+ "05": {
+  "breast_size": [
+   "small",
+   "CH05-body-34"
+  ],
+  "breast_shape": [
+   "shallow (read through a loose dress)",
+   "CH05-body-34"
+  ],
+  "body_hair": [
+   "none visible on forearms and lower legs",
+   "CH05-body-front"
+  ]
+ },
+ "12": {
+  "breast_size": [
+   "small",
+   "CH12-evening"
+  ],
+  "breast_shape": [
+   "shallow, slightly wide-set (read through a loose halter)",
+   "CH12-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH12-body-front"
+  ]
+ },
+ "13": {
+  "breast_size": [
+   "small",
+   "CH13-evening"
+  ],
+  "breast_shape": [
+   "UNKNOWN (a long open coat and a wrapped gown hide the shape)",
+   "CH13-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and trousers cover arms and legs)",
+   "CH13-body-front"
+  ]
+ },
+ "14": {
+  "breast_size": [
+   "small to medium",
+   "CH14-evening"
+  ],
+  "breast_shape": [
+   "UNKNOWN (layered wrap robes hide the shape)",
+   "CH14-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (wide sleeves and a floor-length robe cover arms and legs)",
+   "CH14-body-front"
+  ]
+ },
+ "15": {
+  "breast_size": [
+   "small",
+   "CH15-body-34"
+  ],
+  "breast_shape": [
+   "shallow, on a broad muscular chest (read through a straight sleeveless dress)",
+   "CH15-body-34"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH15-body-34"
+  ]
+ },
+ "16": {
+  "breast_size": [
+   "medium",
+   "CH16-body-34"
+  ],
+  "breast_shape": [
+   "round (read through a wrapped sleeveless top)",
+   "CH16-body-34"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH16-body-front"
+  ]
+ },
+ "17": {
+  "breast_size": [
+   "medium",
+   "CH17-evening"
+  ],
+  "breast_shape": [
+   "round, high-set (read in side view through a fitted velvet dress)",
+   "CH17-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and trousers cover arms and legs)",
+   "CH17-body-front"
+  ]
+ },
+ "18": {
+  "breast_size": [
+   "small to medium",
+   "CH18-evening"
+  ],
+  "breast_shape": [
+   "UNKNOWN (loose gathered dresses hide the shape)",
+   "CH18-evening"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH18-body-front"
+  ]
+ },
+ "19": {
+  "breast_size": [
+   "medium",
+   "CH19-evening"
+  ],
+  "breast_shape": [
+   "UNKNOWN (loose gathered dresses hide the shape)",
+   "CH19-evening"
+  ],
+  "body_hair": [
+   "none visible on the forearms, which carry tattoos",
+   "CH19-body-34"
+  ]
+ },
+ "20": {
+  "breast_size": [
+   "medium",
+   "CH20-evening"
+  ],
+  "breast_shape": [
+   "full, natural drop (read through a loose linen dress)",
+   "CH20-evening"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH20-evening"
+  ]
+ },
+ "21": {
+  "breast_size": [
+   "small",
+   "CH21-evening"
+  ],
+  "breast_shape": [
+   "shallow, high-set (read through a fitted long-sleeved gown)",
+   "CH21-evening"
+  ],
+  "body_hair": [
+   "none visible on the shoulder and upper arm",
+   "CH21-body-34"
+  ]
+ },
+ "22": {
+  "breast_size": [
+   "medium",
+   "CH22-evening"
+  ],
+  "breast_shape": [
+   "full, natural drop (read through a wrap bodice)",
+   "CH22-evening"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH22-evening"
+  ]
+ },
+ "23": {
+  "breast_size": [
+   "medium to full",
+   "CH23-body-34"
+  ],
+  "breast_shape": [
+   "UNKNOWN (a loose smock dress hides the shape)",
+   "CH23-body-34"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and a long dress cover arms and legs)",
+   "CH23-body-front"
+  ]
+ },
+ "24": {
+  "breast_size": [
+   "small to medium",
+   "CH24-evening"
+  ],
+  "breast_shape": [
+   "high-set, firm (read through a fitted tailored gown)",
+   "CH24-evening"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and floor-length gowns cover arms and legs)",
+   "CH24-body-front"
+  ]
+ },
+ "25": {
+  "breast_size": [
+   "small",
+   "CH25-evening"
+  ],
+  "breast_shape": [
+   "shallow (read through a draped sleeveless gown)",
+   "CH25-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH25-evening"
+  ]
+ },
+ "26": {
+  "breast_size": [
+   "small to medium",
+   "CH26-body-34"
+  ],
+  "breast_shape": [
+   "UNKNOWN (pleated loose bodices hide the shape)",
+   "CH26-body-34"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH26-body-front"
+  ]
+ },
+ "27": {
+  "breast_size": [
+   "medium",
+   "CH27-evening"
+  ],
+  "breast_shape": [
+   "round (read through a draped wrap gown)",
+   "CH27-evening"
+  ],
+  "body_hair": [
+   "none visible on arms and lower legs",
+   "CH27-body-front"
+  ]
+ },
+ "28": {
+  "breast_size": [
+   "medium",
+   "CH28-body-34"
+  ],
+  "breast_shape": [
+   "round, full (read through a fitted short-sleeved blouse)",
+   "CH28-body-34"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH28-body-front"
+  ]
+ },
+ "29": {
+  "breast_size": [
+   "small",
+   "CH29-evening"
+  ],
+  "breast_shape": [
+   "shallow (read through a loose V-neck dress and a work apron)",
+   "CH29-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH29-body-front"
+  ]
+ },
+ "30": {
+  "breast_size": [
+   "small",
+   "CH30-evening"
+  ],
+  "breast_shape": [
+   "shallow (read through a fitted satin gown)",
+   "CH30-evening"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH30-body-34"
+  ]
+ },
+ "31": {
+  "breast_size": [
+   "small",
+   "CH31-evening"
+  ],
+  "breast_shape": [
+   "shallow, high-set (read through a fitted high-collared gown)",
+   "CH31-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH31-evening"
+  ]
+ },
+ "32": {
+  "breast_size": [
+   "small",
+   "CH32-evening"
+  ],
+  "breast_shape": [
+   "shallow, on broad shoulders (read through a loose sleeveless dress)",
+   "CH32-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH32-body-front"
+  ]
+ },
+ "33": {
+  "breast_size": [
+   "small to medium",
+   "CH33-body-front"
+  ],
+  "breast_shape": [
+   "UNKNOWN (heavy fur-trimmed gowns hide the shape)",
+   "CH33-body-front"
+  ],
+  "body_hair": [
+   "UNKNOWN (long sleeves and floor-length gowns cover arms and legs)",
+   "CH33-body-front"
+  ]
+ },
+ "06": {
+  "breast_size": [
+   "small",
+   "CH06-evening"
+  ],
+  "breast_shape": [
+   "shallow, on a lean wiry frame (read through a sleeveless halter gown)",
+   "CH06-evening"
+  ],
+  "body_hair": [
+   "none visible on arms or the raised underarm",
+   "CH06-evening"
+  ]
+ },
+ "07": {
+  "breast_size": [
+   "small",
+   "CH07-evening"
+  ],
+  "breast_shape": [
+   "shallow, slightly wide-set (read through a low V-neck gown)",
+   "CH07-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH07-body-front"
+  ]
+ },
+ "08": {
+  "breast_size": [
+   "small",
+   "CH08-evening"
+  ],
+  "breast_shape": [
+   "shallow, high-set (read through a fitted strapless bodice)",
+   "CH08-evening"
+  ],
+  "body_hair": [
+   "none visible on arms and shoulders",
+   "CH08-evening"
+  ]
+ },
+ "09": {
+  "breast_size": [
+   "small",
+   "CH09-evening"
+  ],
+  "breast_shape": [
+   "shallow, on a broad athletic chest (read through a wrap dress)",
+   "CH09-evening"
+  ],
+  "body_hair": [
+   "none visible on arms",
+   "CH09-body-34"
+  ]
+ },
+ "10": {
+  "breast_size": [
+   "medium",
+   "CH10-body-34"
+  ],
+  "breast_shape": [
+   "round (read through a tucked shirt)",
+   "CH10-body-34"
+  ],
+  "body_hair": [
+   "none visible on forearms",
+   "CH10-body-front"
+  ]
+ },
+ "11": {
+  "breast_size": [
+   "medium",
+   "CH11-evening"
+  ],
+  "breast_shape": [
+   "round, full (read through a fitted short-sleeved dress)",
+   "CH11-evening"
+  ],
+  "body_hair": [
+   "none visible on arms and lower legs",
+   "CH11-evening"
+  ]
+ }
+}

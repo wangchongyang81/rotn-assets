@@ -140,6 +140,9 @@ def field(v, src):
 
 def explicit(cid, key):
     v = DER.get(cid, {}).get(key)
+    if v and v[0].startswith(U):
+        return {"state": U, "value": v[0], "source_anchor_id": v[1],
+                "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"}
     if v:
         return {"state": "derived_pending_review", "value": v[0], "source_anchor_id": v[1],
                 "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"}
@@ -284,6 +287,6 @@ for kind in ("DERIVE", "ASSIGN"):
     part = [r for r in decisions if r[0] == kind]
     body += [f"## {kind} ({len(part)} rows)", ""] + rows + [f"| {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} |" for r in part] + [""]
 write("explicit_decision_list.md", "\n".join(body))
-unknown += sum(1 for r in decisions if r[3] == U)
+
 json.dump({"unknown_fields": unknown, "decision_rows": len(decisions), "characters": len(registry)}, open(OUT / ".counts.json", "w"))
 print("characters", len(registry), "decision rows", len(decisions), "unknown", unknown)
