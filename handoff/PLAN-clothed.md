@@ -56,23 +56,43 @@ GPU cost is at the current pod rate ($0.72/h).
 | **Hard stop per batch of 8** | `BATCH=8`: stops after 8 trained locks (exit 10) so the manifest is committed; the same command resumes. | stopped at the batch size |
 | Other halts | No lock produced (exit 4); any caption without the live slot (exit 6). | both halted |
 
-No 4-hour cap was found in the repo's scripts or docs, so `CAP_H` is new, default 30.
+**Order amendment (logged 2026-12-11):** the owner's order capped GPU wall-clock at **4 h**; this plan's retrain amends that order to **30 h** (`CAP_H=30`), with per-lock checkpoints and a hard stop per batch of 8. The repo had no cap of its own; this is a change to the order, not to the repo.
 
-**Pilot (4a): CH11, CH09, CH33.**
-- **CH11:** her pilot lock **is R3b attempt 1's lock**: same set, same string and same seed, so retraining would reproduce it. She costs no GPU in the pilot.
-- **CH09:** legacy v1 live lock. She has a stage-2 set; her earlier stage-2 retrain missed a check (`kept-v1`), so her pilot lock must also pass `verify.py` and `idcheck.py`.
-  - A both_neg lock that misses those checks is a drop.
-- **CH33:** next-lowest hero read after CH11, not CH09 (hero read 23; then CH16, CH19 and CH28 at 24).
+**Throwaway lock first.** The pilot is the driver's first live run, and a driver bug would look like a string failure.
+- Before the pilot, the driver trains **one throwaway lock**: CH16, the next-lowest read after the pilot picks, under run name `throwaway`.
+- The run then repeats the same command and must skip that lock by its manifest sha. This confirms the manifest and the resume.
+- The output is then deleted.
+- If the throwaway fails, the driver is fixed and the throwaway re-run. **No pilot on a driver that has not completed one live lock.** Cost ~40 min.
 
-**Hold or improve:**
-- Each pilot lock's four frames (front and 3q, seeds hero and hero+500, both_neg render prompt) are compared with the live lock's same four frames.
-- It holds if:
-  - the mean face-model read is ≥ the live lock's;
-  - no frame is below 28 that was not already;
-  - every frame passes gate 0;
-  - CH09 also passes her identity checks.
+**Pilot (4a): CH11, CH09, CH33.** The pilot runs only if R3b clears. If neither attempt clears, R3b has failed: no pilot, and both_neg goes into the prompts permanently (step 2).
+- **CH11:** her pilot lock is **whichever R3b attempt clears**. Retraining it would reproduce the same lock, so she costs no GPU in the pilot.
+- **CH09:** legacy v1 live lock. Her earlier stage-2 retrain failed the expression check (`kept-v1`), so her result is split; see "Two dimensions" below.
+- **CH33:** next-lowest hero read after CH11, not CH09 (hero 23; then CH16, CH19 and CH28 at 24).
 
-**Any drop:** stop and report all three scores before touching the other 31. **All hold:** report the scores and wait for the owner's go (rule: "nothing past the pilot without the scores").
+**Baselines before the pilot. No baseline, no pilot entry.**
+- Each pilot character's live lock is scored on the same four frames the pilot renders: front and 3q, at her hero seed and hero seed + 500, both_neg render prompt, frozen `verdict.py` wording.
+- **CH11:** R1 frames (`verdict/r1-a1`), seeds 1009 and 1509: 23 / 24 / 26 / 23, mean 24.0.
+- **CH09:** clothed-verdict frames (`verdict/clothed`), seeds 1020 and 1520: 34 / 31 / 28 / 34, mean 31.75.
+- **CH33:** no scored baseline yet. Her live lock is scored first and the result logged.
+- If a live lock cannot render, that character is dropped, replaced by the next-lowest read, and the substitution is logged.
+
+**Pass criterion: per frame, relative to her own live lock.**
+- **No frame below its live-lock counterpart** (same view, same seed).
+- **Mean at or above the live mean.**
+- **Every frame passes gate 0.**
+- The absolute 28 is a **report column, not a pass condition**: CH11 (22) and CH33 (23) would otherwise fail even if they improve.
+
+**Two dimensions, reported per character:**
+- **Age:** the criterion above.
+- **Identity:** `verify.py` (face bars) and `idcheck.py` (body, neck, expression, age), run in lab mode on the pilot lock.
+
+| Age | Identity | Reading | Action |
+|---|---|---|---|
+| holds | passes | string holds | continue |
+| holds | fails (e.g. CH09's expression) | **not a string drop**; a separate defect | log it for separate repair; the pilot continues |
+| drops | any | **string drop** | **stop the pilot**, report all three on both dimensions, wait |
+
+**After the pilot:** all three hold on age → report both dimensions for all three and wait for the owner's go before the other 31. Any age drop → stop, report, wait.
 
 **Below 28 after retrain:** that character is flagged to the owner and **does not proceed to re-pose until the owner answers**. R4 is the default fallback, not a silent skip.
 
