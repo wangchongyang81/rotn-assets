@@ -192,7 +192,7 @@ for c in CHARS:
         anchors.append({"anchor_id": f"CH{cid}-{it['file']}", "role": f"expression_{it['expression']}", "status": "approved (training image of the expression set; not a rendered anchor)",
                         "storage": {"volume": f"{wdir}/idset/expr/{it['file']}.png", "hf_repo": HF,
                                     "hf_paths": [p for p in G["hub"] if p.startswith(hubdir + "/") and it["file"] in p]},
-                        "sha256": U, "seed": "none: LivePortrait moves the expression of a driver image onto the hero crop",
+                        "sha256": (d.get("expr_files") or {}).get(it["file"], U), "seed": "none: LivePortrait moves the expression of a driver image onto the hero crop",
                         "parameters": {"source": it.get("source"), "driver": it.get("driver"), "move": it.get("move")},
                         "scores": {"arc": it.get("arc"), "shows": it.get("shows"), "reads": it.get("reads")}})
     rejected = []
@@ -372,7 +372,7 @@ checkpoint:
 vae:
   id: sdxl-vae-fp16-fix (loaded in place of the checkpoint's VAE; tiled decode)   # common.load_sdxl
   path: /workspace/rotn/models/vae-fp16-fix/diffusion_pytorch_model.safetensors
-  sha256: UNKNOWN   # not hashed in the gather pass
+  sha256: {(G.get('vae') or {}).get('sha256', 'UNKNOWN')}
   checkpoint_vae_sha256: {CK['vae/diffusion_pytorch_model.fp16.safetensors']['sha256']}
 clip_skip: 2   # the penultimate hidden state of both encoders (common.Long._encode, hidden_states[-2]); prompts are encoded in 75-token chunks
 sampler: DPM++ 2M (diffusers DPMSolverMultistepScheduler)
@@ -511,7 +511,6 @@ write("open_questions.md", f"""# Open questions
 - No nude anchor and no sex-pose anchor exists for any character. The pipeline ran under a no-nudity rule: `HOUSE_NEG` names nude, topless, nipples, areola and genitals in every negative, `LOOK_POS` says "fully clothed", and gate 0 deletes any image whose exposed-body read passes its bar. A conversion spec has to remove those three things deliberately; the locks were trained on clothed images only and what they draw under the clothes is untested.
 - Identity fields with no string: brows, nose, mouth, jaw, tattoos, scars, piercings and most face geometry are UNKNOWN for most characters. The dossier's identity line (`pos`) names hair, skin, eyes and build; the face itself is carried by the hero image and the lock, not by words.
 - Per-image IP-Adapter and InstantID weights of the first-run training sets were not recorded.
-- The SHA-256 of the VAE file was not gathered.
 - Seeds of rejected set images were not logged; only counts by reason.
 
 ## Unresolved inconsistencies
