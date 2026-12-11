@@ -33,7 +33,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 | 17 Kalyani | new | 0.735 / 0.587 / 0.583 | 1.870 to 1.986 | 2.098 to 2.079 | 0.641 to 0.578 | 6/24 to 1/24 | 3 to 7 |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
 | 08 Prabha | first (face test: hero match 0.496, bar 0.50) | 0.697 / 0.574 / 0.496 | not run | not run | not run | not run | not run |
-| 09 Raudri | first (expressions: four held, five needed) | 0.747 / 0.632 / 0.548 | 2.034 to 2.035 | 1.949 to 1.929 | 0.487 to 0.495 | 3/22 to 4/23 | 4 to 4 |
+| 09 Raudri | first (expressions: four held, five needed, in both retrains; the second gave the expression images ten repeats) | 0.747 / 0.632 / 0.548 | 2.034 to 2.035 | 1.949 to 1.929 | 0.487 to 0.495 | 3/22 to 4/23 | 4 to 4 |
 | 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
 | 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
 
@@ -679,7 +679,8 @@ Notes to the table:
   contempt still 0.00 to 0.07, surprise 0.0 to 0.28) and passes every other check, so the weight
   helps a little and does not cure it. The same retrain was then run for 00, 05 and 09. 00 then holds seven (all but fear) and 05
   seven (all but surprise), each passing every other check: for those two faces the weight is the
-  fix.
+  fix. 09 still holds only the same four at ten repeats (sorrow and contempt 0.00 to 0.05), so she
+  keeps her first lock. Final count: 22 on retrained locks, 12 on first locks.
 - **Three retrains overdraw a named build.** 15, 22 and 29 pass the body check with nothing named
   (0.02 to 0.07 from the first lock) and miss it with the build named: 2.262 to 2.591, 2.372 to
   2.693 and 2.181 to 2.542, each about 0.33 wider than the first lock draws from the same words.
