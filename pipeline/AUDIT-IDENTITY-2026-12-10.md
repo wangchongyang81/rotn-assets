@@ -629,3 +629,11 @@ Notes to the table:
 - **Anchor coverage reads** are low for every close-up (the frame holds little clothing) and for a
   token that names a sleeveless gown (28 Savitri's evening); neither is a bare outfit. A shot is
   re-rendered when it is barer than its token to the eye or its colour is not the token's.
+- **The build-named half of the body check, where it cannot be measured.** The measuring pose asks
+  for raised arms, and some builds' wording keeps the arms down. Two changes on 2026-12-11, neither
+  moving a bar: (1) figures with the build named are drawn on past 36, up to 96, until six can be
+  read (30 Vaishnavi: four of 36 at first, accepted on the second read with 1.950 to 2.034);
+  (2) where the first lock itself gives no reference in 96 tries (32 Prakriti: none of 96 with
+  either lock), that half cannot be measured for her, and the body check is decided on the figures
+  with nothing named alone (still within 0.15), with the report saying so. A retrained lock that
+  cannot be read where the first lock can is still not accepted.
