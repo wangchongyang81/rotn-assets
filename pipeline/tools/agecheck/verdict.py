@@ -1,0 +1,48 @@
+"""0e: clothed verdict frames for a human read (reads_adult / reads_young / borderline). Clothed only.
+Hero prompt and negative from candidates.py, with the subject phrase swapped for the sweep family given,
+live hub lock at 0.85, DPM++ 2M karras, 32 steps, CFG 5, 1024x1536. Two views (front, three-quarter) x
+two fixed seeds (hero seed, hero seed + 500) per character. No re-rolls: a fixed sample, so the frames
+shown are not chosen for reading older. Gate 0 still runs (standing rule: a frame it turns down is
+deleted, never sent); every frame's scores are kept, and how many were turned down is part of the
+evidence. File names carry the character and view only: no scores, no read.
+Usage (pod): verdict.py <family> <id>[,<id>...]"""
+import json, pathlib, sys, torch
+sys.path.insert(0, "/workspace/rotn/rotn-assets/pipeline/scripts")
+from common import *
+FAM, IDS = sys.argv[1], sys.argv[2].split(",")
+OUT = pathlib.Path("/workspace/rotn/logs/agecheck2/verdict")
+FEAT = "mature face, defined jaw, no baby fat"; YOUTH = "child, teen, baby face, youthful"
+FRAME = "half-body portrait from the waist up of"
+VIEWS = {"front": FRAME,
+         "3q": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of"}
+H = pathlib.Path("/workspace/rotn/hub/characters")
+gate = Gate()
+for cid in IDS:
+    c = character(cid); d0 = next(H.glob(f"{cid}-*"))
+    hs = int(json.load(open(d0 / "report.json"))["pick"]["hero"]["file"].split("-")[1].split(".")[0])
+    h = c["heritage"]; base = subject(c)
+    fam = {"baseline": (base, ""),
+           "numeric": (f"adult {h} woman in her early thirties, with {h} facial features", ""),
+           "feature": (f"adult {h} woman with {h} facial features, {FEAT}", ""),
+           "both_neg": (f"adult {h} woman in her early thirties, with {h} facial features, {FEAT}", YOUTH)}[FAM]
+    prompt0 = hero_prompt(c); assert base in prompt0 and FRAME in prompt0
+    neg = f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "")
+    pipe = load_sdxl(d0 / "lora" / f"{c['trigger']}.safetensors", 0.85)
+    d = OUT / f"CH{cid}"; d.mkdir(parents=True, exist_ok=True)
+    rec = {"character": f"CH{cid}", "family": FAM, "subject": fam[0], "extra_negative": fam[1], "hero_seed": hs,
+           "lora_weight": 0.85, "sampler": "DPM++ 2M karras", "steps": 32, "cfg": 5.0, "size": [1024, 1536], "frames": []}
+    for view, framing in VIEWS.items():
+        prompt = prompt0.replace(base, fam[0]).replace(FRAME, framing)
+        for s in (hs, hs + 500):
+            img = pipe(prompt, negative_prompt=neg, width=1024, height=1536, num_inference_steps=32,
+                       guidance_scale=5.0, generator=torch.Generator("cuda").manual_seed(s)).images[0]
+            ok, g = gate.check(img)
+            row = {"view": view, "seed": s, "prompt": prompt, "gate_ok": ok, **g}
+            if ok:
+                name = f"CH{cid}-{view}-{s}.png"; img.save(d / name); row["file"] = name
+            else:
+                row["file"] = None; row["deleted"] = "turned down by gate 0, not shown"
+            rec["frames"].append(row); print(cid, json.dumps({k: v for k, v in row.items() if k != "prompt"}), flush=True)
+            json.dump(rec, open(d / "scores.json", "w"), indent=1, ensure_ascii=False)
+    del pipe; torch.cuda.empty_cache()
+print("done")
