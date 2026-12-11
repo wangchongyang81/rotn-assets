@@ -1,0 +1,186 @@
+{
+ "character_id": "CH11",
+ "display_name": "Nishitha",
+ "title": "the lamp-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn11",
+ "prompt_strings_verbatim": {
+  "subject": "adult Vietnamese woman age 24, in her mid 20s, with Vietnamese facial features",
+  "identity_tokens": "shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips",
+  "identity_tokens_dossier_original": "shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, conical hat, straw hat, swimsuit, bikini",
+  "character_negative": "South Asian features, conical hat, straw hat, swimsuit, bikini",
+  "signature_wardrobe": "a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, a small brass oil lamp in her hand",
+  "evening_wardrobe": "a midnight-blue satin gown with a high neckline and short sleeves, a long satin shawl worn around both shoulders, a single small lamp in her hand",
+  "land": "a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house.",
+  "light": "warm lamp pools on black water",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Vietnamese woman age 24, in her mid 20s, with Vietnamese facial features, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, standing in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn11, close-up portrait, facing camera, neutral expression, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, a small brass oil lamp in her hand, plain dark background, soft key light, adult Vietnamese woman age 24, in her mid 20s, with Vietnamese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn11, full body, standing facing camera, arms relaxed, wearing a petrol-blue oiled-cotton boatman's coat over a dark blue silk dress with a high neckline, a fine silver ear cuff with a chain, a small brass oil lamp in her hand, in a drowned city in a year-long night; canals, half-sunk cathedrals, one lamp per house., warm lamp pools on black water, adult Vietnamese woman age 24, in her mid 20s, with Vietnamese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Vietnamese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, shoulder-length straight black hair, light golden skin, dark eyes with heavy lashes, soft figure with full hips"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Vietnamese",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes with heavy lashes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "shoulder-length straight black hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "light golden skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "soft figure with full hips",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "locked",
+   "value": "soft figure with full hips",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH11-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round, full (read through a fitted short-sleeved dress)",
+   "source_anchor_id": "CH11-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms and lower legs",
+   "source_anchor_id": "CH11-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn11",
+  "trigger_tokens": "rotn11",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/11-nishitha/lora/rotn11.safetensors",
+  "sha256": "2714dfd966b5c15697f7965f644b200d42d5de6cc55bb026c1a7d60c8c405eeb",
+  "bytes": 170549508,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/11-nishitha/lora/rotn11.safetensors"
+  ],
+  "other_versions": {
+   "rotn11-v1.safetensors": {
+    "bytes": 170544228,
+    "sha256": "7e6f26054f6e74d7dae4cdee0e6e5bce752f03b3e81bfc4a45bc6b92df4cc825",
+    "mtime": 1796811657
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

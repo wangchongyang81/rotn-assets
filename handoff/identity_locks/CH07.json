@@ -1,0 +1,182 @@
+{
+ "character_id": "CH07",
+ "display_name": "Ushasvi",
+ "title": "the dawn-singer",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: lowest under 0.40; hero match under 0.50",
+ "trigger": "rotn07",
+ "prompt_strings_verbatim": {
+  "subject": "adult Georgian woman age 24, in her mid 20s, with Georgian facial features",
+  "identity_tokens": "long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows",
+  "identity_tokens_dossier_original": "long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager",
+  "character_negative": "South Asian features, dark tone, heavy build, red hair, auburn hair, ginger hair, brown hair, teenager",
+  "signature_wardrobe": "a pleated apricot silk dress with a round neckline and short sleeves under a layer of blush voile, small wildflowers woven into her hair, bare feet",
+  "evening_wardrobe": "an apricot silk dress with thin straps and a modest neckline, a gold chiffon shawl around her shoulders, small roses woven into her hair",
+  "land": "rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark.",
+  "light": "the sun one degree below the horizon, all light indirect, pink-gold",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Georgian woman age 24, in her mid 20s, with Georgian facial features, long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a pleated apricot silk dress with a round neckline and short sleeves under a layer of blush voile, small wildflowers woven into her hair, standing in rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark., the sun one degree below the horizon, all light indirect, pink-gold, attractive, healthy clear skin, well-groomed, confident, fully clothed, Georgian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn07, close-up portrait, facing camera, neutral expression, wearing a pleated apricot silk dress with a round neckline and short sleeves under a layer of blush voile, small wildflowers woven into her hair, bare feet, plain dark background, soft key light, adult Georgian woman age 24, in her mid 20s, with Georgian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Georgian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn07, full body, standing facing camera, arms relaxed, wearing a pleated apricot silk dress with a round neckline and short sleeves under a layer of blush voile, small wildflowers woven into her hair, bare feet, in rose-gold forest held just before sunrise; dew, mist in tiers, rose-oak trees with hymn-carved bark., the sun one degree below the horizon, all light indirect, pink-gold, adult Georgian woman age 24, in her mid 20s, with Georgian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Georgian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long soft wavy pastel pink hair, warm fair freckled skin, gentle hazel eyes, slim long-limbed graceful build, subtle bark texture at her elbows"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Georgian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "gentle hazel eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long soft wavy pastel pink hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm fair freckled skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "warm fair freckled skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "slim long-limbed graceful build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "subtle bark texture at her elbows",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "subtle bark texture at her elbows"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH07-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, slightly wide-set (read through a low V-neck gown)",
+   "source_anchor_id": "CH07-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH07-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn07",
+  "trigger_tokens": "rotn07",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/07-ushasvi/lora/rotn07.safetensors",
+  "sha256": "bb4c533d7e4452f2a9f240950e7b647eb6a73b0b8220f6efe49598afaf96f938",
+  "bytes": 170544956,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/07-ushasvi/lora/rotn07.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

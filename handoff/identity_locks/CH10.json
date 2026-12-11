@@ -1,0 +1,188 @@
+{
+ "character_id": "CH10",
+ "display_name": "Vidhi",
+ "title": "the law-scribe",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn10",
+ "prompt_strings_verbatim": {
+  "subject": "adult Italian woman age 25, in her mid 20s, with Italian facial features",
+  "identity_tokens": "snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build",
+  "identity_tokens_dossier_original": "snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, elderly, old woman, grey hair, dark hair, blonde hair, golden hair, dark roots",
+  "character_negative": "South Asian features, slender, elderly, old woman, grey hair, dark hair, blonde hair, golden hair, dark roots",
+  "signature_wardrobe": "a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun",
+  "evening_wardrobe": "a charcoal silk bias-cut gown with a high neckline and a high slit, an ink-black silk stole around her shoulders, her snow-white hair loose and long",
+  "land": "a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone.",
+  "light": "high white noon, marble bounce",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Italian woman age 25, in her mid 20s, with Italian facial features, snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun, standing in a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone., high white noon, marble bounce, attractive, healthy clear skin, well-groomed, confident, fully clothed, Italian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn10, close-up portrait, facing camera, neutral expression, wearing a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun, plain dark background, soft key light, adult Italian woman age 25, in her mid 20s, with Italian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Italian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn10, full body, standing facing camera, arms relaxed, wearing a cream silk shirt buttoned to the throat, a charcoal pleated ankle-length skirt, an ink-black stole embroidered with fine script over her shoulders, a brass stylus through her bun, in a white marble city where every law is carved on a wall; shadowless noon, dust of chiselled stone., high white noon, marble bounce, adult Italian woman age 25, in her mid 20s, with Italian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Italian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, snow-white platinum hair in a tight low bun, light olive skin, storm-grey eyes, a beauty mark at the jaw, broad-shouldered solid build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Italian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "a beauty mark at the jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "storm-grey eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "locked",
+   "value": "a beauty mark at the jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "snow-white platinum hair in a tight low bun",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "light olive skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "a beauty mark at the jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "broad-shouldered solid build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "a beauty mark at the jaw"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH10-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round (read through a tucked shirt)",
+   "source_anchor_id": "CH10-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms",
+   "source_anchor_id": "CH10-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn10",
+  "trigger_tokens": "rotn10",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/10-vidhi/lora/rotn10.safetensors",
+  "sha256": "69512cccfa3095a1339624239a96464e807f0bc61fa69f105a1184f80b0a6b80",
+  "bytes": 170550228,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/10-vidhi/lora/rotn10.safetensors"
+  ],
+  "other_versions": {
+   "rotn10-v1.safetensors": {
+    "bytes": 170544516,
+    "sha256": "5920b1f871b0796409ed9e380e49a3a943f2fdcd63b51a71c83abfef4e16921a",
+    "mtime": 1796879679
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

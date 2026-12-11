@@ -1,0 +1,188 @@
+{
+ "character_id": "CH06",
+ "display_name": "Jvala",
+ "title": "the flame-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn06",
+ "prompt_strings_verbatim": {
+  "subject": "adult Javanese Indonesian woman age 25, in her mid 20s, with Javanese Indonesian facial features",
+  "identity_tokens": "vivid fiery red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm",
+  "identity_tokens_dossier_original": "vivid fiery red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale clean skin, slim arms, black hair, brown hair, auburn hair, apron over bare skin, bare back",
+  "character_negative": "South Asian features, pale clean skin, slim arms, black hair, brown hair, auburn hair, apron over bare skin, bare back",
+  "signature_wardrobe": "a burnt-orange raw silk sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck",
+  "evening_wardrobe": "a burnt-orange silk halter gown that leaves her scarred arms bare on purpose, gold torque, ember-red hair loose.",
+  "land": "calderas, lava tubes, obsidian slopes, permanent ember-glow at night.",
+  "light": "warm underlight from the hearth, gold on every face",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Javanese Indonesian woman age 25, in her mid 20s, with Javanese Indonesian facial features, vivid fiery red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a burnt-orange raw silk sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck, standing in calderas, lava tubes, obsidian slopes, permanent ember-glow at night., warm underlight from the hearth, gold on every face, attractive, healthy clear skin, well-groomed, confident, fully clothed, Javanese Indonesian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn06, close-up portrait, facing camera, neutral expression, wearing a burnt-orange raw silk sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck, plain dark background, soft key light, adult Javanese Indonesian woman age 25, in her mid 20s, with Javanese Indonesian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Javanese Indonesian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn06, full body, standing facing camera, arms relaxed, wearing a burnt-orange raw silk sleeveless dress with a high neckline, a wide leather tool belt, a heavy gold torque at her neck, in calderas, lava tubes, obsidian slopes, permanent ember-glow at night., warm underlight from the hearth, gold on every face, adult Javanese Indonesian woman age 25, in her mid 20s, with Javanese Indonesian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Javanese Indonesian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, vivid fiery red hair shaved short at the sides and long on top tied back, golden-brown skin, amber eyes, sinewy powerful arms and shoulders, glossy healed burn scars on her hands and one forearm"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Javanese Indonesian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "amber eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "vivid fiery red hair shaved short at the sides and long on top tied back",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "golden-brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "locked",
+   "value": "glossy healed burn scars on her hands and one forearm",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "sinewy powerful arms and shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "glossy healed burn scars on her hands and one forearm"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH06-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, on a lean wiry frame (read through a sleeveless halter gown)",
+   "source_anchor_id": "CH06-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms or the raised underarm",
+   "source_anchor_id": "CH06-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn06",
+  "trigger_tokens": "rotn06",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/06-jvala/lora/rotn06.safetensors",
+  "sha256": "1b863ea06f63d5cfb94cab38a0c8d55e4bcd08a840a81000cf2da786aef5bfde",
+  "bytes": 170551180,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/06-jvala/lora/rotn06.safetensors"
+  ],
+  "other_versions": {
+   "rotn06-v1.safetensors": {
+    "bytes": 170544516,
+    "sha256": "5f0add2dd116156498baa19637cf52f18b01e4e07741f34215bd55bfcda16e91",
+    "mtime": 1796884609
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

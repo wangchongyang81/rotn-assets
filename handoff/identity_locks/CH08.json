@@ -1,0 +1,183 @@
+{
+ "character_id": "CH08",
+ "display_name": "Prabha",
+ "title": "the mirror-warden",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: hero match under 0.50",
+ "trigger": "rotn08",
+ "prompt_strings_verbatim": {
+  "subject": "adult Czech woman age 25, in her mid 20s, with Czech facial features",
+  "identity_tokens": "Czech woman, lavender-grey skin with faceted highlights, geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains",
+  "identity_tokens_dossier_original": "Czech woman, lavender-grey skin with faceted highlights, geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, warm skin, soft features",
+  "character_negative": "South Asian features, warm skin, soft features",
+  "signature_wardrobe": "structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair.",
+  "evening_wardrobe": "a champagne sequin column gown that throws caustics around the room, bare shoulders.",
+  "land": "plains of living crystal that record deeds in light; mirror ground, prismatic flare, cold clear air.",
+  "light": "clean white key, rainbow caustics",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Czech woman age 25, in her mid 20s, with Czech facial features, Czech woman, lavender-grey skin with faceted highlights, geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair., standing in plains of living crystal that record deeds in light; mirror ground, prismatic flare, cold clear air., clean white key, rainbow caustics, attractive, healthy clear skin, well-groomed, confident, fully clothed, Czech face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn08, close-up portrait, facing camera, neutral expression, wearing structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair., plain dark background, soft key light, adult Czech woman age 25, in her mid 20s, with Czech facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Czech face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn08, full body, standing facing camera, arms relaxed, wearing structured ivory long coat with shisha mirror-work, crisp collar, prismatic mirror veil worn back over the hair., in plains of living crystal that record deeds in light; mirror ground, prismatic flare, cold clear air., clean white key, rainbow caustics, adult Czech woman age 25, in her mid 20s, with Czech facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Czech face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, Czech woman, lavender-grey skin with faceted highlights, geometric silver-lilac bob, violet eyes, ivory mirror-work coat, crystal plains"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Czech",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "violet eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "geometric silver-lilac bob",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "lavender-grey skin with faceted highlights",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "Czech woman",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "ivory mirror-work coat, crystal plains",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "ivory mirror-work coat",
+   "crystal plains"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH08-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, high-set (read through a fitted strapless bodice)",
+   "source_anchor_id": "CH08-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms and shoulders",
+   "source_anchor_id": "CH08-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn08",
+  "trigger_tokens": "rotn08",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/08-prabha/lora/rotn08.safetensors",
+  "sha256": "c78b8693b6250881bb88399a9f8e8008bfc301f2642fd24be02637450880bfc8",
+  "bytes": 170544124,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/08-prabha/lora/rotn08.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

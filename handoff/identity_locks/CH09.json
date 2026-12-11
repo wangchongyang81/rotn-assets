@@ -1,0 +1,187 @@
+{
+ "character_id": "CH09",
+ "display_name": "Raudri",
+ "title": "the war-just",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the body, neck, expression or age check",
+ "retrain_missed_check": "expression check",
+ "trigger": "rotn09",
+ "prompt_strings_verbatim": {
+  "subject": "adult Zulu South African woman age 27, in her late 20s, with Zulu South African facial features",
+  "identity_tokens": "black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders",
+  "identity_tokens_dossier_original": "black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, soft, delicate, shaved head, bald, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "character_negative": "South Asian features, soft, delicate, shaved head, bald, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "signature_wardrobe": "lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip",
+  "evening_wardrobe": "a rust silk side-tied wrap dress with short sleeves and a modest neckline, a sword at her hip",
+  "land": "ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards.",
+  "light": "dusk through smoke, orange key, hard edges",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Zulu South African woman age 27, in her late 20s, with Zulu South African facial features, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, standing in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn09, close-up portrait, facing camera, neutral expression, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, plain dark background, soft key light, adult Zulu South African woman age 27, in her late 20s, with Zulu South African facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn09, full body, standing facing camera, arms relaxed, wearing lamellar armour over a saffron cotton tunic, a rust sash at the waist, bare scarred arms, two swords at her hip, in ash plains where every war still smoulders; embers under grey crust, heat shimmer, broken standards., dusk through smoke, orange key, hard edges, adult Zulu South African woman age 27, in her late 20s, with Zulu South African facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Zulu South African face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, black hair gathered in a high topknot, deep brown skin, dark eyes, a thin pale scar from her left temple to her jaw, athletic build with broad shoulders"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 27,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Zulu South African",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "a thin pale scar from her left temple to her jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "locked",
+   "value": "a thin pale scar from her left temple to her jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "black hair gathered in a high topknot",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "deep brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "locked",
+   "value": "a thin pale scar from her left temple to her jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "athletic build with broad shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "a thin pale scar from her left temple to her jaw"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH09-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, on a broad athletic chest (read through a wrap dress)",
+   "source_anchor_id": "CH09-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH09-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn09",
+  "trigger_tokens": "rotn09",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/09-raudri/lora/rotn09.safetensors",
+  "sha256": "0c240e7d76a58d24319e608b72f314d4ec5bce66928e89d0fbf15ac89160a2e3",
+  "bytes": 170544948,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/09-raudri/lora/rotn09.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {
+   "rotn09.safetensors": {
+    "bytes": 170550980,
+    "sha256": "7a1ddf7cd9bf7858e7d5bb1fdde7abee9142d1d9e5b8e7277b8f098b2ce182c4"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}
