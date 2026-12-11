@@ -638,7 +638,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 27 Pushpa | new | 0.735 / 0.644 / 0.540 | 2.070 to 2.117 | 2.220 to 2.178 | 0.597 to 0.583 | 0/26 to 0/21 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 30 Vaishnavi | new (second read, see the notes) | 0.781 / 0.632 / 0.571 | 2.016 to 1.977 | 1.950 to 2.034 | 0.606 to 0.596 | 3/26 to 0/26 | 3 to 6 |
-| 31 Vamika | first (expressions: four held, five needed) | 0.761 / 0.704 / 0.599 | 1.924 to 1.988 | 2.008 to 1.997 | 0.456 to 0.457 | 4/21 to 2/20 | 2 to 4 |
+| 31 Vamika | new (second retrain, expression images at ten repeats; the first held four expressions) | 0.762 / 0.628 / 0.597 | 1.924 to 1.970 | 2.008 to 2.098 | 0.456 to 0.474 | 4/21 to 2/20 | 2 to 5 |
 | 32 Prakriti | first (owner's decision: the retrain passed on its second read but reads older, see the notes) | 0.757 / 0.664 / 0.568 | 2.095 to 2.165 | not readable | 0.574 to 0.542 | 3/25 to 6/22 | 2 to 6 |
 | 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
 
@@ -673,7 +673,10 @@ Notes to the table:
   fear and surprise faintly (0.0 to 0.3), while the face stays hers (0.65 to 0.81). Their
   expression sets read as strongly as those of characters who passed (sorrow 0.59 to 0.98, fear
   0.53 to 0.93, surprise 0.88 to 0.99), and the epochs picked differ (4, 6, 6, 8), so neither the
-  set nor the epoch explains it. Not tested: giving the expression images more weight in training.
+  set nor the epoch explains it. Tested on 31 on 2026-12-11 at the owner's order: with the expression images at ten repeats
+  instead of five she holds five (fear added, on one of its two proofs at 0.506; sorrow and
+  contempt still 0.00 to 0.07, surprise 0.0 to 0.28) and passes every other check, so the weight
+  helps a little and does not cure it. The same retrain was then run for 00, 05 and 09.
 - **Three retrains overdraw a named build.** 15, 22 and 29 pass the body check with nothing named
   (0.02 to 0.07 from the first lock) and miss it with the build named: 2.262 to 2.591, 2.372 to
   2.693 and 2.181 to 2.542, each about 0.33 wider than the first lock draws from the same words.
