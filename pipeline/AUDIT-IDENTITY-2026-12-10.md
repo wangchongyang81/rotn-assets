@@ -614,5 +614,16 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 07 Ushasvi | first (face bars: lowest 0.335, hero 0.469; first lock 0.762 / 0.479 / 0.519) | 0.669 / 0.335 / 0.469 | not run | not run | not run | not run | not run |
 | 10 Vidhi | new | 0.661 / 0.427 / 0.523 | 2.043 to 2.027 | 2.082 to 2.154 | 0.615 to 0.558 | 11/22 to 12/23 | 2 to 5 |
 | 18 Vama | first (age and expressions) | 0.677 / 0.589 / 0.566 | 2.025 to 2.099 | 2.099 to 2.188 | 0.618 to 0.627 | 12/23 to 19/22 | 4 to 2 |
+| 26 Varchas | new | 0.707 / 0.603 / 0.571 | 1.993 to 1.940 | 1.953 to 2.026 | 0.675 to 0.641 | 8/25 to 5/26 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
+
+Notes to the table:
+
+- **26 Varchas's anchors** read necks of 0.71 to 0.83 on her close and half-length shots, over the
+  0.68 cap, on every try. Her approved hero's own neck reads 0.743 and her first lock's anchors read
+  0.72, so the length is her hero's and not the retrain's; on standing figures the retrained lock
+  reads shorter than the first (0.641 against 0.675).
+- **Anchor coverage reads** are low for every close-up (the frame holds little clothing) and for a
+  token that names a sleeveless gown (28 Savitri's evening); neither is a bare outfit. A shot is
+  re-rendered when it is barer than its token to the eye or its colour is not the token's.
