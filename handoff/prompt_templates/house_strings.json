@@ -1,0 +1,124 @@
+{
+ "HOUSE_POS": "editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+ "HOUSE_NEG": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin",
+ "LOOK_POS": "attractive, healthy clear skin, well-groomed, confident, fully clothed",
+ "LOOK_NEG": "gaunt, haggard, sickly, blemishes, acne, moles, sunken eyes",
+ "HAIR_NEG": "hood, hooded cloak, headscarf, hijab, headwrap, turban, bonnet, hat, cap, helmet, veil over the face",
+ "SCENE_NEG": "plain studio backdrop, plain grey wall, concrete wall, seamless background",
+ "SCENE_NEG_CLOSE": "plain studio backdrop, plain grey wall, concrete wall, seamless background, headshot, close-up, crowd, bystanders, other people in the background",
+ "HERO_FACE": "calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered",
+ "HERO_NEG": "wide open mouth, laughing, toothy grin, face paint, face markings, face tattoo, mud on face, mask, sunglasses, eyeglasses, goggles, full-length shot, wide shot, distant figure",
+ "NECK_NEG": "elongated neck, stretched neck, very long neck, giraffe neck",
+ "MEASURE": "standing upright facing the camera with both arms raised and her hands resting on top of her head, wearing a fitted long-sleeved jersey top tucked into slim trousers, in a plain sunlit courtyard, overcast diffuse light, neutral expression, fully clothed, sharp focus, full body photograph from head to feet",
+ "MEASURE_NEG": "hands on hips, hand on hip, arms lowered, arms at her sides, arms crossed",
+ "NEUTRAL_word_replacements": [
+  [
+   "\\bsaris?\\b|\\bsarees?\\b",
+   "pleated gown with a matching shawl around both shoulders"
+  ],
+  [
+   "\\bcholi\\b",
+   "fitted cropped bodice"
+  ],
+  [
+   "\\blehenga\\b|\\bghagra\\b",
+   "full flared skirt"
+  ],
+  [
+   "\\bodhni\\b|\\bdupatta\\b",
+   "long gauze shawl"
+  ],
+  [
+   "\\bpallu\\b",
+   "shawl end"
+  ],
+  [
+   "\\bkurta\\b",
+   "long tunic"
+  ],
+  [
+   "\\bsalwar\\b",
+   "loose trousers"
+  ],
+  [
+   "\\bsherwani\\b",
+   "long fitted coat"
+  ],
+  [
+   "\\bpheran\\b",
+   "long wool gown"
+  ],
+  [
+   "\\bkohl\\b",
+   "dark eyeliner"
+  ],
+  [
+   "\\bblock[- ]print(ed)?\\b",
+   "hand-printed"
+  ],
+  [
+   "\\brudraksha\\b",
+   "seed"
+  ],
+  [
+   "\\bmala\\b",
+   "beads"
+  ],
+  [
+   "\\bhenna\\b|\\bmehndi\\b",
+   "painted"
+  ],
+  [
+   "\\bnose (chain|ring)\\b",
+   "ear chain"
+  ],
+  [
+   "\\bbindi\\b|\\btilaka\\b",
+   "mark"
+  ],
+  [
+   "\\bmaang tikka\\b|\\btikka\\b",
+   "hair jewel"
+  ],
+  [
+   "\\bangrakha\\b",
+   "side-tied wrap tunic"
+  ],
+  [
+   "\\bbanjara\\s+",
+   ""
+  ],
+  [
+   "\\bjali\\b",
+   "pierced stone"
+  ],
+  [
+   "\\bghats\\b",
+   "stone river steps"
+  ],
+  [
+   "\\b(yukata|kimono)-wrap\\b",
+   "wrap"
+  ],
+  [
+   "\\bgeta\\b",
+   "sandals"
+  ],
+  [
+   "\\bobi(-sash)?\\b",
+   "wide sash"
+  ],
+  [
+   "\\bcheongsam-style\\b",
+   "high-collared fitted"
+  ],
+  [
+   "\\bslit[- ]pupil(led|ed)?\\s*",
+   ""
+  ],
+  [
+   "\\bveil\\b(?! worn back)",
+   "veil worn back off the face"
+  ]
+ ]
+}

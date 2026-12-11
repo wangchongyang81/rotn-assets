@@ -1,0 +1,70 @@
+# Generation and training parameters in current use. Source: pipeline/scripts (file named per block).
+checkpoint:
+  id: RealVisXL V5.0 fp16 (SDXL)
+  file: RealVisXL_V5.0_fp16.safetensors
+  sha256: 6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80
+  unet_sha256: ea10386073d39ffdde9fda426745b3f5e9dcd2af204c128ece0f4ea84570ffee
+  text_encoder_sha256: 0a873801e35a008b17e228189a83a8b41e068ffe7bde7c1105e8c6e947758bc5
+  text_encoder_2_sha256: dfa429b268cd3f6297927f1fd3eacac04781b17ab4caa97892a461ff41400a5e
+vae:
+  id: sdxl-vae-fp16-fix (loaded in place of the checkpoint's VAE; tiled decode)   # common.load_sdxl
+  path: /workspace/rotn/models/vae-fp16-fix/diffusion_pytorch_model.safetensors
+  sha256: 1b909373b28f2137098b0fd9dbc6f97f8410854f31f84ddc9fa04b077b0ace2c
+  checkpoint_vae_sha256: 6353737672c94b96174cb590f711eac6edf2fcce5b6e91aa9d73c5adc589ee48
+clip_skip: 2   # the penultimate hidden state of both encoders (common.Long._encode, hidden_states[-2]); prompts are encoded in 75-token chunks
+sampler: DPM++ 2M (diffusers DPMSolverMultistepScheduler)
+scheduler: karras sigmas (use_karras_sigmas=True)
+batch_size: 1
+precision: fp16
+lora:
+  weight: 0.85
+  weight_scene_profile_back: 0.65   # evening and class portraits, face-profile, body-back (anchors.py)
+anchors:   # anchors.py
+  steps: 32
+  cfg: 5.0
+  resolution_close: [1024, 1280]
+  resolution_body_and_scene: [1024, 1536]
+  hires: {upscale: 1.5, resize: LANCZOS, denoise: 0.35, steps: 30, cfg: 5.0}
+  final_resolution_close: [1536, 1920]
+  final_resolution_body_and_scene: [1536, 2304]
+  tries_per_shot: {default: 6, face-profile: 10, body-back: 10, evening: 14}
+  seed: 7000 + 10 * shot index + try (+100 for each redo)
+hero_candidates: {steps: 32, cfg: 5.0, resolution: [1024, 1536]}   # candidates.py
+lock_test: {steps: 30, cfg: 5.0, hires_denoise: 0.35, images: 12, lora_weight: 0.85}   # verify.py
+body_set: {steps: 30, cfg: 5.0, hires_denoise: 0.35, resolutions: [[832, 1216], [768, 1344]], face_refit_denoise: 0.5}   # idset.py, refit.py
+measuring_figures: {steps: 30, cfg: 5.5, resolution: [832, 1216], seeds: "62000 + i"}   # idcheck.py
+expression_proofs: {steps: 30, cfg: 6.0, resolution: [1024, 1024], seeds: "64000 + 10 * j + i"}   # idcheck.py
+aspect_ratios: ["4:5 (1024x1280)", "2:3 (1024x1536)", "13:19 (832x1216)", "4:7 (768x1344)", "1:1 (1024x1024)"]
+upscaler: none beyond the 1.5x LANCZOS resize and img2img pass
+ip_adapter:
+  use: first-run training sets only (identity from the hero image); not loaded with a lock
+  set_bars: {ipadapter: [0.50, 0.40], instantid: [0.60, 0.45]}   # common.SET_BARS: face match bars for close and body images
+  per_image_weight: UNKNOWN   # varied per image by dataset.py and instantid.py; not recorded per image
+controlnet:
+  anchors: none
+  pose_control: {model: OpenPose SDXL (models/controlnet/openpose-sdxl), weight: 0.8, script: posed.py}
+  instantid: {model: InstantID ControlNetModel (first-run sets of the instantid engine), weight: UNKNOWN}
+training:   # train.sh, kohya sd-scripts sdxl_train_network.py
+  network: {module: networks.lora, dim: 32, alpha: 16, unet_only: true}
+  optimizer: AdamW
+  learning_rate: 1.0e-4
+  lr_scheduler: cosine_with_restarts
+  lr_warmup_steps: 100
+  resolution: [1024, 1024]
+  train_batch_size: 2
+  max_train_epochs: 8
+  save_every_n_epochs: 2
+  mixed_precision: bf16
+  save_precision: fp16
+  noise_offset: 0.03
+  min_snr_gamma: 5
+  seed: 42
+  max_token_length: 225
+  repeats: {face: 10, hero_crop: 100, body: 6, expression: 5, expression_second_retrain_00_05_31: 10}
+bars:
+  face_test: {mean: 0.55, lowest: 0.40, hero: 0.50, usable_faces_of_12: 9}
+  body_check: {drift_allowed: 0.15, readable_figures_needed: 6}
+  neck_check: {cap: 0.68, cap_long_neck_dossier: 0.82, body_set_cap: 0.60}
+  expression_check: {shown: 0.50, still_her: 0.50, held_needed: 5}
+  age_check: {more_turned_down_than_first_lock_allowed: 0.25}
+  gate0: see pipeline/scripts/common.py class Gate (adult-age read, exposed-body read, NSFW read)

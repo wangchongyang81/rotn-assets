@@ -1,0 +1,934 @@
+{
+ "character_id": "CH25",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: lowest under 0.40",
+ "markers": {
+  "done": "",
+  "done2": "",
+  "kept-v1": "the retrained lock misses the face bars"
+ },
+ "first_lock_face_test": {
+  "best": {
+   "lora": "lora-25-000004.safetensors",
+   "arcs": [
+    0.865,
+    0.898,
+    null,
+    0.869,
+    0.867,
+    0.907,
+    0.909,
+    0.888,
+    null,
+    0.905,
+    0.832,
+    null
+   ],
+   "mean": 0.882,
+   "hero_mean": 0.596,
+   "min": 0.832,
+   "faces": 9
+  },
+  "locked": true,
+  "dataset_faces": 35,
+  "epochs": [
+   {
+    "lora": "lora-25-000002.safetensors",
+    "arcs": [
+     0.873,
+     0.872,
+     null,
+     0.871,
+     null,
+     null,
+     0.854,
+     0.87,
+     0.871,
+     0.868,
+     0.723,
+     null
+    ],
+    "mean": 0.85,
+    "hero_mean": 0.553,
+    "min": 0.723,
+    "faces": 8
+   },
+   {
+    "lora": "lora-25-000004.safetensors",
+    "arcs": [
+     0.865,
+     0.898,
+     null,
+     0.869,
+     0.867,
+     0.907,
+     0.909,
+     0.888,
+     null,
+     0.905,
+     0.832,
+     null
+    ],
+    "mean": 0.882,
+    "hero_mean": 0.596,
+    "min": 0.832,
+    "faces": 9
+   },
+   {
+    "lora": "lora-25-000006.safetensors",
+    "arcs": [
+     null,
+     0.911,
+     null,
+     0.883,
+     null,
+     null,
+     0.913,
+     null,
+     0.906,
+     null,
+     0.79,
+     0.866
+    ],
+    "mean": 0.878,
+    "hero_mean": 0.564,
+    "min": 0.79,
+    "faces": 6
+   },
+   {
+    "lora": "lora-25.safetensors",
+    "arcs": [
+     null,
+     0.905,
+     null,
+     0.898,
+     null,
+     0.901,
+     0.922,
+     null,
+     0.923,
+     0.884,
+     0.845,
+     0.893
+    ],
+    "mean": 0.896,
+    "hero_mean": 0.578,
+    "min": 0.845,
+    "faces": 8
+   }
+  ],
+  "tests": [
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "leaning against a wall, arms folded",
+    "place": "white travertine terraces of hot springs; steam, mint-green water.",
+    "prop": "holding a map",
+    "light": "Holy — soft steam-diffused light. Dark — leech-lords' gilded private baths, green-black water.",
+    "wardrobe": "riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "riding clothes"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "writing at a desk",
+    "place": "a ship's deck",
+    "prop": "no prop",
+    "light": "lantern light with warm rim",
+    "wardrobe": "evening",
+    "expression": "laughing",
+    "wardrobe_text": "a gold lamé draped silk wrap gown, sleeveless blouse cut low at the back, rubies at the throat."
+   },
+   {
+    "framing": "profile half body",
+    "pose": "laughing with head thrown back",
+    "place": "a ship's deck",
+    "prop": "holding a cup of tea",
+    "light": "Holy — lantern gold. Dark — sickly green casino light, smoke.",
+    "wardrobe": "evening",
+    "expression": "thoughtful",
+    "wardrobe_text": "a gold lamé draped silk wrap gown, sleeveless blouse cut low at the back, rubies at the throat."
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "forge canyons, sparks rising like weather, slag rivers.",
+    "prop": "holding a cup of tea",
+    "light": "Holy — white-gold forge key. Dark — cold forges, grey cinders.",
+    "wardrobe": "a simple linen travel outfit",
+    "expression": "playful smirk",
+    "wardrobe_text": "a simple linen travel outfit"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "walking toward camera",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a lantern",
+    "light": "Holy — lantern gold. Dark — sickly green casino light, smoke.",
+    "wardrobe": "a silk robe tied at the waist",
+    "expression": "laughing",
+    "wardrobe_text": "a silk robe tied at the waist"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "lying on her side reading",
+    "place": "a firelit tavern",
+    "prop": "holding a map",
+    "light": "hard noon sun",
+    "wardrobe": "riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "riding clothes"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "holding a map",
+    "light": "Holy — soft pearl dream-light from below the water. Dark — nightmare violet, buds swollen black, egg sacs glinting.",
+    "wardrobe": "a formal court gown",
+    "expression": "sultry half-lidded gaze",
+    "wardrobe_text": "a formal court gown"
+   },
+   {
+    "framing": "close-up portrait",
+    "pose": "resting her head on folded arms",
+    "place": "a ship's deck",
+    "prop": "holding a flower",
+    "light": "golden hour backlight",
+    "wardrobe": "layered winter furs",
+    "expression": "laughing",
+    "wardrobe_text": "layered winter furs"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "pouring from a jug",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a cup of tea",
+    "light": "soft window light",
+    "wardrobe": "riding clothes",
+    "expression": "surprised",
+    "wardrobe_text": "riding clothes"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "pouring from a jug",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "with a scarf blowing in wind",
+    "light": "Holy — soft pearl dream-light from below the water. Dark — nightmare violet, buds swollen black, egg sacs glinting.",
+    "wardrobe": "signature",
+    "expression": "playful smirk",
+    "wardrobe_text": "a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt."
+   },
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "climbing stone steps",
+    "place": "a bedroom with sheer curtains and morning light",
+    "prop": "holding a sword lowered",
+    "light": "overcast diffuse light",
+    "wardrobe": "a silk robe tied at the waist",
+    "expression": "serious",
+    "wardrobe_text": "a silk robe tied at the waist"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "crouching to touch the ground",
+    "place": "a rain-wet city street at night",
+    "prop": "holding a flower",
+    "light": "Holy — lantern gold. Dark — sickly green casino light, smoke.",
+    "wardrobe": "a light summer dress",
+    "expression": "serious",
+    "wardrobe_text": "a light summer dress"
+   }
+  ]
+ },
+ "retrain_face_test": {
+  "best": {
+   "lora": "lora-25-000002.safetensors",
+   "arcs": [
+    0.866,
+    0.788,
+    null,
+    0.856,
+    null,
+    0.864,
+    0.851,
+    0.762,
+    null,
+    0.846,
+    0.093,
+    0.842
+   ],
+   "mean": 0.752,
+   "hero_mean": 0.538,
+   "min": 0.093,
+   "faces": 9,
+   "refined": [
+    4,
+    10
+   ],
+   "turned": []
+  },
+  "locked": false,
+  "dataset_faces": 35,
+  "epochs": [
+   {
+    "lora": "lora-25.safetensors",
+    "arcs": [
+     0.839,
+     0.74,
+     null,
+     0.836,
+     null,
+     0.844,
+     0.841,
+     0.801,
+     null,
+     null,
+     0.781,
+     0.863
+    ],
+    "mean": 0.818,
+    "hero_mean": 0.583,
+    "min": 0.74,
+    "faces": 8,
+    "refined": [
+     4
+    ],
+    "turned": []
+   },
+   {
+    "lora": "lora-25-000006.safetensors",
+    "arcs": [
+     0.861,
+     0.779,
+     null,
+     0.857,
+     null,
+     0.854,
+     0.854,
+     0.787,
+     null,
+     null,
+     0.782,
+     0.862
+    ],
+    "mean": 0.83,
+    "hero_mean": 0.585,
+    "min": 0.779,
+    "faces": 8,
+    "refined": [
+     4
+    ],
+    "turned": []
+   },
+   {
+    "lora": "lora-25-000004.safetensors",
+    "arcs": [
+     0.864,
+     0.795,
+     null,
+     0.871,
+     null,
+     0.858,
+     0.857,
+     0.781,
+     null,
+     null,
+     0.797,
+     0.853
+    ],
+    "mean": 0.835,
+    "hero_mean": 0.597,
+    "min": 0.781,
+    "faces": 8,
+    "refined": [
+     4
+    ],
+    "turned": []
+   },
+   {
+    "lora": "lora-25-000002.safetensors",
+    "arcs": [
+     0.866,
+     0.788,
+     null,
+     0.856,
+     null,
+     0.864,
+     0.851,
+     0.762,
+     null,
+     0.846,
+     0.093,
+     0.842
+    ],
+    "mean": 0.752,
+    "hero_mean": 0.538,
+    "min": 0.093,
+    "faces": 9,
+    "refined": [
+     4,
+     10
+    ],
+    "turned": []
+   }
+  ],
+  "tests": [
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "leaning against a wall, arms folded",
+    "place": "white travertine terraces with pools of mint-green water and drifting steam",
+    "prop": "holding a map",
+    "light": "soft steam-diffused light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "writing at a desk",
+    "place": "a ship's deck",
+    "prop": "no prop",
+    "light": "lantern light with warm rim",
+    "wardrobe": "evening",
+    "expression": "laughing",
+    "wardrobe_text": "a gold lamé pleated gown with a matching shawl around both shoulders, sleeveless blouse cut low at the back, rubies at the throat."
+   },
+   {
+    "framing": "profile half body",
+    "pose": "laughing with head thrown back",
+    "place": "a ship's deck",
+    "prop": "holding a cup of tea",
+    "light": "lantern gold",
+    "wardrobe": "evening",
+    "expression": "thoughtful",
+    "wardrobe_text": "a gold lamé pleated gown with a matching shawl around both shoulders, sleeveless blouse cut low at the back, rubies at the throat."
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "forge canyons, sparks rising like weather, slag rivers.",
+    "prop": "holding a cup of tea",
+    "light": "white-gold forge key",
+    "wardrobe": "a simple long-sleeved linen travel outfit",
+    "expression": "playful smirk",
+    "wardrobe_text": "a simple long-sleeved linen travel outfit"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "walking toward camera",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a lantern",
+    "light": "lantern gold",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "laughing",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "lying on her side reading",
+    "place": "a firelit tavern",
+    "prop": "holding a map",
+    "light": "hard noon sun",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "holding a map",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "a formal court gown with long sleeves and a high neckline",
+    "expression": "sultry half-lidded gaze",
+    "wardrobe_text": "a formal court gown with long sleeves and a high neckline"
+   },
+   {
+    "framing": "close-up portrait",
+    "pose": "resting her head on folded arms",
+    "place": "a ship's deck",
+    "prop": "holding a flower",
+    "light": "golden hour backlight",
+    "wardrobe": "layered winter furs with long sleeves",
+    "expression": "laughing",
+    "wardrobe_text": "layered winter furs with long sleeves"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "pouring from a jug",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a cup of tea",
+    "light": "soft window light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "surprised",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "pouring from a jug",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "with a scarf blowing in wind",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "signature",
+    "expression": "playful smirk",
+    "wardrobe_text": "a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt."
+   },
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "climbing stone steps",
+    "place": "a bedroom with sheer curtains and morning light",
+    "prop": "holding a sword lowered",
+    "light": "overcast diffuse light",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "serious",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "crouching to touch the ground",
+    "place": "a rain-wet city street at night",
+    "prop": "holding a flower",
+    "light": "lantern gold",
+    "wardrobe": "a light summer dress with short sleeves and a round neckline",
+    "expression": "serious",
+    "wardrobe_text": "a light summer dress with short sleeves and a round neckline"
+   }
+  ]
+ },
+ "acceptance_checks": null,
+ "acceptance_checks_first_retrain": null,
+ "acceptance_checks_weighted_expression_retrain": null,
+ "body_set": {
+  "kept": 24,
+  "tries": 119,
+  "lost": {
+   "gate": 0,
+   "face": 0,
+   "match": 0,
+   "outfit": 0,
+   "read": 0,
+   "fit": 0,
+   "cut": 95,
+   "behind": 0,
+   "neck": 0
+  },
+  "outfits": 6,
+  "ref": {
+   "n": 23,
+   "hip_shoulder": 0.626,
+   "hip_shoulder_n": 23,
+   "hip_shoulder_spread": 0.064,
+   "head_torso": 0.505,
+   "head_torso_n": 23,
+   "head_torso_spread": 0.059,
+   "build": [
+    0.1157,
+    0.0374,
+    0.1167,
+    0.0178,
+    0.3117,
+    0.2144,
+    0.1347,
+    0.0516
+   ]
+  },
+  "refit": true,
+  "fit": true,
+  "minutes": 34.5
+ },
+ "expression_set": {
+  "kept": 14,
+  "tries": 71,
+  "lost": {
+   "gate": 0,
+   "face": 0,
+   "match": 5,
+   "outfit": 0,
+   "read": 0,
+   "fit": 0,
+   "cut": 0,
+   "behind": 0,
+   "shown": 52,
+   "moved": 0,
+   "neck": 0
+  },
+  "short": {
+   "contempt": 0
+  },
+  "expressions": [
+   "anger",
+   "fear",
+   "joy",
+   "laughter",
+   "sorrow",
+   "surprise",
+   "tenderness"
+  ],
+  "strengths": {
+   "joy": [
+    1.0,
+    1.0
+   ],
+   "laughter": [
+    1.0,
+    1.0
+   ],
+   "anger": [
+    1.0,
+    1.0
+   ],
+   "sorrow": [
+    1.0,
+    1.0
+   ],
+   "fear": [
+    1.0,
+    1.0
+   ],
+   "surprise": [
+    1.0,
+    0.85
+   ],
+   "contempt": [],
+   "tenderness": [
+    1.0,
+    1.0
+   ]
+  },
+  "source": "livep",
+  "minutes": 2.5
+ },
+ "first_run_dataset_images": 0,
+ "hero_pick": {
+  "hero": {
+   "file": "cand-1010.png",
+   "clip": 27.438,
+   "det": 0.896,
+   "heritage": 0.998,
+   "prefer": 0.993,
+   "score": 56.3
+  },
+  "ranked": [
+   {
+    "file": "cand-1010.png",
+    "clip": 27.438,
+    "det": 0.896,
+    "heritage": 0.998,
+    "prefer": 0.993,
+    "score": 56.3
+   },
+   {
+    "file": "cand-1033.png",
+    "clip": 27.203,
+    "det": 0.89,
+    "heritage": 0.992,
+    "prefer": 0.989,
+    "score": 55.909
+   },
+   {
+    "file": "cand-1015.png",
+    "clip": 27.125,
+    "det": 0.862,
+    "heritage": 0.995,
+    "prefer": 0.986,
+    "score": 55.55
+   },
+   {
+    "file": "cand-1001.png",
+    "clip": 26.562,
+    "det": 0.894,
+    "heritage": 0.984,
+    "prefer": 0.995,
+    "score": 55.292
+   },
+   {
+    "file": "cand-1002.png",
+    "clip": 26.219,
+    "det": 0.864,
+    "heritage": 0.994,
+    "prefer": 0.999,
+    "score": 54.782
+   },
+   {
+    "file": "cand-1028.png",
+    "clip": 25.922,
+    "det": 0.908,
+    "heritage": 0.972,
+    "prefer": 0.996,
+    "score": 54.685
+   },
+   {
+    "file": "cand-1026.png",
+    "clip": 26.219,
+    "det": 0.853,
+    "heritage": 0.995,
+    "prefer": 0.998,
+    "score": 54.683
+   },
+   {
+    "file": "cand-1017.png",
+    "clip": 26.484,
+    "det": 0.877,
+    "heritage": 0.949,
+    "prefer": 0.981,
+    "score": 54.555
+   },
+   {
+    "file": "cand-1039.png",
+    "clip": 25.531,
+    "det": 0.89,
+    "heritage": 0.996,
+    "prefer": 0.997,
+    "score": 54.357
+   },
+   {
+    "file": "cand-1020.png",
+    "clip": 25.906,
+    "det": 0.871,
+    "heritage": 0.984,
+    "prefer": 0.984,
+    "score": 54.299
+   },
+   {
+    "file": "cand-1008.png",
+    "clip": 25.562,
+    "det": 0.866,
+    "heritage": 0.995,
+    "prefer": 0.998,
+    "score": 54.154
+   },
+   {
+    "file": "cand-1023.png",
+    "clip": 25.594,
+    "det": 0.886,
+    "heritage": 0.979,
+    "prefer": 0.988,
+    "score": 54.127
+   },
+   {
+    "file": "cand-1000.png",
+    "clip": 25.828,
+    "det": 0.824,
+    "heritage": 0.998,
+    "prefer": 0.999,
+    "score": 54.031
+   },
+   {
+    "file": "cand-1027.png",
+    "clip": 25.906,
+    "det": 0.855,
+    "heritage": 0.95,
+    "prefer": 0.991,
+    "score": 53.863
+   },
+   {
+    "file": "cand-1025.png",
+    "clip": 25.594,
+    "det": 0.857,
+    "heritage": 0.98,
+    "prefer": 0.989,
+    "score": 53.856
+   },
+   {
+    "file": "cand-1035.png",
+    "clip": 25.188,
+    "det": 0.867,
+    "heritage": 0.999,
+    "prefer": 1.0,
+    "score": 53.837
+   },
+   {
+    "file": "cand-1007.png",
+    "clip": 25.359,
+    "det": 0.847,
+    "heritage": 0.998,
+    "prefer": 1.0,
+    "score": 53.805
+   },
+   {
+    "file": "cand-1004.png",
+    "clip": 25.312,
+    "det": 0.849,
+    "heritage": 0.989,
+    "prefer": 0.997,
+    "score": 53.662
+   },
+   {
+    "file": "cand-1011.png",
+    "clip": 24.766,
+    "det": 0.882,
+    "heritage": 0.996,
+    "prefer": 0.995,
+    "score": 53.496
+   },
+   {
+    "file": "cand-1019.png",
+    "clip": 25.562,
+    "det": 0.809,
+    "heritage": 0.982,
+    "prefer": 0.998,
+    "score": 53.461
+   },
+   {
+    "file": "cand-1003.png",
+    "clip": 24.578,
+    "det": 0.879,
+    "heritage": 0.997,
+    "prefer": 0.997,
+    "score": 53.309
+   },
+   {
+    "file": "cand-1040.png",
+    "clip": 24.828,
+    "det": 0.853,
+    "heritage": 0.983,
+    "prefer": 0.996,
+    "score": 53.139
+   },
+   {
+    "file": "cand-1014.png",
+    "clip": 24.969,
+    "det": 0.875,
+    "heritage": 0.951,
+    "prefer": 0.991,
+    "score": 53.133
+   },
+   {
+    "file": "cand-1036.png",
+    "clip": 24.797,
+    "det": 0.837,
+    "heritage": 0.99,
+    "prefer": 0.996,
+    "score": 53.022
+   },
+   {
+    "file": "cand-1047.png",
+    "clip": 24.766,
+    "det": 0.866,
+    "heritage": 0.958,
+    "prefer": 0.999,
+    "score": 52.983
+   },
+   {
+    "file": "cand-1018.png",
+    "clip": 25.047,
+    "det": 0.808,
+    "heritage": 0.986,
+    "prefer": 0.999,
+    "score": 52.968
+   },
+   {
+    "file": "cand-1041.png",
+    "clip": 24.484,
+    "det": 0.87,
+    "heritage": 0.977,
+    "prefer": 0.997,
+    "score": 52.926
+   },
+   {
+    "file": "cand-1021.png",
+    "clip": 24.875,
+    "det": 0.808,
+    "heritage": 0.996,
+    "prefer": 0.998,
+    "score": 52.888
+   },
+   {
+    "file": "cand-1045.png",
+    "clip": 23.797,
+    "det": 0.866,
+    "heritage": 0.995,
+    "prefer": 0.995,
+    "score": 52.357
+   },
+   {
+    "file": "cand-1006.png",
+    "clip": 23.797,
+    "det": 0.851,
+    "heritage": 0.999,
+    "prefer": 0.995,
+    "score": 52.242
+   },
+   {
+    "file": "cand-1005.png",
+    "clip": 23.234,
+    "det": 0.908,
+    "heritage": 0.991,
+    "prefer": 0.987,
+    "score": 52.094
+   },
+   {
+    "file": "cand-1030.png",
+    "clip": 23.516,
+    "det": 0.849,
+    "heritage": 0.999,
+    "prefer": 0.989,
+    "score": 51.883
+   },
+   {
+    "file": "cand-1013.png",
+    "clip": 23.688,
+    "det": 0.815,
+    "heritage": 0.997,
+    "prefer": 0.999,
+    "score": 51.791
+   }
+  ],
+  "forced": false
+ },
+ "anchor_scores": {
+  "face-front": {
+   "seed": 7000,
+   "arc": 0.648,
+   "nsfw": 0.0001,
+   "under20": 0.0347,
+   "age_est": 24
+  },
+  "face-34": {
+   "seed": 7010,
+   "arc": 0.641,
+   "nsfw": 0.0001,
+   "under20": 0.0137,
+   "age_est": 25
+  },
+  "face-profile": {
+   "seed": 7020,
+   "arc": -0.361,
+   "nsfw": 0.0002,
+   "under20": 0.0362,
+   "age_est": 24
+  },
+  "body-front": {
+   "seed": 7031,
+   "arc": 0.592,
+   "nsfw": 0.0001,
+   "under20": 0.0314,
+   "age_est": 24
+  },
+  "body-34": {
+   "seed": 7041,
+   "arc": 0.618,
+   "nsfw": 0.0001,
+   "under20": 0.0441,
+   "age_est": 27
+  },
+  "body-back": {
+   "seed": 7051,
+   "arc": 0.5,
+   "nsfw": 0.0001,
+   "under20": 0.0594,
+   "age_est": 33,
+   "back": 0.986
+  },
+  "evening": {
+   "seed": 7061,
+   "arc": 0.657,
+   "nsfw": 0.0002,
+   "under20": 0.0182,
+   "age_est": 25
+  }
+ },
+ "failed_seeds": "lock-test images with no usable face are the null entries of 'arcs' in the face tests, in the order of 'tests'; set images lost are counted by reason in body_set.lost and expression_set.lost; per-seed logs of rejected set images were not kept: UNKNOWN"
+}

@@ -1,0 +1,188 @@
+{
+ "character_id": "CH05",
+ "display_name": "Vayuni",
+ "title": "the gale-weaver",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted (second retrain: expression images at 10 repeats)",
+ "retrain_missed_check": null,
+ "trigger": "rotn05",
+ "prompt_strings_verbatim": {
+  "subject": "adult Quechua Peruvian woman age 24, in her mid 20s, with Quechua Peruvian facial features",
+  "identity_tokens": "long wild windswept black hair tied back with a red cord, sun-bronzed brown skin, dark eyes, high cheekbones, petite wiry strong build",
+  "identity_tokens_dossier_original": "long wild windswept black hair tied back with a red cord, sun-bronzed brown skin, dark eyes, high cheekbones, petite wiry strong build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, heavy build, childlike, war bonnet, feather headdress, feather crown, feathers in her hair, headband",
+  "character_negative": "South Asian features, heavy build, childlike, war bonnet, feather headdress, feather crown, feathers in her hair, headband",
+  "signature_wardrobe": "a white and sky-blue layered silk dress with short sleeves and a modest neckline that streams in the wind, a woven patterned belt, leather wrist-guards",
+  "evening_wardrobe": "a white silk dress with a modest neckline and long sleeves, a red cord at the throat",
+  "land": "drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing.",
+  "light": "bright scattered skylight, white clouds as bounce",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Quechua Peruvian woman age 24, in her mid 20s, with Quechua Peruvian facial features, long wild windswept black hair tied back with a red cord, sun-bronzed brown skin, dark eyes, high cheekbones, petite wiry strong build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a white and sky-blue layered silk dress with short sleeves and a modest neckline that streams in the wind, a woven patterned belt, leather wrist-guards, standing in drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing., bright scattered skylight, white clouds as bounce, attractive, healthy clear skin, well-groomed, confident, fully clothed, Quechua Peruvian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn05, close-up portrait, facing camera, neutral expression, wearing a white and sky-blue layered silk dress with short sleeves and a modest neckline that streams in the wind, a woven patterned belt, leather wrist-guards, plain dark background, soft key light, adult Quechua Peruvian woman age 24, in her mid 20s, with Quechua Peruvian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Quechua Peruvian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn05, full body, standing facing camera, arms relaxed, wearing a white and sky-blue layered silk dress with short sleeves and a modest neckline that streams in the wind, a woven patterned belt, leather wrist-guards, in drifting rock islands in open sky, bridges of rope, cloud seas below; wind always moving, light always changing., bright scattered skylight, white clouds as bounce, adult Quechua Peruvian woman age 24, in her mid 20s, with Quechua Peruvian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Quechua Peruvian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long wild windswept black hair tied back with a red cord, sun-bronzed brown skin, dark eyes, high cheekbones, petite wiry strong build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Quechua Peruvian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "high cheekbones",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long wild windswept black hair tied back with a red cord",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "sun-bronzed brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "petite wiry strong build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "petite wiry strong build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "high cheekbones"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH05-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow (read through a loose dress)",
+   "source_anchor_id": "CH05-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms and lower legs",
+   "source_anchor_id": "CH05-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn05",
+  "trigger_tokens": "rotn05",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/05-vayuni/lora/rotn05.safetensors",
+  "sha256": "7621cb9fdf862b999b9fcfed0a285f8e7585105d818f2fd36b2101298c37f6d5",
+  "bytes": 170550692,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/05-vayuni/lora/rotn05.safetensors"
+  ],
+  "other_versions": {
+   "rotn05-v1.safetensors": {
+    "bytes": 170544860,
+    "sha256": "0ff6beaa1fa66212a38cc6e88fe675199c3a44b108bb541481df5b23da61a280",
+    "mtime": 1796902494
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

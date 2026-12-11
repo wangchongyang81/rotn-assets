@@ -1,0 +1,186 @@
+{
+ "character_id": "CH02",
+ "display_name": "Nila",
+ "title": "the star-reader",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn02",
+ "prompt_strings_verbatim": {
+  "subject": "adult Sámi Norwegian woman age 24, in her mid 20s, with Sámi Norwegian facial features",
+  "identity_tokens": "chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes, tall lean long-limbed build",
+  "identity_tokens_dossier_original": "chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes, tall lean long-limbed build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, warm skin, curvy, long hair, fur hood, fur hat, close-up, headshot, face only",
+  "character_negative": "South Asian features, warm skin, curvy, long hair, fur hood, fur hat, close-up, headshot, face only",
+  "signature_wardrobe": "a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain",
+  "evening_wardrobe": "a midnight-blue velvet column dress with a high neck and long sleeves, closed at the back, a silver star-chain worn down the back of the dress",
+  "land": "blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air.",
+  "light": "the star a hard white point, everything rimmed cyan-white",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Sámi Norwegian woman age 24, in her mid 20s, with Sámi Norwegian facial features, chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes, tall lean long-limbed build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain, standing in blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air., the star a hard white point, everything rimmed cyan-white, attractive, healthy clear skin, well-groomed, confident, fully clothed, Sámi Norwegian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn02, close-up portrait, facing camera, neutral expression, wearing a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain, plain dark background, soft key light, adult Sámi Norwegian woman age 24, in her mid 20s, with Sámi Norwegian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Sámi Norwegian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn02, full body, standing facing camera, arms relaxed, wearing a long navy silk astronomer's coat with a high collar and silver star-shaped buttons over slate wool, a brass astrolabe on a neck chain, in blue-ice tundra under one fixed star, the sky wheeling around it; perpetual blue hour, diamond dust in the air., the star a hard white point, everything rimmed cyan-white, adult Sámi Norwegian woman age 24, in her mid 20s, with Sámi Norwegian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Sámi Norwegian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, chin-length platinum blonde blunt bob, cool fair skin, pale grey-blue eyes, tall lean long-limbed build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Sámi Norwegian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "pale grey-blue eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "chin-length platinum blonde blunt bob",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "cool fair skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "tall lean long-limbed build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "tall lean long-limbed build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH02-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, high-set (read through a fitted column dress)",
+   "source_anchor_id": "CH02-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and full-length clothes cover arms and legs)",
+   "source_anchor_id": "CH02-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn02",
+  "trigger_tokens": "rotn02",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/02-nila/lora/rotn02.safetensors",
+  "sha256": "d1e027683fd759d0f4580075fc6d12606936366b80e70ba18166ff81f5028776",
+  "bytes": 170550004,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/02-nila/lora/rotn02.safetensors"
+  ],
+  "other_versions": {
+   "rotn02-v1.safetensors": {
+    "bytes": 170545060,
+    "sha256": "1eac812889817ac36549bfba58839675a44316c63b24fc628cfaa99c7f38948c",
+    "mtime": 1796833305
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

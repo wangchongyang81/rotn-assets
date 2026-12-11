@@ -1,0 +1,189 @@
+{
+ "character_id": "CH01",
+ "display_name": "Mitali",
+ "title": "the terrace gardener",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn01",
+ "prompt_strings_verbatim": {
+  "subject": "adult Filipina woman age 24, in her mid 20s, with Filipina facial features",
+  "identity_tokens": "waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders",
+  "identity_tokens_dossier_original": "waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale skin, thin frame, glamour makeup",
+  "character_negative": "South Asian features, pale skin, thin frame, glamour makeup",
+  "signature_wardrobe": "a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, silver anklets",
+  "evening_wardrobe": "a hand-woven terracotta silk pleated gown with a matching shawl around both shoulders and a fitted short-sleeved blouse, marigolds woven into her braid, dark eyeliner-lined eyes",
+  "land": "terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts.",
+  "light": "low gold raking across terrace lips",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Filipina woman age 24, in her mid 20s, with Filipina facial features, waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, standing in terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts., low gold raking across terrace lips, attractive, healthy clear skin, well-groomed, confident, fully clothed, Filipina face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn01, close-up portrait, facing camera, neutral expression, wearing a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, silver anklets, plain dark background, soft key light, adult Filipina woman age 24, in her mid 20s, with Filipina facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Filipina face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn01, full body, standing facing camera, arms relaxed, wearing a madder-red and indigo hand-printed cotton skirt tucked up at one hip, a fitted short-sleeved cropped blouse, a terracotta cloth seed sling across her body, a beaten brass leaf circlet in her hair, silver anklets, in terraced red-ochre canyons, cut so deep the terraces hold their own weather; late-afternoon heat, dust that hangs in shafts., low gold raking across terrace lips, adult Filipina woman age 24, in her mid 20s, with Filipina facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Filipina face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, waist-length dark brown hair in one heavy braid over her shoulder, warm brown skin, broad cheekbones, brown eyes, small scar through the left eyebrow, full figure with strong arms and shoulders"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Filipina",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "broad cheekbones, small scar through the left eyebrow",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "locked",
+   "value": "small scar through the left eyebrow",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "waist-length dark brown hair in one heavy braid over her shoulder",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "locked",
+   "value": "small scar through the left eyebrow",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "full figure with strong arms and shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "broad cheekbones",
+   "small scar through the left eyebrow"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH01-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round, moderately full (read through a fitted short blouse)",
+   "source_anchor_id": "CH01-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms",
+   "source_anchor_id": "CH01-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn01",
+  "trigger_tokens": "rotn01",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/01-mitali/lora/rotn01.safetensors",
+  "sha256": "bcc84545a07fe7e7e295f2694d362014473983e0720f5efa5fe7ae25ea9a6ee0",
+  "bytes": 170549900,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/01-mitali/lora/rotn01.safetensors"
+  ],
+  "other_versions": {
+   "rotn01-v1.safetensors": {
+    "bytes": 170544428,
+    "sha256": "bcd3618ed888a971ff3758505f3db14df21f5453582723865a635d00368832c4",
+    "mtime": 1796800129
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

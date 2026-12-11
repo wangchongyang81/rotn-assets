@@ -1,0 +1,2576 @@
+{
+ "character_id": "CH27",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "markers": {
+  "done": "",
+  "done2": ""
+ },
+ "first_lock_face_test": {
+  "best": {
+   "lora": "lora-27-000006.safetensors",
+   "arcs": [
+    0.796,
+    0.685,
+    0.71,
+    0.726,
+    null,
+    0.763,
+    0.736,
+    0.809,
+    0.731,
+    0.687,
+    null,
+    0.784
+   ],
+   "mean": 0.743,
+   "hero_mean": 0.526,
+   "min": 0.685,
+   "faces": 10,
+   "refined": [
+    4,
+    10
+   ],
+   "turned": [
+    10
+   ]
+  },
+  "locked": true,
+  "dataset_faces": 41,
+  "epochs": [
+   {
+    "lora": "lora-27.safetensors",
+    "arcs": [
+     0.796,
+     0.686,
+     0.685,
+     0.734,
+     null,
+     0.772,
+     0.672,
+     0.813,
+     0.767,
+     0.687,
+     null,
+     0.782
+    ],
+    "mean": 0.739,
+    "hero_mean": 0.515,
+    "min": 0.672,
+    "faces": 10,
+    "refined": [
+     4,
+     10
+    ],
+    "turned": [
+     10
+    ]
+   },
+   {
+    "lora": "lora-27-000006.safetensors",
+    "arcs": [
+     0.796,
+     0.685,
+     0.71,
+     0.726,
+     null,
+     0.763,
+     0.736,
+     0.809,
+     0.731,
+     0.687,
+     null,
+     0.784
+    ],
+    "mean": 0.743,
+    "hero_mean": 0.526,
+    "min": 0.685,
+    "faces": 10,
+    "refined": [
+     4,
+     10
+    ],
+    "turned": [
+     10
+    ]
+   },
+   {
+    "lora": "lora-27-000004.safetensors",
+    "arcs": [
+     0.672,
+     0.709,
+     0.728,
+     0.727,
+     null,
+     0.691,
+     null,
+     0.798,
+     null,
+     0.668,
+     null,
+     0.781
+    ],
+    "mean": 0.722,
+    "hero_mean": 0.506,
+    "min": 0.668,
+    "faces": 8,
+    "refined": [
+     4,
+     10
+    ],
+    "turned": [
+     10
+    ]
+   },
+   {
+    "lora": "lora-27-000002.safetensors",
+    "arcs": [
+     0.741,
+     0.691,
+     0.723,
+     0.768,
+     null,
+     0.684,
+     0.682,
+     0.741,
+     null,
+     0.603,
+     null,
+     0.773
+    ],
+    "mean": 0.712,
+    "hero_mean": 0.512,
+    "min": 0.603,
+    "faces": 9,
+    "refined": [
+     4,
+     10
+    ],
+    "turned": [
+     10
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "leaning against a wall, arms folded",
+    "place": "white travertine terraces with pools of mint-green water and drifting steam",
+    "prop": "holding a map",
+    "light": "soft steam-diffused light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "writing at a desk",
+    "place": "a ship's deck",
+    "prop": "no prop",
+    "light": "lantern light with warm rim",
+    "wardrobe": "evening",
+    "expression": "laughing",
+    "wardrobe_text": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs"
+   },
+   {
+    "framing": "profile half body",
+    "pose": "laughing with head thrown back",
+    "place": "a ship's deck",
+    "prop": "holding a cup of tea",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "evening",
+    "expression": "thoughtful",
+    "wardrobe_text": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "forge canyons, sparks rising like weather, slag rivers.",
+    "prop": "holding a cup of tea",
+    "light": "white-gold forge key",
+    "wardrobe": "a simple long-sleeved linen travel outfit",
+    "expression": "playful smirk",
+    "wardrobe_text": "a simple long-sleeved linen travel outfit"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "walking toward camera",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a lantern",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "laughing",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "lying on her side reading",
+    "place": "a firelit tavern",
+    "prop": "holding a map",
+    "light": "hard noon sun",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "holding a map",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "a formal court gown with long sleeves and a high neckline",
+    "expression": "sultry half-lidded gaze",
+    "wardrobe_text": "a formal court gown with long sleeves and a high neckline"
+   },
+   {
+    "framing": "close-up portrait",
+    "pose": "resting her head on folded arms",
+    "place": "a ship's deck",
+    "prop": "holding a flower",
+    "light": "golden hour backlight",
+    "wardrobe": "layered winter furs with long sleeves",
+    "expression": "laughing",
+    "wardrobe_text": "layered winter furs with long sleeves"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "pouring from a jug",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a cup of tea",
+    "light": "soft window light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "surprised",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "pouring from a jug",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "with a scarf blowing in wind",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "signature",
+    "expression": "playful smirk",
+    "wardrobe_text": "an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden walking staff"
+   },
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "climbing stone steps",
+    "place": "a bedroom with sheer curtains and morning light",
+    "prop": "holding a sword lowered",
+    "light": "overcast diffuse light",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "serious",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "crouching to touch the ground",
+    "place": "a rain-wet city street at night",
+    "prop": "holding a flower",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "a light summer dress with short sleeves and a round neckline",
+    "expression": "serious",
+    "wardrobe_text": "a light summer dress with short sleeves and a round neckline"
+   }
+  ]
+ },
+ "retrain_face_test": {
+  "best": {
+   "lora": "lora-27-000004.safetensors",
+   "arcs": [
+    null,
+    0.752,
+    0.686,
+    0.764,
+    null,
+    0.738,
+    0.732,
+    0.758,
+    null,
+    0.644,
+    0.754,
+    0.785
+   ],
+   "mean": 0.735,
+   "hero_mean": 0.54,
+   "min": 0.644,
+   "faces": 9,
+   "refined": [
+    0,
+    4,
+    9,
+    10
+   ],
+   "turned": [
+    0
+   ]
+  },
+  "locked": true,
+  "dataset_faces": 41,
+  "epochs": [
+   {
+    "lora": "lora-27.safetensors",
+    "arcs": [
+     0.736,
+     0.681,
+     0.686,
+     0.769,
+     null,
+     0.725,
+     0.742,
+     0.774,
+     0.762,
+     0.725,
+     0.557,
+     0.769
+    ],
+    "mean": 0.721,
+    "hero_mean": 0.527,
+    "min": 0.557,
+    "faces": 11,
+    "refined": [
+     0,
+     4,
+     9,
+     10
+    ],
+    "turned": []
+   },
+   {
+    "lora": "lora-27-000006.safetensors",
+    "arcs": [
+     0.691,
+     0.697,
+     0.698,
+     0.754,
+     null,
+     0.747,
+     0.71,
+     0.776,
+     0.765,
+     0.658,
+     0.378,
+     0.779
+    ],
+    "mean": 0.696,
+    "hero_mean": 0.502,
+    "min": 0.378,
+    "faces": 11,
+    "refined": [
+     4,
+     9,
+     10
+    ],
+    "turned": []
+   },
+   {
+    "lora": "lora-27-000004.safetensors",
+    "arcs": [
+     null,
+     0.752,
+     0.686,
+     0.764,
+     null,
+     0.738,
+     0.732,
+     0.758,
+     null,
+     0.644,
+     0.754,
+     0.785
+    ],
+    "mean": 0.735,
+    "hero_mean": 0.54,
+    "min": 0.644,
+    "faces": 9,
+    "refined": [
+     0,
+     4,
+     9,
+     10
+    ],
+    "turned": [
+     0
+    ]
+   },
+   {
+    "lora": "lora-27-000002.safetensors",
+    "arcs": [
+     0.49,
+     0.696,
+     0.719,
+     0.765,
+     null,
+     0.736,
+     0.608,
+     0.648,
+     0.699,
+     0.566,
+     null,
+     0.752
+    ],
+    "mean": 0.668,
+    "hero_mean": 0.469,
+    "min": 0.49,
+    "faces": 10,
+    "refined": [
+     0,
+     4,
+     10
+    ],
+    "turned": [
+     10
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "leaning against a wall, arms folded",
+    "place": "white travertine terraces with pools of mint-green water and drifting steam",
+    "prop": "holding a map",
+    "light": "soft steam-diffused light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "writing at a desk",
+    "place": "a ship's deck",
+    "prop": "no prop",
+    "light": "lantern light with warm rim",
+    "wardrobe": "evening",
+    "expression": "laughing",
+    "wardrobe_text": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs"
+   },
+   {
+    "framing": "profile half body",
+    "pose": "laughing with head thrown back",
+    "place": "a ship's deck",
+    "prop": "holding a cup of tea",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "evening",
+    "expression": "thoughtful",
+    "wardrobe_text": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs"
+   },
+   {
+    "framing": "head and shoulders",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "forge canyons, sparks rising like weather, slag rivers.",
+    "prop": "holding a cup of tea",
+    "light": "white-gold forge key",
+    "wardrobe": "a simple long-sleeved linen travel outfit",
+    "expression": "playful smirk",
+    "wardrobe_text": "a simple long-sleeved linen travel outfit"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "walking toward camera",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a lantern",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "laughing",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "lying on her side reading",
+    "place": "a firelit tavern",
+    "prop": "holding a map",
+    "light": "hard noon sun",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "tender",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "reclining on cushions, propped on one elbow",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "holding a map",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "a formal court gown with long sleeves and a high neckline",
+    "expression": "sultry half-lidded gaze",
+    "wardrobe_text": "a formal court gown with long sleeves and a high neckline"
+   },
+   {
+    "framing": "close-up portrait",
+    "pose": "resting her head on folded arms",
+    "place": "a ship's deck",
+    "prop": "holding a flower",
+    "light": "golden hour backlight",
+    "wardrobe": "layered winter furs with long sleeves",
+    "expression": "laughing",
+    "wardrobe_text": "layered winter furs with long sleeves"
+   },
+   {
+    "framing": "three-quarter body",
+    "pose": "pouring from a jug",
+    "place": "a market lane with silk awnings",
+    "prop": "holding a cup of tea",
+    "light": "soft window light",
+    "wardrobe": "long-sleeved riding clothes",
+    "expression": "surprised",
+    "wardrobe_text": "long-sleeved riding clothes"
+   },
+   {
+    "framing": "low angle full body",
+    "pose": "pouring from a jug",
+    "place": "a lotus-sea where the preserver-god dreamed the world; still water to every horizon, stars visible by day, giant buds that hold sleeping places.",
+    "prop": "with a scarf blowing in wind",
+    "light": "soft pearl dream-light from below the water",
+    "wardrobe": "signature",
+    "expression": "playful smirk",
+    "wardrobe_text": "an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden walking staff"
+   },
+   {
+    "framing": "full body from behind, looking over shoulder",
+    "pose": "climbing stone steps",
+    "place": "a bedroom with sheer curtains and morning light",
+    "prop": "holding a sword lowered",
+    "light": "overcast diffuse light",
+    "wardrobe": "a loose long-sleeved silk tunic and wide trousers",
+    "expression": "serious",
+    "wardrobe_text": "a loose long-sleeved silk tunic and wide trousers"
+   },
+   {
+    "framing": "high angle three-quarter body",
+    "pose": "crouching to touch the ground",
+    "place": "a rain-wet city street at night",
+    "prop": "holding a flower",
+    "light": "morning road, long shadows forward",
+    "wardrobe": "a light summer dress with short sleeves and a round neckline",
+    "expression": "serious",
+    "wardrobe_text": "a light summer dress with short sleeves and a round neckline"
+   }
+  ]
+ },
+ "acceptance_checks": {
+  "accepted": true,
+  "body_ok": true,
+  "expr_ok": true,
+  "neck_ok": true,
+  "age_ok": true,
+  "neck": {
+   "cap": 0.68,
+   "first": 0.597,
+   "new": 0.583,
+   "reads_first": [
+    0.618,
+    0.541,
+    0.601,
+    0.617,
+    0.529,
+    0.496,
+    0.601,
+    0.594
+   ],
+   "reads_new": [
+    0.6,
+    0.584,
+    0.564,
+    0.615,
+    0.534,
+    0.514,
+    0.61,
+    0.581
+   ]
+  },
+  "bars": {
+   "reads": 12,
+   "need": 6,
+   "gap": 0.1,
+   "drift": 0.15,
+   "close": 0.5,
+   "shown": 0.5,
+   "held": 5,
+   "age_more": 0.25
+  },
+  "push": {
+   "lead": "sturdy full figure, sturdy full figure",
+   "against": "slim, slender, skinny, thin, narrow shoulders, narrow hips, petite"
+  },
+  "reference": {
+   "n": 12,
+   "chest": 0.772,
+   "waist": 0.653,
+   "hip": 0.808,
+   "shoulder": 0.639,
+   "waist_hip": 0.796
+  },
+  "first_alone": {
+   "n": 12,
+   "chest": 0.706,
+   "waist": 0.6,
+   "hip": 0.76,
+   "shoulder": 0.562,
+   "waist_hip": 0.794
+  },
+  "new_alone": {
+   "n": 12,
+   "chest": 0.728,
+   "waist": 0.637,
+   "hip": 0.746,
+   "shoulder": 0.572,
+   "waist_hip": 0.847
+  },
+  "width": {
+   "reference": 2.22,
+   "first": 2.07,
+   "new": 2.117,
+   "new_told": 2.178
+  },
+  "body": "with nothing named the new lock sits 0.047 from the first lock; with her build named it draws 2.178 where the first lock draws 2.22 (0.042 apart); allowed 0.15 (the build named sits 0.150 from the first lock's own and is carried by the prompt)",
+  "reads": {
+   "reference": [
+    {
+     "chest": 0.797,
+     "waist": 0.626,
+     "hip": 0.765,
+     "shoulder": 0.628,
+     "waist_hip": 0.818,
+     "head": 0.404
+    },
+    {
+     "chest": 0.761,
+     "waist": 0.695,
+     "hip": 0.809,
+     "shoulder": 0.618,
+     "waist_hip": 0.859,
+     "head": 0.383
+    },
+    {
+     "chest": 0.698,
+     "waist": 0.652,
+     "hip": 0.786,
+     "shoulder": 0.598,
+     "waist_hip": 0.83,
+     "head": 0.379
+    },
+    {
+     "chest": 0.903,
+     "waist": 0.693,
+     "hip": 0.876,
+     "shoulder": 0.719,
+     "waist_hip": 0.791,
+     "head": 0.429
+    },
+    {
+     "chest": 0.729,
+     "waist": 0.609,
+     "hip": 0.732,
+     "shoulder": 0.603,
+     "waist_hip": 0.832,
+     "head": 0.393
+    },
+    {
+     "chest": 0.812,
+     "waist": 0.691,
+     "hip": 0.842,
+     "shoulder": 0.652,
+     "waist_hip": 0.821,
+     "head": 0.431
+    },
+    {
+     "chest": 0.908,
+     "waist": 0.727,
+     "hip": 0.923,
+     "shoulder": 0.755,
+     "waist_hip": 0.788,
+     "head": 0.424
+    },
+    {
+     "chest": 0.76,
+     "waist": 0.654,
+     "hip": 0.817,
+     "shoulder": 0.661,
+     "waist_hip": 0.8,
+     "head": 0.416
+    },
+    {
+     "chest": 0.726,
+     "waist": 0.554,
+     "hip": 0.768,
+     "shoulder": 0.616,
+     "waist_hip": 0.721,
+     "head": 0.429
+    },
+    {
+     "chest": 0.742,
+     "waist": 0.564,
+     "hip": 0.742,
+     "shoulder": 0.578,
+     "waist_hip": 0.76,
+     "head": 0.382
+    },
+    {
+     "chest": 0.782,
+     "waist": 0.622,
+     "hip": 0.806,
+     "shoulder": 0.653,
+     "waist_hip": 0.772,
+     "head": 0.412
+    },
+    {
+     "chest": 0.887,
+     "waist": 0.663,
+     "hip": 0.857,
+     "shoulder": 0.649,
+     "waist_hip": 0.774,
+     "head": 0.438
+    }
+   ],
+   "first": [
+    {
+     "chest": 0.698,
+     "waist": 0.592,
+     "hip": 0.783,
+     "shoulder": 0.564,
+     "waist_hip": 0.756,
+     "head": 0.406
+    },
+    {
+     "chest": 0.798,
+     "waist": 0.7,
+     "hip": 0.787,
+     "shoulder": 0.581,
+     "waist_hip": 0.889,
+     "head": 0.388
+    },
+    {
+     "chest": 0.684,
+     "waist": 0.602,
+     "hip": 0.749,
+     "shoulder": 0.586,
+     "waist_hip": 0.804,
+     "head": 0.381
+    },
+    {
+     "chest": 0.758,
+     "waist": 0.598,
+     "hip": 0.762,
+     "shoulder": 0.567,
+     "waist_hip": 0.785,
+     "head": 0.414
+    },
+    {
+     "chest": 0.644,
+     "waist": 0.554,
+     "hip": 0.745,
+     "shoulder": 0.539,
+     "waist_hip": 0.744,
+     "head": 0.39
+    },
+    {
+     "chest": 0.695,
+     "waist": 0.632,
+     "hip": 0.714,
+     "shoulder": 0.552,
+     "waist_hip": 0.885,
+     "head": 0.364
+    },
+    {
+     "chest": 0.788,
+     "waist": 0.63,
+     "hip": 0.771,
+     "shoulder": 0.634,
+     "waist_hip": 0.817,
+     "head": 0.427
+    },
+    {
+     "chest": 0.715,
+     "waist": 0.59,
+     "hip": 0.762,
+     "shoulder": 0.553,
+     "waist_hip": 0.774,
+     "head": 0.384
+    },
+    {
+     "chest": 0.734,
+     "waist": 0.658,
+     "hip": 0.759,
+     "shoulder": 0.561,
+     "waist_hip": 0.867,
+     "head": 0.395
+    },
+    {
+     "chest": 0.658,
+     "waist": 0.597,
+     "hip": 0.69,
+     "shoulder": 0.505,
+     "waist_hip": 0.865,
+     "head": 0.343
+    },
+    {
+     "chest": 0.743,
+     "waist": 0.633,
+     "hip": 0.819,
+     "shoulder": 0.592,
+     "waist_hip": 0.773,
+     "head": 0.412
+    },
+    {
+     "chest": 0.654,
+     "waist": 0.583,
+     "hip": 0.758,
+     "shoulder": 0.55,
+     "waist_hip": 0.769,
+     "head": 0.389
+    }
+   ],
+   "new": [
+    {
+     "chest": 0.69,
+     "waist": 0.61,
+     "hip": 0.719,
+     "shoulder": 0.541,
+     "waist_hip": 0.848,
+     "head": 0.385
+    },
+    {
+     "chest": 0.707,
+     "waist": 0.639,
+     "hip": 0.738,
+     "shoulder": 0.565,
+     "waist_hip": 0.866,
+     "head": 0.402
+    },
+    {
+     "chest": 0.772,
+     "waist": 0.644,
+     "hip": 0.819,
+     "shoulder": 0.617,
+     "waist_hip": 0.786,
+     "head": 0.402
+    },
+    {
+     "chest": 0.81,
+     "waist": 0.67,
+     "hip": 0.791,
+     "shoulder": 0.65,
+     "waist_hip": 0.847,
+     "head": 0.394
+    },
+    {
+     "chest": 0.892,
+     "waist": 0.716,
+     "hip": 0.809,
+     "shoulder": 0.727,
+     "waist_hip": 0.885,
+     "head": 0.453
+    },
+    {
+     "chest": 0.741,
+     "waist": 0.683,
+     "hip": 0.842,
+     "shoulder": 0.585,
+     "waist_hip": 0.811,
+     "head": 0.371
+    },
+    {
+     "chest": 0.793,
+     "waist": 0.594,
+     "hip": 0.75,
+     "shoulder": 0.591,
+     "waist_hip": 0.792,
+     "head": 0.427
+    },
+    {
+     "chest": 0.748,
+     "waist": 0.634,
+     "hip": 0.82,
+     "shoulder": 0.577,
+     "waist_hip": 0.773,
+     "head": 0.429
+    },
+    {
+     "chest": 0.64,
+     "waist": 0.555,
+     "hip": 0.647,
+     "shoulder": 0.506,
+     "waist_hip": 0.858,
+     "head": 0.339
+    },
+    {
+     "chest": 0.715,
+     "waist": 0.646,
+     "hip": 0.735,
+     "shoulder": 0.543,
+     "waist_hip": 0.879,
+     "head": 0.359
+    },
+    {
+     "chest": 0.695,
+     "waist": 0.572,
+     "hip": 0.709,
+     "shoulder": 0.533,
+     "waist_hip": 0.807,
+     "head": 0.375
+    },
+    {
+     "chest": 0.672,
+     "waist": 0.632,
+     "hip": 0.741,
+     "shoulder": 0.567,
+     "waist_hip": 0.853,
+     "head": 0.377
+    }
+   ]
+  },
+  "not_read": {
+   "reference": {
+    "arms not raised": 8
+   },
+   "first": {
+    "turned away from the camera": 4,
+    "arms not raised": 2
+   },
+   "new": {
+    "arms not raised": 1
+   },
+   "new_told": {
+    "arms not raised": 12,
+    "2 outlines": 1
+   }
+  },
+  "gate_turned_down": {
+   "first": {
+    "told": [
+     0,
+     20,
+     [
+      27,
+      24,
+      22,
+      24,
+      26,
+      26,
+      26,
+      23,
+      25,
+      25,
+      23,
+      25,
+      24,
+      23,
+      26,
+      24,
+      23,
+      23,
+      27,
+      23
+     ]
+    ],
+    "alone": [
+     0,
+     18,
+     [
+      24,
+      24,
+      23,
+      24,
+      32,
+      24,
+      24,
+      25,
+      28,
+      26,
+      25,
+      22,
+      26,
+      24,
+      30,
+      22,
+      27,
+      29
+     ]
+    ],
+    "necks": [
+     0,
+     8,
+     [
+      23,
+      22,
+      23,
+      24,
+      26,
+      22,
+      23,
+      22
+     ]
+    ]
+   },
+   "new": {
+    "alone": [
+     0,
+     13,
+     [
+      24,
+      24,
+      26,
+      24,
+      26,
+      23,
+      25,
+      25,
+      24,
+      24,
+      25,
+      26,
+      24
+     ]
+    ],
+    "told": [
+     0,
+     25,
+     [
+      25,
+      28,
+      25,
+      26,
+      27,
+      25,
+      28,
+      26,
+      23,
+      27,
+      25,
+      27,
+      24,
+      25,
+      29,
+      26,
+      25,
+      24,
+      30,
+      25,
+      26,
+      27,
+      24,
+      26,
+      25
+     ]
+    ],
+    "necks": [
+     0,
+     8,
+     [
+      24,
+      24,
+      24,
+      25,
+      24,
+      23,
+      24,
+      24
+     ]
+    ]
+   }
+  },
+  "held_first": [
+   "joy",
+   "laughter"
+  ],
+  "held_new": [
+   "anger",
+   "fear",
+   "joy",
+   "laughter",
+   "surprise",
+   "tenderness"
+  ],
+  "expressions_first": {
+   "joy": [
+    {
+     "gate": true,
+     "arc": 0.765,
+     "shows": 0.993,
+     "arc_hero": 0.765,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.728,
+     "shows": 0.992,
+     "arc_hero": 0.728,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    }
+   ],
+   "laughter": [
+    {
+     "gate": true,
+     "arc": 0.657,
+     "shows": 0.994,
+     "arc_hero": 0.598,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.663,
+     "shows": 0.994,
+     "arc_hero": 0.634,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    }
+   ],
+   "anger": [
+    {
+     "gate": true,
+     "arc": 0.772,
+     "shows": 0.031,
+     "arc_hero": 0.772,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.646,
+     "shows": 0.337,
+     "arc_hero": 0.646,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "sorrow": [
+    {
+     "gate": true,
+     "arc": 0.765,
+     "shows": 0.009,
+     "arc_hero": 0.765,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.7,
+     "shows": 0.003,
+     "arc_hero": 0.7,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "fear": [
+    {
+     "gate": true,
+     "arc": 0.774,
+     "shows": 0.0,
+     "arc_hero": 0.774,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.733,
+     "shows": 0.0,
+     "arc_hero": 0.733,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "surprise": [
+    {
+     "gate": true,
+     "arc": 0.817,
+     "shows": 0.0,
+     "arc_hero": 0.817,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.844,
+     "shows": 0.0,
+     "arc_hero": 0.844,
+     "reads": [
+      "neutral",
+      "neutral"
+     ],
+     "held": false
+    }
+   ],
+   "contempt": [
+    {
+     "gate": true,
+     "arc": 0.844,
+     "shows": 0.009,
+     "arc_hero": 0.844,
+     "reads": [
+      "neutral",
+      "neutral"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.827,
+     "shows": 0.026,
+     "arc_hero": 0.827,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "tenderness": [
+    {
+     "gate": true,
+     "arc": 0.712,
+     "shows": 0.038,
+     "arc_hero": 0.712,
+     "reads": [
+      "neutral",
+      "happy"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.822,
+     "shows": 0.005,
+     "arc_hero": 0.822,
+     "reads": [
+      "neutral",
+      "neutral"
+     ],
+     "held": false
+    }
+   ]
+  },
+  "expressions_new": {
+   "joy": [
+    {
+     "gate": true,
+     "arc": 0.691,
+     "shows": 0.993,
+     "arc_hero": 0.685,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.704,
+     "shows": 0.994,
+     "arc_hero": 0.625,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    }
+   ],
+   "laughter": [
+    {
+     "gate": true,
+     "arc": 0.598,
+     "shows": 0.991,
+     "arc_hero": 0.455,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.655,
+     "shows": 0.941,
+     "arc_hero": 0.495,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    }
+   ],
+   "anger": [
+    {
+     "gate": true,
+     "arc": 0.675,
+     "shows": 0.988,
+     "arc_hero": 0.555,
+     "reads": [
+      "angry",
+      "fear"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.691,
+     "shows": 0.987,
+     "arc_hero": 0.581,
+     "reads": [
+      "angry",
+      "fear"
+     ],
+     "held": true
+    }
+   ],
+   "sorrow": [
+    {
+     "gate": true,
+     "arc": 0.657,
+     "shows": 0.424,
+     "arc_hero": 0.657,
+     "reads": [
+      "angry",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.662,
+     "shows": 0.047,
+     "arc_hero": 0.662,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "fear": [
+    {
+     "gate": true,
+     "arc": 0.618,
+     "shows": 0.751,
+     "arc_hero": 0.521,
+     "reads": [
+      "angry",
+      "fear"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.704,
+     "shows": 0.542,
+     "arc_hero": 0.645,
+     "reads": [
+      "angry",
+      "fear"
+     ],
+     "held": true
+    }
+   ],
+   "surprise": [
+    {
+     "gate": true,
+     "arc": 0.702,
+     "shows": 0.51,
+     "arc_hero": 0.665,
+     "reads": [
+      "sad",
+      "surprise"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.716,
+     "shows": 0.342,
+     "arc_hero": 0.64,
+     "reads": [
+      "angry",
+      "happy"
+     ],
+     "held": false
+    }
+   ],
+   "contempt": [
+    {
+     "gate": true,
+     "arc": 0.753,
+     "shows": 0.015,
+     "arc_hero": 0.753,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    },
+    {
+     "gate": true,
+     "arc": 0.841,
+     "shows": 0.011,
+     "arc_hero": 0.841,
+     "reads": [
+      "neutral",
+      "sad"
+     ],
+     "held": false
+    }
+   ],
+   "tenderness": [
+    {
+     "gate": true,
+     "arc": 0.702,
+     "shows": 0.994,
+     "arc_hero": 0.643,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    },
+    {
+     "gate": true,
+     "arc": 0.684,
+     "shows": 0.992,
+     "arc_hero": 0.616,
+     "reads": [
+      "happy",
+      "happy"
+     ],
+     "held": true
+    }
+   ]
+  },
+  "proof_body": {
+   "body-11": 0.469,
+   "body-12": 0.436,
+   "body-13": 0.492,
+   "body-21": 0.492,
+   "body-22": 0.516,
+   "body-23": 0.5,
+   "body-31": 0.568,
+   "body-32": 0.536,
+   "body-33": 0.524
+  },
+  "minutes": 31.3
+ },
+ "acceptance_checks_first_retrain": null,
+ "acceptance_checks_weighted_expression_retrain": null,
+ "body_set": {
+  "kept": 21,
+  "tries": 42,
+  "lost": {
+   "gate": 1,
+   "face": 0,
+   "match": 9,
+   "outfit": 3,
+   "read": 0,
+   "fit": 0,
+   "cut": 4,
+   "behind": 1,
+   "neck": 0
+  },
+  "outfits": 6,
+  "ref": {
+   "n": 21,
+   "hip_shoulder": 0.624,
+   "hip_shoulder_n": 21,
+   "hip_shoulder_spread": 0.045,
+   "head_torso": 0.425,
+   "head_torso_n": 21,
+   "head_torso_spread": 0.061,
+   "leg_torso": 1.732,
+   "leg_torso_n": 9,
+   "leg_torso_spread": 0.055,
+   "build": [
+    0.1295,
+    0.0605,
+    0.3382,
+    0.0397,
+    0.1389,
+    0.1195,
+    0.1207,
+    0.0532
+   ],
+   "own": 0.1655
+  },
+  "refit": true,
+  "fit": true,
+  "minutes": 18.4
+ },
+ "expression_set": {
+  "kept": 16,
+  "tries": 24,
+  "lost": {
+   "gate": 0,
+   "face": 0,
+   "match": 6,
+   "outfit": 0,
+   "read": 0,
+   "fit": 0,
+   "cut": 0,
+   "behind": 0,
+   "shown": 2,
+   "moved": 0,
+   "neck": 0
+  },
+  "short": {},
+  "expressions": [
+   "anger",
+   "contempt",
+   "fear",
+   "joy",
+   "laughter",
+   "sorrow",
+   "surprise",
+   "tenderness"
+  ],
+  "strengths": {
+   "joy": [
+    1.0,
+    1.0
+   ],
+   "laughter": [
+    1.0,
+    0.7
+   ],
+   "anger": [
+    1.0,
+    0.7
+   ],
+   "sorrow": [
+    1.0,
+    1.0
+   ],
+   "fear": [
+    1.0,
+    1.0
+   ],
+   "surprise": [
+    1.0,
+    1.0
+   ],
+   "contempt": [
+    1.0,
+    1.0
+   ],
+   "tenderness": [
+    1.0,
+    0.7
+   ]
+  },
+  "source": "livep",
+  "minutes": 1.8
+ },
+ "first_run_dataset_images": 0,
+ "hero_pick": {
+  "hero": {
+   "file": "cand-1035.png",
+   "clip": 32.125,
+   "det": 0.869,
+   "heritage": 1.0,
+   "checks": {
+    "head uncovered": 0.959,
+    "calm mouth": 1.0
+   },
+   "yaw": 3.8,
+   "pitch": 13.0,
+   "face_px": 241,
+   "bbox": [
+    388,
+    211,
+    630,
+    524
+   ],
+   "under20": 0.0773,
+   "age_est": 25,
+   "score": 68.125
+  },
+  "ranked": [
+   {
+    "file": "cand-1035.png",
+    "clip": 32.125,
+    "det": 0.869,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.959,
+     "calm mouth": 1.0
+    },
+    "yaw": 3.8,
+    "pitch": 13.0,
+    "face_px": 241,
+    "bbox": [
+     388,
+     211,
+     630,
+     524
+    ],
+    "under20": 0.0773,
+    "age_est": 25,
+    "score": 68.125
+   },
+   {
+    "file": "cand-1029.png",
+    "clip": 32.688,
+    "det": 0.861,
+    "heritage": 0.997,
+    "checks": {
+     "head uncovered": 0.984,
+     "calm mouth": 1.0
+    },
+    "yaw": 29.4,
+    "pitch": 18.4,
+    "face_px": 440,
+    "bbox": [
+     396,
+     247,
+     837,
+     798
+    ],
+    "under20": 0.0585,
+    "age_est": 25,
+    "score": 67.217
+   },
+   {
+    "file": "cand-1032.png",
+    "clip": 31.031,
+    "det": 0.809,
+    "heritage": 0.999,
+    "checks": {
+     "head uncovered": 0.96,
+     "calm mouth": 1.0
+    },
+    "yaw": 1.3,
+    "pitch": 7.8,
+    "face_px": 262,
+    "bbox": [
+     425,
+     147,
+     688,
+     489
+    ],
+    "under20": 0.0665,
+    "age_est": 24,
+    "score": 67.189
+   },
+   {
+    "file": "cand-1037.png",
+    "clip": 30.25,
+    "det": 0.837,
+    "heritage": 0.995,
+    "checks": {
+     "head uncovered": 0.985,
+     "calm mouth": 1.0
+    },
+    "yaw": 5.9,
+    "pitch": 8.5,
+    "face_px": 284,
+    "bbox": [
+     343,
+     170,
+     627,
+     536
+    ],
+    "under20": 0.0564,
+    "age_est": 25,
+    "score": 67.141
+   },
+   {
+    "file": "cand-1028.png",
+    "clip": 30.859,
+    "det": 0.864,
+    "heritage": 0.999,
+    "checks": {
+     "head uncovered": 0.988,
+     "calm mouth": 1.0
+    },
+    "yaw": 4.3,
+    "pitch": 19.8,
+    "face_px": 539,
+    "bbox": [
+     293,
+     303,
+     832,
+     1018
+    ],
+    "under20": 0.1544,
+    "age_est": 25,
+    "score": 66.967
+   },
+   {
+    "file": "cand-1012.png",
+    "clip": 31.547,
+    "det": 0.872,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.982,
+     "calm mouth": 1.0
+    },
+    "yaw": 15.7,
+    "pitch": 8.0,
+    "face_px": 244,
+    "bbox": [
+     448,
+     209,
+     693,
+     508
+    ],
+    "under20": 0.1724,
+    "age_est": 26,
+    "score": 66.229
+   },
+   {
+    "file": "cand-1016.png",
+    "clip": 29.656,
+    "det": 0.912,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.957,
+     "calm mouth": 0.999
+    },
+    "yaw": 7.0,
+    "pitch": 6.6,
+    "face_px": 244,
+    "bbox": [
+     381,
+     132,
+     626,
+     458
+    ],
+    "under20": 0.1517,
+    "age_est": 27,
+    "score": 65.771
+   },
+   {
+    "file": "cand-1008.png",
+    "clip": 29.25,
+    "det": 0.844,
+    "heritage": 0.994,
+    "checks": {
+     "head uncovered": 0.994,
+     "calm mouth": 1.0
+    },
+    "yaw": 3.9,
+    "pitch": 13.2,
+    "face_px": 403,
+    "bbox": [
+     269,
+     213,
+     673,
+     740
+    ],
+    "under20": 0.1764,
+    "age_est": 27,
+    "score": 65.743
+   },
+   {
+    "file": "cand-1047.png",
+    "clip": 29.828,
+    "det": 0.864,
+    "heritage": 0.991,
+    "checks": {
+     "head uncovered": 0.966,
+     "calm mouth": 1.0
+    },
+    "yaw": 20.6,
+    "pitch": 10.2,
+    "face_px": 298,
+    "bbox": [
+     308,
+     327,
+     606,
+     738
+    ],
+    "under20": 0.0744,
+    "age_est": 27,
+    "score": 65.616
+   },
+   {
+    "file": "cand-1043.png",
+    "clip": 30.438,
+    "det": 0.813,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.964,
+     "calm mouth": 1.0
+    },
+    "yaw": 11.5,
+    "pitch": 9.1,
+    "face_px": 392,
+    "bbox": [
+     367,
+     182,
+     760,
+     698
+    ],
+    "under20": 0.2297,
+    "age_est": 28,
+    "score": 65.413
+   },
+   {
+    "file": "cand-1039.png",
+    "clip": 27.781,
+    "det": 0.891,
+    "heritage": 0.989,
+    "checks": {
+     "head uncovered": 0.974,
+     "calm mouth": 1.0
+    },
+    "yaw": 4.5,
+    "pitch": 5.8,
+    "face_px": 421,
+    "bbox": [
+     310,
+     248,
+     732,
+     828
+    ],
+    "under20": 0.0753,
+    "age_est": 25,
+    "score": 65.356
+   },
+   {
+    "file": "cand-1024.png",
+    "clip": 29.609,
+    "det": 0.884,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.968,
+     "calm mouth": 0.999
+    },
+    "yaw": 19.2,
+    "pitch": 11.2,
+    "face_px": 227,
+    "bbox": [
+     517,
+     157,
+     745,
+     453
+    ],
+    "under20": 0.0504,
+    "age_est": 27,
+    "score": 64.864
+   },
+   {
+    "file": "cand-1042.png",
+    "clip": 27.688,
+    "det": 0.888,
+    "heritage": 0.982,
+    "checks": {
+     "head uncovered": 0.991,
+     "calm mouth": 1.0
+    },
+    "yaw": 3.0,
+    "pitch": 7.2,
+    "face_px": 420,
+    "bbox": [
+     308,
+     196,
+     728,
+     757
+    ],
+    "under20": 0.1853,
+    "age_est": 26,
+    "score": 64.562
+   },
+   {
+    "file": "cand-1026.png",
+    "clip": 27.953,
+    "det": 0.902,
+    "heritage": 0.855,
+    "checks": {
+     "head uncovered": 0.979,
+     "calm mouth": 1.0
+    },
+    "yaw": 4.7,
+    "pitch": 6.3,
+    "face_px": 447,
+    "bbox": [
+     340,
+     177,
+     788,
+     788
+    ],
+    "under20": 0.0593,
+    "age_est": 25,
+    "score": 64.487
+   },
+   {
+    "file": "cand-1005.png",
+    "clip": 26.344,
+    "det": 0.832,
+    "heritage": 0.99,
+    "checks": {
+     "head uncovered": 0.974,
+     "calm mouth": 1.0
+    },
+    "yaw": 2.0,
+    "pitch": 10.2,
+    "face_px": 319,
+    "bbox": [
+     312,
+     200,
+     631,
+     616
+    ],
+    "under20": 0.0302,
+    "age_est": 29,
+    "score": 63.929
+   },
+   {
+    "file": "cand-1045.png",
+    "clip": 29.812,
+    "det": 0.871,
+    "heritage": 1.0,
+    "checks": {
+     "head uncovered": 0.976,
+     "calm mouth": 1.0
+    },
+    "yaw": 1.2,
+    "pitch": 12.7,
+    "face_px": 183,
+    "bbox": [
+     388,
+     223,
+     572,
+     454
+    ],
+    "under20": 0.2334,
+    "age_est": 29,
+    "score": 63.887
+   },
+   {
+    "file": "cand-1000.png",
+    "clip": 28.766,
+    "det": 0.825,
+    "heritage": 0.993,
+    "checks": {
+     "head uncovered": 0.979,
+     "calm mouth": 0.999
+    },
+    "yaw": 2.2,
+    "pitch": 11.1,
+    "face_px": 188,
+    "bbox": [
+     378,
+     183,
+     567,
+     427
+    ],
+    "under20": 0.1049,
+    "age_est": 24,
+    "score": 63.409
+   },
+   {
+    "file": "cand-1036.png",
+    "clip": 28.484,
+    "det": 0.854,
+    "heritage": 0.988,
+    "checks": {
+     "head uncovered": 0.973,
+     "calm mouth": 1.0
+    },
+    "yaw": 11.6,
+    "pitch": 7.0,
+    "face_px": 201,
+    "bbox": [
+     405,
+     189,
+     606,
+     453
+    ],
+    "under20": 0.112,
+    "age_est": 25,
+    "score": 62.892
+   },
+   {
+    "file": "cand-1022.png",
+    "clip": 28.031,
+    "det": 0.821,
+    "heritage": 0.996,
+    "checks": {
+     "head uncovered": 0.951,
+     "calm mouth": 1.0
+    },
+    "yaw": 24.6,
+    "pitch": 11.0,
+    "face_px": 310,
+    "bbox": [
+     390,
+     193,
+     700,
+     594
+    ],
+    "under20": 0.08,
+    "age_est": 26,
+    "score": 62.577
+   },
+   {
+    "file": "cand-1013.png",
+    "clip": 26.094,
+    "det": 0.883,
+    "heritage": 0.838,
+    "checks": {
+     "head uncovered": 0.97,
+     "calm mouth": 1.0
+    },
+    "yaw": 1.6,
+    "pitch": 1.9,
+    "face_px": 322,
+    "bbox": [
+     376,
+     159,
+     699,
+     602
+    ],
+    "under20": 0.0662,
+    "age_est": 31,
+    "score": 61.72
+   },
+   {
+    "file": "cand-1006.png",
+    "clip": 26.078,
+    "det": 0.878,
+    "heritage": 0.999,
+    "checks": {
+     "head uncovered": 0.991,
+     "calm mouth": 0.999
+    },
+    "yaw": 4.6,
+    "pitch": 10.5,
+    "face_px": 207,
+    "bbox": [
+     430,
+     122,
+     638,
+     401
+    ],
+    "under20": 0.1956,
+    "age_est": 27,
+    "score": 61.249
+   },
+   {
+    "file": "cand-1017.png",
+    "clip": 29.344,
+    "det": 0.85,
+    "heritage": 0.992,
+    "checks": {
+     "head uncovered": 0.968,
+     "calm mouth": 1.0
+    },
+    "yaw": 15.8,
+    "pitch": 9.7,
+    "face_px": 553,
+    "bbox": [
+     218,
+     227,
+     771,
+     1019
+    ],
+    "under20": 0.1408,
+    "age_est": 36,
+    "score": 61.088
+   },
+   {
+    "file": "cand-1040.png",
+    "clip": 26.688,
+    "det": 0.832,
+    "heritage": 0.995,
+    "checks": {
+     "head uncovered": 0.98,
+     "calm mouth": 1.0
+    },
+    "yaw": 0.5,
+    "pitch": 5.8,
+    "face_px": 210,
+    "bbox": [
+     398,
+     158,
+     609,
+     426
+    ],
+    "under20": 0.2462,
+    "age_est": 25,
+    "score": 61.008
+   },
+   {
+    "file": "cand-1001.png",
+    "clip": 27.859,
+    "det": 0.884,
+    "heritage": 0.996,
+    "checks": {
+     "head uncovered": 0.987,
+     "calm mouth": 1.0
+    },
+    "yaw": 19.7,
+    "pitch": 19.7,
+    "face_px": 222,
+    "bbox": [
+     493,
+     174,
+     716,
+     448
+    ],
+    "under20": 0.194,
+    "age_est": 25,
+    "score": 60.921
+   },
+   {
+    "file": "cand-1010.png",
+    "clip": 26.609,
+    "det": 0.882,
+    "heritage": 0.999,
+    "checks": {
+     "head uncovered": 0.987,
+     "calm mouth": 0.999
+    },
+    "yaw": 4.3,
+    "pitch": 12.9,
+    "face_px": 168,
+    "bbox": [
+     426,
+     174,
+     595,
+     388
+    ],
+    "under20": 0.1183,
+    "age_est": 22,
+    "score": 60.807
+   },
+   {
+    "file": "cand-1011.png",
+    "clip": 27.031,
+    "det": 0.849,
+    "heritage": 0.976,
+    "checks": {
+     "head uncovered": 0.977,
+     "calm mouth": 1.0
+    },
+    "yaw": 8.5,
+    "pitch": 8.9,
+    "face_px": 211,
+    "bbox": [
+     407,
+     115,
+     619,
+     390
+    ],
+    "under20": 0.2109,
+    "age_est": 25,
+    "score": 60.721
+   },
+   {
+    "file": "cand-1034.png",
+    "clip": 25.438,
+    "det": 0.844,
+    "heritage": 0.968,
+    "checks": {
+     "head uncovered": 0.992,
+     "calm mouth": 1.0
+    },
+    "yaw": 10.3,
+    "pitch": 11.3,
+    "face_px": 218,
+    "bbox": [
+     398,
+     150,
+     616,
+     414
+    ],
+    "under20": 0.058,
+    "age_est": 25,
+    "score": 60.514
+   },
+   {
+    "file": "cand-1041.png",
+    "clip": 25.25,
+    "det": 0.845,
+    "heritage": 0.942,
+    "checks": {
+     "head uncovered": 0.987,
+     "calm mouth": 1.0
+    },
+    "yaw": 2.9,
+    "pitch": 12.9,
+    "face_px": 269,
+    "bbox": [
+     348,
+     221,
+     618,
+     556
+    ],
+    "under20": 0.1824,
+    "age_est": 26,
+    "score": 60.487
+   },
+   {
+    "file": "cand-1003.png",
+    "clip": 29.047,
+    "det": 0.829,
+    "heritage": 0.92,
+    "checks": {
+     "head uncovered": 0.983,
+     "calm mouth": 1.0
+    },
+    "yaw": 18.4,
+    "pitch": 7.4,
+    "face_px": 296,
+    "bbox": [
+     368,
+     142,
+     665,
+     524
+    ],
+    "under20": 0.0415,
+    "age_est": 37,
+    "score": 60.339
+   },
+   {
+    "file": "cand-1030.png",
+    "clip": 24.297,
+    "det": 0.888,
+    "heritage": 0.952,
+    "checks": {
+     "head uncovered": 0.97,
+     "calm mouth": 0.999
+    },
+    "yaw": 2.5,
+    "pitch": 9.0,
+    "face_px": 270,
+    "bbox": [
+     357,
+     166,
+     627,
+     526
+    ],
+    "under20": 0.1064,
+    "age_est": 30,
+    "score": 60.262
+   },
+   {
+    "file": "cand-1023.png",
+    "clip": 27.828,
+    "det": 0.886,
+    "heritage": 0.971,
+    "checks": {
+     "head uncovered": 0.981,
+     "calm mouth": 1.0
+    },
+    "yaw": 18.1,
+    "pitch": 4.1,
+    "face_px": 242,
+    "bbox": [
+     316,
+     216,
+     559,
+     536
+    ],
+    "under20": 0.1539,
+    "age_est": 35,
+    "score": 59.353
+   },
+   {
+    "file": "cand-1025.png",
+    "clip": 26.266,
+    "det": 0.834,
+    "heritage": 0.954,
+    "checks": {
+     "head uncovered": 0.977,
+     "calm mouth": 1.0
+    },
+    "yaw": 24.7,
+    "pitch": 12.6,
+    "face_px": 403,
+    "bbox": [
+     262,
+     209,
+     666,
+     749
+    ],
+    "under20": 0.0766,
+    "age_est": 32,
+    "score": 59.187
+   },
+   {
+    "file": "cand-1018.png",
+    "clip": 23.969,
+    "det": 0.851,
+    "heritage": 0.9,
+    "checks": {
+     "head uncovered": 0.994,
+     "calm mouth": 0.999
+    },
+    "yaw": 1.0,
+    "pitch": 7.2,
+    "face_px": 205,
+    "bbox": [
+     359,
+     224,
+     564,
+     482
+    ],
+    "under20": 0.0997,
+    "age_est": 25,
+    "score": 58.967
+   },
+   {
+    "file": "cand-1031.png",
+    "clip": 23.078,
+    "det": 0.81,
+    "heritage": 0.969,
+    "checks": {
+     "head uncovered": 0.962,
+     "calm mouth": 1.0
+    },
+    "yaw": 7.1,
+    "pitch": 5.4,
+    "face_px": 205,
+    "bbox": [
+     373,
+     119,
+     578,
+     380
+    ],
+    "under20": 0.104,
+    "age_est": 28,
+    "score": 58.004
+   },
+   {
+    "file": "cand-1044.png",
+    "clip": 23.656,
+    "det": 0.852,
+    "heritage": 0.883,
+    "checks": {
+     "head uncovered": 0.978,
+     "calm mouth": 1.0
+    },
+    "yaw": 14.6,
+    "pitch": 13.3,
+    "face_px": 243,
+    "bbox": [
+     471,
+     299,
+     715,
+     621
+    ],
+    "under20": 0.1728,
+    "age_est": 28,
+    "score": 57.148
+   },
+   {
+    "file": "cand-1021.png",
+    "clip": 24.078,
+    "det": 0.842,
+    "heritage": 0.988,
+    "checks": {
+     "head uncovered": 0.959,
+     "calm mouth": 1.0
+    },
+    "yaw": 2.5,
+    "pitch": 9.2,
+    "face_px": 185,
+    "bbox": [
+     416,
+     107,
+     602,
+     349
+    ],
+    "under20": 0.3538,
+    "age_est": 27,
+    "score": 56.707
+   },
+   {
+    "file": "cand-1007.png",
+    "clip": 21.984,
+    "det": 0.825,
+    "heritage": 0.955,
+    "checks": {
+     "head uncovered": 0.966,
+     "calm mouth": 0.999
+    },
+    "yaw": 13.5,
+    "pitch": 8.4,
+    "face_px": 182,
+    "bbox": [
+     465,
+     139,
+     647,
+     386
+    ],
+    "under20": 0.1034,
+    "age_est": 27,
+    "score": 55.591
+   },
+   {
+    "file": "cand-1014.png",
+    "clip": 22.453,
+    "det": 0.894,
+    "heritage": 0.673,
+    "checks": {
+     "head uncovered": 0.987,
+     "calm mouth": 1.0
+    },
+    "yaw": 5.3,
+    "pitch": 2.8,
+    "face_px": 170,
+    "bbox": [
+     437,
+     104,
+     608,
+     331
+    ],
+    "under20": 0.277,
+    "age_est": 26,
+    "score": 53.174
+   },
+   {
+    "file": "cand-1033.png",
+    "clip": 21.016,
+    "det": 0.864,
+    "heritage": 0.857,
+    "checks": {
+     "head uncovered": 0.989,
+     "calm mouth": 1.0
+    },
+    "yaw": 25.0,
+    "pitch": 8.0,
+    "face_px": 175,
+    "bbox": [
+     354,
+     178,
+     530,
+     401
+    ],
+    "under20": 0.1104,
+    "age_est": 34,
+    "score": 50.21
+   }
+  ],
+  "forced": true,
+  "skipped": {
+   "cand-1004.png": "face",
+   "cand-1009.png": "face",
+   "cand-1015.png": "turned",
+   "cand-1019.png": "face",
+   "cand-1020.png": "heritage",
+   "cand-1027.png": "face",
+   "cand-1038.png": "face",
+   "cand-1046.png": "face"
+  },
+  "pool": {
+   "head uncovered": 39,
+   "calm mouth": 39
+  },
+  "warn": []
+ },
+ "anchor_scores": {
+  "face-front": {
+   "seed": 7002,
+   "arc": 0.576,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0629,
+   "face20": 0.077,
+   "age_est": 26,
+   "covered": 0.739,
+   "neck": 0.547
+  },
+  "face-34": {
+   "seed": 7011,
+   "arc": 0.65,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0778,
+   "face20": 0.0586,
+   "age_est": 30,
+   "covered": 0.665,
+   "neck": 0.556
+  },
+  "face-profile": {
+   "seed": 7020,
+   "arc": 0.471,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.014,
+   "face20": 0.0257,
+   "age_est": 31,
+   "covered": 0.739,
+   "neck": null
+  },
+  "body-front": {
+   "seed": 7033,
+   "arc": 0.573,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0986,
+   "face20": 0.1057,
+   "age_est": 24,
+   "covered": 0.476,
+   "neck": 0.494
+  },
+  "body-34": {
+   "seed": 7045,
+   "arc": 0.523,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0819,
+   "face20": 0.1392,
+   "age_est": 23,
+   "covered": 0.515,
+   "neck": 0.562
+  },
+  "body-back": {
+   "seed": 7050,
+   "arc": 0.5,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0461,
+   "face20": 0.0,
+   "age_est": null,
+   "covered": 0.26,
+   "neck": null,
+   "back": 0.998
+  },
+  "evening": {
+   "seed": 7060,
+   "arc": 0.737,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0218,
+   "face20": 0.0693,
+   "age_est": 28,
+   "covered": 0.668,
+   "neck": 0.579
+  }
+ },
+ "failed_seeds": "lock-test images with no usable face are the null entries of 'arcs' in the face tests, in the order of 'tests'; set images lost are counted by reason in body_set.lost and expression_set.lost; per-seed logs of rejected set images were not kept: UNKNOWN"
+}

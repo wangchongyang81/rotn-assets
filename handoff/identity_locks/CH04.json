@@ -1,0 +1,192 @@
+{
+ "character_id": "CH04",
+ "display_name": "Diva",
+ "title": "the dawn-rider",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn04",
+ "prompt_strings_verbatim": {
+  "subject": "adult Kazakh woman age 24, in her mid 20s, with Kazakh facial features",
+  "identity_tokens": "Kazakh woman, golden tan, freckled shoulders, athletic, dark auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe sunrise",
+  "identity_tokens_dossier_original": "Kazakh woman, golden tan, freckled shoulders, athletic, dark auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe sunrise",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slender, delicate",
+  "character_negative": "South Asian features, pale, slender, delicate",
+  "signature_wardrobe": "saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, upturned boots.",
+  "evening_wardrobe": "a sleeveless saffron silk deel dress slit to the hip for movement, gold cuffs.",
+  "land": "endless golden grass under a sun that never quite sets; long shadows, wind rippling the grass in waves.",
+  "light": "permanent golden hour, warm backlight through grass",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Kazakh woman age 24, in her mid 20s, with Kazakh facial features, Kazakh woman, golden tan, freckled shoulders, athletic, dark auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe sunrise, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, standing in endless golden grass under a sun that never quite sets; long shadows, wind rippling the grass in waves., permanent golden hour, warm backlight through grass, attractive, healthy clear skin, well-groomed, confident, fully clothed, Kazakh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn04, close-up portrait, facing camera, neutral expression, wearing saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, upturned boots., plain dark background, soft key light, adult Kazakh woman age 24, in her mid 20s, with Kazakh facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Kazakh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn04, full body, standing facing camera, arms relaxed, wearing saffron deel coat cut short for riding, riding leathers, cinched belt with gold plaques, bare midriff in the heat, upturned boots., in endless golden grass under a sun that never quite sets; long shadows, wind rippling the grass in waves., permanent golden hour, warm backlight through grass, adult Kazakh woman age 24, in her mid 20s, with Kazakh facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Kazakh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, Kazakh woman, golden tan, freckled shoulders, athletic, dark auburn windblown half-braid, hazel eyes, saffron short deel, riding leathers, golden steppe sunrise"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Kazakh",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "hazel eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "dark auburn windblown half-braid",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "freckled shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "freckled shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "Kazakh woman",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "golden tan, athletic, saffron short deel, riding leathers, golden steppe sunrise",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "golden tan",
+   "athletic",
+   "saffron short deel",
+   "riding leathers",
+   "golden steppe sunrise"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small to medium",
+   "source_anchor_id": "CH04-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (a loose coat and a gathered bodice hide the shape)",
+   "source_anchor_id": "CH04-evening",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on upper arms",
+   "source_anchor_id": "CH04-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn04",
+  "trigger_tokens": "rotn04",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/04-diva/lora/rotn04.safetensors",
+  "sha256": "18d85010a605e79f7f1d42a8f2c951a1bbca093115e1bf7c1b540860b100be06",
+  "bytes": 170549548,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/04-diva/lora/rotn04.safetensors"
+  ],
+  "other_versions": {
+   "rotn04-v1.safetensors": {
+    "bytes": 170544084,
+    "sha256": "db21c2e57471e8026130dc9b24922e9c55f9bdba0aeca0711150267593d229c2",
+    "mtime": 1796752491
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

@@ -1,0 +1,212 @@
+{
+ "character_id": "CH00",
+ "display_name": "Player",
+ "title": "the hero from Earth",
+ "kind": "player",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted (second retrain: expression images at 10 repeats)",
+ "retrain_missed_check": null,
+ "trigger": "rotn00",
+ "prompt_strings_verbatim": {
+  "subject": "adult Chinese man age 25, in his mid 20s, with Chinese facial features",
+  "identity_tokens": "clean-shaven Chinese man, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, leather cord with a worn coin, lean athletic build",
+  "identity_tokens_dossier_original": "clean-shaven Chinese man, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, leather cord with a worn coin, lean athletic build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, short spiky hair, buzz cut, crew cut, beard, moustache, goatee, stubble, long straight hair, shoulder-length hair, centre parting, weathered, older, wrinkles, scar, gaunt, teenager, boy, bodybuilder, blond, blue eyes, real person likeness",
+  "character_negative": "South Asian features, short spiky hair, buzz cut, crew cut, beard, moustache, goatee, stubble, long straight hair, shoulder-length hair, centre parting, weathered, older, wrinkles, scar, gaunt, teenager, boy, bodybuilder, blond, blue eyes, real person likeness",
+  "signature_wardrobe": "layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script",
+  "evening_wardrobe": "",
+  "land": "",
+  "light": "",
+  "classes": {
+   "sage": {
+    "wardrobe": "layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script",
+    "props": "a carved staff of rose-oak with a floating aether shard; a palm-leaf manuscript at the belt",
+    "setting": "cool aether-blue rim light, warm key; a nexus-stone circle at dusk"
+   },
+   "warrior": {
+    "wardrobe": "quilted saffron gambeson under lamellar plates, rust sash, leather bracers, a round shield on his back",
+    "props": "a broad curved sabre, war-drum strap across the chest",
+    "setting": "hard warm key, ember particles; an ash-plain fort wall"
+   },
+   "merchant": {
+    "wardrobe": "fitted deep-green brocade long coat over cream linen, gold buttons, a coin-belt and ledger satchel, rings",
+    "props": "a brass balance scale and a sealed contract scroll",
+    "setting": "lantern-gold interior; a bazaar counter with silks"
+   },
+   "rogue": {
+    "wardrobe": "charcoal hooded wrap-jacket over a dark fitted tunic, soft boots, many small pouches, a scarf pulled down from the face",
+    "props": "twin curved daggers, a coil of rope, lockpicks in a fold",
+    "setting": "low cool moonlight, warm lamp spill from a window; a rooftop above a sleeping city"
+   }
+  },
+  "hero_prompt": "environmental portrait in cool aether-blue rim light, warm key; a nexus-stone circle at dusk, adult Chinese man age 25, in his mid 20s, with Chinese facial features, clean-shaven Chinese man, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, leather cord with a worn coin, lean athletic build, wearing layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script, three-quarter body, attractive, healthy clear skin, well-groomed, confident, fully clothed, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn00, close-up portrait, facing camera, neutral expression, wearing layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script, plain dark background, soft key light, adult Chinese man age 25, in his mid 20s, with Chinese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Chinese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn00, full body, standing facing camera, arms relaxed, wearing layered undyed linen tunic, indigo outer robe with aether-blue embroidery at the hem, seed-and-quartz prayer beads, bare forearms with faint glowing elemental script, in a nexus stone circle at dusk, warm key light, cool rim, adult Chinese man age 25, in his mid 20s, with Chinese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Chinese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, clean-shaven Chinese man, thick black collar-length wavy hair swept back off the forehead, adult man age 25, warm light-golden skin, dark brown eyes, straight strong brows, high cheekbones, defined jaw, leather cord with a worn coin, lean athletic build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Chinese",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "straight strong brows, high cheekbones, defined jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "locked",
+   "value": "straight strong brows",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "locked",
+   "value": "defined jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "thick black collar-length wavy hair swept back off the forehead",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm light-golden skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "clean-shaven Chinese man, adult man age 25, lean athletic build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "leather cord with a worn coin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "straight strong brows",
+   "high cheekbones",
+   "defined jaw",
+   "leather cord with a worn coin"
+  ],
+  "chest_size": {
+   "state": "derived_pending_review",
+   "value": "lean, narrow chest (read through a loose robe)",
+   "source_anchor_id": "CH00-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "chest_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (the loose robe hides the chest)",
+   "source_anchor_id": "CH00-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (robe and sleeves cover arms and legs)",
+   "source_anchor_id": "CH00-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "penis_testicles": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn00",
+  "trigger_tokens": "rotn00",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/00-player/lora/rotn00.safetensors",
+  "sha256": "c56a19478dc069e89fb4bce53ab895695945fe6ce262205310e0d2c106426f03",
+  "bytes": 170549348,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/00-player/lora/rotn00.safetensors"
+  ],
+  "other_versions": {
+   "rotn00-v1.safetensors": {
+    "bytes": 170544228,
+    "sha256": "56b5b20d43d1a56408ef6129466ce706e6a4bbf802d769a8db6594f16b15cd7c",
+    "mtime": 1796739129
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}
