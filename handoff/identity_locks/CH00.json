@@ -46,94 +46,111 @@
  },
  "fields": {
   "age": {
-   "state": "locked",
+   "state": "present",
    "value": 25,
-   "prompt_age": 25,
+   "in_prompt": true,
    "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
   },
   "heritage": {
-   "state": "locked",
+   "state": "present",
    "value": "Chinese",
+   "in_prompt": true,
    "source": "config/characters.json 'heritage'"
   },
   "face_geometry": {
-   "state": "locked",
+   "state": "present",
    "value": "straight strong brows, high cheekbones, defined jaw",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "usually swept back off the forehead; a defined jaw and high cheekbones"
   },
   "eyes": {
-   "state": "locked",
+   "state": "present",
    "value": "dark brown eyes",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "dark brown eyes under straight strong brows; monolid-leaning eyes with a calm"
   },
   "brows": {
-   "state": "locked",
+   "state": "present",
    "value": "straight strong brows",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "dark brown eyes under straight strong brows"
   },
   "nose": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "mouth": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "jaw": {
-   "state": "locked",
+   "state": "present",
    "value": "defined jaw",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "a defined jaw and high cheekbones"
   },
   "hair": {
-   "state": "locked",
+   "state": "present",
    "value": "thick black collar-length wavy hair swept back off the forehead",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "thick black hair with a slight wave"
   },
   "skin": {
-   "state": "locked",
+   "state": "present",
    "value": "warm light-golden skin",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "Warm light-golden skin"
   },
   "marks": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "tattoos": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "scars": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "unscarred",
+   "source": "dossier 13d (owner, 2026-12-08)"
   },
   "piercings": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "height": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "1.82 m",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "build": {
-   "state": "locked",
+   "state": "present",
    "value": "clean-shaven Chinese man, adult man age 25, lean athletic build",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "lean-athletic; a traveller's build rather than a bodybuilder's"
   },
   "hips_thighs": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "identity_props": {
-   "state": "locked",
+   "state": "present",
    "value": "leather cord with a worn coin",
+   "in_prompt": true,
    "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
   },
   "unsorted_identity_clauses": [
@@ -208,5 +225,6 @@
   },
   "unused_retrain": {}
  },
- "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80",
+ "identity_field_states": "present | absent | silent (pipeline/tools/tristate.py); explicit fields keep locked | derived_pending_review | UNKNOWN"
 }

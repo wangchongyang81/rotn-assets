@@ -25,95 +25,106 @@
  },
  "fields": {
   "age": {
-   "state": "locked",
+   "state": "present",
    "value": 24,
-   "prompt_age": 24,
+   "in_prompt": true,
    "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
   },
   "heritage": {
-   "state": "locked",
+   "state": "present",
    "value": "Maya Mexican",
+   "in_prompt": true,
    "source": "config/characters.json 'heritage'"
   },
   "face_geometry": {
-   "state": "locked",
+   "state": "present",
    "value": "Indigenous Yucatec Maya features with a broad face and high cheekbones",
+   "in_prompt": true,
    "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
   },
   "eyes": {
-   "state": "locked",
+   "state": "present",
    "value": "dark eyes",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "fervent dark eyes"
   },
   "brows": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "nose": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "mouth": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "jaw": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "hair": {
-   "state": "locked",
+   "state": "present",
    "value": "her hair dyed vivid tangerine orange from root to tip in a thick braid pinned up around her head",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "marigold-orange hair in a coiled crown"
   },
   "skin": {
-   "state": "locked",
+   "state": "present",
    "value": "deep reddish-brown skin",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "red-brown skin glowing in sunlight"
   },
   "marks": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "the character's prompt negative names it: freckles, freckles"
   },
   "tattoos": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "scars": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "piercings": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "height": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "1.68 m",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "build": {
-   "state": "locked",
+   "state": "present",
    "value": "soft full figure",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "full-figured"
   },
   "hips_thighs": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "identity_props": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "unsorted_identity_clauses": [
    "Indigenous Yucatec Maya features with a broad face and high cheekbones"
@@ -184,5 +195,6 @@
   },
   "unused_retrain": {}
  },
- "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80",
+ "identity_field_states": "present | absent | silent (pipeline/tools/tristate.py); explicit fields keep locked | derived_pending_review | UNKNOWN"
 }

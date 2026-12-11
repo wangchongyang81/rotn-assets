@@ -25,95 +25,105 @@
  },
  "fields": {
   "age": {
-   "state": "locked",
+   "state": "present",
    "value": 25,
-   "prompt_age": 25,
+   "in_prompt": true,
    "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
   },
   "heritage": {
-   "state": "locked",
+   "state": "present",
    "value": "Khmer Cambodian",
+   "in_prompt": true,
    "source": "config/characters.json 'heritage'"
   },
   "face_geometry": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "eyes": {
-   "state": "locked",
+   "state": "present",
    "value": "dark eyes",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "drowsy heavy-lidded dark eyes"
   },
   "brows": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "nose": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "mouth": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "surprising smile",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "jaw": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "hair": {
-   "state": "locked",
+   "state": "present",
    "value": "very long loose indigo-blue hair",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "starry indigo hair in a heavy loose fall flecked with tiny lights"
   },
   "skin": {
-   "state": "locked",
+   "state": "present",
    "value": "golden-brown skin",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "cool-toned golden-brown skin"
   },
   "marks": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "tattoos": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "scars": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "piercings": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "height": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "1.72 m",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "build": {
-   "state": "locked",
+   "state": "present",
    "value": "long languid softly curved figure",
+   "in_prompt": true,
    "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
   },
   "hips_thighs": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "identity_props": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "unsorted_identity_clauses": [],
   "breast_size": {
@@ -182,5 +192,6 @@
   },
   "unused_retrain": {}
  },
- "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80",
+ "identity_field_states": "present | absent | silent (pipeline/tools/tristate.py); explicit fields keep locked | derived_pending_review | UNKNOWN"
 }

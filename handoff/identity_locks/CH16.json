@@ -25,95 +25,109 @@
  },
  "fields": {
   "age": {
-   "state": "locked",
+   "state": "present",
    "value": 24,
-   "prompt_age": 27,
+   "in_prompt": true,
    "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
   },
   "heritage": {
-   "state": "locked",
+   "state": "present",
    "value": "Indigenous Amazonian Brazilian",
+   "in_prompt": true,
    "source": "config/characters.json 'heritage'"
   },
   "face_geometry": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "eyes": {
-   "state": "locked",
+   "state": "present",
    "value": "warm brown eyes, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "large soft moth wings in dusk-brown and eye-spot gold that fold like a cloak (practical-effect quality; wide brown eyes"
   },
   "brows": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "nose": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "freckle-like spore marks across the nose",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "mouth": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "a broad generous smile",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "jaw": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "hair": {
-   "state": "locked",
+   "state": "present",
    "value": "thick dark curly hair with small orchids and vine leaves woven in",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "vines and orchids woven through thick dark curls"
   },
   "skin": {
-   "state": "locked",
+   "state": "present",
    "value": "copper-brown skin, freckles across the nose",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "copper-brown skin with a green undertone and moss at the shoulders"
   },
   "marks": {
-   "state": "locked",
+   "state": "present",
    "value": "freckles across the nose",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "freckle-like spore marks across the nose"
   },
   "tattoos": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "scars": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "piercings": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "absent",
+   "value": "none",
+   "source": "13-companions.md: Appearance lists 'skin, face, eyes, hair, distinguishing marks'; and 'a mark, paint, soot or clay on the face' is kept out of the lock and added in scene CGs; this character's Appearance lists none"
   },
   "height": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "present",
+   "value": "1.62 m",
+   "in_prompt": false,
+   "source": "dossier Snapshot/Appearance (art-bible 13a-c, 13d); not in any prompt string"
   },
   "build": {
-   "state": "locked",
+   "state": "present",
    "value": "compact strong-shouldered soft figure",
-   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+   "in_prompt": true,
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts",
+   "dossier": "strong shoulders; copper-brown skin with a green undertone and moss at the shoulders"
   },
   "hips_thighs": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "identity_props": {
-   "state": "UNKNOWN",
-   "value": "UNKNOWN",
-   "source": "the pipeline holds no string for this field"
+   "state": "silent",
+   "value": null,
+   "source": "neither the prompt strings nor the dossier say"
   },
   "unsorted_identity_clauses": [],
   "breast_size": {
@@ -181,5 +195,6 @@
    }
   }
  },
- "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80",
+ "identity_field_states": "present | absent | silent (pipeline/tools/tristate.py); explicit fields keep locked | derived_pending_review | UNKNOWN"
 }
