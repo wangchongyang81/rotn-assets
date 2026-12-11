@@ -39,7 +39,11 @@ The age slot does not hold the winning string, so R3b is not a no-op.
 | R1 | 1 | same | same | hero framing, 3q wording | live | 3q 1509 | 23 | +1 | 0.033 / 0.015 | no |
 | R2 | — | — | — | — | — | — | — | — | — | **not applicable**: CH11 has no photoreal skeleton pin; the shared pin is an anime pose skeleton and she is not on it |
 | R3a | log | slot exists (`subject()`); seed and recipe pinned; `train.sh` and `set2.py` unchanged since 12-10 | | | | | | | | log line, not a rung |
-| R3b | 1 | R1 string baked into the 72 training captions | at render: R1's | same as R1 | lab `age-r3a` | pending | | | | |
+| R3b | 1 | both_neg (R1 string) baked into the 72 training captions | at render: R1's | same as R1 | lab `age-r3a` | front 1009 | 23 | +1 (vs R1 0) | 0.083 / 0.017 | no |
+| R3b | 1 | same | same | same | lab `age-r3a` | front 1509 | 23 | +1 (vs R1 −1) | 0.066 / 0.017 | no |
+| R3b | 1 | same | same | same | lab `age-r3a` | 3q 1009 | 22 | 0 (vs R1 −4) | 0.079 / 0.014 | no |
+| R3b | 1 | same | same | same | lab `age-r3a` | 3q 1509 | 23 | +1 (vs R1 0) | 0.044 / 0.008 | no |
+| R3b | 2 | "adult Vietnamese woman with Vietnamese facial features, youthful-looking face, soft rounded cheeks" in the 72 captions | at render: R1's (negates it) | same as R1 | lab `age-r3b` | running (started 23:53 UTC) | | | | |
 
 **R1 finding.** The string moves the face model: the mean goes from 22 (live hero) to 24.0, with a best frame of 26. The classifier passes every frame. No frame reaches 28, so R1 does not clear. Under the rule "R1 is a predictor, not a gate for R3b", R3b runs anyway.
 
@@ -53,6 +57,12 @@ The age slot does not hold the winning string, so R3b is not a no-op.
   - all 72 captions differ, and **0 differ outside the age slot**.
 - The reference set's slot value is the live one, in all 72 captions.
 - `r3_config.json` records: hero `cand-1009.png` (seed 1009), kohya seed 42, the `train.sh` recipe and its sha256, the set composition (37 face, 20 body, 15 expression; corrections as live), and the caption rewrite.
+
+## R3b attempt 1 result
+
+**Fails.** Mean 22.75 (R1: 24.0; live hero: 22); best frame 23. Every frame passes the classifier, which reads lower than R1 on the face crop (0.04–0.08 vs 0.03–0.18).
+- The baked string moved the read **back toward the hero**: 0 to −4 against R1 frame for frame, and the largest loss is on the 3q 1009 frame (26 → 22).
+- This matches the prediction below: the caption words were tied to her current face, so the render-time string has less to push against.
 
 ## Prediction, stated before R3b scores
 
