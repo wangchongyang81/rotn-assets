@@ -626,12 +626,12 @@ eight, how many each lock holds (shown, and still her at 0.50).
 
 | Character | Lock in use | Face | Body alone | Body told | Neck | Age | Expressions |
 |---|---|---|---|---|---|---|---|
-| 00 the player | first (expressions: four held, five needed) | 0.845 / 0.748 / 0.538 | 2.074 to 2.116 | 1.938 to 2.018 | 0.615 to 0.574 | 0/25 to 0/26 | 2 to 4 |
+| 00 the player | new (second retrain, expression images at ten repeats; the first held four expressions) | 0.850 / 0.736 / 0.533 | 2.074 to 2.091 | 1.938 to 2.015 | 0.615 to 0.625 | 0/25 to 0/26 | 2 to 7 |
 | 01 Mitali | new | 0.766 / 0.620 / 0.554 | 2.138 to 2.060 | 2.147 to 2.099 | 0.480 to 0.466 | 3/20 to 0/20 | 3 to 8 |
 | 02 Nila | new (pilot, under the stricter first checks) | 0.735 / 0.540 / 0.503 | 2.14 to 2.12 | 2.13 | 0.49 to 0.55 | n/a | 2 to 6 |
 | 03 Chandini | new (long-neck dossier, cap 0.82) | 0.683 / 0.576 / 0.567 | 1.932 to 2.003 | 2.014 to 2.052 | 0.751 to 0.738 | 7/26 to 11/25 | 3 to 7 |
 | 04 Diva | new | 0.816 / 0.757 / 0.521 | 1.970 to 1.933 | 1.902 to 1.933 | 0.419 to 0.402 | 0/23 to 1/26 | 3 to 6 |
-| 05 Vayuni | first (expressions: four held, five needed) | 0.706 / 0.505 / 0.577 | 1.997 to 1.966 | 2.067 to 2.021 | 0.550 to 0.526 | 1/21 to 3/21 | 3 to 4 |
+| 05 Vayuni | new (second retrain, expression images at ten repeats; the first held four expressions) | 0.751 / 0.643 / 0.603 | 1.997 to 1.955 | 2.067 to 2.040 | 0.550 to 0.550 | 1/21 to 4/24 | 3 to 7 |
 | 07 Ushasvi | first (face bars: lowest 0.335, hero 0.469; first lock 0.762 / 0.479 / 0.519) | 0.669 / 0.335 / 0.469 | not run | not run | not run | not run | not run |
 | 10 Vidhi | new | 0.661 / 0.427 / 0.523 | 2.043 to 2.027 | 2.082 to 2.154 | 0.615 to 0.558 | 11/22 to 12/23 | 2 to 5 |
 | 18 Vama | first (age and expressions) | 0.677 / 0.589 / 0.566 | 2.025 to 2.099 | 2.099 to 2.188 | 0.618 to 0.627 | 12/23 to 19/22 | 4 to 2 |
@@ -677,7 +677,9 @@ Notes to the table:
   set nor the epoch explains it. Tested on 31 on 2026-12-11 at the owner's order: with the expression images at ten repeats
   instead of five she holds five (fear added, on one of its two proofs at 0.506; sorrow and
   contempt still 0.00 to 0.07, surprise 0.0 to 0.28) and passes every other check, so the weight
-  helps a little and does not cure it. The same retrain was then run for 00, 05 and 09.
+  helps a little and does not cure it. The same retrain was then run for 00, 05 and 09. 00 then holds seven (all but fear) and 05
+  seven (all but surprise), each passing every other check: for those two faces the weight is the
+  fix.
 - **Three retrains overdraw a named build.** 15, 22 and 29 pass the body check with nothing named
   (0.02 to 0.07 from the first lock) and miss it with the build named: 2.262 to 2.591, 2.372 to
   2.693 and 2.181 to 2.542, each about 0.33 wider than the first lock draws from the same words.
