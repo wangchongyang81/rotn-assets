@@ -28,6 +28,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 | 12 Mahati | first (face test: 7 usable faces of 12, nine needed; first lock had 10) | 0.709 / 0.672 / 0.526 | not run | not run | not run | not run | not run |
 | 13 Gauri | new | 0.762 / 0.627 / 0.540 | 1.901 to 1.869 | 1.875 to 1.850 | 0.528 to 0.565 | 0/25 to 2/26 | 1 to 5 |
 | 14 Rutu | new | 0.775 / 0.601 / 0.539 | 2.056 to 2.115 | 2.202 to 2.240 | 0.441 to 0.450 | 1/20 to 1/22 | 2 to 7 |
+| 15 Ugra | first (body: with the build named the retrain draws 2.591 where the first lock draws 2.262) | 0.711 / 0.589 / 0.513 | 2.095 to 2.158 | 2.262 to 2.591 | 0.365 to 0.397 | 12/26 to 6/26 | 3 to 7 |
 | 16 Bhavani | first (owner's decision: the retrain passed the checks but reads older, see the notes) | 0.681 / 0.590 / 0.528 | 2.022 to 2.064 | 2.224 to 2.276 | 0.605 to 0.552 | 2/23 to 0/22 | 3 to 7 |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
 | 08 Prabha | first (face test: hero match 0.496, bar 0.50) | 0.697 / 0.574 / 0.496 | not run | not run | not run | not run | not run |
