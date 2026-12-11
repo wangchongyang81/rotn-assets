@@ -1,0 +1,183 @@
+{
+ "character_id": "CH12",
+ "display_name": "Mahati",
+ "title": "the ossuary monk",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: fewer than 9 usable faces of 12",
+ "trigger": "rotn12",
+ "prompt_strings_verbatim": {
+  "subject": "adult Tuareg Amazigh woman age 25, in her mid 20s, with Tuareg Amazigh facial features",
+  "identity_tokens": "completely shaved bald head with fine dark stubble on her bare scalp, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure",
+  "identity_tokens_dossier_original": "completely shaved bald head with fine dark stubble on her bare scalp, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, timid, long hair, curly hair, braids, dreadlocks, hair bun, tagelmust, head wrap, cloth on her head",
+  "character_negative": "South Asian features, slender, timid, long hair, curly hair, braids, dreadlocks, hair bun, tagelmust, head wrap, cloth on her head",
+  "signature_wardrobe": "a sleeveless saffron dress with a high round neckline, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps",
+  "evening_wardrobe": "a floor-length saffron silk gown with a high halter neckline, a bone brooch at the collar, an indigo silk sash at the waist",
+  "land": "desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory.",
+  "light": "long dusk, warm ivory",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Tuareg Amazigh woman age 25, in her mid 20s, with Tuareg Amazigh facial features, completely shaved bald head with fine dark stubble on her bare scalp, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a sleeveless saffron dress with a high round neckline, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps, standing in desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory., long dusk, warm ivory, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tuareg Amazigh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn12, close-up portrait, facing camera, neutral expression, wearing a sleeveless saffron dress with a high round neckline, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps, plain dark background, soft key light, adult Tuareg Amazigh woman age 25, in her mid 20s, with Tuareg Amazigh facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tuareg Amazigh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn12, full body, standing facing camera, arms relaxed, wearing a sleeveless saffron dress with a high round neckline, an indigo sash at the waist, a necklace of large polished bone beads, bone bead wrist wraps, in desert of titan bones, each rib a tower; dunes, wind-carved bone, dusk the colour of old ivory., long dusk, warm ivory, adult Tuareg Amazigh woman age 25, in her mid 20s, with Tuareg Amazigh facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tuareg Amazigh face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, completely shaved bald head with fine dark stubble on her bare scalp, brown skin, strong dark brows, brown eyes, very tall broad-shouldered muscular full figure"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Tuareg Amazigh",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "strong dark brows",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "locked",
+   "value": "strong dark brows",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "very tall broad-shouldered muscular full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "very tall broad-shouldered muscular full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "completely shaved bald head with fine dark stubble on her bare scalp",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "completely shaved bald head with fine dark stubble on her bare scalp",
+   "strong dark brows"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH12-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, slightly wide-set (read through a loose halter)",
+   "source_anchor_id": "CH12-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH12-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn12",
+  "trigger_tokens": "rotn12",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/12-mahati/lora/rotn12.safetensors",
+  "sha256": "62e19c0928ffd2bf39a363263ebaf5448c6c19f0cda7177f7a5408545f88307d",
+  "bytes": 170544732,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/12-mahati/lora/rotn12.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

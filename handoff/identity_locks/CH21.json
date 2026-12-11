@@ -1,0 +1,183 @@
+{
+ "character_id": "CH21",
+ "display_name": "Arya",
+ "title": "the seal-bearer",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: lowest under 0.40",
+ "trigger": "rotn21",
+ "prompt_strings_verbatim": {
+  "subject": "adult Lebanese woman age 25, in her mid 20s, with Lebanese facial features",
+  "identity_tokens": "glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure",
+  "identity_tokens_dossier_original": "glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slouch, veil, strapless, bare shoulders, off-shoulder",
+  "character_negative": "South Asian features, pale, slouch, veil, strapless, bare shoulders, off-shoulder",
+  "signature_wardrobe": "an ivory silk gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn around both shoulders, a slim red and gold diadem",
+  "evening_wardrobe": "a wax-red silk gown with a high boat neckline and long sleeves, a long gold chain down her back, a signet ring",
+  "land": "one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills.",
+  "light": "clerestory shafts through pierced stone screens, dust like gold leaf",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Lebanese woman age 25, in her mid 20s, with Lebanese facial features, glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing an ivory silk gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn around both shoulders, a slim red and gold diadem, standing in one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills., clerestory shafts through pierced stone screens, dust like gold leaf, attractive, healthy clear skin, well-groomed, confident, fully clothed, Lebanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn21, close-up portrait, facing camera, neutral expression, wearing an ivory silk gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn around both shoulders, a slim red and gold diadem, plain dark background, soft key light, adult Lebanese woman age 25, in her mid 20s, with Lebanese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Lebanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn21, full body, standing facing camera, arms relaxed, wearing an ivory silk gown with a high neckline, long sleeves and structured shoulders, a wax-red embroidered stole worn around both shoulders, a slim red and gold diadem, in one endless courthouse that is the whole realm — corridors become streets, courtyards become squares, archives become hills., clerestory shafts through pierced stone screens, dust like gold leaf, adult Lebanese woman age 25, in her mid 20s, with Lebanese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Lebanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, glossy black hair in an elaborate looped low chignon, warm olive skin, dark eyes with winged dark eyeliner, fine nose, elegant long collarbones, full figure"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Lebanese",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "fine nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes with winged dark eyeliner",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "locked",
+   "value": "fine nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "glossy black hair in an elaborate looped low chignon",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm olive skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "elegant long collarbones",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "fine nose",
+   "elegant long collarbones"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH21-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, high-set (read through a fitted long-sleeved gown)",
+   "source_anchor_id": "CH21-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on the shoulder and upper arm",
+   "source_anchor_id": "CH21-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn21",
+  "trigger_tokens": "rotn21",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/21-arya/lora/rotn21.safetensors",
+  "sha256": "4a85282ec074660270a304801360f2926c84d8c7a287249aa52525389fa57388",
+  "bytes": 170544628,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/21-arya/lora/rotn21.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

@@ -1,0 +1,188 @@
+{
+ "character_id": "CH14",
+ "display_name": "Rutu",
+ "title": "the season-turner",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn14",
+ "prompt_strings_verbatim": {
+  "subject": "adult Korean woman age 24, in her mid 20s, with Korean facial features",
+  "identity_tokens": "vivid leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists",
+  "identity_tokens_dossier_original": "vivid leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair",
+  "character_negative": "South Asian features, slender, black hair, dark brown hair, teenager, brown hair, auburn hair, red hair",
+  "signature_wardrobe": "a long-sleeved gown closed at the collar in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine",
+  "evening_wardrobe": "a silk kimono-style gown dyed in a gradient from spring pink to winter white, closed at the collar, a wide gold leaf wide sash",
+  "land": "a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather.",
+  "light": "each quarter keyed to its season",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Korean woman age 24, in her mid 20s, with Korean facial features, vivid leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a long-sleeved gown closed at the collar in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine, standing in a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather., each quarter keyed to its season, attractive, healthy clear skin, well-groomed, confident, fully clothed, Korean face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn14, close-up portrait, facing camera, neutral expression, wearing a long-sleeved gown closed at the collar in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine, plain dark background, soft key light, adult Korean woman age 24, in her mid 20s, with Korean facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Korean face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn14, full body, standing facing camera, arms relaxed, wearing a long-sleeved gown closed at the collar in four colour panels of blossom pink, summer green, autumn rust and winter white, a wide gold sash, a small crown of plum blossom, oak leaves, red maple and pine, in a spiral valley in four quarters — blossom, high summer, red autumn, snow — each with its own weather., each quarter keyed to its season, adult Korean woman age 24, in her mid 20s, with Korean facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Korean face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, vivid leaf-green hair in a layered shag cut, light freckled skin, bright hazel eyes, compact sturdy build with strong legs, subtle bark texture at her wrists"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Korean",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "bright hazel eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "vivid leaf-green hair in a layered shag cut",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "light freckled skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "light freckled skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "compact sturdy build with strong legs",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "subtle bark texture at her wrists",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "subtle bark texture at her wrists"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small to medium",
+   "source_anchor_id": "CH14-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (layered wrap robes hide the shape)",
+   "source_anchor_id": "CH14-evening",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (wide sleeves and a floor-length robe cover arms and legs)",
+   "source_anchor_id": "CH14-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn14",
+  "trigger_tokens": "rotn14",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/14-rutu/lora/rotn14.safetensors",
+  "sha256": "0bac54d2fdf82e3d8f215977042d2b0e8c3adcced242edc43ce571ad44c8ff29",
+  "bytes": 170549420,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/14-rutu/lora/rotn14.safetensors"
+  ],
+  "other_versions": {
+   "rotn14-v1.safetensors": {
+    "bytes": 170544444,
+    "sha256": "45178ed15e7e045dfe19fe1f37592b59da617d3c431ec8404b2598c0cc4df215",
+    "mtime": 1796806185
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

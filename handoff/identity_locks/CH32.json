@@ -1,0 +1,188 @@
+{
+ "character_id": "CH32",
+ "display_name": "Prakriti",
+ "title": "the shape-keeper",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the owner's decision of 2026-12-11: the retrained lock passed the checks but reads older than the first",
+ "retrain_missed_check": "none: the retrain passed every check; the owner chose the first lock because the retrain reads older",
+ "trigger": "rotn32",
+ "prompt_strings_verbatim": {
+  "subject": "adult Pueblo Native American woman age 25, in her mid 20s, with Pueblo Native American facial features",
+  "identity_tokens": "deep copper-brown skin, Indigenous Pueblo features with high broad cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape, tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands covered in wet grey clay",
+  "identity_tokens_dossier_original": "deep copper-brown skin, Indigenous Pueblo features with high broad cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape, tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands covered in wet grey clay",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, war bonnet, feather headdress, feathers, headband, clay on the face, pale skin, fair skin, light skin, loose hair, wavy hair",
+  "character_negative": "South Asian features, slender, war bonnet, feather headdress, feathers, headband, clay on the face, pale skin, fair skin, light skin, loose hair, wavy hair",
+  "signature_wardrobe": "a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the waist, grey clay stains on the skirt",
+  "evening_wardrobe": "a sleeveless ochre silk gown with a high neckline, her clay-coated forearms gleaming",
+  "land": "a sunlit adobe-walled orchard courtyard with clay pits, potter's wheels and rows of unfired clay pots",
+  "light": "primordial gold, first morning",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Pueblo Native American woman age 25, in her mid 20s, with Pueblo Native American facial features, deep copper-brown skin, Indigenous Pueblo features with high broad cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape, tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands covered in wet grey clay, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the waist, grey clay stains on the skirt, standing in a sunlit adobe-walled orchard courtyard with clay pits, potter's wheels and rows of unfired clay pots, primordial gold, first morning, attractive, healthy clear skin, well-groomed, confident, fully clothed, Pueblo Native American face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn32, close-up portrait, facing camera, neutral expression, wearing a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the waist, grey clay stains on the skirt, plain dark background, soft key light, adult Pueblo Native American woman age 25, in her mid 20s, with Pueblo Native American facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Pueblo Native American face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn32, full body, standing facing camera, arms relaxed, wearing a sleeveless ochre-yellow cotton dress with a high neckline, a woven red sash at the waist, grey clay stains on the skirt, in a sunlit adobe-walled orchard courtyard with clay pits, potter's wheels and rows of unfired clay pots, primordial gold, first morning, adult Pueblo Native American woman age 25, in her mid 20s, with Pueblo Native American facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Pueblo Native American face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, deep copper-brown skin, Indigenous Pueblo features with high broad cheekbones, dark brown eyes, dark clay-brown hair pulled back into a heavy low bun at the nape, tall statuesque woman with broad strong shoulders and a full figure, her forearms and hands covered in wet grey clay"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Pueblo Native American",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "Indigenous Pueblo features with high broad cheekbones",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "dark clay-brown hair pulled back into a heavy low bun at the nape",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "deep copper-brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "her forearms and hands covered in wet grey clay",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "tall statuesque woman with broad strong shoulders and a full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "tall statuesque woman with broad strong shoulders and a full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "her forearms and hands covered in wet grey clay",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "Indigenous Pueblo features with high broad cheekbones",
+   "her forearms and hands covered in wet grey clay"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH32-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, on broad shoulders (read through a loose sleeveless dress)",
+   "source_anchor_id": "CH32-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH32-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn32",
+  "trigger_tokens": "rotn32",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/32-prakriti/lora/rotn32.safetensors",
+  "sha256": "c16b438284ada223cca7501a221af41a9c95ea6febcb451d8ed8b91a5b4070b7",
+  "bytes": 170544788,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/32-prakriti/lora/rotn32.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {
+   "rotn32.safetensors": {
+    "bytes": 170550692,
+    "sha256": "e2d050e70f746ee5d45aa230f26648d851acd1ab4cd47f66152272b5cc872011"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

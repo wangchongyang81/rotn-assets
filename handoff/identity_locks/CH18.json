@@ -1,0 +1,193 @@
+{
+ "character_id": "CH18",
+ "display_name": "Vama",
+ "title": "the spring-sister",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the body, neck, expression or age check",
+ "retrain_missed_check": "expression check, age check",
+ "trigger": "rotn18",
+ "prompt_strings_verbatim": {
+  "subject": "adult Turkish woman age 25, in her mid 20s, with Turkish facial features",
+  "identity_tokens": "long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips",
+  "identity_tokens_dossier_original": "long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, narrow hip, black hair, dark brown hair, towel, swimsuit, bikini, bathing, brown hair",
+  "character_negative": "South Asian features, narrow hip, black hair, dark brown hair, towel, swimsuit, bikini, bathing, brown hair",
+  "signature_wardrobe": "a sage-green linen healer's dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls woven into her hair, wooden sandals",
+  "evening_wardrobe": "a pearl-white silk gown with long sleeves and a crossover neckline, a wide sash at the waist",
+  "land": "white travertine terraces with pools of mint-green water and drifting steam",
+  "light": "soft steam-diffused light",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Turkish woman age 25, in her mid 20s, with Turkish facial features, long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a sage-green linen healer's dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls woven into her hair, standing in white travertine terraces with pools of mint-green water and drifting steam, soft steam-diffused light, attractive, healthy clear skin, well-groomed, confident, fully clothed, Turkish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn18, close-up portrait, facing camera, neutral expression, wearing a sage-green linen healer's dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls woven into her hair, wooden sandals, plain dark background, soft key light, adult Turkish woman age 25, in her mid 20s, with Turkish facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Turkish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn18, full body, standing facing camera, arms relaxed, wearing a sage-green linen healer's dress with a round neckline and short rolled sleeves, tied at the waist, strands of small pearls woven into her hair, wooden sandals, in white travertine terraces with pools of mint-green water and drifting steam, soft steam-diffused light, adult Turkish woman age 25, in her mid 20s, with Turkish facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Turkish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long heavy wavy vivid teal-blue hair, warm olive skin, dark eyes, full mouth, soft figure with generous hips"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Turkish",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "full mouth",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "locked",
+   "value": "full mouth",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long heavy wavy vivid teal-blue hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm olive skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "soft figure with generous hips",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "locked",
+   "value": "soft figure with generous hips",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "full mouth"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small to medium",
+   "source_anchor_id": "CH18-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (loose gathered dresses hide the shape)",
+   "source_anchor_id": "CH18-evening",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms",
+   "source_anchor_id": "CH18-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn18",
+  "trigger_tokens": "rotn18",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/18-vama/lora/rotn18.safetensors",
+  "sha256": "e530e53618daf70ee041784ebfb670a73aeac945efcb3b7f40f04e9990241f15",
+  "bytes": 170544572,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/18-vama/lora/rotn18.safetensors"
+  ],
+  "other_versions": {
+   "rotn18-v1.safetensors": {
+    "bytes": 170544572,
+    "sha256": "e530e53618daf70ee041784ebfb670a73aeac945efcb3b7f40f04e9990241f15",
+    "mtime": 1796870764
+   }
+  },
+  "unused_retrain": {
+   "rotn18.safetensors": {
+    "bytes": 170549636,
+    "sha256": "ee42f282eee55e5323eb51e33bffbe04817c1dfff1e7370cdfd9752508f3b8bf"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

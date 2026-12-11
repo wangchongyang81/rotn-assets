@@ -1,0 +1,186 @@
+{
+ "character_id": "CH27",
+ "display_name": "Pushpa",
+ "title": "the road-shepherd",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn27",
+ "prompt_strings_verbatim": {
+  "subject": "adult Uzbek woman age 24, in her mid 20s, with Uzbek facial features",
+  "identity_tokens": "thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure",
+  "identity_tokens_dossier_original": "thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, skullcap",
+  "character_negative": "South Asian features, pale, skullcap",
+  "signature_wardrobe": "an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden walking staff",
+  "evening_wardrobe": "a dusk-blue silk wrap dress with short sleeves, a map-printed silk shawl around her shoulders, silver cuffs",
+  "land": "a crossroads-world, every road touching once; dust, milestones, roadside shrines.",
+  "light": "morning road, long shadows forward",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Uzbek woman age 24, in her mid 20s, with Uzbek facial features, thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, a wooden walking staff, standing in a crossroads-world, every road touching once; dust, milestones, roadside shrines., morning road, long shadows forward, attractive, healthy clear skin, well-groomed, confident, fully clothed, Uzbek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn27, close-up portrait, facing camera, neutral expression, wearing an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden walking staff, plain dark background, soft key light, adult Uzbek woman age 24, in her mid 20s, with Uzbek facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Uzbek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn27, full body, standing facing camera, arms relaxed, wearing an indigo and saffron embroidered skirt sewn with small mirrors and cowrie shells, a fitted embroidered short-sleeved blouse, a map-printed sash at her waist, silver anklets, a wooden walking staff, in a crossroads-world, every road touching once; dust, milestones, roadside shrines., morning road, long shadows forward, adult Uzbek woman age 24, in her mid 20s, with Uzbek facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Uzbek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, thick black hair in one heavy plait wound with cowrie shells and silver, warm tan skin, warm brown eyes, sturdy full figure"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Uzbek",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "warm brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "thick black hair in one heavy plait wound with cowrie shells and silver",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm tan skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "sturdy full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH27-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round (read through a draped wrap gown)",
+   "source_anchor_id": "CH27-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms and lower legs",
+   "source_anchor_id": "CH27-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn27",
+  "trigger_tokens": "rotn27",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/27-pushpa/lora/rotn27.safetensors",
+  "sha256": "e00743146bbe4932429ac309032951ad7447e26f10c353e7f21793a45fe25b87",
+  "bytes": 170551204,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/27-pushpa/lora/rotn27.safetensors"
+  ],
+  "other_versions": {
+   "rotn27-v1.safetensors": {
+    "bytes": 170544876,
+    "sha256": "21a29799dc6a5047b1eff2645b5d17f5b0e6f1a39226ed87962d6c67520ed751",
+    "mtime": 1796901212
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

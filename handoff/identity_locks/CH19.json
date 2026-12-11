@@ -1,0 +1,188 @@
+{
+ "character_id": "CH19",
+ "display_name": "Vrata",
+ "title": "the vow-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn19",
+ "prompt_strings_verbatim": {
+  "subject": "adult Greek woman age 25, in her mid 20s, with Greek facial features",
+  "identity_tokens": "long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms",
+  "identity_tokens_dossier_original": "long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder",
+  "character_negative": "South Asian features, pale, slender, nun, wimple, plunging neckline, bare back, off-shoulder",
+  "signature_wardrobe": "a long white linen dress with a high neck and long sleeves under an umber sleeveless overdress, knotted cords at her wrists, a slim crown of small lit candles",
+  "evening_wardrobe": "an umber silk gown with a high neck and long sleeves, closed at the back, vow cords knotted at her wrists",
+  "land": "spires built on kept promises; cliffs, candle-lit nights.",
+  "light": "candlelight, warm",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Greek woman age 25, in her mid 20s, with Greek facial features, long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a long white linen dress with a high neck and long sleeves under an umber sleeveless overdress, knotted cords at her wrists, a slim crown of small lit candles, standing in spires built on kept promises; cliffs, candle-lit nights., candlelight, warm, attractive, healthy clear skin, well-groomed, confident, fully clothed, Greek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn19, close-up portrait, facing camera, neutral expression, wearing a long white linen dress with a high neck and long sleeves under an umber sleeveless overdress, knotted cords at her wrists, a slim crown of small lit candles, plain dark background, soft key light, adult Greek woman age 25, in her mid 20s, with Greek facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Greek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn19, full body, standing facing camera, arms relaxed, wearing a long white linen dress with a high neck and long sleeves under an umber sleeveless overdress, knotted cords at her wrists, a slim crown of small lit candles, in spires built on kept promises; cliffs, candle-lit nights., candlelight, warm, adult Greek woman age 25, in her mid 20s, with Greek facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Greek face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long black hair in one tight severe braid, olive skin, dark steady eyes, straight-shouldered full figure, lines of small black script tattooed along her forearms"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Greek",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark steady eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long black hair in one tight severe braid",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "olive skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "locked",
+   "value": "lines of small black script tattooed along her forearms",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "straight-shouldered full figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "lines of small black script tattooed along her forearms"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH19-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (loose gathered dresses hide the shape)",
+   "source_anchor_id": "CH19-evening",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on the forearms, which carry tattoos",
+   "source_anchor_id": "CH19-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn19",
+  "trigger_tokens": "rotn19",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/19-vrata/lora/rotn19.safetensors",
+  "sha256": "b2114f91a996180c6155692d6975cee00f809fbbc1cdf1f6b96b1dac64d93a37",
+  "bytes": 170550572,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/19-vrata/lora/rotn19.safetensors"
+  ],
+  "other_versions": {
+   "rotn19-v1.safetensors": {
+    "bytes": 170544380,
+    "sha256": "2d98232cf4d5f35870483f64d83d38204b8b1db1b989667cd772017b00746e2a",
+    "mtime": 1796894204
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

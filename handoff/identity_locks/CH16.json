@@ -1,0 +1,185 @@
+{
+ "character_id": "CH16",
+ "display_name": "Bhavani",
+ "title": "the becoming-gardener",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the owner's decision of 2026-12-11: the retrained lock passed the checks but reads older than the first",
+ "retrain_missed_check": "none: the retrain passed every check; the owner chose the first lock because the retrain reads older",
+ "trigger": "rotn16",
+ "prompt_strings_verbatim": {
+  "subject": "adult Indigenous Amazonian Brazilian woman age 27, in her late 20s, with Indigenous Amazonian Brazilian facial features",
+  "identity_tokens": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
+  "identity_tokens_dossier_original": "thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "character_negative": "South Asian features, slender, pale, glossy fairy wings, butterfly wings, tribal markings, feather headdress, feathers, bandeau, strapless, bikini top, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "signature_wardrobe": "a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back",
+  "evening_wardrobe": "a moss-green silk sheath dress with a high neckline and short sleeves, narrow slits in the back of the dress for her moth wings, orchids in her hair",
+  "land": "a lush rainforest of giant root bridges, pale moths in the air, soft warm rain",
+  "light": "dappled green-gold",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Indigenous Amazonian Brazilian woman age 27, in her late 20s, with Indigenous Amazonian Brazilian facial features, thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back, standing in a lush rainforest of giant root bridges, pale moths in the air, soft warm rain, dappled green-gold, attractive, healthy clear skin, well-groomed, confident, fully clothed, Indigenous Amazonian Brazilian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn16, close-up portrait, facing camera, neutral expression, wearing a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back, plain dark background, soft key light, adult Indigenous Amazonian Brazilian woman age 27, in her late 20s, with Indigenous Amazonian Brazilian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Indigenous Amazonian Brazilian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn16, full body, standing facing camera, arms relaxed, wearing a moss-green sleeveless cotton blouse with a high neckline, a leaf-print wrap skirt knotted at one hip, a crown of living vines, large soft dusk-brown moth wings folded behind her back, in a lush rainforest of giant root bridges, pale moths in the air, soft warm rain, dappled green-gold, adult Indigenous Amazonian Brazilian woman age 27, in her late 20s, with Indigenous Amazonian Brazilian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Indigenous Amazonian Brazilian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, thick dark curly hair with small orchids and vine leaves woven in, copper-brown skin, warm brown eyes, freckles across the nose, compact strong-shouldered soft figure, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 27,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Indigenous Amazonian Brazilian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "warm brown eyes, large soft dusk-brown moth wings with gold eye-spots folded behind her shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "thick dark curly hair with small orchids and vine leaves woven in",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "copper-brown skin, freckles across the nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "locked",
+   "value": "freckles across the nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "compact strong-shouldered soft figure",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH16-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round (read through a wrapped sleeveless top)",
+   "source_anchor_id": "CH16-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH16-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn16",
+  "trigger_tokens": "rotn16",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/16-bhavani/lora/rotn16.safetensors",
+  "sha256": "d3ab0bd2dc33015ec094f78b2b2fa00d347b186aef77de1a6481f79094b80b55",
+  "bytes": 170545156,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/16-bhavani/lora/rotn16.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {
+   "rotn16.safetensors": {
+    "bytes": 170551860,
+    "sha256": "81536a9060263b0e54313cb2b803e837f1b275e17f325a6cbc75a3421206731a"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

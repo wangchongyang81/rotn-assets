@@ -1,0 +1,188 @@
+{
+ "character_id": "CH31",
+ "display_name": "Vamika",
+ "title": "the stride-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted (second retrain: expression images at 10 repeats)",
+ "retrain_missed_check": null,
+ "trigger": "rotn31",
+ "prompt_strings_verbatim": {
+  "subject": "adult Afro-Caribbean Jamaican woman age 25, in her mid 20s, with Afro-Caribbean Jamaican facial features",
+  "identity_tokens": "dark hair in an elegant updo studded with small flowers, deep brown skin, strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions",
+  "identity_tokens_dossier_original": "dark hair in an elegant updo studded with small flowers, deep brown skin, strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, child, childlike, teen, chibi, round baby face, oversized eyes, strapless, off-shoulder, plunging neckline, ball gown",
+  "character_negative": "South Asian features, child, childlike, teen, chibi, round baby face, oversized eyes, strapless, off-shoulder, plunging neckline, ball gown",
+  "signature_wardrobe": "a leaf-green and buttercup-yellow silk pleated gown with a matching shawl around both shoulders, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a small flower crown, sturdy leather boots",
+  "evening_wardrobe": "a fitted emerald silk high-collared fitted gown with a high slit and floral embroidery, hair up, pearl earrings.",
+  "land": "a formal garden of bonsai trees, tiny streams and model castles on mossy hills",
+  "light": "bright garden morning, sharp miniature-painting clarity",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Afro-Caribbean Jamaican woman age 25, in her mid 20s, with Afro-Caribbean Jamaican facial features, dark hair in an elegant updo studded with small flowers, deep brown skin, strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a leaf-green and buttercup-yellow silk pleated gown with a matching shawl around both shoulders, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a small flower crown, standing in a formal garden of bonsai trees, tiny streams and model castles on mossy hills, bright garden morning, sharp miniature-painting clarity, attractive, healthy clear skin, well-groomed, confident, fully clothed, Afro-Caribbean Jamaican face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn31, close-up portrait, facing camera, neutral expression, wearing a leaf-green and buttercup-yellow silk pleated gown with a matching shawl around both shoulders, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a small flower crown, sturdy leather boots, plain dark background, soft key light, adult Afro-Caribbean Jamaican woman age 25, in her mid 20s, with Afro-Caribbean Jamaican facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Afro-Caribbean Jamaican face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn31, full body, standing facing camera, arms relaxed, wearing a leaf-green and buttercup-yellow silk pleated gown with a matching shawl around both shoulders, a fitted embroidered bolero jacket with elbow-length sleeves closed at a round neckline, a small flower crown, sturdy leather boots, in a formal garden of bonsai trees, tiny streams and model castles on mossy hills, bright garden morning, sharp miniature-painting clarity, adult Afro-Caribbean Jamaican woman age 25, in her mid 20s, with Afro-Caribbean Jamaican facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Afro-Caribbean Jamaican face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, dark hair in an elegant updo studded with small flowers, deep brown skin, strong jaw, sharp dark eyes, petite compact strong woman with full adult proportions"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Afro-Caribbean Jamaican",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "strong jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "sharp dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "locked",
+   "value": "strong jaw",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "dark hair in an elegant updo studded with small flowers",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "deep brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "petite compact strong woman with full adult proportions",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "petite compact strong woman with full adult proportions",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "strong jaw"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH31-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, high-set (read through a fitted high-collared gown)",
+   "source_anchor_id": "CH31-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH31-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn31",
+  "trigger_tokens": "rotn31",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/31-vamika/lora/rotn31.safetensors",
+  "sha256": "36f9f32db771bf468116c078983861f067fdfaf6554a6a70c08575c93fa7c3ce",
+  "bytes": 170551556,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/31-vamika/lora/rotn31.safetensors"
+  ],
+  "other_versions": {
+   "rotn31-v1.safetensors": {
+    "bytes": 170545084,
+    "sha256": "079b4884d0b2e5afe073194e6648bf89d07caec4f3fbdf72737ce8117946906c",
+    "mtime": 1796889466
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

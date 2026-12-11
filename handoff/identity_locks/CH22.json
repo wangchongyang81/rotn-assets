@@ -1,0 +1,185 @@
+{
+ "character_id": "CH22",
+ "display_name": "Maitri",
+ "title": "the bridge-keeper",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the body, neck, expression or age check",
+ "retrain_missed_check": "body check",
+ "trigger": "rotn22",
+ "prompt_strings_verbatim": {
+  "subject": "adult Bosnian woman age 24, in her mid 20s, with Bosnian facial features",
+  "identity_tokens": "hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build",
+  "identity_tokens_dossier_original": "hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slender, teenager, schoolgirl",
+  "character_negative": "South Asian features, pale, slender, teenager, schoolgirl",
+  "signature_wardrobe": "a simple cotton dress with short sleeves and a round neckline, a rose and white woven shawl around her shoulders, small bell earrings",
+  "evening_wardrobe": "a two-tone rose and ivory silk gown with a high round neckline and short sleeves, a matching shawl around both shoulders, small bells tied at the waist",
+  "land": "twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, stone river steps, kites over both banks.",
+  "light": "sunset laid across the water like a second bridge",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Bosnian woman age 24, in her mid 20s, with Bosnian facial features, hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a simple cotton dress with short sleeves and a round neckline, a rose and white woven shawl around her shoulders, small bell earrings, standing in twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, stone river steps, kites over both banks., sunset laid across the water like a second bridge, attractive, healthy clear skin, well-groomed, confident, fully clothed, Bosnian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn22, close-up portrait, facing camera, neutral expression, wearing a simple cotton dress with short sleeves and a round neckline, a rose and white woven shawl around her shoulders, small bell earrings, plain dark background, soft key light, adult Bosnian woman age 24, in her mid 20s, with Bosnian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Bosnian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn22, full body, standing facing camera, arms relaxed, wearing a simple cotton dress with short sleeves and a round neckline, a rose and white woven shawl around her shoulders, small bell earrings, in twin cities on opposite banks of a wide slow river, joined by a bridge older than either; ferries, stone river steps, kites over both banks., sunset laid across the water like a second bridge, adult Bosnian woman age 24, in her mid 20s, with Bosnian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Bosnian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, hair in two long braids tied with ribbons and tiny brass bells, light tan skin, kind brown eyes, soft sturdy full-figured build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Bosnian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "kind brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "hair in two long braids tied with ribbons and tiny brass bells",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "light tan skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "soft sturdy full-figured build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH22-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "full, natural drop (read through a wrap bodice)",
+   "source_anchor_id": "CH22-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms",
+   "source_anchor_id": "CH22-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn22",
+  "trigger_tokens": "rotn22",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/22-maitri/lora/rotn22.safetensors",
+  "sha256": "2cfebb477c8946037915624a4aa9fa960a71392e31946b7227be7e3e6211d85e",
+  "bytes": 170544860,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/22-maitri/lora/rotn22.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {
+   "rotn22.safetensors": {
+    "bytes": 170550924,
+    "sha256": "15b0feff06957f40f4d0a62773e75bda402492e8f6a83ca024a74ff4a54bffab"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

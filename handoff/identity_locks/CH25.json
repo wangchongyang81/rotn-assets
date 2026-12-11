@@ -1,0 +1,187 @@
+{
+ "character_id": "CH25",
+ "display_name": "Bhagya",
+ "title": "the fortune-weigher",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: lowest under 0.40",
+ "trigger": "rotn25",
+ "prompt_strings_verbatim": {
+  "subject": "adult Cantonese Chinese woman age 25, in her mid 20s, with Cantonese Chinese facial features",
+  "identity_tokens": "Cantonese Chinese woman, warm ivory skin, coin-pinned piled black hair, winged eyeliner, beauty spot, gold rings, gold-shot chiffon veil worn back off the face, coin-work flared silk skirt, lantern-lit bazaar",
+  "identity_tokens_dossier_original": "Cantonese Chinese woman, warm ivory skin, coin-pinned piled black hair, winged eyeliner, beauty spot, gold rings, gold-shot chiffon veil, coin-work flared silk skirt, lantern-lit bazaar",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, plain",
+  "character_negative": "South Asian features, pale, plain",
+  "signature_wardrobe": "a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt.",
+  "evening_wardrobe": "a gold lamé pleated gown with a matching shawl around both shoulders, sleeveless blouse cut low at the back, rubies at the throat.",
+  "land": "a bazaar city where luck itself is weighed at birth; lantern alleys, rooftop terraces, gambling halls.",
+  "light": "lantern gold",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Cantonese Chinese woman age 25, in her mid 20s, with Cantonese Chinese facial features, Cantonese Chinese woman, warm ivory skin, coin-pinned piled black hair, winged eyeliner, beauty spot, gold rings, gold-shot chiffon veil worn back off the face, coin-work flared silk skirt, lantern-lit bazaar, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt., standing in a bazaar city where luck itself is weighed at birth; lantern alleys, rooftop terraces, gambling halls., lantern gold, attractive, healthy clear skin, well-groomed, confident, fully clothed, Cantonese Chinese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn25, close-up portrait, facing camera, neutral expression, wearing a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt., plain dark background, soft key light, adult Cantonese Chinese woman age 25, in her mid 20s, with Cantonese Chinese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Cantonese Chinese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn25, full body, standing facing camera, arms relaxed, wearing a merchant's veil worn back off the face of gold-shot chiffon, a warm brown silk fitted cropped bodice and full flared skirt heavy with coin-work, a coin belt., in a bazaar city where luck itself is weighed at birth; lantern alleys, rooftop terraces, gambling halls., lantern gold, adult Cantonese Chinese woman age 25, in her mid 20s, with Cantonese Chinese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Cantonese Chinese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, Cantonese Chinese woman, warm ivory skin, coin-pinned piled black hair, winged eyeliner, beauty spot, gold rings, gold-shot chiffon veil worn back off the face, coin-work flared silk skirt, lantern-lit bazaar"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Cantonese Chinese",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "gold-shot chiffon veil worn back off the face",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "coin-pinned piled black hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm ivory skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "Cantonese Chinese woman",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "locked",
+   "value": "winged eyeliner, beauty spot, gold rings, coin-work flared silk skirt, lantern-lit bazaar",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "unsorted_identity_clauses": [
+   "winged eyeliner",
+   "beauty spot",
+   "gold rings",
+   "gold-shot chiffon veil worn back off the face",
+   "coin-work flared silk skirt",
+   "lantern-lit bazaar"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH25-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow (read through a draped sleeveless gown)",
+   "source_anchor_id": "CH25-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH25-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn25",
+  "trigger_tokens": "rotn25",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/25-bhagya/lora/rotn25.safetensors",
+  "sha256": "06f493a360dcfe1cd510e91544435465c7cf1911c532d51e8c7321ed35c79a0f",
+  "bytes": 170544116,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/25-bhagya/lora/rotn25.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

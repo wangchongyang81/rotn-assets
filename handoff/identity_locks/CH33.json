@@ -1,0 +1,188 @@
+{
+ "character_id": "CH33",
+ "display_name": "Vasha",
+ "title": "the offering-bearer",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn33",
+ "prompt_strings_verbatim": {
+  "subject": "adult Inuit Greenlandic woman age 25, in her mid 20s, with Inuit Greenlandic facial features",
+  "identity_tokens": "long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing",
+  "identity_tokens_dossier_original": "long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, teenager, black hair, dark hair, braids, grey hair, elderly, old woman, fur hood, crop top, cropped sweater, bare midriff",
+  "character_negative": "South Asian features, teenager, black hair, dark hair, braids, grey hair, elderly, old woman, fur hood, crop top, cropped sweater, bare midriff",
+  "signature_wardrobe": "layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones",
+  "evening_wardrobe": "a violet silk gown with long sleeves and an open back, a single small blue flame in her palm",
+  "land": "a stone platform among the stars with the blue Earth far below, ringed by small coloured lamps",
+  "light": "thirty-three lamps, one per realm, each its own colour",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Inuit Greenlandic woman age 25, in her mid 20s, with Inuit Greenlandic facial features, long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones, standing in a stone platform among the stars with the blue Earth far below, ringed by small coloured lamps, thirty-three lamps, one per realm, each its own colour, attractive, healthy clear skin, well-groomed, confident, fully clothed, Inuit Greenlandic face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn33, close-up portrait, facing camera, neutral expression, wearing layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones, plain dark background, soft key light, adult Inuit Greenlandic woman age 25, in her mid 20s, with Inuit Greenlandic facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Inuit Greenlandic face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn33, full body, standing facing camera, arms relaxed, wearing layered white and violet gowns with long sleeves, a violet sash, silver bangles, a ring of tiny oil lamps at her waist, a slim silver crown set with blue stones, in a stone platform among the stars with the blue Earth far below, ringed by small coloured lamps, thirty-three lamps, one per realm, each its own colour, adult Inuit Greenlandic woman age 25, in her mid 20s, with Inuit Greenlandic facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Inuit Greenlandic face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long straight snow-white hair worn loose, warm tan skin, dark eyes, broad cheekbones, tall full figure with a calm regal bearing"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Inuit Greenlandic",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "broad cheekbones",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long straight snow-white hair worn loose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm tan skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "tall full figure with a calm regal bearing",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "tall full figure with a calm regal bearing",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "broad cheekbones"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small to medium",
+   "source_anchor_id": "CH33-body-front",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (heavy fur-trimmed gowns hide the shape)",
+   "source_anchor_id": "CH33-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and floor-length gowns cover arms and legs)",
+   "source_anchor_id": "CH33-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn33",
+  "trigger_tokens": "rotn33",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/33-vasha/lora/rotn33.safetensors",
+  "sha256": "cfe2510ce61b473d482dd68c2d83f745f456872bca6e0fb18792d8aa424c9a7a",
+  "bytes": 170550236,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/33-vasha/lora/rotn33.safetensors"
+  ],
+  "other_versions": {
+   "rotn33-v1.safetensors": {
+    "bytes": 170544788,
+    "sha256": "3cbc87ea4a71fabe8f784d91deedb097c554d58e5e869b96ca725eeb1aebf14f",
+    "mtime": 1796847001
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

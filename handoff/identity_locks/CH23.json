@@ -1,0 +1,180 @@
+{
+ "character_id": "CH23",
+ "display_name": "Varuni",
+ "title": "the tide-judge",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the face bars",
+ "retrain_missed_check": "face test: lowest under 0.40; hero match under 0.50",
+ "trigger": "rotn23",
+ "prompt_strings_verbatim": {
+  "subject": "adult Tongan woman age 27, in her late 20s, with Tongan facial features",
+  "identity_tokens": "long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
+  "identity_tokens_dossier_original": "long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini, blonde hair, golden hair, brown hair, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "character_negative": "South Asian features, pale, slender, cartoon mermaid, black hair, dark brown hair, elderly, old woman, flower crown, swimsuit, bikini, blonde hair, golden hair, brown hair, baby face, round childish cheeks, teenage, adolescent, girlish",
+  "signature_wardrobe": "a long sea-blue linen judge's gown with long sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare feet",
+  "evening_wardrobe": "a deep-blue silk gown with a high collar and long sleeves, deep blue scales showing at the nape of her neck above the collar, a coral necklace",
+  "land": "island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls.",
+  "light": "midday turquoise, caustics on every surface",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Tongan woman age 27, in her late 20s, with Tongan facial features, long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a long sea-blue linen judge's gown with long sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, standing in island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls., midday turquoise, caustics on every surface, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tongan face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn23, close-up portrait, facing camera, neutral expression, wearing a long sea-blue linen judge's gown with long sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare feet, plain dark background, soft key light, adult Tongan woman age 27, in her late 20s, with Tongan facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tongan face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn23, full body, standing facing camera, arms relaxed, wearing a long sea-blue linen judge's gown with long sleeves, closed at the collar, a crown of red branching coral, pearl and shell necklaces, bare feet, in island chains in a living ocean that judges every oath spoken over water; lagoons, reefs, blue holes, sudden squalls., midday turquoise, caustics on every surface, adult Tongan woman age 27, in her late 20s, with Tongan facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Tongan face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long heavy wavy snow-white hair, warm brown skin, sea-green eyes, tall commanding full-figured build with swimmer's shoulders"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 27,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Tongan",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "sea-green eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long heavy wavy snow-white hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "warm brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "tall commanding full-figured build with swimmer's shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "tall commanding full-figured build with swimmer's shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium to full",
+   "source_anchor_id": "CH23-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (a loose smock dress hides the shape)",
+   "source_anchor_id": "CH23-body-34",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and a long dress cover arms and legs)",
+   "source_anchor_id": "CH23-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn23",
+  "trigger_tokens": "rotn23",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/23-varuni/lora/rotn23.safetensors",
+  "sha256": "2932e608b280be7aa34e9b72496fd1cb7cfa6bbab29636933182b2d6181babaf",
+  "bytes": 170544916,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/23-varuni/lora/rotn23.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

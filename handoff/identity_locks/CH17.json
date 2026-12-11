@@ -1,0 +1,186 @@
+{
+ "character_id": "CH17",
+ "display_name": "Kalyani",
+ "title": "the hour-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn17",
+ "prompt_strings_verbatim": {
+  "subject": "adult English woman age 25, in her mid 20s, with English facial features",
+  "identity_tokens": "black hair in a sleek low chignon with a single silver streak at the temple, fair skin, dark eyes, square-set sturdy build",
+  "identity_tokens_dossier_original": "black hair in a sleek low chignon with a single silver streak at the temple, fair skin, dark eyes, square-set sturdy build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, teenager, slouch, grey hair, elderly, old woman",
+  "character_negative": "South Asian features, teenager, slouch, grey hair, elderly, old woman",
+  "signature_wardrobe": "a fitted dark violet velvet coat with a high collar and brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass clock-face halo behind her head",
+  "evening_wardrobe": "a black velvet gown with a sweetheart neckline and long sleeves, a brass chatelaine at the hip, an hourglass pendant.",
+  "land": "brass-and-bone ruins where time runs in loops; dust that falls up.",
+  "light": "brass warm",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult English woman age 25, in her mid 20s, with English facial features, black hair in a sleek low chignon with a single silver streak at the temple, fair skin, dark eyes, square-set sturdy build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a fitted dark violet velvet coat with a high collar and brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass clock-face halo behind her head, standing in brass-and-bone ruins where time runs in loops; dust that falls up., brass warm, attractive, healthy clear skin, well-groomed, confident, fully clothed, English face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn17, close-up portrait, facing camera, neutral expression, wearing a fitted dark violet velvet coat with a high collar and brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass clock-face halo behind her head, plain dark background, soft key light, adult English woman age 25, in her mid 20s, with English facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, English face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn17, full body, standing facing camera, arms relaxed, wearing a fitted dark violet velvet coat with a high collar and brass buttons, a fine brass chain from lapel to waist, slim black trousers, a thin brass clock-face halo behind her head, in brass-and-bone ruins where time runs in loops; dust that falls up., brass warm, adult English woman age 25, in her mid 20s, with English facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, English face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, black hair in a sleek low chignon with a single silver streak at the temple, fair skin, dark eyes, square-set sturdy build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "English",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "black hair in a sleek low chignon with a single silver streak at the temple",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "fair skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "square-set sturdy build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH17-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "round, high-set (read in side view through a fitted velvet dress)",
+   "source_anchor_id": "CH17-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and trousers cover arms and legs)",
+   "source_anchor_id": "CH17-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn17",
+  "trigger_tokens": "rotn17",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/17-kalyani/lora/rotn17.safetensors",
+  "sha256": "1fa669fac909c195802f4dd953941df2f52f6c35d7994b62a9b34c198ea65a0c",
+  "bytes": 170550652,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/17-kalyani/lora/rotn17.safetensors"
+  ],
+  "other_versions": {
+   "rotn17-v1.safetensors": {
+    "bytes": 170544644,
+    "sha256": "0d07f0991bfe302731b3a11a97c01b2cbc002033f2b9f2c2f23c58b88494a03c",
+    "mtime": 1796874314
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

@@ -1,0 +1,188 @@
+{
+ "character_id": "CH15",
+ "display_name": "Ugra",
+ "title": "the spark-smith",
+ "kind": "companion",
+ "lock_version": "v1",
+ "lock_status": "approved_legacy",
+ "retrain_outcome": "the retrained lock misses the body, neck, expression or age check",
+ "retrain_missed_check": "body check",
+ "trigger": "rotn15",
+ "prompt_strings_verbatim": {
+  "subject": "adult Yoruba Nigerian woman age 24, in her mid 20s, with Yoruba Nigerian facial features",
+  "identity_tokens": "long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles",
+  "identity_tokens_dossier_original": "long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides",
+  "character_negative": "South Asian features, delicate, gele, shaved head, apron over bare skin, bare back, bare sides",
+  "signature_wardrobe": "a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest laced over it, copper coil cuffs, a leather forearm guard",
+  "evening_wardrobe": "a copper silk dress with a high round neckline and short sleeves, closed at the back, a tooled leather belt at the waist, copper coils in her loosened braid",
+  "land": "forge canyons, sparks rising like weather, slag rivers.",
+  "light": "white-gold forge key",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Yoruba Nigerian woman age 24, in her mid 20s, with Yoruba Nigerian facial features, long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest laced over it, copper coil cuffs, a leather forearm guard, standing in forge canyons, sparks rising like weather, slag rivers., white-gold forge key, attractive, healthy clear skin, well-groomed, confident, fully clothed, Yoruba Nigerian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn15, close-up portrait, facing camera, neutral expression, wearing a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest laced over it, copper coil cuffs, a leather forearm guard, plain dark background, soft key light, adult Yoruba Nigerian woman age 24, in her mid 20s, with Yoruba Nigerian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Yoruba Nigerian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn15, full body, standing facing camera, arms relaxed, wearing a sleeveless undyed linen tunic dress with a high neckline, a heavy leather forge vest laced over it, copper coil cuffs, a leather forearm guard, in forge canyons, sparks rising like weather, slag rivers., white-gold forge key, adult Yoruba Nigerian woman age 24, in her mid 20s, with Yoruba Nigerian facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Yoruba Nigerian face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long black hair in one heavy braid wound with copper wire, deep brown skin, bright amber-brown eyes, strong nose, sinewy build with wide shoulders, scarred knuckles"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 24,
+   "prompt_age": 24,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Yoruba Nigerian",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "strong nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "bright amber-brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "locked",
+   "value": "strong nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long black hair in one heavy braid wound with copper wire",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "deep brown skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "locked",
+   "value": "scarred knuckles",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "sinewy build with wide shoulders",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "strong nose",
+   "scarred knuckles"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH15-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "shallow, on a broad muscular chest (read through a straight sleeveless dress)",
+   "source_anchor_id": "CH15-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on arms",
+   "source_anchor_id": "CH15-body-34",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn15",
+  "trigger_tokens": "rotn15",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/15-ugra/lora/rotn15.safetensors",
+  "sha256": "e0f3a5ff314e49f5d82dc82f9aa83e9623d42cfc77cd819461988ead177a9b08",
+  "bytes": 170544716,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/15-ugra/lora/rotn15.safetensors"
+  ],
+  "other_versions": {},
+  "unused_retrain": {
+   "rotn15.safetensors": {
+    "bytes": 170550436,
+    "sha256": "1e1586a2308a664ffdf267746f69c3cdc617eaf1f5601ffc835d773514a9aa1a"
+   }
+  }
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

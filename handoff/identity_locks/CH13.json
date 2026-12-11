@@ -1,0 +1,186 @@
+{
+ "character_id": "CH13",
+ "display_name": "Gauri",
+ "title": "the balance-keeper",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn13",
+ "prompt_strings_verbatim": {
+  "subject": "adult Japanese woman age 25, in her mid 20s, with Japanese facial features",
+  "identity_tokens": "very long straight black hair worn loose down to her waist with a centre parting, pale skin, dark eyes, balanced athletic build",
+  "identity_tokens_dossier_original": "very long straight black hair worn loose down to her waist with a centre parting, pale skin, dark eyes, balanced athletic build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, shaved head, nun, short hair, bob haircut, hair bun, updo, ponytail",
+  "character_negative": "South Asian features, shaved head, nun, short hair, bob haircut, hair bun, updo, ponytail",
+  "signature_wardrobe": "a long ash-grey cotton tunic with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark wooden beads, a small silver crescent pendant",
+  "evening_wardrobe": "an ivory silk gown with a high neckline, one long sleeve and one bare arm",
+  "land": "meditation peaks, snow ridges, waterfalls into fog; still air.",
+  "light": "snow bounce, soft and even",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Japanese woman age 25, in her mid 20s, with Japanese facial features, very long straight black hair worn loose down to her waist with a centre parting, pale skin, dark eyes, balanced athletic build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a long ash-grey cotton tunic with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark wooden beads, a small silver crescent pendant, standing in meditation peaks, snow ridges, waterfalls into fog; still air., snow bounce, soft and even, attractive, healthy clear skin, well-groomed, confident, fully clothed, Japanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn13, close-up portrait, facing camera, neutral expression, wearing a long ash-grey cotton tunic with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark wooden beads, a small silver crescent pendant, plain dark background, soft key light, adult Japanese woman age 25, in her mid 20s, with Japanese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Japanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn13, full body, standing facing camera, arms relaxed, wearing a long ash-grey cotton tunic with long sleeves and a high neckline under an undyed wool wrap coat, a long necklace of dark wooden beads, a small silver crescent pendant, in meditation peaks, snow ridges, waterfalls into fog; still air., snow bounce, soft and even, adult Japanese woman age 25, in her mid 20s, with Japanese facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Japanese face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, very long straight black hair worn loose down to her waist with a centre parting, pale skin, dark eyes, balanced athletic build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Japanese",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "very long straight black hair worn loose down to her waist with a centre parting",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "pale skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "balanced athletic build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small",
+   "source_anchor_id": "CH13-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (a long open coat and a wrapped gown hide the shape)",
+   "source_anchor_id": "CH13-evening",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and trousers cover arms and legs)",
+   "source_anchor_id": "CH13-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn13",
+  "trigger_tokens": "rotn13",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/13-gauri/lora/rotn13.safetensors",
+  "sha256": "09ddb8c403b34df0e73dd00ec423597e56c12ed51f26fff1b4d54150d7bbe189",
+  "bytes": 170549676,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/13-gauri/lora/rotn13.safetensors"
+  ],
+  "other_versions": {
+   "rotn13-v1.safetensors": {
+    "bytes": 170544524,
+    "sha256": "3d3564be125ba4a29753221ed4682e7aa9264bcefdbdbf69489482b6f6d26373",
+    "mtime": 1796820178
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

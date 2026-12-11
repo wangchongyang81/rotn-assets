@@ -1,0 +1,188 @@
+{
+ "character_id": "CH20",
+ "display_name": "Dhata",
+ "title": "the order-warden",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn20",
+ "prompt_strings_verbatim": {
+  "subject": "adult Dutch woman age 25, in her mid 20s, with Dutch facial features",
+  "identity_tokens": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
+  "identity_tokens_dossier_original": "hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, pale, slender",
+  "character_negative": "South Asian features, pale, slender",
+  "signature_wardrobe": "a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders",
+  "evening_wardrobe": "a wheat-gold silk gown with an indigo border, a high neckline and short sleeves, a brass chain belt",
+  "land": "golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines.",
+  "light": "high harvest sun, white-gold, dust motes over threshing floors",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Dutch woman age 25, in her mid 20s, with Dutch facial features, hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders, standing in golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines., high harvest sun, white-gold, dust motes over threshing floors, attractive, healthy clear skin, well-groomed, confident, fully clothed, Dutch face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn20, close-up portrait, facing camera, neutral expression, wearing a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders, plain dark background, soft key light, adult Dutch woman age 25, in her mid 20s, with Dutch facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Dutch face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn20, full body, standing facing camera, arms relaxed, wearing a wheat-coloured long linen tunic over indigo trousers, a woven wheat-straw sash with knotted tally cords, a light mantle over her shoulders, in golden wheat plains on a perfect surveyed grid to every horizon; big sky, raised field-roads, boundary stones at every corner, irrigation cuts like ruled lines., high harvest sun, white-gold, dust motes over threshing floors, adult Dutch woman age 25, in her mid 20s, with Dutch facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Dutch face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, hair in a practical bun bound with a fine brass chain, sun-tanned fair skin, dark brown eyes, strong nose, broad-hipped solid build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Dutch",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "strong nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "dark brown eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "locked",
+   "value": "strong nose",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "hair in a practical bun bound with a fine brass chain",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "sun-tanned fair skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "build": {
+   "state": "locked",
+   "value": "broad-hipped solid build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "locked",
+   "value": "broad-hipped solid build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "strong nose"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "medium",
+   "source_anchor_id": "CH20-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "full, natural drop (read through a loose linen dress)",
+   "source_anchor_id": "CH20-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "derived_pending_review",
+   "value": "none visible on forearms",
+   "source_anchor_id": "CH20-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn20",
+  "trigger_tokens": "rotn20",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/20-dhata/lora/rotn20.safetensors",
+  "sha256": "97d1a9e1da12714e112b15b1fdd97e1c4cda71e37bb53484248de502f7b6a525",
+  "bytes": 170550076,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/20-dhata/lora/rotn20.safetensors"
+  ],
+  "other_versions": {
+   "rotn20-v1.safetensors": {
+    "bytes": 170544444,
+    "sha256": "fbaaff5e9c415d323deef538ebbbbe62135cf794e228460eb5c9337947f2bd83",
+    "mtime": 1796901029
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}

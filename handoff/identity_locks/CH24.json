@@ -1,0 +1,188 @@
+{
+ "character_id": "CH24",
+ "display_name": "Sachi",
+ "title": "the storm-sovereign",
+ "kind": "companion",
+ "lock_version": "v2",
+ "lock_status": "approved",
+ "retrain_outcome": "retrained lock accepted",
+ "retrain_missed_check": null,
+ "trigger": "rotn24",
+ "prompt_strings_verbatim": {
+  "subject": "adult Irish woman age 25, in her mid 20s, with Irish facial features",
+  "identity_tokens": "long sleek straight snow-white hair, sun-kissed fair skin, narrow amber eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build",
+  "identity_tokens_dossier_original": "long sleek straight snow-white hair, sun-kissed fair skin, narrow amber eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build",
+  "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, child, teen, childlike, school uniform, cartoon, anime, illustration, 3d render, cgi, plastic skin, airbrushed, extra fingers, deformed hands, watermark, text, logo, celebrity, real person likeness, older, wrinkles, weathered, crow's feet, sagging skin, South Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman",
+  "character_negative": "South Asian features, matte skin, blonde hair, golden hair, grey hair, elderly, old woman",
+  "signature_wardrobe": "a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high boots",
+  "evening_wardrobe": "a white-gold silk gown with a high neckline, long sleeves and a high slit, a copper lightning-bolt necklace",
+  "land": "peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule.",
+  "light": "lightning-lit stills, white and hard",
+  "classes": null,
+  "hero_prompt": "half-body portrait from the waist up of adult Irish woman age 25, in her mid 20s, with Irish facial features, long sleek straight snow-white hair, sun-kissed fair skin, narrow amber eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build, calm confident expression with lips closed, looking into the camera, face clean and fully visible, head uncovered, wearing a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, standing in peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule., lightning-lit stills, white and hard, attractive, healthy clear skin, well-groomed, confident, fully clothed, Irish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_face_front": "rotn24, close-up portrait, facing camera, neutral expression, wearing a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high boots, plain dark background, soft key light, adult Irish woman age 25, in her mid 20s, with Irish facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Irish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus",
+  "anchor_prompt_body_front": "rotn24, full body, standing facing camera, arms relaxed, wearing a storm-grey fitted long-sleeved bodice with a high collar and a long skirt, a white-gold mantle trimmed with large grey feathers over her shoulders, a slim crown of copper and quartz, high boots, in peaks that drink lightning; storm-cloud seas below, wet black rock, thunderstorms on a schedule., lightning-lit stills, white and hard, adult Irish woman age 25, in her mid 20s, with Irish facial features, attractive, healthy clear skin, well-groomed, confident, fully clothed, Irish face, editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, smooth clear skin with natural texture, fine fabric weave, sharp focus, long sleek straight snow-white hair, sun-kissed fair skin, narrow amber eyes, a fine branching pale scar down one arm, tall regal long-waisted strong build"
+ },
+ "fields": {
+  "age": {
+   "state": "locked",
+   "value": 25,
+   "prompt_age": 25,
+   "source": "config/characters.json; the prompt phrase is in prompt_strings_verbatim.subject"
+  },
+  "heritage": {
+   "state": "locked",
+   "value": "Irish",
+   "source": "config/characters.json 'heritage'"
+  },
+  "face_geometry": {
+   "state": "locked",
+   "value": "a fine branching pale scar down one arm",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "eyes": {
+   "state": "locked",
+   "value": "narrow amber eyes",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "brows": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "nose": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "mouth": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "jaw": {
+   "state": "locked",
+   "value": "a fine branching pale scar down one arm",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hair": {
+   "state": "locked",
+   "value": "long sleek straight snow-white hair",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "skin": {
+   "state": "locked",
+   "value": "sun-kissed fair skin",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "marks": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "tattoos": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "scars": {
+   "state": "locked",
+   "value": "a fine branching pale scar down one arm",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "piercings": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "height": {
+   "state": "locked",
+   "value": "tall regal long-waisted strong build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "build": {
+   "state": "locked",
+   "value": "tall regal long-waisted strong build",
+   "source": "config/characters.json 'pos' after common.neutral(); used verbatim in hero, body, scene and lock-test prompts"
+  },
+  "hips_thighs": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "identity_props": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source": "the pipeline holds no string for this field"
+  },
+  "unsorted_identity_clauses": [
+   "a fine branching pale scar down one arm"
+  ],
+  "breast_size": {
+   "state": "derived_pending_review",
+   "value": "small to medium",
+   "source_anchor_id": "CH24-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "breast_shape": {
+   "state": "derived_pending_review",
+   "value": "high-set, firm (read through a fitted tailored gown)",
+   "source_anchor_id": "CH24-evening",
+   "note": "read by eye from a clothed anchor; not used in any approved prompt; blocked until explicit_decision_list.md is filled"
+  },
+  "body_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN (long sleeves and floor-length gowns cover arms and legs)",
+   "source_anchor_id": "CH24-body-front",
+   "note": "the anchors were read and do not show it; blocked until explicit_decision_list.md is filled"
+  },
+  "areola": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "nipples": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "pubic_hair": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  },
+  "vulva_labia": {
+   "state": "UNKNOWN",
+   "value": "UNKNOWN",
+   "source_anchor_id": null,
+   "note": "no anchor shows it; blocked until explicit_decision_list.md is filled"
+  }
+ },
+ "explicit_fields_blocked": true,
+ "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
+ "lora": {
+  "id": "rotn24",
+  "trigger_tokens": "rotn24",
+  "weight": 0.85,
+  "weight_scene_profile_back": 0.65,
+  "volume": "/workspace/rotn/work/24-sachi/lora/rotn24.safetensors",
+  "sha256": "36bb9fcaf0f07e3c4d36543211845afcb10c4c2ad22daf65a9a6d4f7fdc32e91",
+  "bytes": 170550748,
+  "hf_repo": "wangchongyang81/rotn-anchors",
+  "hf_paths": [
+   "characters/24-sachi/lora/rotn24.safetensors"
+  ],
+  "other_versions": {
+   "rotn24-v1.safetensors": {
+    "bytes": 170544748,
+    "sha256": "56bbcf3ac4202e540614e7d9ccf72f113c189a678d879bf4b7ebb819c5587bde",
+    "mtime": 1796851620
+   }
+  },
+  "unused_retrain": {}
+ },
+ "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80"
+}
