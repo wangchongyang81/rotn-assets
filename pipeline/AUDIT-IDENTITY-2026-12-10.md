@@ -631,6 +631,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 10 Vidhi | new | 0.661 / 0.427 / 0.523 | 2.043 to 2.027 | 2.082 to 2.154 | 0.615 to 0.558 | 11/22 to 12/23 | 2 to 5 |
 | 18 Vama | first (age and expressions) | 0.677 / 0.589 / 0.566 | 2.025 to 2.099 | 2.099 to 2.188 | 0.618 to 0.627 | 12/23 to 19/22 | 4 to 2 |
 | 26 Varchas | new | 0.707 / 0.603 / 0.571 | 1.993 to 1.940 | 1.953 to 2.026 | 0.675 to 0.641 | 8/25 to 5/26 | 2 to 6 |
+| 27 Pushpa | new | 0.735 / 0.644 / 0.540 | 2.070 to 2.117 | 2.220 to 2.178 | 0.597 to 0.583 | 0/26 to 0/21 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 30 Vaishnavi | new (second read, see the notes) | 0.781 / 0.632 / 0.571 | 2.016 to 1.977 | 1.950 to 2.034 | 0.606 to 0.596 | 3/26 to 0/26 | 3 to 6 |
 | 31 Vamika | first (expressions: four held, five needed) | 0.761 / 0.704 / 0.599 | 1.924 to 1.988 | 2.008 to 1.997 | 0.456 to 0.457 | 4/21 to 2/20 | 2 to 4 |
