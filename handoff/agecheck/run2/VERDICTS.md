@@ -88,6 +88,12 @@ The 5 mixed characters re-pose their frontal anchor only:
 
 The other 29 (CH09 and CH11 included) re-pose both anchors.
 
+**Re-pose scope (owner, 2026-12-11):**
+- **Target 30–45°** on every re-posed anchor, not just over 30. The 30° line is a convention; CH17 at 29.4° shows how close the edge sits.
+- **Cast cost:** 29 characters re-pose both anchors (58 anchors), and 5 re-pose one (CH10, CH17, CH21, CH32 face-34; CH28 body-34). That is 63 anchors in all.
+- A re-pose changes the anchors and, through any retrain, the hero, so each re-posed character is re-scored afterwards.
+- Status: post-ladder, clothed-only, not started.
+
 ## Defects logged: two, separate, neither fixed now
 
 1. **Root defect, cast-wide: the anchor set is frontal.**
