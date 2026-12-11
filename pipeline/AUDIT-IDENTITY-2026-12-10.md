@@ -199,6 +199,7 @@ First locks whose anchors run long (the middle of the anchors that can be read):
 | 21 Arya | first (face test: lowest 0.292; her first lock's own lowest was 0.420) | 0.609 / 0.292 / 0.500 | not run | not run | not run | not run | not run |
 | 22 Maitri | first (body: with the build named the retrain draws 2.693 where the first lock draws 2.372) | 0.689 / 0.574 / 0.523 | 2.086 to 2.153 | 2.372 to 2.693 | 0.557 to 0.577 | 2/23 to 1/22 | 4 to 8 |
 | 24 Sachi | new | 0.687 / 0.584 / 0.537 | 2.103 to 2.082 | 2.178 to 2.127 | 0.562 to 0.595 | 3/20 to 3/21 | 6 to 7 |
+| 25 Bhagya | first (face test: one image at 0.093, bar 0.40) | 0.752 / 0.093 / 0.538 | not run | not run | not run | not run | not run |
 | 26 Varchas | 0.72 (0.63 to 0.91) | 0.60 | |
 | 06 Jvala | new | 0.682 / 0.568 / 0.532 | 1.976 to 1.971 | 1.938 to 2.005 | 0.544 to 0.516 | 4/26 to 1/26 | 2 to 7 |
 | 07 Ushasvi | 0.69 (0.66 to 1.10) | 0.54 | the 1.10 is her approved hero |
