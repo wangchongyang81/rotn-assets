@@ -680,7 +680,7 @@ Notes to the table:
   helps a little and does not cure it. The same retrain was then run for 00, 05 and 09. 00 then holds seven (all but fear) and 05
   seven (all but surprise), each passing every other check: for those two faces the weight is the
   fix. 09 still holds only the same four at ten repeats (sorrow and contempt 0.00 to 0.05), so she
-  keeps her first lock. Final count: 22 on retrained locks, 12 on first locks.
+  keeps her first lock. Final count: 21 on retrained locks, 13 on first locks.
 - **Three retrains overdraw a named build.** 15, 22 and 29 pass the body check with nothing named
   (0.02 to 0.07 from the first lock) and miss it with the build named: 2.262 to 2.591, 2.372 to
   2.693 and 2.181 to 2.542, each about 0.33 wider than the first lock draws from the same words.

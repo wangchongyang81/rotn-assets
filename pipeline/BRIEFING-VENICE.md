@@ -91,3 +91,66 @@ in `characters/00-player/anchors/class-<class>.png`.
 
 ArcFace similarity to `anchors/hero.png` ≥ 0.50 for every visible named face, hands correct, no text or
 watermark, gate 0 passed, wardrobe true to the dossier (art-bible 13a–d) unless the scene says otherwise.
+
+## 7. Full identity: body, expressions, pose control and two-character scenes (2026-12-11)
+
+The locks were extended on 2026-12-10 and 11. Each character was retrained once on her face set
+plus a body set (about 24 whole figures in fitted, covering clothes) and an expression set (about
+16 close-ups of eight expressions). A retrained lock replaced the first only if it cleared the same
+face bars and the body, neck, age and expression checks. 21 characters are on a retrained lock and
+13 keep their first lock; `registry.json` and each `card.md` say which, and
+`pipeline/AUDIT-IDENTITY-2026-12-10.md` section 9 gives every number.
+
+Retrained locks (21): 00, 01, 02, 03, 04, 05, 06, 10, 11, 13, 14, 17, 19, 20, 24, 26, 27, 28, 30,
+31, 33.
+First locks (13): 07, 08, 09, 12, 15, 16, 18, 21, 22, 23, 25, 29, 32. (16 and 32 passed the checks
+and were put back on their first locks by the owner because the retrain reads older.)
+
+### 7.1 Body
+- Always name her build. Copy the build words from her `pos` line into every prompt that shows the
+  body. No lock draws a build that is not the checkpoint's default without being told, and a
+  retrained lock holds the build only as far as its body set could show it.
+- Do not push the build harder than the dossier does. Three retrains (15, 22, 29) drew a named
+  heavy or strong build about a third wider than the first lock and were not accepted for it.
+- Necks. Put `elongated neck, stretched neck, very long neck, giraffe neck` in the negative of every
+  whole-figure prompt, except for 03 Chandini, whose dossier names a long neck. 26 Varchas's long
+  neck comes from her approved hero and is hers.
+- Whole figures draw the face small, and a small face matches the hero less well. Paint the face
+  again in its own square with the lock (`scripts/refit.py`: the square around the head at 1024 px,
+  denoise 0.5, only an ellipse over the face). A refitted body shot matches like a close-up.
+- Whole figures also read younger to gate 0 than close-ups do, about one draft in two for some
+  characters and more for 11 Nishitha. Gate 0 decides; a turned-down image is deleted. Draw more
+  seeds rather than arguing with the gate.
+
+### 7.2 Expressions
+- Name one expression plainly, as the lock was taught: joy, laughter, anger, sorrow, fear,
+  surprise, contempt, tenderness. Each card lists the expressions her lock holds; ask only for
+  those. Contempt is held by few locks and sorrow, fear and surprise are missing for several.
+- First locks (v1) were trained on calm faces only. They hold one to four expressions, mostly joy
+  and laughter. For anything else with a v1 character, draw her calm and move the expression on
+  with LivePortrait from a driver picture (`scripts/livep.py`, pod only), then check the face still
+  matches her hero.
+- A strong expression lowers the face match by 0.05 to 0.15. Hold expression close-ups to a match
+  of 0.50 against the hero, not to the close-up bar.
+
+### 7.3 Pose control
+`scripts/posed.py <id> <pose source image> "<outfit>" "<place and light>" <out.png> [seed]` reads 17
+body keypoints from any picture, draws them as an OpenPose skeleton and gives that to the SDXL
+OpenPose ControlNet at 0.8 beside the lock. Only the skeleton reaches the render. Follow it with
+`refit.py` for the face. Eight of nine demo cells were kept (face 0.57 to 0.75 after the refit).
+
+### 7.4 Two characters in one picture
+Two locks loaded together blend the two faces. `scripts/duo.py <left id> <right id> "<scene>"
+<out.png>` draws the scene with no lock, paints each figure again inside her own outline with her
+own lock (0.85), runs one light pass over the whole picture to close the seams, and paints each
+face again at 1024 px. It keeps a picture only when gate 0 passes, two faces are found, and each
+face matches her own hero better than the other's.
+
+### 7.5 What did not work, so you do not repeat it
+- Asking a lock for a build it was not shown, without naming the build.
+- Expression words on a v1 lock.
+- Teaching expressions with captions that named an expression the image did not show (the first
+  run's sets): the second run's captions are true to the image.
+- Four retrains stopped at the same four expressions (anger, joy, laughter, tenderness). Doubling
+  the weight of the expression images fixed two of them clearly (00, 05), one narrowly (31) and not
+  the fourth (09).
