@@ -26,7 +26,7 @@ Three characters with different builds, 12:42 to 14:35 UTC on two pods.
 |---|---|---|---|---|
 | 12 Mahati | first (face test: 7 usable faces of 12, nine needed; first lock had 10) | 0.709 / 0.672 / 0.526 | not run | not run | not run | not run | not run |
 | 14 Rutu | new | 0.775 / 0.601 / 0.539 | 2.056 to 2.115 | 2.202 to 2.240 | 0.441 to 0.450 | 1/20 to 1/22 | 2 to 7 |
-| 16 Bhavani | new (reads older than asked, see the notes) | 0.681 / 0.590 / 0.528 | 2.022 to 2.064 | 2.224 to 2.276 | 0.605 to 0.552 | 2/23 to 0/22 | 3 to 7 |
+| 16 Bhavani | first (owner's decision: the retrain passed the checks but reads older, see the notes) | 0.681 / 0.590 / 0.528 | 2.022 to 2.064 | 2.224 to 2.276 | 0.605 to 0.552 | 2/23 to 0/22 | 3 to 7 |
 | 18 Vama | 24 of 24 | 0 of 16 | 0.706 / 0.512 / 0.583, passed | accepted by the pilot's body check |
 | 10 Vidhi | 24 of 24 | 0 of 16 | 0.699 / 0.575 / 0.552, passed | kept her first lock: the body check's reference had 2 readable figures of 8 |
 | 02 Nila | 24 of 24 | 0 of 16 | 0.677 / 0.397 / 0.518, missed the lowest-cell bar (0.40) by 0.003 | kept her first lock |
@@ -622,7 +622,7 @@ eight, how many each lock holds (shown, and still her at 0.50).
 | 26 Varchas | new | 0.707 / 0.603 / 0.571 | 1.993 to 1.940 | 1.953 to 2.026 | 0.675 to 0.641 | 8/25 to 5/26 | 2 to 6 |
 | 28 Savitri | new | 0.694 / 0.532 / 0.584 | 2.058 to 2.091 | 2.181 to 2.270 | 0.559 to 0.518 | 10/20 to 10/23 | 2 to 6 |
 | 30 Vaishnavi | new (second read, see the notes) | 0.781 / 0.632 / 0.571 | 2.016 to 1.977 | 1.950 to 2.034 | 0.606 to 0.596 | 3/26 to 0/26 | 3 to 6 |
-| 32 Prakriti | new (second read; build-named half not measurable, see the notes) | 0.757 / 0.664 / 0.568 | 2.095 to 2.165 | not readable | 0.574 to 0.542 | 3/25 to 6/22 | 2 to 6 |
+| 32 Prakriti | first (owner's decision: the retrain passed on its second read but reads older, see the notes) | 0.757 / 0.664 / 0.568 | 2.095 to 2.165 | not readable | 0.574 to 0.542 | 3/25 to 6/22 | 2 to 6 |
 | 33 Vasha | new | 0.792 / 0.688 / 0.509 | 2.043 to 2.123 | 2.184 to 2.287 | 0.546 to 0.554 | 4/20 to 3/20 | 1 to 7 |
 
 Notes to the table:
@@ -648,4 +648,6 @@ Notes to the table:
   32 Prakriti 27 to 28, 04 Diva 26 to 28, 30 Vaishnavi 24 to 26.5; the other settled characters
   21 to 23 with either lock. So the retrain adds nought to three years, and the two who read
   about 30 did so with their first locks and approved heroes already. The owner was told on
-  2026-12-11 with 16's and 32's sheets.
+  2026-12-11 with 16's and 32's sheets. The owner decided the same day that 16 and 32 go back to
+  their first locks; their retrained locks are kept unused in `lora2/`. Their heroes are the real
+  cause and are left for a later rebuild.
