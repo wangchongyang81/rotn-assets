@@ -104,5 +104,8 @@ fit = json.loads((P.OUT / "fit.json").read_text()) if (P.OUT / "fit.json").exist
 print("pair states", [r["state"] for r in prows], "| fit", fit and {k: fit.get(k) for k in ("in_fit", "pairs_held", "held_stop")})
 want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None}[MODE]
 assert code == want_code, (code, want_code)
+if fit and fit.get("respec"):
+    rs = fit["respec"]; assert all(abs(x["drop_from_live"] - (-x["offset"] + x["drop"])) < 0.0015 for x in rs["pairs"]), rs
+    print("respec rate", rs["rate_per_10"], "spread", rs["rate_min"], rs["rate_max"], "offset mean", rs["offset_mean"])
 if MODE == "heldstop": assert fit and fit["pairs_held"] == 8 and fit["held_stop"] and fit["in_fit"] == 7
 print("OK", MODE, "| boxes in canvas pixels | pair rows apart from the cast file, which is unchanged")

@@ -242,6 +242,24 @@ def run(rows_path):
             out["why_no_fit"] = "the gains (or the drops) do not vary across the pairs in the fit"
     else:
         out["why_no_fit"] = f"{len(fit)} pair(s) in the fit; two or more are needed"
+    # re-specified fit (owner 2026-12-12): drop from live = skeleton offset + rate x gain. The offset is measured per pair
+    # (control - live, the skeleton's own cost at 0 deg; it goes to 0 if the skeleton is fixed); the rate is fitted on the
+    # control drop through the origin (a control cannot drop against itself). Bar for the ladder: control - rate x gain.
+    per = []
+    for r in done:
+        if not r["in_fit"]:
+            continue
+        ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
+        per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
+                    "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
+                    "drop_from_live": round(L["arc"] - rp["arc"], 3)})
+    if per:
+        num = sum(x["gain"] * x["drop"] for x in per); den = sum(x["gain"] ** 2 for x in per)
+        rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
+        out["respec"] = {"rate_per_10": round(10 * num / den, 4) if den else None, "rate_min": min(rates), "rate_max": max(rates),
+                         "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
+                         "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3), "pairs": per,
+                         "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
     states = [json.loads(l)["state"] for l in PROWS.open()]
     held = sum(st in ("held", "held_skipped") for st in states)
     out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held

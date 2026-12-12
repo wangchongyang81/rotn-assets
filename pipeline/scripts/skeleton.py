@@ -6,6 +6,11 @@ centre) is turned about the vertical axis and projected. The head turns by `yaw`
 centre in pixels and the pixels per head height. Two skeletons built with the same placement are framed
 alike by construction, whatever their yaw: that is how the frontal control is framed to the re-posed frame.
 
+Body shots draw the head and the neck only (owner 2026-12-12): the body is left free. The full body skeleton cost
+identity at 0 deg (frontal controls 0.051 and 0.056 under live on CH00 and CH01 body-34), and fitting its ankles in
+the frame had shrunk the drawn head to about 0.59 of the live face (CH00: 177 px a head against 302), so the
+skeleton asked for a different figure than the anchor's own. Close-ups are unchanged (arms kept, legs dropped).
+
 Points the turn takes behind the head (an ear, an eye) are left out, as OpenPose leaves out what it cannot
 see. Positive yaw moves the nose toward the image's right. The drawing matches posed.py: OpenPose's limb
 order and colours, limbs as ellipses at 0.6 of their colour, 4 px wide, joints as 4 px dots. numpy and PIL only.
@@ -27,6 +32,7 @@ LIMBS = [(1, 2), (1, 5), (2, 3), (3, 4), (5, 6), (6, 7), (1, 8), (8, 9), (9, 10)
 COLOURS = [(255, 0, 0), (255, 85, 0), (255, 170, 0), (255, 255, 0), (170, 255, 0), (85, 255, 0), (0, 255, 0), (0, 255, 85),
            (0, 255, 170), (0, 255, 255), (0, 170, 255), (0, 85, 255), (0, 0, 255), (85, 0, 255), (170, 0, 255),
            (255, 0, 255), (255, 0, 170), (255, 0, 85)]
+HEAD_NECK = (0, 1, 14, 15, 16, 17)   # what a body shot draws: nose, neck, eyes, ears (limbs neck-nose, nose-eyes, eyes-ears)
 HIDDEN = -0.15   # a head point whose turned depth falls below this (behind the head's centre plane) is not drawn
 
 
@@ -70,16 +76,18 @@ def draw(pts, size):
 def placement(face_box, shot, size):
     """(cx, cy, unit) from a face box (x0, y0, x1, y1) in pixels: one head height = the box's height / 0.75
     (a detector's box covers brow to chin, about three quarters of the head), and the head's centre a tenth
-    of a head above the box's centre (the box leaves out the crown). For a body shot the unit is shrunk, if
-    it must be, so the ankles stay inside the frame."""
-    x0, y0, x1, y1 = face_box; W, H = size
+    of a head above the box's centre (the box leaves out the crown). The same for both shots: a body shot draws
+    no ankles, so nothing shrinks the head away from the face it is placed on."""
+    x0, y0, x1, y1 = face_box
     unit = (y1 - y0) / 0.75; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.1 * unit
-    if shot == "body-34":
-        unit = min(unit, (0.97 * H - cy) / 7.05)
     return cx, cy, unit
 
 
 def skeleton(yaw, place, shot, size):
-    """The drawn skeleton for one shot: a close-up keeps the arms and drops the legs; a body shot keeps all."""
+    """The drawn skeleton for one shot: a close-up keeps the arms and drops the legs; a body shot draws the head
+    and the neck only, and leaves the body free."""
     cx, cy, unit = place
-    return draw(points(yaw, cx, cy, unit, legs=(shot == "body-34")), size)
+    pts = points(yaw, cx, cy, unit, legs=False)
+    if shot == "body-34":
+        pts = [p if k in HEAD_NECK else None for k, p in enumerate(pts)]
+    return draw(pts, size)
