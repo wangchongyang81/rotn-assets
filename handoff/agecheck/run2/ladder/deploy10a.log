@@ -1,0 +1,13 @@
+DEPLOY START 09:01:09 locks=68
+DEPLOYED 90577a90 1b33786a cc1c10f9
+CH09 1ba4743f
+REAL: held so far: 8 of the 10 allowed
+SIM (three re-entered, synthetic kept, /tmp only):
+row 12 CH03 face-34: REPLACES row 5 (held; None): only this row counts now
+row 13 CH04 face-34: REPLACES row 6 (held; None): only this row counts now
+row 14 CH10 face-34: REPLACES row 11 (held; hold:cap): only this row counts now
+held so far: 5 of the 10 allowed
+LOCKS: 68 unchanged
+STRAY:
+/workspace/rotn/logs/deploy10a.log
+DEPLOY END 09:01:28

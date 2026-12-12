@@ -1,0 +1,33 @@
+PHASE sweep0836 START 2026-12-12T08:36:34Z src=615a77a+turnsweep.py@223fc61 locks=68
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 7010, "turn": -30.0, "gate": "pass", "yaw": -33.1, "arc": 0.632, "age_est": 28, "covered": 0.674, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 7010, "turn": -36.0, "gate": "pass", "yaw": -33.4, "arc": 0.59, "age_est": 29, "covered": 0.736, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 7010, "turn": -42.2, "gate": "pass", "yaw": -39.5, "arc": 0.579, "age_est": 29, "covered": 0.817, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 8010, "turn": -30.0, "gate": "pass", "yaw": -29.8, "arc": 0.593, "age_est": 25, "covered": 0.754, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 8010, "turn": -36.0, "gate": "pass", "yaw": -34.3, "arc": 0.591, "age_est": 26, "covered": 0.775, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH03", "anchor": "face-34", "seed": 8010, "turn": -42.2, "gate": "pass", "yaw": -39.2, "arc": 0.523, "age_est": 25, "covered": 0.739, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "character": "CH03", "anchor": "face-34", "seeds": [7010, 8010], "per_seed": {"7010": {"points": [[-30.0, -33.1], [-36.0, -33.4], [-42.2, -39.5]], "bracket": null}, "8010": {"points": [[-30.0, -29.8], [-36.0, -34.3], [-42.2, -39.2]], "bracket": {"pair": [[30.0, 29.8], [36.0, 34.3]], "turn_33": 34.27}}}, "gate_failed": [], "bistable": false, "chosen_seed": 8010, "seed_choice": "bracket_at_second_seed_only", "turn_interpolated": 34.27, "turn": -34.3, "how": "interpolated"}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 7011, "turn": -42.2, "gate": "pass", "yaw": -14.3, "arc": 0.607, "age_est": 41, "covered": 0.972, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 7011, "turn": -52.2, "gate": "pass", "yaw": -10.9, "arc": 0.567, "age_est": 44, "covered": 0.986, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 7011, "turn": -60.0, "gate": "pass", "yaw": -9.1, "arc": 0.542, "age_est": 42, "covered": 0.992, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 8011, "turn": -42.2, "gate": "pass", "yaw": -14.7, "arc": 0.572, "age_est": 39, "covered": 0.947, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 8011, "turn": -52.2, "gate": "pass", "yaw": -8.1, "arc": 0.57, "age_est": 52, "covered": 0.979, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH04", "anchor": "face-34", "seed": 8011, "turn": -60.0, "gate": "pass", "yaw": -10.4, "arc": 0.525, "age_est": 47, "covered": 0.982, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "character": "CH04", "anchor": "face-34", "seeds": [7011, 8011], "per_seed": {"7011": {"points": [[-42.2, -14.3], [-52.2, -10.9], [-60.0, -9.1]], "bracket": null}, "8011": {"points": [[-42.2, -14.7], [-52.2, -8.1], [-60.0, -10.4]], "bracket": null}}, "gate_failed": [], "bistable": true, "chosen_seed": null, "turn": null, "how": "bistable_no_bracket_at_either_seed", "route": "pose control (three-quarter reference), no more turns"}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 7010, "turn": -44.7, "gate": "pass", "yaw": -43.8, "arc": 0.546, "age_est": 26, "covered": 0.822, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 7010, "turn": -47.2, "gate": "pass", "yaw": -42.4, "arc": 0.556, "age_est": 29, "covered": 0.804, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 7010, "turn": -49.7, "gate": "pass", "yaw": -41.5, "arc": 0.546, "age_est": 31, "covered": 0.775, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 8010, "turn": -44.7, "gate": "pass", "yaw": -46.3, "arc": 0.553, "age_est": 31, "covered": 0.739, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 8010, "turn": -47.2, "gate": "pass", "yaw": -47.9, "arc": 0.556, "age_est": 29, "covered": 0.821, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "character": "CH10", "anchor": "face-34", "seed": 8010, "turn": -49.7, "gate": "pass", "yaw": -49.0, "arc": 0.539, "age_est": 27, "covered": 0.847, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "character": "CH10", "anchor": "face-34", "seeds": [7010, 8010], "per_seed": {"7010": {"points": [[-44.7, -43.8], [-47.2, -42.4], [-49.7, -41.5]], "bracket": null}, "8010": {"points": [[-44.7, -46.3], [-47.2, -47.9], [-49.7, -49.0]], "bracket": null}}, "gate_failed": [], "bistable": true, "chosen_seed": null, "turn": null, "how": "bistable_no_bracket_at_either_seed", "route": "pose control (three-quarter reference), no more turns"}
+SWEEP DONE
+PHASE sweep0836 END 2026-12-12T08:56:29Z exit=0
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none

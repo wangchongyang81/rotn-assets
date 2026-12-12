@@ -1475,3 +1475,28 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
 - Self-test: 10 sweep modes pass, the 7 ladder modes pass (reaim and tripwire updated for the bump's removal), and repose_check passes.
 - Locks: 68 unchanged since 08:14:52. Stray: only ladder-run3.log, the run's own log.
 - **Before the restart:** CH03, CH04 and CH10's rows are in the cast file, so the ladder would skip them. The 8 held would stop it at once (exit 9). Branch to build: a re-entered anchor's new row supersedes its old one in the count, which brings the held count to 5 before re-entry. Not built yet.
+
+## Sweep run 1 and the hold-count deploy (2026-12-12, 08:36:34 to 09:01:28)
+
+Sweep (sweep0836, turnsweep.py at 223fc61): 18 renders, all passed gate 0, 19.3 GPU minutes. Exit 0. Locks: 68 unchanged. Stray: none.
+- **CH03: bracket at 8010, turn −34.3.**
+  - 7010: 30 → 33.1, 36 → 33.4, 42.2 → 39.5. No straddle; every point is past 33.
+  - 8010: 30 → 29.8, 36 → 34.3, 42.2 → 39.2. Bracket 30–36, giving 34.27. Chosen on bracket_at_second_seed_only.
+  - Ages at 8010: 25, 26, 25 (flagged, not gated). Likeness 0.593, 0.591, 0.523.
+- **CH04: bistable.** Seed 7011: 42.2 → 14.3, 52.2 → 10.9, 60 → 9.1, so more turn gives less yaw, monotonic now that it is measured. Seed 8011: 14.7, 8.1, 10.4. Nothing reaches 30. Pose-control route.
+- **CH10: bistable.** Seed 7010: 44.7 → 43.8, 47.2 → 42.4, 49.7 → 41.5. Seed 8010: 46.3, 47.9, 49.0. Every point is past the cap.
+  - Her run-3 draw at 42.18 / 7010 read +3.3, so the step lies between 42.18 and 44.7. That draw is not a sweep point, so the rule does not see it. Rule unchanged.
+- **Reproduction checks.** The sweep renders 42.2 and 52.2 exactly; the ladder rendered 42.182 and 52.182. Each repeat is therefore 0.018° off, and none is exact.
+  - CH04 7011@42.2 vs run-3 draw 1: yaw −14.3 vs −14.5, likeness 0.607 vs 0.622, age 41 vs 43, coverage 0.972 vs 0.976.
+  - CH04 8011@52.2 vs draw 2: yaw −8.1 vs −8.1, likeness 0.570 vs 0.578, age 52 vs 52, coverage 0.979 vs 0.978.
+  - CH03 7010@42.2 vs run 1: −39.5 vs −39.4, likeness 0.579 vs 0.594, age 29 vs 29.
+  - CH03 8010@42.2 vs run 1: −39.2 vs −39.2, likeness 0.523 vs 0.521, age 25 vs 26.
+  - Spread across the four: yaw within 0.2, likeness within 0.015, age within 2.
+
+Deploy (10a3bcb: ladder.py 90577a90, repose_check.py 1b33786a, turnsweep.py cc1c10f9; hashes match the repo; 615a77a copies kept as pairs/*.615a77a), 09:01:09 to 09:01:28.
+- Locks: 68 unchanged. Stray: only the deploy's own log. CH09: 1ba4743f.
+- Hold count, real file: 8.
+- With CH03, CH04 and CH10 replaced by synthetic kept rows (a /tmp copy, validation only): 5. Each replacement is logged per anchor.
+- **Projection for the restart.** CH04 and CH10 are bistable, so their re-entries hold again (hold:bistable). CH03 runs first.
+  - If CH03 holds, the count stays at 8 and the ladder stops after her (exit 9).
+  - If she is kept, the count reads 7 after the three, leaving one hold before the 8-stop from CH11 on.
