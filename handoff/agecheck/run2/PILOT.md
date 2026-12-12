@@ -781,3 +781,38 @@ The eight pairs started 04:48:55, with `rows.jsonl` holding CH09's two `held_ski
   - **At no turn, the body skeleton already costs 0.051.** On face-34 the frontal control reproduced her live identity (0.650 against 0.646).
   - The no-skeleton render, still to come, separates a prompt shift from a skeleton cost.
 - **Provisional measures:** drop 0.542 − 0.525 = 0.017 over a gain of 35.9°, **0.005 per 10°**. If it stands, it pulls the fit flat. Its pair row will be held.
+
+## Check-in 05:09: four of eight pairs done, all four held (pair rows, not counting)
+
+The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). No stop, no lock change. The run is in CH02 face-34.
+
+**CH00 body-34 (finished):**
+- Re-posed 38.2° at 0.485, retry 37.9° at **0.525**. Control 2.0° at 0.542, framed (height ratio 1.02, offset 0.001).
+- **No-skeleton render 0.596** against her live 0.593: a shift of +0.003, so the prompt is clean. The 0.054 the frontal control loses is the **skeleton's own cost at 0°** on a body shot.
+- Drop 0.017 over 35.9°, 0.005 per 10°. Held; in the fit.
+
+**CH01 face-34:**
+- Live 10.7° at 0.586. Re-posed **31.9° at 0.520**; no retry, because easing 3° would leave the band (31.9 − 3 is under 30).
+- Control 4.1° at 0.569, framed (0.989, 0.003). No-skeleton render 0.595 (shift +0.009), so the skeleton costs 0.026 at 0°.
+- Drop 0.049 over 27.8°, **0.018 per 10°**. Held; in the fit.
+
+**CH01 body-34:**
+- Live 7.4° at 0.613. Re-posed **30.0° at 0.498**: the band's bottom edge, and identity under the 0.50 stop. No retry, for the same reason.
+- Control 2.8° at 0.557, framed (1.021, 0.001). No-skeleton render −4.8° at 0.574 (shift −0.039, inside 0.06).
+- Drop 0.059 over 27.2°, **0.022 per 10°**. Held; in the fit.
+
+**Yaw at the same turn varies by character:** turn 50.7/51.0 gave 39.0 and 38.2° on CH00, and 31.9 and 30.0° on CH01. All in band; none needed the turn-correction retry.
+
+**Interim fit, four pairs (gain, drop): (33.5, 0.073), (35.9, 0.017), (27.8, 0.049), (27.2, 0.059).**
+- **The designed fit (OLS of drop on gain, with intercept): slope −0.0025 per degree, r −0.44. Does not track.**
+- Per-pair rates (drop over gain): 0.022, 0.005, 0.018, 0.022 per 10°. Through the origin: **0.015 per 10°**.
+- **Flag, design:** with every gain between 27 and 36°, an intercept fit cannot see a rate. The spread in gain (9°) is small against the scatter in drop. The pair design gives one gain per pair by construction (30–45° against about 0°), so the slope with an intercept is mostly noise. A through-origin rate (the drop at 0° is zero by definition) is what the pairs can measure.
+- **Owner decision; not changed.** fit.json will report the designed fit.
+
+**Flag, allowance: the control-based rate understates the cost against the live anchor.** The skeleton frontal control sits below live on three of four pairs: CH00 body −0.051, CH01 face −0.017, CH01 body −0.056; CH00 face +0.004.
+- The ladder's bar is `live − rate × gain`, with gain measured from the **live** yaw. So it needs the cost against live, which includes the skeleton's own cost.
+- Measured against live, the rates are: CH00 face 0.069 over 32.0° (0.022 per 10°); CH00 body 0.068 over 37.1° (0.018); CH01 face 0.066 over 21.2° (0.031); CH01 body 0.115 over 22.6° (0.051).
+- **Example:** CH01 body at the through-origin control rate of 0.015 per 10° gets a bar of 0.578. It read 0.498.
+- The skeleton offset is not covered by an allowance built from control drops. Owner decision. This bears on whether the cast cost is low.
+
+**Held count among the pairs: 4 of 4.** The pre-registered stop (six of eight) fires after the fit if two of the remaining four hold.
