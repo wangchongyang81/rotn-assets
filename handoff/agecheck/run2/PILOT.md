@@ -1401,3 +1401,20 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
 - The seed test is accepted: identity moved 0.038, −0.063 and −0.073; age moved +8, −2 and −3 years. Two draws stay, three for the four tight anchors.
 - Deployed: ladder.py and repose_check.py, by hash (sha256 prefixes a1a3d36c and e0b0fe49). The 3379b16 copies are kept as pairs/*.3379b16. The cast file reads 3 of 10 held under the new repose_check.
 - Self-test modes: normal, heldstop, resume, third, diagstop and reaim. The reaim mode covers a re-aim to 33, the bump under 15, the clamp at 60, an overshoot held over the cap, and the tight anchors' third draw from the nearest draw.
+
+## Ladder from CH04 (07:54 on a9bfada; from 08:02:51 on 615a77a)
+
+- **CH04: held, hold:frontal** (typed from its yaw; written before the typing). Live yaw −9.4.
+  - Draw 1 at −42.2: yaw −14.5, under 15, so the +10 bump applied. ArcFace 0.622, age 43.
+  - Draw 2 at −52.2: yaw −8.1, ArcFace 0.578, age 52. The extra turn gave less yaw.
+  - The control read 0.580 at −1.4; bar 0.55. The draw nearest the band (draw 1) is the one recorded.
+- **CH05: kept** on one draw. Yaw 37.3 at turn 42.2, ArcFace 0.617 against bar 0.55 (control 0.636 at 0.5°), coverage 0.94, age 31.
+- **CH06: held, hold:identity** (typed from its yaw).
+  - Draw 1: yaw 35.8, ArcFace 0.521, under its predicted bar, so draw 2 was a plain reseed at the same turn.
+  - Draw 2: yaw 30.4, ArcFace 0.447. Ages 34 and 32.
+  - Control 0.622 at 1.1°; bar 0.55.
+- **The swap.** The typed-hold code was installed between anchors. The run stopped at 08:02:22, after CH06's row; nothing was lost. Hashes matched the repo (ladder.py b55814e4, repose_check.py a69fcfbf). The a9bfada copies are kept as pairs/*.a9bfada.
+  - The 07:54 phase's locks are unchanged (68 files). Written outside the lab: only the run's own log, ladder-run2.log.
+  - The run restarted at 08:02:51; CH07 is the first anchor on the new code.
+- **Held: 5 of 10.** hold:skipped 2 (CH09), hold:cap 1 (CH03), hold:frontal 1 (CH04), hold:identity 1 (CH06).
+- **Tripwire: 1 hold:frontal** in the first five from CH04 (CH04, CH05 and CH06 done).
