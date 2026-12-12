@@ -18,6 +18,16 @@ take "control_exception" (0.50 in place of 0.55). States: kept (yaw 30-38, arc o
 Each row goes to the cast held-count file and repose_check.py runs after every anchor: the 11th held stops the run (exit 3).
 Age: gate 0 runs on every render (anchors.py), unchanged. The 28-target read is recorded and flagged, not gated (owner:
 the skeleton is not age-neutral, until an age calibration exists); kept anchors need an age pass before any install.
+Third draw (owner, 07:4x after the seed test; CH01 closed frontal): the four anchors with under 0.04 of room, CH07,
+CH08, CH22 and CH33, always render three draws at the same turn (live seed, + 1000, + 2000) and are judged on the mean
+of the three, not the best of two. The used draw (best in band) still gives the yaw and frames the control; the row's arc
+is the mean (arc_best is the used draw's). A third draw more than 0.05 from the mean of the first two: draw-unstable,
+held whatever the mean. A best-of-two over the bar whose mean of three is under it: held. CH07 is a predicted hold.
+Yaw diagnostic (owner): every anchor logs its draws' yaw against the pair's yaw for the same anchor where a new-scale
+pair exists (pairs/pairs.jsonl), read at the ladder's own turn (the pair's draws interpolated, or extrapolated from two
+turns; one turn only counts within 0.5 deg). If two of the first three anchors this process renders read more than 3 deg
+under the pair: stop, exit 10 (the ladder under-turns; the rate is re-derived before more anchors run). The miss from
+the 33 target is logged for every anchor. At 8 held in the cast file (of the 10 allowed): stop, exit 9, report and wait.
 Outputs: /workspace/rotn/ladder (ladder.jsonl, timing.jsonl, seed_test.json); rows into the cast file given.
   python ladder.py run <rows.jsonl>      ROTN_LADDER_LIMIT=N renders at most N anchors (a planned stop, exit 8)
 """
@@ -32,6 +42,12 @@ RATE_PER_DEG = P.CAST_RATE_PER_10 / 10
 SEED_TEST_N = 3            # owner: the first three anchors test whether a reseed varies identity
 SEED_TEST_EPS = 0.005      # re-draws recovering under this mean one draw (recorded)
 AGE_TARGET = 28
+THIRD = {"07", "08", "22", "33"}   # owner: under 0.04 of room; judged on the mean of three draws
+PREDICTED_HOLD = {"07": "predicted hold: 0.004 of room against the 0.55 floor, under the 0.038 seed swing"}
+THIRD_SEED_STEP = 2000
+UNSTABLE = 0.05            # a third draw this far from the mean of the first two: draw-unstable, held
+HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
+DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
 OUT = P.ROOT / "ladder"; OUT.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "ladder.jsonl"
 LIMIT = int(os.environ.get("ROTN_LADDER_LIMIT", "0") or 0)
@@ -56,6 +72,46 @@ def control_for(c, shot, sign, place, rp, seed):
     return ctl, matched
 
 
+def pair_yaw_at(cid, turn):
+    """The new-scale pair's yaw for this face anchor at the ladder's turn: the pair's draws (turn, yaw) interpolated, or
+    extrapolated from two turns; one turn only within 0.5 deg. None when no such pair exists."""
+    if not P.LOG.exists():
+        return None
+    pts = {}
+    for l in P.LOG.open():
+        r = json.loads(l)
+        if r.get("character") != f"CH{cid}" or r.get("anchor") != SHOT or abs(r.get("skeleton_scale", 1.0) - P.S.SCALE) > 1e-4:
+            continue
+        for d in r.get("reposed") or []:
+            if d.get("row") and d["row"].get("yaw") is not None:
+                pts[round(d["turn"], 1)] = d["row"]["yaw"]
+    if not pts:
+        return None
+    ts = sorted(pts, key=lambda x: abs(x - turn))
+    out = {"pair_draws": [[t, pts[t]] for t in sorted(pts)]}
+    if len(ts) == 1:
+        out["pair_yaw"] = pts[ts[0]] if abs(ts[0] - turn) <= 0.5 else None
+        out["how"] = "same turn" if out["pair_yaw"] is not None else "one pair turn, not at the ladder's turn"
+        return out
+    t0, t1 = ts[0], ts[1]
+    out["pair_yaw"] = round(pts[t0] + (pts[t1] - pts[t0]) * (turn - t0) / (t1 - t0), 1)
+    out["how"] = "interpolated" if min(t0, t1) <= turn <= max(t0, t1) else "extrapolated"
+    return out
+
+
+def yaw_diag(cid, turn, draws):
+    ys = [abs(d["row"]["yaw"]) for d in draws if d["row"] and d["row"].get("yaw") is not None]
+    out = {"ladder_yaws": [d["row"]["yaw"] if d["row"] else None for d in draws], "turn": round(turn, 1)}
+    if ys:
+        out["ladder_mean_abs"] = round(sum(ys) / len(ys), 1); out["miss_from_target"] = round(out["ladder_mean_abs"] - P.TARGET, 1)
+    py = pair_yaw_at(cid, turn) or {}
+    out.update(py)
+    if ys and py.get("pair_yaw") is not None:
+        out["ladder_minus_pair"] = round(out["ladder_mean_abs"] - abs(py["pair_yaw"]), 1)
+        out["under_pair"] = out["ladder_minus_pair"] < -DIAG_DEG
+    return out
+
+
 def anchor(cid, forced):
     c = P.character(cid); shot = SHOT; L = P.live(c, shot); place, rc = P.place_for(cid, L, shot)
     cal = P.cal_for(cid)
@@ -68,14 +124,18 @@ def anchor(cid, forced):
     rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc, "rule": rule,
            "target": P.TARGET, "band": list(P.BAND), "turn": round(t, 1), "skeleton_scale": round(P.S.SCALE, 4),
            "rate_per_deg": RATE_PER_DEG, "seed_test": forced}
-    draws, retry = [], "not_needed"
-    for k, sd in ((1, L["seed"]), (2, L["seed"] + P.REDRAW_SEED_STEP)):
+    third = cid in THIRD
+    draws, retry = [], "third_draw" if third else "not_needed"
+    seeds = [(1, L["seed"]), (2, L["seed"] + P.REDRAW_SEED_STEP)] + ([(3, L["seed"] + THIRD_SEED_STEP)] if third else [])
+    for k, sd in seeds:
         r = P.render(c, shot, f"draw-{k}", sd, P.S.skeleton(t, place, shot, (W, H)))
         inb = r is not None and r.get("yaw") is not None and P.BAND[0] <= abs(r["yaw"]) <= P.BAND[1]
         pred = round(max(floor, L["arc"] - RATE_PER_DEG * max(0.0, abs(r["yaw"]) - abs(L["yaw"]))), 3) if inb else None
         draws.append({"draw": k, "seed": sd, "turn": round(t, 1), "row": r, "in_band": inb, "predicted_bar": pred})
-        if k == 2:
+        if k == len(seeds):
             break
+        if third:
+            continue
         if forced:
             retry = "seed_test"; continue
         if inb and r["arc"] >= pred:
@@ -88,10 +148,21 @@ def anchor(cid, forced):
                 "selection_effect": round(a1 - a0, 3) if a0 is not None and a1 is not None else None})
     if len(draws) == 2 and all(d["row"] and d["row"].get("arc") is not None for d in draws):
         rec["redraw_recovery"] = round(draws[1]["row"]["arc"] - draws[0]["row"]["arc"], 3)
+    rec["yaw_diag"] = yaw_diag(cid, t, draws)
+    arcs = [d["row"]["arc"] for d in draws if d["row"] and d["row"].get("arc") is not None]
+    if third:
+        rec["arc_draws"] = [(d["row"] or {}).get("arc") for d in draws]
+        rec["arc_mean"] = round(sum(arcs) / len(arcs), 3) if arcs else None
+        a = rec["arc_draws"]
+        rec["third_swing"] = round(abs(a[2] - (a[0] + a[1]) / 2), 3) if None not in a else None
+        rec["draw_unstable"] = rec["third_swing"] is not None and rec["third_swing"] > UNSTABLE
     rp = draws[sel]["row"]
     base = {"character": f"CH{cid}", "anchor": shot, "rule": rule, "arc_live": L["arc"], "yaw_live": L["yaw"],
             "source": "ladder", "lab": f"work/{cid}-{c['name'].lower()}/lab/ladder/{shot}/draw-{sel + 1}", "seed": draws[sel]["seed"],
-            "turn": round(t, 1), "selected": sel, "selection_effect": rec["selection_effect"]}
+            "turn": round(t, 1), "selected": sel, "selection_effect": rec["selection_effect"], "draws_n": len(draws),
+            "yaw_diag": rec["yaw_diag"]}
+    if cid in PREDICTED_HOLD:
+        base["predicted"] = PREDICTED_HOLD[cid]
     if rp is None or rp.get("yaw") is None or not rp.get("box"):
         why = "gate 0 kept neither draw; re-pose again" if rp is None else "no single face read on the used draw"
         rec["controls"] = []; return rec, {**base, "state": "held_skipped", "reason": why}
@@ -108,14 +179,26 @@ def anchor(cid, forced):
     rec["size_ok"] = abs(rec["size_diff_px"]) <= rec["size_tol_px"]; rec["offset_bound"] = P.offset_bound(rec)
     cov = rp.get("covered"); cov_ok = cov is not None and cov >= P.COVERED
     turned = P.BAND[0] <= abs(rp["yaw"]) <= P.BAND[1]
-    state = "kept" if (turned and rp["arc"] >= bar and cov_ok) else "held" if (turned or abs(rp["yaw"]) > P.BAND[1]) else "frontal"
+    judged = rec["arc_mean"] if third and rec.get("arc_mean") is not None else rp["arc"]
+    state = "kept" if (turned and judged >= bar and cov_ok) else "held" if (turned or abs(rp["yaw"]) > P.BAND[1]) else "frontal"
+    hold_reason = None
+    if third and turned and rec.get("draw_unstable"):
+        state, hold_reason = "held", "draw_unstable"
+    elif third and turned and state == "held" and rp["arc"] >= bar and cov_ok:
+        hold_reason = "mean_of_three_under_bar"
     age = rp.get("age_est")
-    row = {**base, "state": state, "yaw": rp["yaw"], "arc": rp["arc"], "bar": bar, "rate": RATE_PER_DEG, "gate_ok": True,
+    row = {**base, "state": state, "yaw": rp["yaw"], "arc": judged, "bar": bar, "rate": RATE_PER_DEG, "gate_ok": True,
            "arc_control": cr["arc"], "yaw_control": cr["yaw"], "control_kind": matched["kind"], "gain": round(gain, 1),
            "covered": cov, "coverage_ok": cov_ok, "offset": rec["offset"], "offset_bound": rec["offset_bound"],
            "size_ratio": rec["size_ratio"], "age_est": age, "age_control": cr.get("age_est"),
            "age_28": "recorded, not gated (skeleton render; no age calibration yet)",
-           "age_flag": age is not None and age < AGE_TARGET, "installed": False}
+           "age_flag": age is not None and age < AGE_TARGET, "installed": False,
+           "judged_on": "mean_of_3" if third else "best_of_2" if len(draws) == 2 else "one_draw"}
+    if third:
+        row.update({"arc_best": rp["arc"], "arc_draws": rec["arc_draws"], "third_swing": rec["third_swing"],
+                    "ages": [(d["row"] or {}).get("age_est") for d in draws]})
+    if hold_reason:
+        row["hold_reason"] = hold_reason
     return rec, row
 
 
@@ -143,7 +226,7 @@ def run(rows_path):
     rows_path = pathlib.Path(rows_path); P.check_rows(rows_path)
     have = {(r["character"], r["anchor"]) for r in map(json.loads, rows_path.open())} if rows_path.exists() else set()
     recs = [json.loads(l) for l in LOG.open()] if LOG.exists() else []
-    tested = sum(1 for r in recs if r.get("seed_test")); n = 0
+    tested = sum(1 for r in recs if r.get("seed_test")); n = 0; diag_under = 0
     for cid in ANCHORS:
         if (f"CH{cid}", SHOT) in have:
             print(f"SKIP CH{cid} {SHOT}: its row is already in the cast file", flush=True); continue
@@ -157,10 +240,21 @@ def run(rows_path):
             f.write(json.dumps(row) + "\n")
         recs.append(rec); tested += forced
         print(json.dumps({k: row.get(k) for k in ("character", "state", "yaw", "arc", "bar", "arc_control", "yaw_control",
-                                                  "selected", "selection_effect", "age_est", "age_flag", "reason")}), flush=True)
+                                                  "selected", "selection_effect", "age_est", "age_flag", "reason", "judged_on",
+                                                  "arc_best", "arc_draws", "hold_reason", "predicted")}), flush=True)
+        yd = rec["yaw_diag"]
+        print("YAW DIAG", json.dumps({"character": row["character"], **yd}), flush=True)
         if forced and tested == SEED_TEST_N:
             seed_test(recs)
         P.check_rows(rows_path)   # exit 3 at the 11th held, exit 2 on a bad row
+        if n <= DIAG_N and yd.get("under_pair"):
+            diag_under += 1
+            if diag_under >= DIAG_STOP:
+                print(f"STOP: the ladder reads more than {DIAG_DEG:g} deg under the pair on {diag_under} of the first "
+                      f"{n} anchors this run; the rate is re-derived before more anchors run", flush=True); sys.exit(10)
+        held = sum(1 for r in map(json.loads, rows_path.open()) if r["state"] in ("held", "held_skipped"))
+        if held >= HOLD_REPORT:
+            print(f"STOP: {held} held of the 10 allowed; report and wait (owner)", flush=True); sys.exit(9)
     print("LADDER DONE", flush=True)
 
 

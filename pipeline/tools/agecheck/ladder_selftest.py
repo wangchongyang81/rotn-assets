@@ -5,7 +5,12 @@ python ladder_selftest.py normal|heldstop|resume
             0.003: one draw); CH05's first draw is emptied by gate 0 (re-draw); CH06's first draw overshoots to 40 (re-draw,
             the in-band one used); CH07 has neither draw (held_skipped); CH14 and CH27 take the exception rule; CH17 (live
             -29.4) turns to -33; CH08 reads age 25 and is kept, flagged, not gated
-  heldstop  every anchor under its bar: the 11th held (CH09's two counted) stops the run, exit 3
+  heldstop  every anchor under its bar: the 8th held (CH09's two counted) stops the run to report, exit 9
+  third     the third-draw anchors (CH07, CH08, CH22, CH33) render three draws, judged on the mean: CH08 kept on the
+            mean (age 25, flagged); CH22's best-of-two clears the bar, its mean does not (held, mean_of_three_under_bar);
+            CH33's third draw swings 0.08 (held, draw_unstable, though its mean clears); CH07 has no draw (held_skipped,
+            predicted). The run goes on to the 8th held and stops to report (exit 9)
+  diagstop  new-scale pairs for CH00 and CH01 read 6 deg above the ladder at its turn: exit 10 after CH01
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
@@ -49,6 +54,9 @@ def fake_anchors(c, shot, lab, env):
     if tag == "draw-1" and cid == "06": yaw += 7.0 * (1 if t >= 0 else -1)   # overshoot past the 38 cap
     arc = 0.80 - 0.003 * abs(yaw) + (0.003 if redraw else 0)   # a drop under the cast rate: kept
     if MODE == "heldstop" and tag.startswith("draw"): arc -= 0.06   # the turned draws fall far under the control
+    if MODE == "third" and cid == "22" and tag in ("draw-2", "draw-3"): arc -= 0.03   # best clears, mean does not
+    if MODE == "third" and cid == "33" and tag == "draw-3": arc += 0.08                # swings: draw-unstable
+    if MODE == "third" and cid in ("10", "11", "12") and tag.startswith("draw"): arc -= 0.06   # CH33 is the 8th held
     age = 25 if cid == "08" and tag.startswith("draw") else 33
     box = [430, 300, 600, 520]
     return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [v * 1.5 for v in box], "covered": 0.6, "age_est": age}, (1536, 1920)
@@ -58,7 +66,14 @@ def spy(t, place, shot, size):
 P.S.skeleton = spy; P._anchors = fake_anchors
 cast = root / "rows.jsonl"; cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/repose_rows.jsonl").read_bytes())
 ch09 = cast.read_bytes()
-P.calibrate(str(cast)); n_cal = len(calls)   # CH00's face calibration, at the method scale
+P.calibrate(str(cast)); n_cal = len(calls)
+if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladder's at its turn
+    t = P.turn_for(P.cal_for("00"), "face-34", P.TARGET)
+    with P.LOG.open("a") as f:
+        for cid in ("00", "01"):
+            f.write(json.dumps({"character": f"CH{cid}", "anchor": "face-34", "skeleton_scale": round(P.S.SCALE, 4),
+                                "reposed": [{"turn": round(t - 5, 1), "row": {"yaw": round(0.8 * (t - 5) + 8.0, 1)}},
+                                            {"turn": round(t + 5, 1), "row": {"yaw": round(0.8 * (t + 5) + 8.0, 1)}}]}) + "\n")   # CH00's face calibration, at the method scale
 code = None
 try:
     LD.run(str(cast))
@@ -77,7 +92,10 @@ assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows), "a row w
 by = {r["character"]: r for r in rows[2:]}; rb = {r["character"]: r for r in recs}
 for r in recs:   # draw 1 at the live seed; any re-draw at the same turn and live seed + 1000; controls at the used seed
     d = r["draws"]; assert d[0]["seed"] == r["live"]["seed"], d
-    if len(d) == 2: assert d[1]["turn"] == d[0]["turn"] and d[1]["seed"] == r["live"]["seed"] + 1000, d
+    if len(d) >= 2: assert d[1]["turn"] == d[0]["turn"] and d[1]["seed"] == r["live"]["seed"] + 1000, d
+    if len(d) == 3: assert d[2]["turn"] == d[0]["turn"] and d[2]["seed"] == r["live"]["seed"] + 2000, d
+    assert len(d) == 3 if r["character"][2:] in LD.THIRD else len(d) <= 2, (r["character"], len(d))
+    assert "miss_from_target" in r["yaw_diag"] or not any(x["row"] for x in d), r["yaw_diag"]
     used = d[r["selected"]]["seed"]; cid = r["character"][2:]
     assert all(s == used for (c, tag, s) in calls if c == cid and tag.startswith(("frontal", "lowyaw"))), r["character"]
     assert abs(abs(d[0]["turn"]) - abs(P.turn_for(P.cal_for("00"), "face-34", P.TARGET))) < 0.06, d[0]
@@ -95,11 +113,27 @@ if MODE == "normal":
     assert by["CH14"]["rule"] == by["CH27"]["rule"] == "control_exception" and by["CH04"]["rule"] == "control"
     assert by["CH17"]["yaw"] < -30 and rb["CH17"]["turn"] < 0, by["CH17"]
     assert by["CH08"]["state"] == "kept" and by["CH08"]["age_flag"] and by["CH08"]["age_est"] == 25, by["CH08"]
+    assert by["CH08"]["judged_on"] == "mean_of_3" and by["CH08"]["arc"] < by["CH08"]["arc_best"], by["CH08"]
+    assert by["CH07"]["predicted"].startswith("predicted hold") and by["CH04"]["judged_on"] == "one_draw"
+    assert all("pair_yaw" not in rb[c]["yaw_diag"] for c in rb), "a pair yaw without a pair"
     k = [r for r in rows[2:] if r["state"] == "kept"]; assert len(k) == 30 and not any(r["installed"] for r in k), len(k)
     for r in k: assert r["bar"] == round(max(0.50 if r["rule"] == "control_exception" else 0.55,
                                             r["arc_control"] - 0.0032 * max(0, abs(r["yaw"]) - abs(r["yaw_control"]))), 3), r
     assert not list(root.glob("work/*/anchors/face-34-*")), "a live anchor was touched"
 if MODE == "heldstop":
     held = [r for r in rows if r["state"] in ("held", "held_skipped")]
-    assert code == 3 and len(held) == 11, (code, len(held))
+    assert code == 9 and len(held) == 8, (code, len(held))
+if MODE == "third":
+    held = [r for r in rows if r["state"] in ("held", "held_skipped")]
+    assert code == 9 and len(held) == 8, (code, len(held))
+    assert by["CH08"]["state"] == "kept" and by["CH08"]["judged_on"] == "mean_of_3", by["CH08"]
+    assert by["CH22"]["state"] == "held" and by["CH22"]["hold_reason"] == "mean_of_three_under_bar", by["CH22"]
+    assert by["CH22"]["arc_best"] >= by["CH22"]["bar"] > by["CH22"]["arc"], by["CH22"]
+    assert by["CH33"]["state"] == "held" and by["CH33"]["hold_reason"] == "draw_unstable", by["CH33"]
+    assert by["CH33"]["arc"] >= by["CH33"]["bar"] and by["CH33"]["third_swing"] > 0.05, by["CH33"]
+    assert by["CH07"]["state"] == "held_skipped" and "predicted" in by["CH07"], by["CH07"]
+if MODE == "diagstop":
+    assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
+    for c in ("CH00", "CH01"):
+        y = rb[c]["yaw_diag"]; assert y["how"] == "interpolated" and y["under_pair"] and y["ladder_minus_pair"] < -3, y
 print("OK", MODE, "| renders", len(calls) - n_cal, "| rows", len(rows), "| lab only, CH09's rows untouched")

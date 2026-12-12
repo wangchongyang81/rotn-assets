@@ -405,6 +405,17 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
     - The tightest anchors are under the 0.55 floor rule: CH07 (live 0.554, 0.004 of room), CH33 (0.024), CH08 (0.026), CH01 (0.036), CH22 (0.039).
     - Of the 31 ladder anchors run, 17 are rate-bound if the control is near live (16 above 0.656, plus CH27 under the exception rule); the other 14 are floor-bound.
   - Runner: `pipeline/tools/agecheck/ladder.py`, `handoff/agecheck/run2/ladder-run.sh`.
+- **Ladder rulings after the seed test (owner, 2026-12-12, about 07:40):**
+  - **Third draw.** Anchors with under 0.04 of room get a third draw at the same turn, seed + 2000, and are judged on the mean of three, not the best of two. All three draws are logged. It applies to four: CH07, CH33, CH08, CH22. CH01 is closed frontal.
+    - A third draw more than 0.05 from the mean of the first two: logged draw-unstable and held, whatever the mean.
+    - A best-of-two over the bar whose mean of three is under it: held, not kept.
+    - CH07 is a predicted hold (0.004 of room). Its row says so; it is logged as predicted and the run continues.
+  - **Kept is not installed.** Every kept anchor is the better of two draws, so the kept set's ArcFace is optimistically biased (the seed swing on CH00 was 0.038, about 35% of its 0.109 turn cost). The install pass re-renders and judges on the mean; an anchor under its bar on the mean is not installed even though it was kept.
+  - **Install age pass.** Ladder ages are prompt-inflated (about +5 years on average). The install pass renders with the live prompt and compares like-for-like against the live read; the ladder's raw age is not the comparison.
+  - **Held count.** At 8 of the 10 allowed (held and held_skipped, as repose_check counts them), the ladder stops (exit 9), reports and waits.
+  - **Yaw diagnostic.** Every anchor logs its draws' yaw against the new-scale pair's yaw for the same anchor where a pair exists, read at the ladder's turn (the pair's draws interpolated, or extrapolated from two turns). If the ladder reads more than 3° under the pair on two of the first three anchors after a restart: stop (exit 10), report, re-derive the rate. Every anchor also logs its miss from the 33° target.
+    - Only CH00, CH01 and CH03 have new-scale face pairs, and all three are done. The diagnostic therefore records nothing for any anchor still to run, and its stop cannot fire.
+  - **Not restarted (see PILOT, "The ladder stopped").** At the same turn the ladder matches the pairs within 0.7° on all three. It is not under-turning. The aim is character-specific: CH00's calibration lands CH01 about 6° short and CH03 about 6° over. Re-aiming is an owner decision.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;

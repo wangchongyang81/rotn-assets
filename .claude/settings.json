@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__runpod__delete-pod",
+      "mcp__runpod__exec-pod"
+    ]
+  }
+}

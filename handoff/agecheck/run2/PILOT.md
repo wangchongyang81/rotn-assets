@@ -1363,3 +1363,31 @@ Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combine
   - Of the 31 ladder anchors run, 17 are rate-bound if the control is near live (16 above 0.656, plus CH27 under the exception rule's 0.606); the other 14 are floor-bound.
 - **Delete permission.** The block on deleting the pod came from auto mode's action check, not from a permission rule. Allow rules in a repository's `.claude/settings.json` are read only by single-repository sessions, and this session has three repositories, so it cannot be fixed from inside the session. When a delete is needed, it is made the last call of a turn, where the owner can approve it.
 - First ladder anchor: **CH00 face-34 kept**. Yaw 33.5, ArcFace 0.593 against bar 0.55 (control 0.641 at 2.8°), age 33. The re-draw was the one used: a selection effect of +0.038, far over the 0.005 threshold.
+
+## The ladder stopped after three anchors (2026-12-12, 07:29:47 to 07:40:31, src 3379b16)
+
+The owner ordered a stop after CH03, before CH07. It stopped at 07:40:31, during CH04's first draw (one render lost; a resume redoes CH04). Locks: 68 files, inode, links, size, mtime and sha unchanged. Written outside the lab: only the run's own log, /workspace/rotn/ladder-run.log. Data: `agecheck/run2/ladder/` (ladder-run1.jsonl, rows-after-run1.jsonl, timing-run1.jsonl, ladder-run1.log, annotations.jsonl).
+
+Results, all at turn 42.2 (CH00's calibration for 33°), draws at the live seed and + 1000:
+- **CH00: kept, thin.** Yaw 36.1 then 33.5; ArcFace 0.555 then 0.593; age 25 then 33. Control 0.641 at 2.8°; bar 0.55 (0.641 minus 0.0032 × 30.7 is 0.543, the floor binds). 0.043 of room, on the better of two by 0.038. In the lab; the install pass judges it on the mean, and it may well fall.
+- **CH01: frontal-untested-identity.** Yaw 27.3 then 26.1; ArcFace 0.553 then 0.490; age 26 then 24 (flagged under 28, recorded not gated; gate 0 passed). Lab only. She is 0.036 tight and never reached the identity test, so her tightness is unmeasured. Closed frontal.
+- **CH03: held on aim.** Yaw −39.4 then −39.2, both over the 38 cap; ArcFace 0.594 then 0.521; age 29 then 26. Draw 1 read over its bar (0.55). The row shows draw 2's 0.521 because with no draw in band the last is used. Held count 3 of 10.
+
+Seed test (complete): recovery 0.038, −0.063, −0.073; age moves +8, −2, −3 years between draws. The seed moves identity and age on all three, so two draws stay (and three for the tight four).
+
+**The yaw diagnostic, applied to the three done anchors** (new-scale pairs from runs 7 and 8, same skeleton scale):
+- CH01: the pair turned to 47.5 (yaw 29.3) and 57.3 (35.2), 0.60° of yaw per degree of turn. At the ladder's 42.2 that line gives 26.1; the ladder read 26.7 on average (+0.6).
+- CH03: the pair turned to −37.8 (−35.0) and −47.5 (−45.7), 1.10° per degree. At 42.2 the line gives 39.9; the ladder read 39.3 (−0.6).
+- CH00: the run 8 pair turned to 44.0 (36.5) and 47.5 (38.5). At 42.2 the line gives 35.5; the ladder read 34.8 (−0.7).
+- So **the ladder is not under-turning against the measurement**. CH01's pair yaws were higher because the pair turned further: the pairs aimed at 37.5 then, and her retry went to 57.3.
+- **The aim is character-specific.** The yaw a turn gives varies by character, from 0.60 to 1.10° per degree in these three. CH00's calibration puts CH01 about 6° short of 33 (frontal) and CH03 about 6° over (over the cap, held). From the pair lines, 33° needs about 53.6 for CH01 and 36.0 for CH03.
+- CH00's own two draws at one turn differ by 2.6°, so the seed moves yaw too.
+- The 0.032 rate is not in question from this. It is fitted per pair on yaw gain, at whatever yaw the pose reached.
+- **Not restarted.** Re-run as it stands, every anchor that responds like CH03 lands over the cap and is held on aim, not identity, and uses up the allowance. Re-aiming the second draw (for example turn × 33 / |yaw of draw 1|, which gives 52.2 for CH01 and 35.4 for CH03, both in band on the pair lines) changes the ruling that the retry is a re-draw at the same turn. The owner decides.
+- The pod is idle meanwhile, at 0.72 dollars an hour.
+
+Restart code is ready (`ladder.py`, self-test modes normal, heldstop, resume, third and diagstop all pass; repose_check accepts a held row whose mean clears only when it is draw_unstable): third draw for CH07, CH08, CH22 and CH33; the yaw diagnostic with exit 10; the stop at 8 held (exit 9); CH07 flagged as a predicted hold.
+
+**Delete permission, option 1 (owner, 07:40).** `.claude/settings.json` in rotn-assets now allows `mcp__runpod__delete-pod` and `mcp__runpod__exec-pod`. It is inert here, because this session has three repositories. It has not been tested against auto mode's action check: verify it in a future session with rotn-assets alone; do not assume it. Option 2 stays for this session: a delete is the last call of a turn, and the owner approves it on screen. The rule allows deleting any pod; that pods are touched only when this conversation created them stays a standing order the setting does not enforce.
+
+Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes, about 0.11 dollars). The pod has been up since 04:31:55, about 3.2 hours, about 2.35 dollars at 07:45.

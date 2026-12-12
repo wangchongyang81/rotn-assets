@@ -59,7 +59,8 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         turned, cleared = band[0] <= abs(yaw) <= band[1], arc >= bar and r.get("gate_ok") is True and cov_ok
         if state == "kept" and not (turned and cleared): fail(f"{who}: kept but yaw {yaw} / arc {arc} vs bar {bar:.3f}"
                                                             + ("" if cov_ok else f" / coverage under {COVERED}"))
-        if state == "held" and cleared and turned: fail(f"{who}: held but it clears its bar")
+        if r.get("hold_reason") not in (None, "draw_unstable", "mean_of_three_under_bar"): fail(f"{who}: hold_reason {r.get('hold_reason')!r}")
+        if state == "held" and cleared and turned and r.get("hold_reason") != "draw_unstable": fail(f"{who}: held but it clears its bar")
         if state == "frontal" and (turned or abs(yaw) > band[1]): fail(f"{who}: frontal but yaw {yaw} is not under {band[0]:g}")
         if state == "held": held.append(f"{who} (arc {arc} under bar {bar:.3f}, rule {rule})")
         print(f"{who}: {state} | rule {rule}" + (f" rate {rate}/deg" if rule != "flat" else "")

@@ -1,0 +1,19 @@
+PHASE ladder0729 START 2026-12-12T07:29:47Z src=3379b169a01c76922a4be53dff328f2cec6c80ea locks=68
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+cast held-count file: held so far: 2 of the 10 allowed
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+{"character": "CH00", "state": "kept", "yaw": 33.5, "arc": 0.593, "bar": 0.55, "arc_control": 0.641, "yaw_control": 2.8, "selected": 1, "selection_effect": 0.038, "age_est": 33, "age_flag": false, "reason": null}
+cast held-count file: held so far: 2 of the 10 allowed
+{"character": "CH01", "state": "frontal", "yaw": 26.1, "arc": 0.49, "bar": 0.55, "arc_control": 0.576, "yaw_control": 2.4, "selected": 1, "selection_effect": -0.063, "age_est": 24, "age_flag": true, "reason": null}
+cast held-count file: held so far: 2 of the 10 allowed
+{"character": "CH03", "state": "held", "yaw": -39.2, "arc": 0.521, "bar": 0.55, "arc_control": 0.648, "yaw_control": 2.3, "selected": 1, "selection_effect": -0.073, "age_est": 26, "age_flag": true, "reason": null}
+SEED TEST {"anchors": ["CH00", "CH01", "CH03"], "recovery_arc": [0.038, -0.063, -0.073], "yaw_draws": [[36.1, 33.5], [27.3, 26.1], [-39.4, -39.2]], "eps": 0.005, "complete": true, "one_draw": false, "reading": "a reseed moves identity by 0.005 or more on at least one anchor"}
+cast held-count file: held so far: 3 of the 10 allowed
