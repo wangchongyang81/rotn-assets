@@ -272,7 +272,10 @@ Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are 
 - **Under the 0.50 hero gate:** the throwaway's 0.530 clears by **0.030**.
 - **Under the per-anchor rule** (beat its own live 0.524): it clears by **0.006**, inside the noise band. The 0.006 hero gap between CH16's two locks is the same figure used as CH09's noise reference.
 - **0.006 is the real margin.** The 0.03 is the margin to a stop, not to the lock it would replace.
-- **Identity passes either way, so identity is not the reason to install. Age is.** The install decision rests only on live + both_neg against 30.0. If she installs, the log line carries both margins: "verify locked, hero 0.53 against 0.50 (margin 0.03); against her live 0.524 (margin 0.006, the real margin, inside noise); identity-marginal; installed on age".
+- **Identity passes either way, so identity is not the reason to install. Age is.** The install decision rests only on live + both_neg against 30.0. The decision line carries the age result and both identity margins on one line, so the lock-doing-nothing flag sits where the decision is:
+  - **Install:** "CH16 live + both_neg L (frames f/f/f/f) vs throwaway 30.0: gap 30.0 − L = G years [FLAG: lock doing nothing, gap under one year] → INSTALLED on age; verify locked, hero 0.53 against 0.50 (margin 0.03); against her live 0.524 (margin 0.006, the real margin, inside noise); identity-marginal".
+    - The FLAG text appears whenever L is 29.0 or above, so the sub-year gap shows on the line's face.
+  - **Discard:** "CH16 live + both_neg L (frames f/f/f/f) vs throwaway 30.0: live at or above → DISCARDED, prompt-sufficient".
 
 ## repose_check.py: the 11th held anchor stops the run (tested 03:20 UTC)
 
