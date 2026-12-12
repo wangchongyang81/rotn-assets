@@ -17,7 +17,8 @@ replaced render() whole, conversion included, and so passed a bug that the first
   calnonmono CH00's body-34 reads 15, 30, 25 (turns 25, 40, 50): the calibration stops (non-monotonic)
   nocal02   CH02's own calibration is missing: the run stops at her first pair, four records
   faceonly  ROTN_PAIRS_SHOTS=face-34: CH00 and CH02 calibrate face-34 only, the run renders face pairs only and stops
-            (planned) after CH01 face-34; calibrating body-34 afterwards keeps the face entry
+            (planned) after CH01 face-34; calibrating body-34 afterwards keeps the face entry; CH02 at a second seed
+            (ROTN_CAL_SEED) writes its own file and leaves hers untouched
   oldscale  a calibration made at skeleton scale 1.0 (runs 1-6) is refused at the method scale 1/1.2
   chars03   ROTN_PAIRS_CHARS=03: only CH03's two pairs run
   probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
@@ -140,6 +141,10 @@ if MODE == "faceonly":
     assert not [k for k in calls if k[1] == "body-34"], "a body render in a face-only run"
     P.SHOTS = ("body-34",); P.calibrate(str(cast)); assert set(json.loads(P.CAL.read_text())) == {"face-34", "body-34"}
     assert json.loads(P.CAL.read_text())["face-34"] == cal["face-34"], "the face entry changed"
+    before02 = P.cal_path("02").read_bytes(); os.environ["ROTN_CAL_SEED"] = "7011"; P.SHOTS = ("face-34",)
+    P.calibrate(str(cast), "02"); os.environ.pop("ROTN_CAL_SEED")   # a second seed: its own file, the pairs' file untouched
+    s2 = json.loads(P.cal_path("02", 7011).read_text()); assert s2["face-34"]["seed"] == 7011 and P.cal_path("02").read_bytes() == before02
+    assert ("02", "face-34", "cal-25-s7011") in calls
 if MODE == "stopafter":
     assert code == 8 and len(open(P.LOG).readlines()) == 2, code
     print("first planned stop after", len(open(P.LOG).readlines()), "records; rerunning"); first = len(calls)
@@ -203,7 +208,8 @@ for r in recs:   # size validation: control box height against the height the sk
     if r.get("drop") is None: continue
     cb = next(x for x in r["controls"] if x["framed"])["row"]["box"]
     assert abs(r["size_ratio"] - round((cb[3] - cb[1]) / P.asked_h(r["live"], r["recrop"]), 3)) < 1e-9, r
-    assert r["size_ok"] == (abs(r["size_ratio"] - 1) <= 0.05) and r["offset_provisional"] == (not r["size_ok"]), r
+    ah = P.asked_h(r["live"], r["recrop"]); assert r["size_tol_px"] == round(max(0.05 * ah, 8.0), 1), r
+    assert r["size_ok"] == (abs(r["size_diff_px"]) <= r["size_tol_px"]) and r["offset_provisional"] == (not r["size_ok"]), r
     assert r["skeleton_scale"] == round(1 / 1.2, 4)
     if MODE == "normal" and r["character"] in ("CH00", "CH01", "CH03"): assert r["size_ratio"] == 1.0 and r["size_ok"], r
     if MODE == "normal" and (r["character"], r["anchor"]) == ("CH02", "face-34"): assert r["size_ratio"] == round(220 / 281.6, 3), r
@@ -215,6 +221,7 @@ if MODE == "stopafter": assert len(recs) == 6 and recs[-1]["character"] == "CH02
 assert code == want_code, (code, want_code)
 if fit and fit.get("respec"):
     rs = fit["respec"]; assert all(abs(x["drop_from_live"] - (-x["offset"] + x["drop"])) < 0.0015 for x in rs["pairs"]), rs
-    print("respec rate", rs["rate_per_10"], "spread", rs["rate_min"], rs["rate_max"], "offset mean", rs["offset_mean"])
+    assert "rate_per_10" not in rs and rs["cast_rate_conservative_per_10"] == rs["rate_max"] and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
+    print("respec conservative rate", rs["cast_rate_conservative_per_10"], "spread", rs["rate_min"], rs["rate_max"], "offset mean", rs["offset_mean"])
 if MODE == "heldstop": assert fit and fit["pairs_held"] == 8 and fit["held_stop"] and fit["in_fit"] == 7
 print("OK", MODE, "| boxes in canvas pixels | pair rows apart from the cast file, which is unchanged")

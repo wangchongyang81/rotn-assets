@@ -64,6 +64,11 @@ assert SHOTS and set(SHOTS) <= {"face-34", "body-34"}, SHOTS
 CHARS = tuple(x.strip() for x in os.environ.get("ROTN_PAIRS_CHARS", "00,01,02,03").split(",") if x.strip())   # e.g. "03"
 PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34") if shot in SHOTS and cid in CHARS]
 SIZE_TOL = 0.05   # owner 2026-12-12 (after run 6): the validation test is the face box, control height against asked height
+# Owner (after run 7): the size test needs a floor for small faces. The tolerance is the larger of 5% of the asked height and
+# SIZE_FLOOR_PX canvas pixels, so on a small box a few pixels of detector jitter cannot fail it. 8 px is 5% of 160 px: the
+# floor only bites for asked heights under 160 px (CH03 body-34, 129 px). Not measured: a parameter, recorded as such.
+SIZE_FLOOR_PX = 8.0
+NOISE_DROP = 0.006   # owner (after run 7): a drop under this is inside the noise band; its rate is not read as a rate
 # Body turns narrowed to what the probe supports (owner 2026-12-12, after the probe): CH00 body-34 read 17.0, 28.1, 28.7,
 # 33.9 at turns 25, 40, 45, 50 and snapped back to 2.7 at 55. Body pairs live at turn 50 (yaw 33.9, coverage 0.567): it
 # is their base turn, and no retry may go past it.
@@ -108,7 +113,11 @@ def place_for(cid, L, shot):
                                            "box_drawn": nb}
 
 
-def cal_path(cid):
+def cal_path(cid, seed=None):
+    """The character's calibration file; one made at a seed other than the live anchor's goes to its own file
+    (calibration-CH02-s7011.json), which the pairs never read."""
+    if seed is not None:
+        return OUT / f"calibration-CH{cid}-s{seed}.json"
     return CAL if cid == "00" else OUT / f"calibration-CH{cid}.json"
 
 
@@ -170,12 +179,15 @@ def framed(a, b, H):
 def calibrate(rows_path, cid="00"):
     """Skeleton build: one character (CH00 by default) at her live seeds and her placement, skeleton turns 25/40/55 deg,
     per shot; measured yaw against turn. Checked before it is written: see cal_check."""
-    c = character(cid); old = json.loads(cal_path(cid).read_text()) if cal_path(cid).exists() else {}
+    seed_over = os.environ.get("ROTN_CAL_SEED")   # owner (after run 7): CH02 at a second seed; its own file, never read by the pairs
+    seed_over = int(seed_over) if seed_over else None; path = cal_path(cid, seed_over)
+    c = character(cid); old = json.loads(path.read_text()) if path.exists() else {}
     cal = {k: v for k, v in old.items() if k not in SHOTS}
     for shot in SHOTS:
-        L = live(c, shot); place, rc = place_for(cid, L, shot); pts = []
+        L = live(c, shot); place, rc = place_for(cid, L, shot); pts = []; seed = seed_over or L["seed"]
         for t in CAL_TURNS[shot]:
-            r = render(c, shot, f"cal-{int(t)}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
+            tag = f"cal-{int(t)}" if seed_over is None else f"cal-{int(t)}-s{seed}"
+            r = render(c, shot, tag, seed, S.skeleton(t, place, shot, SIZE[shot]))
             y = None if r is None or r.get("yaw") is None else r["yaw"]
             pts.append([t, y]); print(json.dumps({"calibrate": shot, "turn": t, "yaw": y}), flush=True)
         cal_check(f"CH{cid} {shot}", pts)
@@ -186,8 +198,8 @@ def calibrate(rows_path, cid="00"):
             sys.exit(f"FAIL LOUD: calibration {shot}: the skeleton barely turns the head (slope {a:.2f}); {pts}")
         cal[shot] = {"points": pts, "a": round(a, 4), "b": round(b, 3),
                      "turn_for_target": round((TARGET - b) / a, 1), "live": L, "recrop": rc,
-                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "skeleton_scale": round(S.SCALE, 4)}
-    cal_path(cid).write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
+                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "skeleton_scale": round(S.SCALE, 4), "seed": seed}
+    path.write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
 
 
 def cal_check(what, pts):
@@ -349,8 +361,10 @@ def run(rows_path):
         if matched and matched["row"].get("arc") is not None:
             rec["offset"] = round(matched["row"]["arc"] - L["arc"], 3)   # the skeleton's own cost at the control's angle
         if matched and matched["row"].get("box"):   # validation: does the control land at the asked size (share of the frame)?
-            cb = matched["row"]["box"]; rec["size_ratio"] = round((cb[3] - cb[1]) / asked_h(L, rc), 3)
-            rec["size_ok"] = abs(rec["size_ratio"] - 1) <= SIZE_TOL
+            cb = matched["row"]["box"]; ah = asked_h(L, rc); rec["size_ratio"] = round((cb[3] - cb[1]) / ah, 3)
+            rec["size_asked_px"] = round(ah, 1); rec["size_diff_px"] = round((cb[3] - cb[1]) - ah, 1)
+            rec["size_tol_px"] = round(max(SIZE_TOL * ah, SIZE_FLOOR_PX), 1)
+            rec["size_ok"] = abs(rec["size_diff_px"]) <= rec["size_tol_px"]
         # the offset cannot separate the skeleton's cost from a size gain: it is valid only when the control landed at size
         rec["offset_provisional"] = not rec.get("size_ok", False)
         label(rec)
@@ -396,11 +410,18 @@ def run(rows_path):
                     "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
                     "skeleton_scale": r.get("skeleton_scale", 1.0),
                     "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
+                    "drop_in_noise": abs(r["drop"]) < NOISE_DROP,
                     "drop_from_live": round(L["arc"] - rp["arc"], 3)})
     if per:
+        # Owner (after run 7): the fit does not converge (24x spread), so no single cast rate is reported. Per-pair rates and
+        # their range are the result; if a cast number is needed it is the largest per-pair rate, recorded as conservative.
+        # The pooled through-origin figure is kept for the record only, under a name that says it is not the rate.
         num = sum(x["gain"] * x["drop"] for x in per); den = sum(x["gain"] ** 2 for x in per)
         rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
-        out["respec"] = {"rate_per_10": round(10 * num / den, 4) if den else None, "rate_min": min(rates), "rate_max": max(rates),
+        out["respec"] = {"rate_range_per_10": [min(rates), max(rates)],
+                         "cast_rate_conservative_per_10": max(rates),
+                         "pooled_per_10_not_a_rate": round(10 * num / den, 4) if den else None,
+                         "rate_min": min(rates), "rate_max": max(rates),
                          "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
                          "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3),
                          "offset_mean_valid": (round(sum(x["offset"] for x in per if not x["offset_provisional"])

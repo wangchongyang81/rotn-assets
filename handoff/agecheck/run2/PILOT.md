@@ -1199,3 +1199,43 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
 - **Only one valid offset so far (CH03 body, −0.052)**, and it is out of the fit (prompt-confounded). The four in-fit offsets are provisional: three at scale 1.0, and CH03 face failed the size test.
 
 **Data:** `pairs/pairs-run7.jsonl` (all six records), `pair_rows-run7.jsonl`, `calibration-run7.json` (CH00 at 1/1.2), `cal-renders-run7.json` (CH00 and CH02 calibration rows), `probe-CH00-body-34-s7041-x1.000-run7.json`, `fit-run7-ch03.json` (the run's own fit over CH03 only), `timing-run7.jsonl` (18 renders, 18.1 GPU minutes). The cast file is byte-identical (sha 1ba4743f…); locks unchanged and no stray writes after every phase.
+
+## Owner rulings after run 7 (2026-12-12, about 06:50)
+
+**The fit is not converging.**
+- Per-pair rates per 10°: 0.022 (CH00 face), 0.018 (CH01 face), 0.006 (CH00 body), 0.001 (CH03 face). The spread is 24×.
+- CH03 face's 0.001 comes from a 0.003 drop, inside the 0.006 noise band.
+- Face pairs alone still spread 22×.
+- **No single cast rate exists in this data.** Report per-pair rates and the range. If a cast number is needed it is **0.022, recorded as conservative**. The pooled 0.011 is not the rate.
+- `fit.json` now carries `rate_range_per_10`, `cast_rate_conservative_per_10` (the largest per-pair rate) and `pooled_per_10_not_a_rate`. Each pair carries `drop_in_noise` (drop under 0.006). The old `rate_per_10` key is gone.
+
+**Probe of CH00 body at turns 55 and 60, true scale, coverage on both.**
+- At the new scale the slope is about 0.5° of yaw per degree of turn, so 60 is the likely band floor.
+- **If 60 fails, body pairs are dead at true scale and the fit is face-only.**
+
+**CH02: one second seed, 3 renders** (face-34 calibration at seed 7011, her own file `calibration-CH02-s7011.json`, which the pairs do not read). Crop is ruled out at three sizes; the seed is the only variable left, and turn 55 proved seed sensitivity. **She is out if it fails.**
+
+**Re-runs: face first.**
+- CH00 and CH01 face-34 at the standard turns, at the new scale, give valid offsets now.
+- Body re-runs wait until the probe settles the target.
+- Expect CH01 body to be skeleton-confounded again: 19.7° at turn 50 on the old scale means roughly turn 85 on the new, near profile.
+
+**CH03's prompt is unstable, apart from pose.** Her no-skeleton render reads 0.121 under live. Flagged for her own check, like the age read (`handoff/open_questions.md`).
+
+**Age is now a cast-level issue.** CH01 and CH03 both read under 28 with no pose. Logged in `handoff/open_questions.md` as a cast age issue, not per pair.
+
+**The size test gets a floor for small faces.**
+- Each pair records the asked height in pixels, the difference in pixels, the tolerance in pixels and the ratio.
+- The tolerance is the larger of 5% of the asked height and **8 canvas pixels**. 8 px is 5% of 160 px, so the floor bites only below 160 px (CH03 body-34 asks for 129 px). It is a parameter, not a measurement.
+- **Correction to the premise:** CH03's face-34 box is not small. Her live face box is 333 canvas pixels (0.260 of the frame), larger than CH00's 302. Her control came out 307 px, 26 px short. The 5% tolerance there is 16.6 px, so the floor does not change her result, and her face offset stays provisional. The floor matters for her body shot.
+
+**CH03 body-34, recorded:**
+- Turn 50 gave 35.2°: in band but under the bar. Eased to 41.7, it gave 38.5° at ArcFace 0.568, coverage 0.918.
+- Control passed size (0.987); offset −0.052 is valid.
+- No-skeleton 0.121 under live: prompt-confounded, out of the fit; pair row held.
+- Age reads: 23 and 24 re-posed, 22 control, 24 no-skeleton.
+
+**CH03 face-34, recorded:**
+- Negative path works: −45.7° first, then the retry gave −35.0° at ArcFace 0.603, age 31.
+- Control failed size (0.923); offset −0.085 is provisional.
+- Drop 0.003 at a gain of 34.3; in the fit; pair row held.
