@@ -8,8 +8,9 @@ evidence. File names carry the character and view only: no scores, no read.
 Ladder runs: TAG=<name> writes to verdict/<name>/; LORA=<path> renders with a lab lock in place of the
 live one; EXTRA_NEG adds terms to the negative.
 Usage (pod): verdict.py <family> <id>[,<id>...]"""
-import json, pathlib, sys, torch
-sys.path.insert(0, "/workspace/rotn/rotn-assets/pipeline/scripts")
+import json, os, pathlib, sys, torch
+# ROTN_REPO points a staged checkout at its own scripts (the proof frame runs beside a live pilot).
+sys.path.insert(0, str(pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets")) / "pipeline" / "scripts"))
 from common import *
 FAM, IDS = sys.argv[1], sys.argv[2].split(",")
 OUT = pathlib.Path("/workspace/rotn/logs/agecheck2/verdict") / os.environ.get("TAG", "clothed")
