@@ -1599,3 +1599,23 @@ The probe (owner's order; adopted from CH12):
 - **Age climb (9 years or more over the probe's points):** CH12 +14, CH16 +9, CH22 +13, CH32 +10. Age pass first (cap re-entry past 42.18, age unmeasured there): CH19, CH10, CH22. CH22's 50.11 lies between her 30 at 42.18 and 43 at 60. CH16, CH17, CH26, CH31, CH32 re-enter under 42.18 and are exempt.
 - **Pending:** none of the 19; CH01 probed. CH02 and CH09 are outside the face ladder; the body-34 anchors wait for a body calibration.
 - Pod nbu98uxkxzwy4b: created 09:54:33, 0.72 dollars an hour, deleted after this push on the owner's approval.
+
+## Ladder phase 6 (pod yr8dca36fv31pz, 12:04:44 to about 12:47, 0.72 dollars an hour)
+
+Tools d46fb92 (phase count: the 10 earlier held rows set aside; a phase stops at its third hold:identity). Run 12:12:43
+to 12:45:44. Renders took 128 to 186 s (first 320 s) against about 58 s on the probe pod: GPU at its 200 W cap, host load
+about 27. The 12:38 ladder stop came before CH20 (exit 8); the 12:44 down-probe stop before CH15 (exit 8). Locks 68
+unchanged, STRAY none, END marker ladder=8 down=8. Phase count: 3 held, 0 hold:identity.
+
+- CH27 kept: yaw -33.0, arc 0.602, bar 0.50, coverage 0.863, age 30 (control 30).
+- CH18 hold:cap: yaw -38.1 at 42.18, arc 0.632 over 0.55. Next aim 36.53 (origin bracket).
+- CH21 hold:cap: yaw 40.1. Next aim 34.71. Arc 0.515 under 0.55 and coverage 0.416 under 0.45: not a keep in band either.
+  Age 30 against control 26.
+- CH30 hold:frontal: yaw -21.5, arc 0.648 over 0.598, coverage 0.429. No bracket for 33, no next aim.
+- Down-probe at 30: CH24 23.9 and CH13 19.7, both pose control. CH15, CH25, CH14, CH33 not run.
+- Not reached: CH20, CH23, CH01 (re-aim up) and the 8 cap anchors; age pass for CH19, CH10, CH22 still queued.
+  A rerun of ladder.py phase resumes at CH20.
+- Launch note: the first launch (12:11:56) refused itself; the busy check matched the launch command's own text. Marker
+  kept as CHAIN_REFUSED.selfmatch-1211 on the volume.
+Files: ladder/phase6.log (onnx load noise removed), rows6.jsonl, ladder6.jsonl, down30.jsonl, timing6.jsonl,
+END.phase61212, locks.phase61212.before/after.

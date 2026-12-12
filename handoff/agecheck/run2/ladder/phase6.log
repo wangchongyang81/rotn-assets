@@ -1,0 +1,34 @@
+PHASE phase61212 START 2026-12-12T12:12:43Z src=d46fb92 (agecheck ladder.py, turnsweep.py, repose_check.py; the rest 615a77a) locks=68 ladder_until=12:38 down_until=12:44
+[m
+[m
+[m
+[m
+[m
+cast held-count file: held so far: 10 of the 10 allowed
+{"character": "CH18", "state": "held", "yaw": -38.1, "arc": 0.632, "bar": 0.55, "arc_control": 0.666, "yaw_control": 0.7, "covered": 0.796, "age_est": 26, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [-42.2], "plan": {"kind": "in_band", "turn": 42.18, "bracket": null, "bracket_width": null}, "next_aim": {"turn": 36.53, "how": "proportional_from_probe_turn", "pair": [[0.0, 0.0], [42.18, 38.1]], "width": 42.18}, "replaces": null}
+cast held-count file: phase ladder6: 1 held, 0 hold:identity of the 3 that stop it
+{"character": "CH21", "state": "held", "yaw": 40.1, "arc": 0.515, "bar": 0.55, "arc_control": 0.528, "yaw_control": 3.8, "covered": 0.416, "age_est": 30, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [42.2], "plan": {"kind": "in_band", "turn": 42.18, "bracket": null, "bracket_width": null}, "next_aim": {"turn": 34.71, "how": "proportional_from_probe_turn", "pair": [[0.0, 0.0], [42.18, 40.1]], "width": 42.18}, "replaces": null}
+cast held-count file: phase ladder6: 2 held, 0 hold:identity of the 3 that stop it
+{"character": "CH27", "state": "kept", "yaw": -33.0, "arc": 0.602, "bar": 0.5, "arc_control": 0.522, "yaw_control": 3.0, "covered": 0.863, "age_est": 30, "age_control": 30, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-42.2], "plan": {"kind": "in_band", "turn": 42.18, "bracket": null, "bracket_width": null}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 2 held, 0 hold:identity of the 3 that stop it
+{"character": "CH30", "state": "held", "yaw": -21.5, "arc": 0.648, "bar": 0.598, "arc_control": 0.647, "yaw_control": -6.3, "covered": 0.429, "age_est": 26, "age_control": 29, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "under_band_after_reaim", "hold_type": "hold:frontal", "draw_turns": [-42.2], "plan": {"kind": "in_band", "turn": 42.18, "bracket": null, "bracket_width": null}, "next_aim": {"turn": null, "how": "no_bracket", "pair": null, "width": null}, "replaces": null}
+cast held-count file: phase ladder6: 3 held, 0 hold:identity of the 3 that stop it
+PLANNED STOP: 12:38 pod clock reached before CH20 (ROTN_LADDER_UNTIL); rerun to resume
+LADDER END 2026-12-12T12:39:54Z exit=8
+[m
+[m
+[m
+[m
+[m
+SWEEP {"kind": "render", "stage": "down30", "character": "CH24", "anchor": "face-34", "seed": 7010, "turn": -30.0, "gate": "pass", "yaw": -23.9, "arc": 0.667, "age_est": 31, "covered": 0.65, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "stage": "down30", "character": "CH24", "anchor": "face-34", "seed": 7010, "turn": -30.0, "along": 23.9, "gate": "pass", "age": 31, "arc": 0.667, "type": "pose_control", "route": "pose control (three-quarter reference)", "installed": false}
+DOWN {"character": "CH24", "turn": -30.0, "along": 23.9, "gate": "pass", "age": 31, "arc": 0.667, "type": "pose_control", "route": "pose control (three-quarter reference)"}
+SWEEP {"kind": "render", "stage": "down30", "character": "CH13", "anchor": "face-34", "seed": 7010, "turn": -30.0, "gate": "pass", "yaw": -19.7, "arc": 0.637, "age_est": 30, "covered": 0.998, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "stage": "down30", "character": "CH13", "anchor": "face-34", "seed": 7010, "turn": -30.0, "along": 19.7, "gate": "pass", "age": 30, "arc": 0.637, "type": "pose_control", "route": "pose control (three-quarter reference)", "installed": false}
+DOWN {"character": "CH13", "turn": -30.0, "along": 19.7, "gate": "pass", "age": 30, "arc": 0.637, "type": "pose_control", "route": "pose control (three-quarter reference)"}
+PLANNED STOP: 12:44 reached before CH15; down-probed 2 of 6
+DOWN END 2026-12-12T12:44:24Z exit=8
+PHASE phase61212 END 2026-12-12T12:45:05Z ladder=8 down=8
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none
+END ladder=8 down=8 locks=ok stray=none
