@@ -148,3 +148,16 @@ Question: insightface's GPU provider fails to load. If any scored run ever loade
   - Exit 0 = every 3q frame passes; exit 1 = hold, with the reason (turns but loses the face; yaw outside 30–45; gate 0 turned it down).
   - Tested locally on six cases: pass 0, loses-face 1, no-turn 1, null yaw 2, missing arc 2, frozen wording 2; plus no 3q rows 2.
 - **When it runs:** after `c16.sh` finishes (about 04:09). The GPU is busy with the pilot until then.
+
+### Proof harness fixes (02:58 UTC; staged copy now at 6df13a2)
+
+- **Front frame as the control.** `verdict.py` renders front and 3q at each seed in one run, through one pipeline load of one lock. The only difference is the wording: the 3q view clause, the 3q face clause and the 3q negative.
+  - The front frame's prompt and negative are byte-identical to the 31.75 run's (`verdict/clothed/CH09`, both_neg). Checked on the pod with the staged code.
+  - The lock path is the same as that run's (`hub/characters/09-raudri/lora/rotn09.safetensors`), and the file is unchanged since 2026-12-10 07:04 (the 31.75 run was 2026-12-11 23:20).
+  - So the front frames should reproduce 34 (seed 1020) and 31 (seed 1520) exactly.
+  - `proof3q.py` now takes the 31.75 run as a reference. Every front frame must reproduce its reference age read at the same seed, and every 3q frame must have a front control at its seed. Otherwise: exit 2 ("control not reproduced" / "no front control").
+- **Seeds:** 1020 and 1520 are the 31.75 run's seeds, 1020 being her hero seed: front 34 / 31, 3q 28 / 34. The proof run renders the same two.
+- **No abort on hold:** `run.sh` has `set -u` only, no `set -e`. The reader's exit 1 or 2 is echoed and the suppression proof still runs.
+- **Re-run (normal after an exit 2):** clear the earlier output, then start again. The command is in `run.sh`'s header and in its refusal message:
+  `rm -rf /workspace/rotn/logs/agecheck2/verdict/fix3q /workspace/rotn/work/09-raudri/lab/yawproof2`
+- **Live-lock framing:** the proof frame renders CH09's **live** lock. It is a **wording test, not a deploy validation**. If CH09's pilot lock deploys at 03:38, the proof frame says nothing about that lock's three-quarter behaviour; the re-pose and re-gate cover the deployed lock.
