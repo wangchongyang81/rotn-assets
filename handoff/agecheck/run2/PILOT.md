@@ -1647,3 +1647,20 @@ CH16, CH17) closed with 0 frontal. Phase count at the end: 8 held, 2 hold:identi
 Kept 6 of 14: CH20, CH23, CH17, CH32, CH18, CH30; with CH27 from phase 6, 7 kept this phase. Every age read clearly
 adult. Files: ladder/phase6b.log (onnx load noise removed), rows6b.jsonl, ladder6b.jsonl, timing6b.jsonl,
 rows-after-phase6b.jsonl (35 lines), END.phase6b1256, locks.phase6b1256.before/after.
+
+## Ladder phase 7, six re-aims (pod 7xp1x4jkjadxsh, created 14:15:16, 0.72 dollars an hour, cap 45 minutes)
+
+Tools 034f790 (ladder.py phase7; the rest as phase 6b). Order: CH16 25.91, CH31 36.45, CH19 42.61, CH10 43.62,
+CH21 37.08, CH22 44.27 last with three draws (+ 0, 1000, 2000). Each re-aim at its phase-6 seed (live + 1000) and
+replacing its held row; own phase count (stop at the 3rd hold:identity); tripwire on the first five. CH01 and CH26
+not run (each needs a route).
+- Image: the order's runpod/pytorch:2.4.0-py3.11 image cannot load the volume's venv (Python 3.12, system site
+  packages). The pod was switched in place to runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404, the image of every
+  earlier pod. Same id, same price; Python 3.12.3, torch 2.8.0+cu128, CUDA available.
+- Before launch: 68 locks hashed, the same as locks.phase6b1256.after. CH09 rows 1ba4743f. Cast file 35 lines,
+  repose_check: 9 held of the 10, phase ladder6 8 held, 2 hold:identity.
+- CH30 (row 34) carries the owner's note: thinnest keep, kept at the clamp, coverage 0.478 over 0.45 by 0.028, age 28
+  against control 26; no re-run. Only that line changed (checked against a copy).
+- CH26 stays typed hold:identity: in band (yaw -32.4), arc 0.537 under its 0.55 bar, and coverage 0.382 under 0.45.
+  It fails the bar as well as coverage, so it is not a coverage-only hold.
+- Launched 14:18:47 (tag phase71418), ROTN_LADDER_UNTIL 14:50.
