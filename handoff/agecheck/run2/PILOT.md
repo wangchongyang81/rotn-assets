@@ -1464,3 +1464,14 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
 - Proposed, not decided: the same sweep as a standing step before every remaining anchor's draw 1. About 6 renders per character, about 0.07 dollars.
 - Pod: idles (0.72 dollars an hour). The sweep needs it within the hour; recreating it costs a boot and risks GPU availability. It comes down if the build runs past 10:00.
 - Ladder: stays stopped until the sweep has run.
+
+## Sweep tool and guard-3 replacement (2026-12-12, 08:24 to 08:31; 223fc61; no renders)
+
+- `turnsweep.py`: one face-34 render per (seed, turn), gate 0 on each (anchors.py deletes a failing image; its row says fail, no yaw, and it never enters a bracket). It writes a render row each (seed, turn, yaw, ArcFace, age, coverage, gate) and a summary row per character (bracket per seed, chosen seed, turn at 33, or bistable) to `ladder/sweep.jsonl`.
+- Bracket: the two adjacent turns at one seed whose yaws straddle 33, with yaw read in the turn's own direction (a wrong-way yaw counts as negative, as CH10's +3.3 at −42.2). Linear interpolation. Both seeds bracket: the live seed's, logged. One: that one, logged. Neither: bistable, pose-control route, no more turns. Clamp 60, floor 20.
+- `ladder.py`: the +10 bump is gone. A swept character's draw 2 aims at the summary's turn, at its own seed (live + 1000); the control stays at the used draw's seed (guard 4). A sweep with no bracket: no draw 2, held hold:bistable. Guard 8 unchanged, and it does not consult the sweep.
+- **Branch taken:** an unswept anchor whose draw 1 reads under 15 is held bistable (bistable_under_15_no_sweep), with no draw 2. Nothing is left to bracket, and the sweep-before-draw-1 is proposed, not decided. hold:bistable is a new type; it counts toward the 8.
+- **Seeds:** the sweep uses the ladder's own two seeds, the live seed and +1000. That is 7010/8010 for CH10 and 7011/8011 for CH04 (her live seed is 7011). Her 42.2@7011 and 52.2@8011 renders repeat run 3's draws, so they double as a reproduction check.
+- Self-test: 10 sweep modes pass, the 7 ladder modes pass (reaim and tripwire updated for the bump's removal), and repose_check passes.
+- Locks: 68 unchanged since 08:14:52. Stray: only ladder-run3.log, the run's own log.
+- **Before the restart:** CH03, CH04 and CH10's rows are in the cast file, so the ladder would skip them. The 8 held would stop it at once (exit 9). Branch to build: a re-entered anchor's new row supersedes its old one in the count, which brings the held count to 5 before re-entry. Not built yet.
