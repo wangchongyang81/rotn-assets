@@ -313,6 +313,12 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - Face-34 at CH00's seed reading 19.2/32.0/39.5 is the reproducibility baseline.
   - A character whose crop is far from the batch's (CH02, face share 0.305) gets her skeleton placed for a 0.22 face share and her own calibration before her pairs.
   - A negative target takes the mirrored turn of the positive one.
+- **The rate fit and the body probes (owner, 2026-12-12, after run 7):**
+  - Old-scale pairs (skeleton scale 1.0, runs 3 and 6) stay in the fit for the rate, with their offsets marked provisional. Control and re-posed share the skeleton's scale, so size cancels in the rate; only the offsets were contaminated. They sit in `carried.jsonl`: in the fit, never resumed, never counted as held. CH00 face (0.022 per 10°) and CH01 face (0.018) are the highest rates measured, and the conservative cast figure needs its source in the fit.
+  - Body probe escalation, decided in advance: if turn 60 fails, turns 65 and 70 are probed once. If those fail, body pairs come out and the fit is face-only. No fourth probe without a decision.
+  - CH01 body is expected dead (19.7° at turn 50 at the old scale, about turn 85 at the new one, near profile). No probe is spent on it.
+  - CH02's second calibration seed is a method test, not a deploy test: her age reads 41–42, 13 years over target, so she does not ship whatever it gives.
+  - The size test records the ratio even when the 8 px floor, not the 5%, decides it (`size_floor_applied`).
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;
@@ -400,3 +406,4 @@ Identity gaps go to Venice through REQUESTS.md as they come up (CH09: rotn-src 5
 - Go/no-go after the pilot (step 4a → 4b).
 - Any character below 28 after a retrain or re-pose: R4 by default.
 - CH11 if both R3b attempts fail: R4 or a documented residual.
+- **Cast age, its own track (owner, 2026-12-12, after run 7):** CH01 reads low, CH02 high (41–42) and CH03 low, all in the first four characters, with no pose involved. This is cast-level, not per-character noise, and bigger than the pose work. Open: how the cast's age reads are brought to the 28 target. See `open_questions.md`, Unresolved inconsistencies, Age.
