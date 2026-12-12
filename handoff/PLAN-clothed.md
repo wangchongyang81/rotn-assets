@@ -48,6 +48,7 @@ The evidence is a clean paired comparison: same lock, same seed, prompt only, n=
 - **Fix:** passes gate 0, face model **31**, face classifier 0.141.
 - **Old prompt, same seed:** passes gate 0, face model **25**, face classifier 0.205. This reproduces the B baseline's 25 exactly.
 - The proof passes: **+6 years** on the same seed, and the gate passes.
+- **Determinism:** the old-prompt frame reproduced 25 exactly, so the 6 years are attributable to the prompt alone, not to seed noise.
 - **The render slot is now both_neg** (`common.subject()`). Its negative half, `AGE_NEG` = "baby face, youthful", is in `common.negative()`; "child, teen" were already in `HOUSE_NEG`.
 - **Edit count:** 2 functions in `pipeline/scripts/common.py`, covering all 34 characters. `negative()` is the single render-negative site, so **34 characters' render negatives change through 1 edit**. No per-character entry in `characters.json` was edited.
 - **Captions keep the live slot** (`common.live_subject()`), so the prompt fix cannot become the caption route by accident. The caption sites switched to it are:
@@ -71,6 +72,18 @@ The evidence is a clean paired comparison: same lock, same seed, prompt only, n=
   - **CH09, both_neg:** 79 captions rewritten, 0 left with the old slot. Text: "…photograph of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, …"
   - **CH33, youth:** 81 captions rewritten, 0 left with the old slot. Text: "…photograph of adult Inuit Greenlandic woman with Inuit Greenlandic facial features, youthful-looking face, soft rounded cheeks, …"
 - **Ordering note:** the deployed fix (`common.py`) puts "baby face, youthful" mid-negative, before the hero negatives; `verdict.py` puts it at the end. A and C share `verdict.py`'s order, so the deploy test stays like-for-like.
+
+**Reframe (owner, 2026-12-12).** The deploy bars predate the proof. CH09's proof frame reached 31 on the fixed prompt, against her bar of a 31.75 mean (34 / 31 / 28 / 34), so **the prompt fix absorbed the headroom the retrain was meant to supply**.
+- **If both pilot locks fail their bars, the pilot is logged as "prompt fix sufficient, retrain adds nothing".** That is the expected result and a valid one, **not** a retrain failure.
+- The pilot then closes, and the 31-lock cost is reported as the cost avoided.
+- If a lock deploys, the pilot finishes, and the deploy and the 31-lock cost are reported.
+
+**Budget:** no caps (owner; top-ups handled). Measured cost per step is still reported, and nothing gates on balance.
+
+**CH33's render negative (caption rule).**
+- Her rule-compliant frames are `pilot-Ashape`: `verdict.py both_neg` with `EXTRA_NEG` = "soft rounded cheeks, rounded cheeks, soft cheeks". Her negative ends "…, child, teen, baby face, youthful, soft rounded cheeks, rounded cheeks, soft cheeks".
+- `pilot-Ashape` is the column her deploy bar is tested on.
+- `pilot-A` (the same lock, shape words not negated) is the comparator for the shape-word rule's last test.
 
 **What the pilot tests now:** one thing only. **Does retraining add anything on top of the prompt fix?** That is why the deploy test is A against C.
 
