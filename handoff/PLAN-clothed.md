@@ -403,7 +403,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - CH14 and CH27 take the 0.50 exception bar (owner: floor-bound at the stop, likely early holds).
     - Correction, from their live ArcFace, assuming each control reads near its live anchor: CH14 (live 0.566) is floor-bound at 0.50 with 0.066 of room. CH27 (live 0.650) is rate-bound: her control term beats 0.50 above about 0.606, so her bar is near 0.544.
     - The tightest anchors are under the 0.55 floor rule: CH07 (live 0.554, 0.004 of room), CH33 (0.024), CH08 (0.026), CH01 (0.036), CH22 (0.039).
-    - 16 ladder anchors have live above 0.656 (rate-bound); the other 15 are floor-bound.
+    - Of the 31 ladder anchors run, 17 are rate-bound if the control is near live (16 above 0.656, plus CH27 under the exception rule); the other 14 are floor-bound.
   - Runner: `pipeline/tools/agecheck/ladder.py`, `handoff/agecheck/run2/ladder-run.sh`.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:

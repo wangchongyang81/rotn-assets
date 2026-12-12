@@ -1360,6 +1360,6 @@ Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combine
   - CH14, live 0.566: floor-bound at 0.50, with 0.066 of room.
   - CH27, live 0.650: not floor-bound. At gain 33 her control term beats 0.50 above about 0.606, so her bar is near 0.544 and the rate binds.
   - The tightest anchors are under the 0.55 floor rule: CH07 (live 0.554, 0.004 of room), CH33 (0.574, 0.024), CH08 (0.576, 0.026), CH01 (0.586, 0.036), CH22 (0.589, 0.039).
-  - Of the 31 ladder anchors, 16 have live above 0.656 (rate-bound if the control is near live) and 15 are floor-bound.
+  - Of the 31 ladder anchors run, 17 are rate-bound if the control is near live (16 above 0.656, plus CH27 under the exception rule's 0.606); the other 14 are floor-bound.
 - **Delete permission.** The block on deleting the pod came from auto mode's action check, not from a permission rule. Allow rules in a repository's `.claude/settings.json` are read only by single-repository sessions, and this session has three repositories, so it cannot be fixed from inside the session. When a delete is needed, it is made the last call of a turn, where the owner can approve it.
 - First ladder anchor: **CH00 face-34 kept**. Yaw 33.5, ArcFace 0.593 against bar 0.55 (control 0.641 at 2.8°), age 33. The re-draw was the one used: a selection effect of +0.038, far over the 0.005 threshold.
