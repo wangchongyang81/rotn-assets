@@ -1418,3 +1418,15 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
   - The run restarted at 08:02:51; CH07 is the first anchor on the new code.
 - **Held: 5 of 10.** hold:skipped 2 (CH09), hold:cap 1 (CH03), hold:frontal 1 (CH04), hold:identity 1 (CH06).
 - **Tripwire: 1 hold:frontal** in the first five from CH04 (CH04, CH05 and CH06 done).
+- **CH07: held, hold:identity, as predicted** (the first anchor on 615a77a).
+  - Three draws at −42.2, all in band: yaw −32.2, −30.8, −34.9; ArcFace 0.429, 0.434, 0.435; ages 27 (flagged), 28 and 32.
+  - Mean 0.433 against bar 0.55. Third-draw swing 0.004, so stable.
+  - The control itself read 0.514 at −3.8°, under the floor, so the hold is the lock, not the pose.
+- **CH08: held, hold:identity.**
+  - Draws at 42.2: yaw 33.2 (0.445, age 31), 25.1 (0.503, age 40, out of band, logged and not averaged), 30.3 (0.464, age 30).
+  - Draw 3 was aimed at draw 1's turn, draw 1 being in band.
+  - Mean of the in-band draws 0.455 against bar 0.55; swing 0.019. Control 0.606 at −8.9°.
+  - This matches her recorded problem: most of her renders read under 0.50.
+- **Held: 7 of 10.** hold:skipped 2, hold:cap 1, hold:frontal 1, hold:identity 3.
+- **Tripwire window closed** (CH04 to CH08): 1 hold:frontal. Not fired.
+- The cast file's first two rows (CH09's) still hash 1ba4743f, the same as the repo's repose_rows.jsonl. The ladder appends its rows after them by design.
