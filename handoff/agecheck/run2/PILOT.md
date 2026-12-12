@@ -529,3 +529,44 @@ This is a wording test on CH09's **live** lock, run from the staged source (7854
 - **18.** CPU ArcFace fallback uniform: PASS.
 - **19.** `repose_check.py` gate: built, tested, and **used once**, on CH09's two `held_skipped` rows (exit 0). Still pending its first rendered row on the new pod.
 - **20 (new).** Expression bar stage-aware in code (`stage.py`, `idcheck.py`): tested locally. Its live-only mode is proven on GPU on CH07: lock unchanged, no stray writes. The six-character measurement is running.
+
+## Owner orders, 2026-12-12 04:10
+
+**Proof-frame identity: logged as non-turned.** Arc 0.627 (yaw 17.7) and 0.670 (yaw 15.2) were measured on frames that did not turn.
+- They show the new 3q wording costs no ArcFace beyond the framing change.
+- **They do not show that identity survives a turn.** No point from this frame enters the yaw fit.
+
+**The eight-pair control** is changed to a skeleton-posed frontal frame at identical framing (PLAN-clothed.md step 5, "Yaw reference changed"). The no-skeleton control is kept for the prompt-confounding check, so each pair is three renders. This is flagged for the owner to confirm.
+
+**OPEN, OWNER DECISION: CH33's route.**
+- **Age.** Her pilot lock misses by 1.25 (23.25 against 24.5). Even the bar is far under the task's 28: the prompt fix takes her to 24.5.
+- **Identity.** The pilot lock misses verify by 0.001 (hero 0.499 against 0.50). Her expressions are unmeasured because idcheck never ran.
+- **Correction to the premise.** Her live hero (0.509, `verify2`) is verify's hero score; it is not the bar a re-posed anchor faces. The per-anchor rule uses each anchor's own live ArcFace. Her body-34 is **0.555** at yaw −8.1°, so under the flat rule its bar is max(0.55, 0.555) = 0.555. A turn of more than 21° (from 8° to 30°) would have to cost under 0.005, so in effect it cannot clear. The conclusion stands (no re-posed body-34 of hers clears on the flat rule), by this route rather than the hero. Her face-34 sits at yaw −15.0°.
+- **Same position as CH09.** CH09 was known-marginal (hero 0.513, face-34 0.569), with a preview that put her under the floor at 30°.
+- **Options, not decided:**
+  - the exception (bar max(0.50, live − rate × gain)) plus an older-base rebuild, which would also carry her age (24.5 needs to reach 28);
+  - or an owner decision.
+- Until decided, her two anchors are not in the first eight (CH00 to CH03), so nothing renders for her on the new pod.
+
+**CH16 discard stands.** 32.0 against 30.0.
+- Her 3q spread is 9 (27 and 36). The mean is **carried by the 35 and the 36**: the other two frames read 30 and 27, a mean of 28.5, which is under 30.0.
+- The discard holds under the four-frame rule as written. Logged so that a later reader does not take 32.0 as a margin.
+
+**Pilot close: 31-lock cost avoided, from measured durations.**
+- **CH16 throwaway, a full pipeline: 67 min.** Training 00:39–01:18 (39), verify 01:18–01:28 (9.5), idcheck 13.6, frames 2.0.
+- **CH09 pilot, a full pipeline: about 72 min.** Training about 01:47–02:28 (41), verify 03:15–03:23 (8), idcheck 03:23–03:40 (17.1), frames 03:40–03:46 (6).
+- **CH33 pilot, no idcheck: about 52 min.** Training 02:32–03:13 (41), verify 6.5, frames 4.
+- **Per lock, the two full pipelines average 69.5 min.**
+  - **31 locks: about 36 GPU-hours, about 26 dollars** at 0.72 dollars an hour.
+  - Range: 34.6 h (25 dollars) at CH16's pace, 37.2 h (27 dollars) at CH09's.
+- **That run would also have broken the standing 30 h cap.**
+- What the pilot itself cost:
+  - three trainings (about 2 h);
+  - scoring (CH09 31 min, CH33 10.5 min, the CH16 throwaway 25 min);
+  - the CH16 live baseline (about 2 min);
+  - the proof frame (2.4 min).
+
+**New pod, scope (owner):**
+- **first, build the skeletons;**
+- **then the eight pairs** (CH00 to CH03, both 3q anchors each), with the framing-matched control.
+- **Nothing else.** The pairs are reported before anchor 9.
