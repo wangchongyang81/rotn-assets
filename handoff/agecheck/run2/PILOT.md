@@ -252,9 +252,9 @@ Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are 
 **Rebuild trigger, pre-committed.**
 - The exception clears her face-34 at 30° only at a fitted rate of **0.097 per 10° or steeper**; her own preview is 0.093.
 - The trigger reads the eight-pair least-squares slope, adopted cast-wide or not.
-- **Under 0.097:** she goes to the older-base rebuild (as CH11 R4), and her two re-pose tries are **skipped for cause**. They are not logged held and do not count toward the 11-of-63 stop.
+- **Under 0.097:** she goes to the older-base rebuild (as CH11 R4). **Both** anchors are skipped for cause together. They are logged in the third state, **`held_skipped`**: open, queued for rebuild, and **counting toward the 11-of-63 stop** (owner correction, 03:20; superseding "not logged held").
 - **At or above it:** the tries run.
 
 **Caveats.**
 - **The tries are for the data point; a pass is not expected.** Her clear window is 30.0–30.3°, narrower than pose control (about one degree).
-- **A 30° pass is only a pass under the allowance.** Every re-posed anchor's log names the rule it was scored under (flat; cast allowance at rate r; exception, 0.50 stop plus allowance at rate r; or the 0.55 floor) and the bar that rule produced. Added to `PLAN-clothed.md` for the whole cast. A number without its rule is not read.
+- **A 30° pass is only a pass under the allowance.** Every re-posed anchor row carries a required `rule` field (`flat`, `cast_allowance` or `exception`) and the bar it produced. `repose_check.py` fails loudly on a missing or unknown rule or a bar that does not match it, as `proof3q.py` does for yaw and arc; it was tested locally on 9 cases, plus the stop at the 11th held anchor (exit 3). A number without its rule is not read.

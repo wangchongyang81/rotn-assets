@@ -258,7 +258,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **CH09, both re-posed anchors (granted by the owner, 2026-12-12).** Same grounds as CH14 and CH27: known-marginal before the re-pose, with numbers (live hero 0.513; face-34 0.569 at 22.9°; preview 0.503 at 30°).
   - From the start, the 0.50 stop plus an allowance replaces both the 0.55 floor and the flat per-anchor rule. Her bar is `max(0.50, live − fitted rate × yaw gain)`: face-34 live 0.569, body-34 live 0.627.
   - **Rebuild trigger, pre-committed.** The exception only clears her face-34 at a fitted rate of 0.097 per 10° or steeper; her own preview is 0.093. The trigger reads the eight-pair least-squares slope, whether or not the cast adopts an allowance.
-    - Under 0.097 per 10°: she goes to the older-base rebuild (as CH11 R4), and her two re-pose tries are **skipped for cause**, not held.
+    - Under 0.097 per 10°: she goes to the older-base rebuild (as CH11 R4). **Both** anchors, face-34 and body-34, are skipped for cause together, not argued per anchor at the time: body-34's prediction carries the face rate into a body shot, which is not shown, so it is softer than face-34's. Both are logged `held_skipped` (open, queued for rebuild), and **both count toward the 11-of-63 stop**.
     - At or above it: the tries run at 30–31°, for the data point. A pass is not expected: her clear window is 30.0–30.3°, narrower than pose control (about a degree).
 - Close to the floor, kept and not excepted: CH07 face-34 0.554, CH33 body-34 0.555, CH29 body-34 0.557.
 
@@ -276,9 +276,25 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **During the first eight**, rule 3 is flat. If an allowance is then adopted, any of the eight held on the flat rule is re-scored against its allowance bar (same frames, no re-render).
 - **The eight pairs are reported before the ninth anchor renders.** Step 5's batch stop of 8 enforces this. The decision is then applied without waiting, per the owner's self-correction order.
 
-**Every re-posed anchor's log names the rule it was scored under (owner, 2026-12-12)**: flat per-anchor; cast allowance at rate r; exception (0.50 stop plus allowance at rate r); or the 0.55 floor. It also logs the bar value that rule produced. A number without its rule is not read.
+**Every re-posed anchor row names the rule it was scored under: a required schema field (owner, 2026-12-12).** `pipeline/tools/agecheck/repose_check.py` validates every row; the re-pose acceptance step runs it.
+- Required fields: `character`, `anchor`, `rule`, `state`, `arc_live`. Rendered rows also need `yaw`, `yaw_live`, `arc`, `bar`, `gate_ok`, and `rate` unless the rule is flat. A `held_skipped` row also needs `reason`.
+- `rule` is one of three; the higher bar wins inside each. Gain is `|yaw| − |yaw_live|`, floored at 0:
+  - `flat`: `max(0.55, live)`;
+  - `cast_allowance`: `max(0.55, live − rate × gain)`;
+  - `exception`: `max(0.50, live − rate × gain)` (CH09, CH14, CH27).
+- **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
+  - the rule, state or any required field is missing, or the rule or state is unknown;
+  - the bar does not match its rule's recomputation;
+  - the state contradicts the numbers.
+- A number without its rule is not read.
 
-**Held-count threshold: 10 of 63.** An anchor counts as held when it fails rules 1–3 after two tries under the bar in force. Anchors logged frontal (yaw under 30° after two) and gate failures do not count.
+**Anchor states.**
+- `kept`.
+- `held`: a closed hold, two tries still under the bar.
+- **`held_skipped`** (owner, 2026-12-12): skipped for cause, e.g. CH09's rebuild trigger. It did not clear, so it is logged held with the reason "skipped for cause", not a failed try. It stays **open and queued for rebuild**: a third state, not a closed hold.
+- `frontal`: yaw under 30° after two tries; logged, not held.
+
+**Held-count threshold: 10 of 63.** `held` and `held_skipped` both count: the stop is anchor-level, and a skipped anchor still did not clear. Otherwise a flat fitted rate could skip most anchors and the counter would never move. Anchors logged frontal and gate failures do not count. `repose_check.py` exits 3 on the 11th.
 - If the 11th anchor is held, the rule is over-tight, not the anchors. **Work stops** and the count is reported before anything continues.
 
 **Pilot identity comes from the checks, not the frames.**
