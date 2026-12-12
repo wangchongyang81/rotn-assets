@@ -1,0 +1,44 @@
+CH09: rows 1ba4743f
+PHASE phase71418 START 2026-12-12T14:18:47Z src=034f790 (agecheck ladder.py; turnsweep.py, repose_check.py d46fb92; the rest 615a77a) locks=68 ladder_until=14:50
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+cast held-count file: phase ladder6: 8 held, 2 hold:identity of the 3 that stop it
+PLAN CH16: phase-6 draw 40.3 at 31.64 (seed + 1000); next aim 25.91 proportional off the origin
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+REPLACE CH16 face-34: row 25 (held, hold:cap) is replaced in the count by this row (kept, None)
+{"character": "CH16", "state": "kept", "yaw": 34.6, "arc": 0.63, "bar": 0.55, "arc_control": 0.647, "yaw_control": 1.3, "covered": 0.591, "age_est": 35, "age_control": 35, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [25.9], "plan": {"kind": "reaim_cap", "turn": 25.91, "bracket": [[0.0, 0.0], [31.64, 40.3]], "bracket_width": 31.64, "note": "phase-6 draw 40.3 at 31.64 (seed + 1000); next aim 25.91 proportional off the origin"}, "next_aim": null, "replaces": 25}
+cast held-count file: phase ladder6: 7 held, 2 hold:identity of the 3 that stop it
+PLAN CH31: phase-6 draw 29.5 at 33.95 (seed + 1000); next aim 36.45 off the 33.95-42.18 line
+REPLACE CH31 face-34: row 28 (held, hold:frontal) is replaced in the count by this row (kept, None)
+{"character": "CH31", "state": "kept", "yaw": 33.5, "arc": 0.617, "bar": 0.55, "arc_control": 0.628, "yaw_control": 2.4, "covered": 0.953, "age_est": 32, "age_control": 28, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [36.5], "plan": {"kind": "reaim_frontal", "turn": 36.45, "bracket": [[33.95, 29.5], [42.18, 41.0]], "bracket_width": 8.23, "note": "phase-6 draw 29.5 at 33.95 (seed + 1000); next aim 36.45 off the 33.95-42.18 line"}, "next_aim": null, "replaces": 28}
+cast held-count file: phase ladder6: 6 held, 2 hold:identity of the 3 that stop it
+PLAN CH19: phase-6 draw 1.0 at 44.69 (seed + 1000); next aim 42.61 off the lower line, 2.51 wide
+REPLACE CH19 face-34: row 30 (held, hold:frontal) is replaced in the count by this row (kept, None)
+{"character": "CH19", "state": "kept", "yaw": -30.1, "arc": 0.667, "bar": 0.585, "arc_control": 0.67, "yaw_control": 3.6, "covered": 0.94, "age_est": 26, "age_control": 28, "age_pass_first": true, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-42.6], "plan": {"kind": "reaim_frontal", "turn": 42.61, "bracket": [[42.18, 40.1], [44.69, -1.0]], "bracket_width": 2.51, "note": "phase-6 draw 1.0 at 44.69 (seed + 1000); next aim 42.61 off the lower line, 2.51 wide"}, "next_aim": null, "replaces": 30}
+cast held-count file: phase ladder6: 5 held, 2 hold:identity of the 3 that stop it
+PLAN CH10: phase-6 draw 45.5 at 44.12 (seed + 1000); next aim 43.62 off the 42.18-44.12 line, 1.94 wide
+REPLACE CH10 face-34: row 32 (held, hold:cap) is replaced in the count by this row (held, hold:cap)
+{"character": "CH10", "state": "held", "yaw": -45.4, "arc": 0.567, "bar": 0.55, "arc_control": 0.594, "yaw_control": 2.5, "covered": 0.733, "age_est": 30, "age_control": 30, "age_pass_first": true, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [-43.6], "plan": {"kind": "reaim_cap", "turn": 43.62, "bracket": [[42.18, -3.3], [44.12, 45.5]], "bracket_width": 1.94, "note": "phase-6 draw 45.5 at 44.12 (seed + 1000); next aim 43.62 off the 42.18-44.12 line, 1.94 wide"}, "next_aim": {"turn": 43.25, "how": "line_through_probe_points", "pair": [[42.18, -3.3], [43.62, 45.4]], "width": 1.44}, "replaces": 32}
+cast held-count file: phase ladder7: 1 held, 0 hold:identity of the 3 that stop it
+PLAN CH21: re-aim draw 29.7 at 34.71 (seed + 1000); next aim 37.08 off the 34.71-42.18 line
+REPLACE CH21 face-34: row 35 (held, hold:frontal) is replaced in the count by this row (held, hold:identity)
+{"character": "CH21", "state": "held", "yaw": 34.3, "arc": 0.647, "bar": 0.55, "arc_control": 0.528, "yaw_control": 3.8, "covered": 0.371, "age_est": 28, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": "hold:identity", "draw_turns": [37.1], "plan": {"kind": "reaim_frontal", "turn": 37.08, "bracket": [[34.71, 29.7], [42.18, 40.1]], "bracket_width": 7.47, "note": "re-aim draw 29.7 at 34.71 (seed + 1000); next aim 37.08 off the 34.71-42.18 line"}, "next_aim": null, "replaces": 35}
+cast held-count file: phase ladder7: 2 held, 1 hold:identity of the 3 that stop it
+PLAN CH22: phase-6 mean of three 38.2 at 50.11; next aim 44.27 off the lower line, 7.93 wide; three draws again
+REPLACE CH22 face-34: row 31 (held, hold:cap) is replaced in the count by this row (held, hold:cap)
+{"character": "CH22", "state": "held", "yaw": 41.9, "arc": 0.542, "bar": 0.55, "arc_control": 0.559, "yaw_control": 2.4, "covered": 0.467, "age_est": 29, "age_control": 30, "age_pass_first": true, "judged_on": "mean_of_3", "arc_draws": [0.466, 0.568, 0.542], "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [44.3, 44.3, 44.3], "plan": {"kind": "reaim_cap", "turn": 44.27, "bracket": [[42.18, 44.8], [50.11, 0.1]], "bracket_width": 7.93, "note": "phase-6 mean of three 38.2 at 50.11; next aim 44.27 off the lower line, 7.93 wide; three draws again"}, "next_aim": {"turn": 42.76, "how": "second_lower_line_through_probe_points", "pair": [[42.18, 44.8], [44.27, 2.5]], "width": 2.09}, "replaces": 31}
+cast held-count file: phase ladder7: 3 held, 1 hold:identity of the 3 that stop it
+PHASE DONE
+LADDER END 2026-12-12T14:34:36Z exit=0
+PHASE phase71418 END 2026-12-12T14:34:46Z ladder=0
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none
+CH09: rows 1ba4743f
+END ladder=0 locks=ok stray=none

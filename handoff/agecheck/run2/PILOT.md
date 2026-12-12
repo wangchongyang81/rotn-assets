@@ -1664,3 +1664,18 @@ not run (each needs a route).
 - CH26 stays typed hold:identity: in band (yaw -32.4), arc 0.537 under its 0.55 bar, and coverage 0.382 under 0.45.
   It fails the bar as well as coverage, so it is not a coverage-only hold.
 - Launched 14:18:47 (tag phase71418), ROTN_LADDER_UNTIL 14:50.
+- Result: run 14:18:47 to 14:34:36, 14 renders in 15.6 min (about 60 s each, first 167 s). Ladder exit 0, PHASE DONE.
+  Locks 68 unchanged (the same as before phase 6b), STRAY none, CH09 rows 1ba4743f before and after, first 35 cast lines
+  unchanged. Tripwire window (CH16, CH31, CH19, CH10, CH21) closed with 0 frontal. Phase ladder7: 3 held, 1
+  hold:identity, no stop. Cast file: 14 held of 63 (CH09's two included), down from 17.
+- CH16 kept: yaw 34.6 at 25.9, arc 0.630, coverage 0.591, age 35 (control 35). Replaces row 25 (cap).
+- CH31 kept: yaw 33.5 at 36.5, arc 0.617, coverage 0.953, age 32 (control 28). Replaces row 28 (frontal).
+- CH19 kept: yaw -30.1 at -42.6, arc 0.667 over 0.585, age 26 at the turn (control 28). Replaces row 30 (frontal).
+- CH10 hold:cap: yaw -45.4 at -43.6, arc 0.567, age 30 (control 30). Next aim 43.25. Its window stays under 1.5 deg
+  wide (42.18 reads -3.3, 43.62 reads 45.4). Replaces row 32.
+- CH21 hold:identity: yaw 34.3 at 37.1, arc 0.647 over 0.55, coverage 0.371 under 0.45, age 28 (control 26). In band
+  and over the bar: a coverage-only hold, typed identity by the 07:57 rule. Replaces row 35 (frontal).
+- CH22 hold:cap: three draws at 44.3, mean yaw 41.9, arc 0.542 under 0.55, coverage 0.467, age 29 at the turn
+  (control 30). Next aim 42.76. Replaces row 31.
+Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, timing7.jsonl, rows-after-phase7.jsonl
+(41 lines), END.phase71418, locks.phase71418.before/after.
