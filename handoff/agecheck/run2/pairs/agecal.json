@@ -1,0 +1,396 @@
+{
+ "pairs": [
+  {
+   "character": "CH00",
+   "anchor": "face-34",
+   "skeleton_scale": 1.0,
+   "run": "run3",
+   "live": 34,
+   "noskel": 46,
+   "control": 33,
+   "control_yaw": 1.7,
+   "draws": [
+    {
+     "yaw": 39.0,
+     "age": 27
+    },
+    {
+     "yaw": 35.2,
+     "age": 41
+    }
+   ],
+   "prompt": 12,
+   "skeleton_zero": -13,
+   "control_live": -1,
+   "turn": [
+    {
+     "gain": 37.3,
+     "years": -6
+    },
+    {
+     "gain": 33.5,
+     "years": 8
+    }
+   ],
+   "draw_spread": 14
+  },
+  {
+   "character": "CH00",
+   "anchor": "body-34",
+   "skeleton_scale": 1.0,
+   "run": "run3",
+   "live": 32,
+   "noskel": 33,
+   "control": 36,
+   "control_yaw": 2.0,
+   "draws": [
+    {
+     "yaw": 38.2,
+     "age": 26
+    },
+    {
+     "yaw": 37.9,
+     "age": 27
+    }
+   ],
+   "prompt": 1,
+   "skeleton_zero": 3,
+   "control_live": 4,
+   "turn": [
+    {
+     "gain": 36.2,
+     "years": -10
+    },
+    {
+     "gain": 35.9,
+     "years": -9
+    }
+   ],
+   "draw_spread": 1
+  },
+  {
+   "character": "CH01",
+   "anchor": "face-34",
+   "skeleton_scale": 1.0,
+   "run": "run3",
+   "live": 23,
+   "noskel": 26,
+   "control": 25,
+   "control_yaw": 4.1,
+   "draws": [
+    {
+     "yaw": 31.9,
+     "age": 25
+    }
+   ],
+   "prompt": 3,
+   "skeleton_zero": -1,
+   "control_live": 2,
+   "turn": [
+    {
+     "gain": 27.8,
+     "years": 0
+    }
+   ],
+   "draw_spread": null
+  },
+  {
+   "character": "CH01",
+   "anchor": "body-34",
+   "skeleton_scale": 1.0,
+   "run": "run3",
+   "live": 22,
+   "noskel": 30,
+   "control": 23,
+   "control_yaw": 2.8,
+   "draws": [
+    {
+     "yaw": 30.0,
+     "age": 22
+    }
+   ],
+   "prompt": 8,
+   "skeleton_zero": -7,
+   "control_live": 1,
+   "turn": [
+    {
+     "gain": 27.2,
+     "years": -1
+    }
+   ],
+   "draw_spread": null
+  },
+  {
+   "character": "CH02",
+   "anchor": "face-34",
+   "skeleton_scale": 1.0,
+   "run": "run3",
+   "live": 35,
+   "noskel": 38,
+   "control": 46,
+   "control_yaw": 1.2,
+   "draws": [
+    {
+     "yaw": 4.9,
+     "age": 43
+    },
+    {
+     "yaw": -4.4,
+     "age": 33
+    }
+   ],
+   "prompt": 3,
+   "skeleton_zero": 8,
+   "control_live": 11,
+   "turn": [
+    {
+     "gain": 3.7,
+     "years": -3
+    },
+    {
+     "gain": 3.2,
+     "years": -13
+    }
+   ],
+   "draw_spread": 10
+  },
+  {
+   "character": "CH00",
+   "anchor": "body-34",
+   "skeleton_scale": 1.0,
+   "run": "run6",
+   "live": 32,
+   "noskel": 33,
+   "control": 34,
+   "control_yaw": 0.3,
+   "draws": [
+    {
+     "yaw": 33.9,
+     "age": 32
+    }
+   ],
+   "prompt": 1,
+   "skeleton_zero": 1,
+   "control_live": 2,
+   "turn": [
+    {
+     "gain": 33.6,
+     "years": -2
+    }
+   ],
+   "draw_spread": null
+  },
+  {
+   "character": "CH01",
+   "anchor": "body-34",
+   "skeleton_scale": 1.0,
+   "run": "run6",
+   "live": 22,
+   "noskel": 30,
+   "control": 25,
+   "control_yaw": 1.9,
+   "draws": [
+    {
+     "yaw": 19.7,
+     "age": 24
+    }
+   ],
+   "prompt": 8,
+   "skeleton_zero": -5,
+   "control_live": 3,
+   "turn": [
+    {
+     "gain": 17.8,
+     "years": -1
+    }
+   ],
+   "draw_spread": null
+  },
+  {
+   "character": "CH03",
+   "anchor": "face-34",
+   "skeleton_scale": 0.8333,
+   "run": "run7",
+   "live": 24,
+   "noskel": 27,
+   "control": 28,
+   "control_yaw": 0.7,
+   "draws": [
+    {
+     "yaw": -45.7,
+     "age": 29
+    },
+    {
+     "yaw": -35.0,
+     "age": 31
+    }
+   ],
+   "prompt": 3,
+   "skeleton_zero": 1,
+   "control_live": 4,
+   "turn": [
+    {
+     "gain": 45.0,
+     "years": 1
+    },
+    {
+     "gain": 34.3,
+     "years": 3
+    }
+   ],
+   "draw_spread": 2
+  },
+  {
+   "character": "CH03",
+   "anchor": "body-34",
+   "skeleton_scale": 0.8333,
+   "run": "run7",
+   "live": 23,
+   "noskel": 24,
+   "control": 22,
+   "control_yaw": 3.8,
+   "draws": [
+    {
+     "yaw": 35.2,
+     "age": 23
+    },
+    {
+     "yaw": 38.5,
+     "age": 24
+    }
+   ],
+   "prompt": 1,
+   "skeleton_zero": -2,
+   "control_live": -1,
+   "turn": [
+    {
+     "gain": 31.4,
+     "years": 1
+    },
+    {
+     "gain": 34.7,
+     "years": 2
+    }
+   ],
+   "draw_spread": 1
+  },
+  {
+   "character": "CH00",
+   "anchor": "face-34",
+   "skeleton_scale": 0.8333,
+   "run": "run8",
+   "live": 34,
+   "noskel": 46,
+   "control": 38,
+   "control_yaw": 2.1,
+   "draws": [
+    {
+     "yaw": 38.5,
+     "age": 25
+    },
+    {
+     "yaw": 36.5,
+     "age": 25
+    }
+   ],
+   "prompt": 12,
+   "skeleton_zero": -8,
+   "control_live": 4,
+   "turn": [
+    {
+     "gain": 36.4,
+     "years": -13
+    },
+    {
+     "gain": 34.4,
+     "years": -13
+    }
+   ],
+   "draw_spread": 0
+  },
+  {
+   "character": "CH01",
+   "anchor": "face-34",
+   "skeleton_scale": 0.8333,
+   "run": "run8",
+   "live": 23,
+   "noskel": 26,
+   "control": 27,
+   "control_yaw": 1.1,
+   "draws": [
+    {
+     "yaw": 29.3,
+     "age": 27
+    },
+    {
+     "yaw": 35.2,
+     "age": 24
+    }
+   ],
+   "prompt": 3,
+   "skeleton_zero": 1,
+   "control_live": 4,
+   "turn": [
+    {
+     "gain": 28.2,
+     "years": 0
+    },
+    {
+     "gain": 34.1,
+     "years": -3
+    }
+   ],
+   "draw_spread": 3
+  }
+ ],
+ "prompt": {
+  "n": 11,
+  "mean": 5.0,
+  "min": 1,
+  "max": 12
+ },
+ "skeleton_zero": {
+  "n": 11,
+  "mean": -2.0,
+  "min": -13,
+  "max": 8
+ },
+ "control_live": {
+  "n": 11,
+  "mean": 3.0,
+  "min": -1,
+  "max": 11
+ },
+ "turn_years": {
+  "n": 16,
+  "mean": -2.69,
+  "min": -13,
+  "max": 8
+ },
+ "turn_per_10_through_origin": -0.85,
+ "turn_per_10_per_draw": [
+  -1.61,
+  2.39,
+  -2.76,
+  -2.51,
+  0.0,
+  -0.37,
+  -0.6,
+  -0.56,
+  0.22,
+  0.87,
+  0.32,
+  0.58,
+  -3.57,
+  -3.78,
+  0.0,
+  -0.88
+ ],
+ "draw_spread": {
+  "n": 7,
+  "mean": 4.43,
+  "min": 0,
+  "max": 14
+ },
+ "note": "face-model reads are integers; one record per distinct pair (runs 3, 6 and 7 repeat some); nothing gates"
+}
