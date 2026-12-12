@@ -65,7 +65,9 @@ UNSTABLE = 0.05            # a third draw this far from the mean of the first tw
 HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
 REAIM_MIN_YAW, REAIM_MAX, REAIM_MIN = 15.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60); the +10 bump is gone (08:4x)
 POSE_ROUTE = "pose control (three-quarter reference), no more turns"
-REENTER = ["03", "04", "10"]   # owner (08:4x): swept, re-entered first; each new row replaces its old one in the count
+REENTER = ["03"]   # owner (09:0x): swept with a bracket, re-entered first; her new row replaces her old one in the count
+RETYPE = ["04", "10"]   # owner (09:0x): swept bistable; out of the ladder, not re-rendered: a row retypes the old hold
+                        # hold:bistable on the pose-control route (it replaces the old row; the count does not change)
 # the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
 TRIP_N, TRIP_FRONTAL = 5, 3   # 3 hold:frontal in those five: report and wait (exit 11), before the 8-stop
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
@@ -370,6 +372,27 @@ def run(rows_path):
         k = (r["character"], r["anchor"]); count[k] = count.get(k, 0) + 1; line_of[k] = (i, r)
     recs = [json.loads(l) for l in LOG.open()] if LOG.exists() else []
     tested = sum(1 for r in recs if r.get("seed_test")); n = 0; diag_under = 0
+    for cid in RETYPE:   # owner (09:0x): typed bistable from the sweep, out of the ladder, the route logged per anchor
+        k = (f"CH{cid}", SHOT)
+        if count.get(k) != 1:
+            continue
+        sw = TS.latest_summary(cid)
+        if sw is None or not sw["bistable"]:
+            sys.exit(f"FAIL LOUD: CH{cid} is to be retyped bistable, but its sweep summary is {sw and sw.get('how')}")
+        i, old = line_of[k]
+        row = {kk: v for kk, v in old.items() if kk not in ("hold_type", "hold_reason", "route", "sweep")}
+        row.update({"state": "held", "hold_reason": "bistable_no_bracket", "hold_type": "hold:bistable", "route": POSE_ROUTE,
+                    "replaces": i, "replaced": {"state": old["state"], "hold_type": hold_type(old),
+                                                "hold_reason": old.get("hold_reason"), "yaw": old.get("yaw")},
+                    "retyped": "from the turn sweep, no render; out of the ladder (owner 09:0x)",
+                    "sweep": {kk: sw.get(kk) for kk in ("how", "bistable", "per_seed")}})
+        with rows_path.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        count[k] = 2
+        print(f"ROUTE CH{cid} {SHOT}: row {i} ({old['state']}, {hold_type(old)}) retyped hold:bistable, {POSE_ROUTE}; "
+              f"out of the ladder", flush=True)
+    if RETYPE:
+        P.check_rows(rows_path)
     back = [a for a in REENTER if count.get((f"CH{a}", SHOT)) == 1]   # re-entries first, only when they hold an old row
     order = back + [a for a in ANCHORS if a not in back]; rendered = []
     for cid in order:

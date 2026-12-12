@@ -20,10 +20,11 @@ python ladder_selftest.py normal|heldstop|resume
   tripwire  CH03, CH04 and CH05 (0.45 x turn) stay under 30 after the correction (clamped at 60): three hold:frontal in the
             first five anchors this process renders, exit 11 after CH05
   diagstop  new-scale pairs for CH00 and CH01 read 6 deg above the ladder at its turn: exit 10 after CH01
-  reenter   (owner, 08:4x) pass 1: CH03, CH04 and CH10 read 0.3 x turn, held bistable (no sweep); a planned stop at CH11.
-            Pass 2: they re-enter first (CH03, CH04, CH10, then CH11 on), land in band and are kept; each new row names the
-            row it replaces, repose_check logs the replacement, and the count drops from 6 held to 3 (CH09's 2, CH07). Nothing
-            from CH00 to CH08 renders again
+  reenter   (owner, 09:0x) pass 1: CH03, CH04 and CH10 read 0.3 x turn, held bistable (no sweep); a planned stop at CH11.
+            Pass 2, with sweep summaries (CH03 a bracket, CH04 and CH10 bistable): CH04 and CH10 are retyped hold:bistable
+            with no render (route logged, out of the ladder); CH03 re-enters first, aims draw 2 at her sweep turn, is kept;
+            then CH11 on. Each new row names the row it replaces; the count goes 6 -> 5. Nothing from CH00 to CH10 but CH03
+            renders again
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
@@ -63,6 +64,8 @@ def fake_anchors(c, shot, lab, env):
     t = fake_anchors.turn; cid = c["id"]; redraw = seed >= 8000
     if MODE == "reenter" and not getattr(fake_anchors, "pass2", False) and cid in ("03", "04", "10") and tag.startswith("draw"):
         return {"arc": 0.75, "yaw": round(0.3 * t, 1), "box": [645, 450, 930, 780], "covered": 0.6, "age_est": 33}, (1536, 1920)
+    if MODE == "reenter" and getattr(fake_anchors, "pass2", False) and cid == "03" and tag == "draw-1":
+        return {"arc": 0.75, "yaw": round(1.03 * t, 1), "box": [645, 450, 930, 780], "covered": 0.6, "age_est": 33}, (1536, 1920)   # over the cap, as her real draw 1
     if tag == "draw-1" and cid == "05": return None, (1536, 1920)          # gate 0 kept nothing
     if tag.startswith("draw") and cid == "07": return None, (1536, 1920)   # neither draw
     yaw = (0.8 * abs(t) + 2.0) * (1 if t >= 0 else -1)
@@ -115,15 +118,21 @@ if MODE == "reenter":
     assert all(r["hold_type"] == "hold:bistable" for r in rows1 if r["character"] in ("CH03", "CH04", "CH10")), rows1
     assert sum(r["state"] in ("held", "held_skipped") for r in rows1) == 6, rows1   # CH09 x2, CH07 (stub: no draw), 03, 04, 10
     LD.LIMIT = 0; fake_anchors.pass2 = True; code = None
+    with LD.TS.LOG.open("a") as f:
+        for cid, bist, turn in (("03", False, -36.0), ("04", True, None), ("10", True, None)):
+            f.write(json.dumps({"kind": "summary", "character": f"CH{cid}", "anchor": "face-34", "bistable": bist,
+                                "chosen_seed": None if bist else 8003, "seed_choice": None if bist else "bracket_at_second_seed_only",
+                                "turn": turn, "turn_interpolated": None if bist else 36.0,
+                                "how": "bistable_no_bracket_at_either_seed" if bist else "interpolated", "per_seed": {}}) + "\n")
     import subprocess as sp
     try:
         LD.run(str(cast))
     except SystemExit as e:
         code = e.code
     p2 = [c[0] for c in calls[n_p1:] if c[1] == "draw-1"]
-    assert p2[:4] == ["03", "04", "10", "11"] and not set(p2) & {"00", "01", "05", "06", "07", "08", "09"}, p2
+    assert p2[:2] == ["03", "11"] and not set(p2) & {"00", "01", "04", "05", "06", "07", "08", "09", "10"}, p2
     chk = sp.run([sys.executable, str(HERE.parent / "repose_check.py"), str(cast)], capture_output=True, text=True)
-    assert chk.returncode == 0 and chk.stdout.count("REPLACES") == 3 and "held so far: 3 of" in chk.stdout, chk.stdout[-600:]
+    assert chk.returncode == 0 and chk.stdout.count("REPLACES") == 3 and "held so far: 5 of" in chk.stdout, chk.stdout[-600:]
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
 assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows) - sum(1 for r in rows if r.get("replaces")), "a row written twice"
@@ -149,7 +158,8 @@ for r in recs:   # draw 1 at the live seed; any re-draw at the same turn and liv
     if r.get("bistable"): assert len(d) == 1 and r["retry"] == "bistable", r
     assert "miss_from_target" in r["yaw_diag"] or not any(x["row"] for x in d), r["yaw_diag"]
     used = d[r["selected"]]["seed"]; cid = r["character"][2:]
-    assert all(s == used for (c, tag, s) in calls if c == cid and tag.startswith(("frontal", "lowyaw"))), r["character"]
+    cs = (calls if MODE != "reenter" else calls[n_p1:] if r.get("replaces") else calls[:n_p1])   # each pass's own controls
+    assert all(s == used for (c, tag, s) in cs if c == cid and tag.startswith(("frontal", "lowyaw"))), r["character"]
     assert abs(abs(d[0]["turn"]) - abs(P.turn_for(P.cal_for("00"), "face-34", P.TARGET))) < 0.06, d[0]
 if MODE == "normal":
     assert code is None, code
@@ -214,12 +224,16 @@ if MODE == "reaim":
 if MODE == "reenter":
     assert code is None and len(rows) == 2 + 9 + 3 + 22, (code, len(rows))
     rp = [(i, r) for i, r in enumerate(rows, 1) if r.get("replaces")]
-    assert [r["character"] for _, r in rp] == ["CH03", "CH04", "CH10"], rp
+    assert [r["character"] for _, r in rp] == ["CH04", "CH10", "CH03"], rp
     for i, r in rp:
         old = rows[r["replaces"] - 1]
         assert old["character"] == r["character"] and r["replaces"] < i and old["hold_type"] == "hold:bistable", (old, r)
-        assert r["replaced"]["state"] == "held" and r["replaced"]["hold_type"] == "hold:bistable" and r["state"] == "kept", r
-    lat = LD.latest_rows(cast); assert sum(r["state"] in ("held", "held_skipped") for r in lat) == 3, lat
+        assert r["replaced"]["state"] == "held" and r["replaced"]["hold_type"] == "hold:bistable", r
+    r3 = rp[2][1]; assert r3["state"] == "kept" and r3["turn"] == -36.0 and r3["seed"] == 8003, r3   # draw 2 at the sweep turn
+    for _, r in rp[:2]:
+        assert r["state"] == "held" and r["hold_type"] == "hold:bistable" and r["route"].startswith("pose control"), r
+        assert r["retyped"].startswith("from the turn sweep") and r["sweep"]["bistable"], r
+    lat = LD.latest_rows(cast); assert sum(r["state"] in ("held", "held_skipped") for r in lat) == 5, lat
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
     for c in ("CH00", "CH01"):
