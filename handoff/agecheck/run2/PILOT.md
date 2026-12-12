@@ -616,3 +616,12 @@ Laughter is held by every one of the six. The prerequisite in "Expression bar de
   - RunPod billing showed **3.14 dollars** at 04:20, for 4.33 h billed. It lags; the uptime figure is the expected final.
 - **Self-check row 6 (pod deleted, confirmed 404): PASS.**
 - The next pod is limited to the skeleton build, then the eight pairs with the framing-matched control. Its hourly price is stated before it is created.
+
+## Owner orders, 2026-12-12 04:25
+
+- **Pairs:** three renders each (re-posed, skeleton frontal, no-skeleton). The frontal control is framed to the re-posed frame. Prompt threshold 0.06. Fallback is a low-yaw (10–15°) skeleton control. Two consecutive framing-match failures stop the run. Details in PLAN-clothed.md step 5.
+- **Correction:** the proof frame's 0.627 and 0.670 against CH09's live face-34 0.569 are not like for like (different shot, seed, yaw and wording). They are consistent with a clean prompt but do not test it; the first pair's no-skeleton control does.
+- **Caveat, CH25.** Her live count of 2 is a floor: 9 of 16 renders were unreadable. **Her no-regression baseline is soft.** A new lock read at 2 or more passes, but her true live count may be higher.
+- **Caveat, CH08.** Most of her live renders read under 0.50 against her own references. **Identity blocks her independently of the expression bar**, so her expression count of 1 says as much about identity as about expressions.
+- **CH33** stays an open owner decision. It does not block the pairs: she is not among CH00 to CH03.
+- **New pod:** the skeleton build, then the eight pairs. Its hourly price is stated before it is created.
