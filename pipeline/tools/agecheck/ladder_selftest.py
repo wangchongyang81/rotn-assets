@@ -15,6 +15,10 @@ python ladder_selftest.py normal|heldstop|resume
             re-aims proportionally (kept); CH12 (0.5) re-aims past 60, clamped (kept); CH13's re-aimed draw overshoots past 38
             (held, over_cap_after_reaim); CH22 (0.6, tight) re-aims draw 2, draw 3 at draw 2's turn, mean over draws 2 and 3
             only; CH33 (0.6, tight; draw 2 six under) re-aims draw 3 from draw 2, clamped at 60
+            guard 7: CH14 (1.9) reads far past the band, the re-aim falls under 20 and is floored there (kept);
+            guard 8: CH15's first draw has no yaw read, a reseed at the same turn, no re-aim (kept)
+  tripwire  CH04, CH05 and CH06 (0.3 x turn) stay under 30 after the correction: three hold:frontal in the first five
+            anchors from CH04, exit 11 after CH06
   diagstop  new-scale pairs for CH00 and CH01 read 6 deg above the ladder at its turn: exit 10 after CH01
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
@@ -57,7 +61,11 @@ def fake_anchors(c, shot, lab, env):
     if tag.startswith("draw") and cid == "07": return None, (1536, 1920)   # neither draw
     yaw = (0.8 * abs(t) + 2.0) * (1 if t >= 0 else -1)
     if cid == "06" and tag.startswith("draw"): yaw = 1.03 * t   # overshoots past the 38 cap; the re-aim lands it at 33
-    K = {"10": 0.3, "11": 0.6, "12": 0.5, "13": 1.05, "22": 0.6, "33": 0.6}
+    K = {"10": 0.3, "11": 0.6, "12": 0.5, "13": 1.05, "14": 1.9, "22": 0.6, "33": 0.6}
+    if MODE == "tripwire" and cid in ("04", "05", "06") and tag.startswith("draw"):
+        yaw = 0.3 * t
+    if MODE == "reaim" and cid == "15" and tag == "draw-1":
+        return {"arc": 0.7, "yaw": None, "box": None, "covered": 0.6, "age_est": 33}, (1536, 1920)
     if MODE == "reaim" and cid in K and tag.startswith("draw"):
         yaw = K[cid] * t + (8.0 if cid == "13" and tag == "draw-2" else -6.0 if cid == "33" and tag == "draw-2" else 0.0) * (1 if t >= 0 else -1)
     arc = 0.80 - 0.003 * abs(yaw) + (0.003 if redraw else 0)   # a drop under the cast rate: kept
@@ -97,13 +105,20 @@ if MODE == "resume":
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
 assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows), "a row written twice"
+for r in rows[2:]:   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
+    if r["state"] in ("held", "held_skipped"):
+        assert r.get("hold_type") in ("hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped"), r
+    else:
+        assert "hold_type" not in r, r
+    if r["state"] != "held_skipped":
+        assert r["turn_draw1"] == r["draw_turns"][0] and ("reaim_turn" in r), r
 by = {r["character"]: r for r in rows[2:]}; rb = {r["character"]: r for r in recs}
 for r in recs:   # draw 1 at the live seed; any re-draw at the same turn and live seed + 1000; controls at the used seed
     d = r["draws"]; assert d[0]["seed"] == r["live"]["seed"], d
     if len(d) >= 2:
         assert d[1]["seed"] == r["live"]["seed"] + 1000, d
         reaimed = d[1]["aim"].startswith("reaim")
-        assert reaimed == (d[0]["row"] is not None and not d[0]["in_band"]), d   # re-aim only from a draw out of band
+        assert reaimed == (d[0]["row"] is not None and d[0]["row"].get("yaw") is not None and not d[0]["in_band"]), d   # re-aim only from a draw out of band
         assert (d[1]["turn"] == d[0]["turn"]) or reaimed, d
         assert all(abs(x["turn"]) <= 60 for x in d), d
     if len(d) == 3: assert d[2]["seed"] == r["live"]["seed"] + 2000, d
@@ -138,6 +153,11 @@ if MODE == "normal":
 if MODE == "heldstop":
     held = [r for r in rows if r["state"] in ("held", "held_skipped")]
     assert code == 9 and len(held) == 8, (code, len(held))
+    assert all(r["hold_type"] == "hold:identity" for r in rows[2:]), [r.get("hold_type") for r in rows[2:]]
+    assert LD.hold_breakdown(rows).get("hold:identity") and sum(map(len, LD.hold_breakdown(rows).values())) == 8
+if MODE == "tripwire":
+    assert code == 11 and list(by) == ["CH00", "CH01", "CH03", "CH04", "CH05", "CH06"], (code, list(by))
+    assert all(by[c]["hold_type"] == "hold:frontal" for c in ("CH04", "CH05", "CH06")), [by[c] for c in ("CH04", "CH05")]
 if MODE == "third":
     held = [r for r in rows if r["state"] in ("held", "held_skipped")]
     assert code == 9 and len(held) == 8, (code, len(held))
@@ -147,6 +167,7 @@ if MODE == "third":
     assert by["CH33"]["state"] == "held" and by["CH33"]["hold_reason"] == "draw_unstable", by["CH33"]
     assert by["CH33"]["arc"] >= by["CH33"]["bar"] and by["CH33"]["third_swing"] > 0.05, by["CH33"]
     assert by["CH07"]["state"] == "held_skipped" and "predicted" in by["CH07"], by["CH07"]
+    assert by["CH22"]["hold_type"] == "hold:identity" and by["CH33"]["hold_type"] == "hold:draw-unstable"
 if MODE == "reaim":
     assert code is None, code
     ok = lambda c: by[c]["state"] == "kept"
@@ -159,6 +180,12 @@ if MODE == "reaim":
     assert rb["CH22"]["mean_n"] == 2 and by["CH22"]["judged_on"] == "mean_of_3", rb["CH22"]
     d = rb["CH33"]["draws"]; assert not d[1]["in_band"] and d[2]["aim"] == "reaim_proportional_clamped_60_from_draw_2" and d[2]["in_band"], d
     assert rb["CH33"]["mean_n"] == 1 and rb["CH33"]["third_swing"] is None, rb["CH33"]
+    assert by["CH10"]["hold_type"] == "hold:frontal" and by["CH13"]["hold_type"] == "hold:cap"
+    assert by["CH11"]["reaim_turn"] == rb["CH11"]["draws"][1]["turn"] and by["CH04"]["reaim_turn"] is None
+    d = rb["CH14"]["draws"]; assert abs(d[1]["turn"]) == 20 and d[1]["aim"] == "reaim_proportional_floored_20_from_draw_1", d
+    assert by["CH14"]["state"] == "kept", by["CH14"]
+    d = rb["CH15"]["draws"]; assert d[1]["aim"] == "same_turn_reseed_yaw_unreadable" and d[1]["turn"] == d[0]["turn"], d
+    assert rb["CH15"]["retry"] == "redraw_unreadable" and by["CH15"]["state"] == "kept", by["CH15"]
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
     for c in ("CH00", "CH01"):

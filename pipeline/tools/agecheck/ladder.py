@@ -33,7 +33,12 @@ Yaw diagnostic (owner): every anchor logs its draws' yaw against the pair's yaw 
 pair exists (pairs/pairs.jsonl), read at the ladder's own turn (the pair's draws interpolated, or extrapolated from two
 turns; one turn only counts within 0.5 deg). If two of the first three anchors this process renders read more than 3 deg
 under the pair: stop, exit 10 (the ladder under-turns; the rate is re-derived before more anchors run). The miss from
-the 33 target is logged for every anchor. Inert from 07:50 (owner): no new-scale pair remains for any anchor still to
+the 33 target is logged for every anchor. Hold types (owner, 07:57), on every hold row: hold:cap (over 38),
+hold:frontal (under 30 after the correction), hold:identity (in band, under the bar, or the mean of three under it, or
+coverage), hold:draw-unstable, and hold:skipped (held_skipped). All count toward the 8; the stop at 8 breaks down by
+type. Tripwire: 3 hold:frontal in the first five anchors from CH04 (the re-aim restart): stop, exit 11, report and wait.
+Guard 7: a re-aimed turn under 20 is floored at 20. Guard 8: draw 1's yaw unreadable: a reseed at the same turn,
+logged unreadable, no re-aim. Rows log every draw's turn and aim, and the re-aimed turn. Inert from 07:50 (owner): no new-scale pair remains for any anchor still to
 run; kept in code for the record. At 8 held in the cast file (of the 10 allowed): stop, exit 9, report and wait.
 Outputs: /workspace/rotn/ladder (ladder.jsonl, timing.jsonl, seed_test.json); rows into the cast file given.
   python ladder.py run <rows.jsonl>      ROTN_LADDER_LIMIT=N renders at most N anchors (a planned stop, exit 8)
@@ -54,7 +59,9 @@ PREDICTED_HOLD = {"07": "predicted hold: 0.004 of room against the 0.55 floor, u
 THIRD_SEED_STEP = 2000
 UNSTABLE = 0.05            # a third draw this far from the mean of the first two: draw-unstable, held
 HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
-REAIM_MIN_YAW, REAIM_BUMP, REAIM_MAX = 15.0, 10.0, 60.0   # owner: re-aim guards
+REAIM_MIN_YAW, REAIM_BUMP, REAIM_MAX, REAIM_MIN = 15.0, 10.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60)
+RESTART_FROM = "04"        # owner (07:50): the re-aim restart; the frontal tripwire reads its first five anchors
+TRIP_N, TRIP_FRONTAL = 5, 3   # 3 hold:frontal in those five: report and wait (exit 11), before the 8-stop
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
 OUT = P.ROOT / "ladder"; OUT.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "ladder.jsonl"
@@ -88,7 +95,7 @@ def band_dist(yaw):
 def reaim(turn, yaw, origin="from_draw_1"):
     """Owner (07:50): a draw outside the band re-aims the next one. Proportional, turn x 33 / |yaw| (assumes linearity
     through the origin; a one-step correction bounds the error). Under 15 deg the estimate is unreliable: a fixed +10 turn
-    bump instead. Capped at 60. The sign of the turn is kept. Returns the turn and how it was found (logged)."""
+    bump instead. Capped at 60, floored at 20 (guard 7). The sign of the turn is kept. Returns the turn and how it was found (logged)."""
     sign = 1.0 if turn >= 0 else -1.0
     if abs(yaw) < REAIM_MIN_YAW:
         nt, how = abs(turn) + REAIM_BUMP, "bump_plus_10"
@@ -96,7 +103,35 @@ def reaim(turn, yaw, origin="from_draw_1"):
         nt, how = abs(turn) * P.TARGET / abs(yaw), "proportional"
     if nt > REAIM_MAX:
         nt, how = REAIM_MAX, how + "_clamped_60"
+    if nt < REAIM_MIN:   # owner, guard 7: a draw 1 far past the band on a high-rate character
+        nt, how = REAIM_MIN, how + "_floored_20"
     return sign * nt, f"reaim_{how}_{origin}"
+
+
+def hold_type(row):
+    """Owner (07:57): every hold row is typed; all count toward the 8 and the report at 8 breaks down by type. Rows written
+    before the typing (CH03) are typed from their yaw. held_skipped keeps its own type (no row to score)."""
+    if row.get("hold_type"):
+        return row["hold_type"]
+    if row["state"] == "held_skipped":
+        return "hold:skipped"
+    if row["state"] != "held":
+        return None
+    y = abs(row.get("yaw") or 0.0)
+    if y > P.BAND[1]:
+        return "hold:cap"
+    if y < P.BAND[0]:
+        return "hold:frontal"
+    return "hold:draw-unstable" if row.get("hold_reason") == "draw_unstable" else "hold:identity"
+
+
+def hold_breakdown(rows):
+    out = {}
+    for r in rows:
+        t = hold_type(r)
+        if t:
+            out.setdefault(t, []).append(r["character"])
+    return out
 
 
 def pair_yaw_at(cid, turn):
@@ -166,6 +201,8 @@ def anchor(cid, forced):
     if forced or third or not in1 or r1["arc"] < pred1:
         if r1 is not None and r1.get("yaw") is not None and not in1:   # owner: re-aim only from a draw outside the band
             t2, aim = reaim(t, r1["yaw"]); retry = "reaim"
+        elif r1 is not None and r1.get("yaw") is None:   # owner, guard 8: nothing to divide by
+            t2, aim = t, "same_turn_reseed_yaw_unreadable"; retry = "redraw_unreadable"
         else:
             t2, aim = t, "same_turn_reseed"
             retry = "seed_test" if forced else "third_draw" if third else "redraw_" + ("gate0" if r1 is None else "bar")
@@ -207,11 +244,13 @@ def anchor(cid, forced):
         base["predicted"] = PREDICTED_HOLD[cid]
     if rp is None or rp.get("yaw") is None or not rp.get("box"):
         why = "gate 0 kept neither draw; re-pose again" if rp is None else "no single face read on the used draw"
-        rec["controls"] = []; return rec, {**base, "state": "held_skipped", "reason": why}
+        rec["controls"] = []; return rec, {**base, "state": "held_skipped", "reason": why,
+                                                                "hold_type": "hold:skipped"}
     ctl, matched = control_for(c, shot, sign, place, rp, draws[sel]["seed"])
     rec["controls"] = ctl; rec["framing_matched"] = matched is not None
     if matched is None or matched["row"].get("yaw") is None:
-        return rec, {**base, "state": "held_skipped", "reason": "no framed control (frontal and low-yaw, two tries each)"}
+        return rec, {**base, "state": "held_skipped", "reason": "no framed control (frontal and low-yaw, two tries each)",
+                     "hold_type": "hold:skipped"}
     cr = matched["row"]; gain = max(0.0, abs(rp["yaw"]) - abs(cr["yaw"]))
     bar = round(max(floor, cr["arc"] - RATE_PER_DEG * gain), 3)
     rec.update({"offset": round(cr["arc"] - L["arc"], 3), "gain": round(gain, 1), "bar": bar, "control_kind": matched["kind"]})
@@ -243,6 +282,12 @@ def anchor(cid, forced):
                     "ages": [(d["row"] or {}).get("age_est") for d in draws]})
     if hold_reason:
         row["hold_reason"] = hold_reason
+    row["draw_turns"] = [d["turn"] for d in draws]; row["draw_aims"] = [d["aim"] for d in draws]
+    re_t = [d["turn"] for d in draws if d["aim"].startswith("reaim")]
+    row["reaim_turn"] = re_t[0] if re_t else None   # owner: the rate can be back-computed from the pair later
+    row["turn_draw1"] = draws[0]["turn"]
+    if state == "held":
+        row["hold_type"] = hold_type(row)
     return rec, row
 
 
@@ -285,7 +330,8 @@ def run(rows_path):
         recs.append(rec); tested += forced
         print(json.dumps({k: row.get(k) for k in ("character", "state", "yaw", "arc", "bar", "arc_control", "yaw_control",
                                                   "selected", "selection_effect", "age_est", "age_flag", "reason", "judged_on",
-                                                  "arc_best", "arc_draws", "hold_reason", "predicted")}), flush=True)
+                                                  "arc_best", "arc_draws", "hold_reason", "hold_type", "predicted",
+                                                  "draw_turns", "reaim_turn")}), flush=True)
         yd = rec["yaw_diag"]
         print("YAW DIAG", json.dumps({"character": row["character"], **yd}), flush=True)
         if forced and tested == SEED_TEST_N:
@@ -296,9 +342,17 @@ def run(rows_path):
             if diag_under >= DIAG_STOP:
                 print(f"STOP: the ladder reads more than {DIAG_DEG:g} deg under the pair on {diag_under} of the first "
                       f"{n} anchors this run; the rate is re-derived before more anchors run", flush=True); sys.exit(10)
-        held = sum(1 for r in map(json.loads, rows_path.open()) if r["state"] in ("held", "held_skipped"))
+        allrows = [json.loads(l) for l in rows_path.open()]
+        held = sum(1 for r in allrows if r["state"] in ("held", "held_skipped"))
+        trip = ANCHORS[ANCHORS.index(RESTART_FROM):ANCHORS.index(RESTART_FROM) + TRIP_N]
+        frontal = [r["character"] for r in allrows if r["character"][2:] in trip and hold_type(r) == "hold:frontal"]
+        if len(frontal) >= TRIP_FRONTAL:
+            print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors after the re-aim restart ({frontal}); "
+                  f"the re-aim is under-correcting; report and wait (owner). By type: "
+                  + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)
         if held >= HOLD_REPORT:
-            print(f"STOP: {held} held of the 10 allowed; report and wait (owner)", flush=True); sys.exit(9)
+            print(f"STOP: {held} held of the 10 allowed; report and wait (owner). By type: "
+                  + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(9)
     print("LADDER DONE", flush=True)
 
 
