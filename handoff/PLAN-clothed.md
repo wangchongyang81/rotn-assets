@@ -399,6 +399,11 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - The bar is max(0.55, control − 0.0032 × gain); CH09, CH14 and CH27 use 0.50. **The floor binds below control 0.656**, so for most of the cast the rate does not matter.
   - CH09 keeps her 30–31 conditional.
   - The first three anchors are the seed-identity test: a re-draw that recovers under 0.005 means the re-draw is one draw.
+    - Second purpose (owner, after the age calibration): does the seed move age as well? If identity is stable and age is not, two draws are kept for age after the identity re-draw is dropped.
+  - CH14 and CH27 take the 0.50 exception bar (owner: floor-bound at the stop, likely early holds).
+    - Correction, from their live ArcFace, assuming each control reads near its live anchor: CH14 (live 0.566) is floor-bound at 0.50 with 0.066 of room. CH27 (live 0.650) is rate-bound: her control term beats 0.50 above about 0.606, so her bar is near 0.544.
+    - The tightest anchors are under the 0.55 floor rule: CH07 (live 0.554, 0.004 of room), CH33 (0.024), CH08 (0.026), CH01 (0.036), CH22 (0.039).
+    - 16 ladder anchors have live above 0.656 (rate-bound); the other 15 are floor-bound.
   - Runner: `pipeline/tools/agecheck/ladder.py`, `handoff/agecheck/run2/ladder-run.sh`.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
@@ -453,8 +458,14 @@ Identity gaps go to Venice through REQUESTS.md as they come up (CH09: rotn-src 5
 - Go/no-go after the pilot (step 4a → 4b).
 - Any character below 28 after a retrain or re-pose: R4 by default.
 - CH11 if both R3b attempts fail: R4 or a documented residual.
-- **Age on skeleton renders, its own track (owner, 2026-12-12, after run 8):** the skeleton is not age-neutral.
-  - CH00's frontal control read 38 against her live 31; turned, she read 25. The skeleton adds about 7 years at zero turn, and the turn takes 13 off, against the 28 target. Every anchor would fail the 28 read on a skeleton render whatever its identity, and the frontal control is not a valid age reference.
-  - **Until an age calibration exists, the 28-target age read on skeleton renders is recorded, not gated.** It blocks nothing today.
+- **Prompt aging, a live track above the ladder (owner, 2026-12-12, after the age calibration):** the prompt is the ager, not the skeleton.
+  - With the same prompt, CH00's no-skeleton render reads 46 against her live 34: 12 years from the wording. Across 11 pairs the prompt adds 5 years on average (1 to 12).
+  - Every live anchor already carries it, so it moves the bar's reference. **Open question, above the ladder.**
+- **Age on skeleton renders, its own track (owner, 2026-12-12; corrected after the age calibration):**
+  - Superseded premise: "the skeleton adds 7 years and every anchor fails age on a skeleton render" is wrong. Against the same prompt, the skeleton takes 8 to 13 years off CH00 at zero turn; across 11 pairs it takes 2 off on average.
+  - The turn's age cost is character-specific, not a cast constant: CH00 −13, CH03 +1 to +3, CH01 0 to −3 (−2.7 on average, −0.85 per 10°, mostly CH00).
+  - The same pair's two draws differ by 4.4 years on average, up to 14, so single reads cannot be corrected to better than a few years.
+  - **The 28-target read on skeleton renders stays recorded, not gated.** It blocks nothing today.
+  - **The age pass before install needs several draws per kept anchor**, not one read.
   - **Gate 0 is unchanged:** every render, skeleton or not, still passes its clearly-adult check, and an image that fails gate 0 is deleted, never sent. A ladder anchor kept under this ruling carries its age read, unverified against 28, until the age calibration exists.
 - **Cast age, its own track (owner, 2026-12-12, after run 7):** CH01 reads low, CH02 high (41–42) and CH03 low, all in the first four characters, with no pose involved. This is cast-level, not per-character noise, and bigger than the pose work. Open: how the cast's age reads are brought to the 28 target. See `open_questions.md`, Unresolved inconsistencies, Age.

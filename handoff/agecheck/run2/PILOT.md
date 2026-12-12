@@ -1349,3 +1349,17 @@ Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combine
   - The turn's −13 is hers (both run 8 draws). CH03 reads 1 to 3 years *older* turned (29 and 31 against a 28 control); CH01 moves 0 to −3.
   - The data do not support "every anchor fails age on a skeleton render whatever its identity": CH03 face-34 reads 29 and 31 turned.
   - What they do show is a draw noise of several years and a character-specific turn effect, so a single read cannot be corrected to better than a few years. The ruling (recorded, not gated) stands; this is the evidence for the age track.
+
+**Owner, after the age calibration (2026-12-12, about 07:35):**
+- **The age ruling is corrected.** The prompt is the ager, not the skeleton. CH00 live 34 against her no-skeleton render 46 with the same prompt: 12 years from the wording. The skeleton takes 8 to 13 back off at zero turn. "Every anchor fails age on a skeleton render" is wrong.
+- **Prompt aging is a live track, an open question above the ladder.** +5 on average, +12 on CH00, carried by every live anchor already; it moves the bar's reference.
+- The turn's age cost is character-specific (CH00 −13, CH03 +1 to +3, CH01 0 to −3), not a cast constant.
+- Draw variance of 4.4 years on average, 14 at most: single reads cannot be corrected to better than a few years. Recorded-not-gated is confirmed. **The age pass before install needs several draws per kept anchor.**
+- **The seed test gets a second purpose:** whether the seed moves age as well as identity. If identity is stable and age is not, two draws are kept for age after the identity re-draw is dropped. `ladder.py` now records both draws' age reads in `seed_test.json`, for later runs. The running ladder (3379b16) predates that change, so its seed test's age reads come from `ladder.jsonl`.
+- **CH14 and CH27 at 0.50 (owner: floor-bound at the stop, the tightest anchors). Correction, from their live ArcFace on the pod, assuming each control reads near its live anchor:**
+  - CH14, live 0.566: floor-bound at 0.50, with 0.066 of room.
+  - CH27, live 0.650: not floor-bound. At gain 33 her control term beats 0.50 above about 0.606, so her bar is near 0.544 and the rate binds.
+  - The tightest anchors are under the 0.55 floor rule: CH07 (live 0.554, 0.004 of room), CH33 (0.574, 0.024), CH08 (0.576, 0.026), CH01 (0.586, 0.036), CH22 (0.589, 0.039).
+  - Of the 31 ladder anchors, 16 have live above 0.656 (rate-bound if the control is near live) and 15 are floor-bound.
+- **Delete permission.** The block on deleting the pod came from auto mode's action check, not from a permission rule. Allow rules in a repository's `.claude/settings.json` are read only by single-repository sessions, and this session has three repositories, so it cannot be fixed from inside the session. When a delete is needed, it is made the last call of a turn, where the owner can approve it.
+- First ladder anchor: **CH00 face-34 kept**. Yaw 33.5, ArcFace 0.593 against bar 0.55 (control 0.641 at 2.8°), age 33. The re-draw was the one used: a selection effect of +0.038, far over the 0.005 threshold.

@@ -86,6 +86,7 @@ if MODE == "normal":
     assert len(rows) == 2 + 31 and "CH09" not in by and "CH02" not in by and "CH28" not in by, len(rows)
     st = json.loads((LD.OUT / "seed_test.json").read_text())
     assert st["anchors"] == ["CH00", "CH01", "CH03"] and st["one_draw"] and st["recovery_arc"] == [0.003] * 3, st
+    assert st["age_draws"] == [[33, 33]] * 3 and st["age_diff_years"] == [0, 0, 0], st   # age recorded per draw
     assert all(len(rb[c]["draws"]) == 2 and rb[c]["retry"] == "seed_test" for c in ("CH00", "CH01", "CH03"))
     assert rb["CH04"]["retry"] == "not_needed" and len(rb["CH04"]["draws"]) == 1
     assert rb["CH05"]["retry"] == "redraw_gate0" and rb["CH05"]["selected"] == 1 and by["CH05"]["state"] == "kept"

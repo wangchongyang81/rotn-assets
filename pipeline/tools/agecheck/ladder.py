@@ -120,11 +120,16 @@ def anchor(cid, forced):
 
 
 def seed_test(recs):
-    """Owner: re-draws recovering under 0.005 mean one draw. Written once the first three anchors have both draws."""
+    """Owner: re-draws recovering under 0.005 mean one draw. Written once the first three anchors have both draws.
+    Second purpose (owner, after the age calibration): does the seed move age as well as identity? The face-model reads of
+    both draws are recorded with their difference. If identity is stable and age is not, two draws are kept for age even
+    once the identity re-draw is dropped. No threshold is applied here: the reads are integers with a 4.4-year draw spread."""
     t = [r for r in recs if r.get("seed_test")]
     rec = [r.get("redraw_recovery") for r in t]
     out = {"anchors": [r["character"] for r in t], "recovery_arc": rec,
-           "yaw_draws": [[(d["row"] or {}).get("yaw") for d in r["draws"]] for r in t], "eps": SEED_TEST_EPS}
+           "yaw_draws": [[(d["row"] or {}).get("yaw") for d in r["draws"]] for r in t], "eps": SEED_TEST_EPS,
+           "age_draws": [[(d["row"] or {}).get("age_est") for d in r["draws"]] for r in t]}
+    out["age_diff_years"] = [a[1] - a[0] if len(a) == 2 and None not in a else None for a in out["age_draws"]]
     good = [abs(x) for x in rec if x is not None]
     out["complete"] = len(t) >= SEED_TEST_N
     out["one_draw"] = bool(good) and max(good) < SEED_TEST_EPS
