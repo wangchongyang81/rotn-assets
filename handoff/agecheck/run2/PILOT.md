@@ -570,3 +570,38 @@ This is a wording test on CH09's **live** lock, run from the staged source (7854
 - **first, build the skeletons;**
 - **then the eight pairs** (CH00 to CH03, both 3q anchors each), with the framing-matched control.
 - **Nothing else.** The pairs are reported before anchor 9.
+
+## Live expression counts, six v1 characters (04:03 to 04:19 UTC)
+
+The run used `exprlive/run.sh` (copied to `handoff/agecheck/run2/exprlive/run.sh`), with the idcheck live-only mode from a staged archive of 0ff3762. The pilot checkout was never touched (74ff149, clean).
+
+- **CH07: 2 of 8** (laughter, sorrow). sha bb4c533d7e44, inode 59483102, links 2.
+- **CH08: 1 of 8** (laughter). sha c78b8693b625, inode 89677741, links 2.
+  - Identity-limited as well as expression-limited: most of her renders read under 0.50 against her hero and her expression references. Fear showed (0.89) at arc 0.482, and her second laughter showed at arc 0.456.
+  - One contempt render failed gate 0. Live-only mode saves no image, so nothing was written and nothing needs deleting.
+- **CH12: 2 of 8** (anger, laughter). sha 62e19c0928ff, inode 117924368, links 2.
+- **CH21: 2 of 8** (joy, laughter). sha 4a85282ec074, inode 36165142, links 2.
+- **CH23: 1 of 8** (laughter). sha 2932e608b280, inode 120752384, links 2.
+- **CH25: 2 of 8** (laughter, tenderness). sha 06f493a360dc, inode 88736090, links 2.
+  - **Caveat:** 9 of her 16 renders had no single readable face, so her count rests on 7 readable renders. It is a floor, not a full read.
+
+**Proof that nothing was installed:**
+- For every lock, both the work path and the hub path (one inode) have identical stat and sha256 before and after its pass.
+- A whole-volume scan after each pass found **nothing written outside `exprlive/`**.
+- `exprlive/out/` held only the count JSON, the before and after stat files, the log and a marker for each character.
+- CH07 ran alone first and was checked end to end before the other five started.
+
+**Timing and cost.** Each character took 2.0 min to measure and about 2.6 min with the checks. Total **15.8 min** (04:03:02 to 04:18:48) against the 45 min cap; **about 0.19 dollars**.
+
+**Copied before deletion.** `handoff/agecheck/run2/exprlive/live-expressions.json` holds:
+- per character: count, held names, sha256, the before and after stat lines, and every render's gate, arc, shows and held.
+
+It is a canonical compact form, written on the pod and copied here. **Its sha256 (4a77e4fb1e45…) matches the pod's.**
+
+**What the v1 rule now means.** A new lock must hold at least the live count. Measured live counts for **all 13 v1 characters**:
+- **1:** CH08, CH23, CH29;
+- **2:** CH07, CH12, CH21, CH25 (a floor), CH32;
+- **3:** CH15, CH16;
+- **4:** CH09, CH18, CH22.
+
+Laughter is held by every one of the six. The prerequisite in "Expression bar decided" is closed.
