@@ -1440,4 +1440,4 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
   - Kept: CH00 (thin) and CH05. CH01 frontal and free.
   - Locks unchanged (68 files: inode, links, size, mtime, sha). Stray writes: none.
   - The cast file's first two rows still hash 1ba4743f.
-  - Data: ladder/ladder-run3.jsonl, rows-after-run3.jsonl, timing-run3.jsonl (all three runs, 30 renders, 29.8 GPU minutes), ladder-run3.log.
+  - Data: ladder/ladder-run3.jsonl, rows-after-run3.jsonl, timing-run3.jsonl (all three runs, 30 renders, 29.3 GPU minutes), ladder-run3.log.
