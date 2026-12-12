@@ -656,3 +656,32 @@ Laughter is held by every one of the six. The prerequisite in "Expression bar de
   - count the first eight as scored (the code as written);
   - or log them pending, and re-score them under the fitted rule (cast_allowance if the fit adopts one) before they count.
 - This does not block the pairs themselves; at most 10 can be held in this run.
+
+## New pod and skeleton build, run 1 failed on a coordinate bug (04:32 to 04:42)
+
+**Pod:** `nojaetf4iio3my`, RTX PRO 4500 Blackwell, EU-RO-1, 0.72 dollars an hour, volume 39dhm3ia6u at /workspace. Created 04:31:55.
+- Staged separately as before: `/workspace/rotn/pairs/src` is a git archive, `ROTN_REPO` points at it, and the pilot checkout is untouched.
+- The runner `handoff/agecheck/run2/pairs-run.sh` checks every phase:
+  - CH00 to CH03 locks, work and hub (one inode, two links), by inode, link count, size, mtime and sha256, before and after;
+  - a scan for any file written outside `pairs/` and `work/NN/lab/pairs/`.
+- `rows.jsonl` starts with CH09's two `held_skipped` rows.
+
+**Run 1 (70c3604, 04:33:56 to 04:38:49): FAIL LOUD, as designed.**
+- face-34, skeleton turns 25/40/55° read measured yaw **7.5 / 15.9 / 2.2**, slope minus 0.18. It stopped before body-34. Three renders.
+- **Cause, mine:** `anchors.py` writes 1.5x hires-fixed masters (1536x1920 face, 1536x2304 body) and reports face boxes in master pixels. The skeleton is drawn on the 1024-wide canvas.
+- `pairs.py` placed the skeleton from the live master box as if it were canvas pixels. The skeleton head was drawn 1.5x too big and down and to the right of the face (render boxes reached x 1468).
+- So run 1 did not test whether the skeleton turns the head.
+- The self-test missed it because its fake replaced the whole render step, conversion included.
+
+**Fix, 4d74262:**
+- `to_canvas` converts every master box to canvas pixels in `live()` and `render()`, and keeps the master box beside it.
+- The `anchors.py` call is split out (`_anchors`), so the self-test fakes only that, with master-pixel boxes, and asserts the conversion. All three modes pass; render counts are unchanged at 38, 54 and 20.
+- Dry check on the pod (no render): CH00 face-34 canvas box 367-593 x 86-389, skeleton nose at (480, 237), eyes at y 177, inside the box.
+- CH00's live 3/4 anchors read 3.2° (face) and 0.8° (body), nearly frontal.
+
+**Bookkeeping:**
+- Run 1's outputs (log, timing, lock snapshots, lab renders) are set aside in `/workspace/rotn/pairs/run1-badcoords/`, so no stale `anchors-partial.json` can be read as a new render.
+- Locks unchanged.
+- The one file written outside the lab was `logs/00.log`: `anchors.py`'s own single-shot line, one per lab render, by design. The runner now lists those appends instead of stopping on them.
+
+Run 2 started 04:42:07 from 4d74262.
