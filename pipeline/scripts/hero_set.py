@@ -24,6 +24,6 @@ for stale in out.glob("*"):
     stale.unlink()
 Image.open(src).convert("RGB").save(out / f"{c['id']}-hero.png")
 (out / f"{c['id']}-hero.txt").write_text(
-    f"{c['trigger']}, close-up head and shoulders photograph of {subject(c)}, facing the camera, "
+    f"{c['trigger']}, close-up head and shoulders photograph of {live_subject(c)}, facing the camera, "
     f"calm expression, {LOOK_POS}, {c['heritage']} face")
 log(c, f"hero set: hero-face.png x{REPEATS} added to the training set")

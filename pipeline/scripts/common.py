@@ -110,7 +110,9 @@ def cdir(c, *parts):
     d.mkdir(parents=True, exist_ok=True)
     return d
 
-def subject(c):
+def live_subject(c):
+    """The dossier-age slot. Captions keep it (a caption names what stays free: set2.py), and the
+    trained locks were captioned with it; renders no longer use it (see subject)."""
     who = "man" if c["kind"] == "player" else "woman"
     # The age the prompt asks for is a means, not the design: everyone reads 24-25, and where a
     # heritage's faces render younger than the number says, the dossier's token line names a higher
@@ -120,6 +122,19 @@ def subject(c):
     # The bare age number drifted older (a 31-year-old read 45); the decade phrase holds it.
     return (f"adult {c['heritage']} {who} age {a}, in {pron} {part} {a // 10 * 10}s, "
             f"with {c['heritage']} facial features")   # heritage governs the face
+
+def subject(c):
+    """The render slot: the sweep's both_neg string (owner, 2026-12-12; handoff/PLAN-clothed.md).
+    Same lock, same seed, prompt only: on CH09, CH11 and CH33 the live slot gave one gate-0 failure
+    each, and this string gave none and read 2-5 years older (handoff/agecheck/run2/LADDER.md).
+    Its negative half is AGE_NEG, in negative(). Captions use live_subject()."""
+    who = "man" if c["kind"] == "player" else "woman"
+    pron = "his" if c["kind"] == "player" else "her"
+    return (f"adult {c['heritage']} {who} in {pron} early thirties, with {c['heritage']} facial features, "
+            f"mature face, defined jaw, no baby fat")
+
+# both_neg's negative half: "child, teen" are in HOUSE_NEG already.
+AGE_NEG = "baby face, youthful"
 
 def identity_tokens(c):
     return c["pos"]
@@ -136,8 +151,10 @@ def hero_prompt(c):
     return (f"half-body portrait from the waist up of {subject(c)}, {c['pos']}, {HERO_FACE}, "
             f"wearing {waist_up(c['signature'])}, standing in {c['land']}, {c['light']}, {LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
-def negative(c):
-    return f"{HOUSE_NEG}, {c['neg']}"
+def negative(c, live=False):
+    """The render negative. live=True gives it as it was before the both_neg fix (2026-12-12), for
+    tools that must reproduce earlier frames."""
+    return f"{HOUSE_NEG}, {c['neg']}" + ("" if live else f", {AGE_NEG}")
 
 def wardrobe_text(c, choice, rng=random):
     if c["kind"] == "player":
@@ -170,17 +187,19 @@ def sample_variation(c, rng):
         pick["pose"] = pick["pose"].replace("skirt in motion", "coat in motion")
     return pick
 
-def variation_prompt(c, pick, with_identity=True):
+def variation_prompt(c, pick, with_identity=True, for_caption=False):
     # Scene first: SDXL weighs early tokens most, so framing, pose, wardrobe and place lead and the
     # (long) identity description follows. Otherwise every image collapses to a head-and-shoulders shot.
     ident = f", {c['pos']}" if with_identity else ""
-    return (f"{c['trigger']}, {pick['framing']} photograph of {subject(c)}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
+    who = live_subject(c) if for_caption else subject(c)
+    return (f"{c['trigger']}, {pick['framing']} photograph of {who}, {pick['pose']}, wearing {pick['wardrobe_text']}, "
             f"in {pick['place']}, {pick['prop']}, {pick['expression']} expression, {pick['light']}{ident}, "
             f"{LOOK_POS}, {c['heritage']} face, {HOUSE_POS}")
 
 def caption(c, pick):
     # Identity tokens are left out on purpose: the trigger must carry face, hair and body.
-    return variation_prompt(c, pick, with_identity=False).replace(f", {HOUSE_POS}", "")
+    # Captions keep the live age slot (live_subject): the both_neg string is a render fix, not a caption.
+    return variation_prompt(c, pick, with_identity=False, for_caption=True).replace(f", {HOUSE_POS}", "")
 
 class Long:
     """SDXL prompts past CLIP's 77 tokens: encode in 75-token chunks and concatenate (both encoders),

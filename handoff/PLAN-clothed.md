@@ -35,6 +35,27 @@ GPU cost is at the current pod rate ($0.72/h).
 | 7 | **Clothed verdicts** for the remaining 32, in batches of 8. | 3, 6 | ~2 h |
 | 8 | **Close-out:** handoff, Hub and continuity docs. | 7 | — |
 
+### Step 1b: the prompt fix, adopted now (owner, 2026-12-12)
+
+The evidence is a clean paired comparison: same lock, same seed, prompt only, n=3, 12 frames.
+- With the live slot, each live lock had one gate-0 failure.
+- With both_neg there were none, and the means rose 2–5 years (CH11 22.0 → 24.0, CH09 26.5 → 31.75, CH33 21.75 → 24.5).
+
+**Applied cast-wide, independent of the pilot:**
+- **The render slot is now both_neg** (`common.subject()`). Its negative half, `AGE_NEG` = "baby face, youthful", is in `common.negative()`; "child, teen" were already in `HOUSE_NEG`.
+- **Edit count:** 2 functions in `pipeline/scripts/common.py`, covering all 34 characters. `negative()` is the single render-negative site, so **34 characters' render negatives change through 1 edit**. No per-character entry in `characters.json` was edited.
+- **Captions keep the live slot** (`common.live_subject()`), so the prompt fix cannot become the caption route by accident. The caption sites switched to it are:
+  - `caption()`;
+  - the hero caption in `hero_set.py`;
+  - the hero and expression captions in `idset.py`.
+- **Prompt text only:** no retrain, reversible by reverting the commit.
+- Unit-checked on all 34: renders carry both_neg, captions carry the live slot, and the R3 caption regex still matches every companion caption.
+- `verdict.py` and `sweep.py` pin their `baseline` family to `live_subject()` and the pre-fix negative, so earlier frames still reproduce.
+- **Note:** the dossier ages are 24–27, and both_neg asks for "early thirties". It was the sweep's winner, chosen against that.
+- **Takes effect** on the next render from this branch. Existing hub images were rendered before it. The pod's checkout is not updated mid-pilot: the pilot's caption rewrite depends on the old slot, and the pilot's frames are rendered with explicit families anyway.
+
+**What the pilot tests now:** one thing only. **Does retraining add anything on top of the prompt fix?** That is why the deploy test is A against C.
+
 ### Step 2: which route both_neg takes (decision tree, owner rev 4)
 
 | R3b attempt 2 | Route | Pilot | CH11 |
@@ -86,7 +107,7 @@ GPU cost is at the current pod rate ($0.72/h).
   - gate 0 on all four frames;
   - a face-model read of 28 or more;
   - **and** the identity checks (`verify.py`, `idcheck.py`). The pipeline's own rule is that a retrained lock that misses the face bars does not replace the first lock.
-  - Then it is recorded as CH16's lock (saves ~40 min later). Otherwise it is deleted.
+  - Then it is recorded as CH16's lock, with its scores (saves ~40 min later). Otherwise it is deleted, and its scores are still recorded.
 - If the driver fails, it is fixed and the throwaway re-run. **No pilot on a driver that has not completed one live lock.**
 
 **Pilot (4a): CH11, CH09, CH33,** per the step-2 tree. CH11 is out of the pilot unless attempt 2 clears.
@@ -114,6 +135,19 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 **Note on what A against B measures.** It mixes a prompt change with a lock change. A lock can pass it while doing worse than the live lock on the same prompt.
 - Attempt 1 would pass (22.75 against 22) while losing to C (24.0).
 - Column C is that comparison, and C needs no retrain.
+**Deploy bars, as numbers (owner rev 6):**
+- **CH09 must beat 31.75.** Frame bars: 34 / 31 / 28 / 34.
+- **CH33 must beat 24.5.** Frame bars: 25 / 27 / 23 / 23.
+
+**If neither deploys:** the caption route produced nothing deployable, and the pilot is reported as **failed on retraining**.
+- CH11 is R4-only.
+- The pilot's value was the prompt finding.
+- Report and stop; the other 31 are not touched.
+
+**Shape-word rule:** CH33 is its last test, using her `pilot-Ashape` frames against `pilot-A`. If negation does not help there either (it hurt CH11, 22.5 against 23.0), **the rule is dropped and logged dead**, and shape words are no longer negated.
+
+**Three-quarter frames remain frontal.** Note only.
+
 **Deploy rule (owner rev 5): a pilot lock deploys only if it beats C.**
 - C is the free alternative: the live lock with the both_neg prompt, no retrain. It is what the route-dead branch does anyway.
 - **Beating B (the live hero and its siblings) is a precondition, not the test.**

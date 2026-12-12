@@ -15,13 +15,13 @@ for cid in sys.argv[1:] or SUBJ:
     c = character(cid); hs = SUBJ[cid]; seeds = [hs, hs + 500, hs + 1000, hs + 1500]
     d0 = next(H.glob(f"{cid}-*")); lora = d0 / "lora" / f"{c['trigger']}.safetensors"
     hero = face.embed(Image.open(d0 / "anchors" / "hero-face.png").convert("RGB"))[0]
-    h = c["heritage"]; base = subject(c)
-    fam = {"baseline": (base, ""),
+    h = c["heritage"]; base = subject(c)   # the slot hero_prompt carries; swapped per family
+    fam = {"baseline": (live_subject(c), ""),   # the pre-fix live slot
            "numeric": (f"adult {h} woman in her early thirties, with {h} facial features", ""),
            "feature": (f"adult {h} woman with {h} facial features, {FEAT}", ""),
            "both_neg": (f"adult {h} woman in her early thirties, with {h} facial features, {FEAT}", YOUTH)}
     prompt0 = hero_prompt(c); assert base in prompt0
-    neg0 = f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}"
+    neg0 = f"{negative(c, live=True)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}"
     pipe = load_sdxl(lora, 0.85); d = OUT / f"CH{cid}"; d.mkdir(parents=True, exist_ok=True)
     rec = {"character": f"CH{cid}", "lock": str(lora), "lora_weight": 0.85, "sampler": "DPM++ 2M karras",
            "steps": 32, "cfg": 5.0, "size": [1024, 1536], "hero_seed": hs, "seeds": seeds,

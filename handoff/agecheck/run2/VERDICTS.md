@@ -18,6 +18,7 @@
 - Without it, her hero reads 28. That is the floor of the 28–31 residual band, so **she clears by nothing**: one year lower and she would not clear at all.
 - Her string frames also include a 28 ("3q" 1020), so even with the string, one of four frames sits on the floor.
 - **The verdict stands as written.** This record says which number is which, and that the unstringed margin is zero.
+- **Prompt dependency (logged 2026-12-12).** Her live lock under the live prompt reads **26.5** on the four verdict frames (25 / 28† / 26 / 27; † failed gate 0, face classifier 0.60). That is **below the 28 floor**. With the both_neg string the same lock reads **31.75**. So **the prompt fix is load-bearing for her clearance**: without it, she does not clear. This sits beside the margin line above; it does not replace it.
 
 Frames: `review/agecheck-2026-12-11/CH09-clothed.jpg`. All four use the `both_neg` string and the live lock (v1). Scores are in `verdict/clothed/CH09/scores.json`.
 

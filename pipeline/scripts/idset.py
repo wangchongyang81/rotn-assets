@@ -301,7 +301,7 @@ else:
         hero_png, hero_neck = hero_source(c, shape, face)       # the tighter cut where the hero's neck reads long
         if hero_png.name != "hero-face.png":
             log(c, f"idset expr: the hero's neck reads {hero_neck}; the tighter hero cut is the source")
-        hero_cap = (f"{c['trigger']}, close-up head and shoulders photograph of {subject(c)}, facing the camera, "
+        hero_cap = (f"{c['trigger']}, close-up head and shoulders photograph of {live_subject(c)}, facing the camera, "
                     f"calm expression, {LOOK_POS}, {c['heritage']} face")             # hero_set.py's caption
         count = {"tries": 0}
         def moved(src, driver, name):
@@ -371,7 +371,7 @@ else:
                 frame, (w, h) = "head and shoulders portrait", ((896, 1152), (1024, 1024))[t % 2]
                 wear = rng.choice(WEAR); spot = place(rng); light = rng.choice(v["light"][1:5])
                 said = his_her(c, phrase)
-                cap = (f"{c['trigger']}, {frame} photograph of {subject(c)}, {said}, wearing {wear}, "
+                cap = (f"{c['trigger']}, {frame} photograph of {live_subject(c)}, {said}, wearing {wear}, "
                        f"in {spot}, {light}, {LOOK}, {c['heritage']} face")
                 text = (f"{frame} photograph of {subject(c)} {said}, {c['pos']}, wearing {wear}, in {spot}, {light}, "
                         f"{LOOK}, {c['heritage']} face, candid documentary photograph, sharp focus")

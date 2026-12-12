@@ -22,13 +22,13 @@ gate = Gate()
 for cid in IDS:
     c = character(cid); d0 = next(H.glob(f"{cid}-*"))
     hs = int(json.load(open(d0 / "report.json"))["pick"]["hero"]["file"].split("-")[1].split(".")[0])
-    h = c["heritage"]; base = subject(c)
-    fam = {"baseline": (base, ""),
+    h = c["heritage"]; base = subject(c)   # the slot hero_prompt carries; swapped per family
+    fam = {"baseline": (live_subject(c), ""),   # the pre-fix live slot
            "numeric": (f"adult {h} woman in her early thirties, with {h} facial features", ""),
            "feature": (f"adult {h} woman with {h} facial features, {FEAT}", ""),
            "both_neg": (f"adult {h} woman in her early thirties, with {h} facial features, {FEAT}", YOUTH)}[FAM]
     prompt0 = hero_prompt(c); assert base in prompt0 and FRAME in prompt0
-    neg = f"{negative(c)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "") \
+    neg = f"{negative(c, live=True)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "") \
           + (f", {os.environ['EXTRA_NEG']}" if os.environ.get("EXTRA_NEG") else "")
     lora = pathlib.Path(os.environ["LORA"]) if os.environ.get("LORA") else d0 / "lora" / f"{c['trigger']}.safetensors"
     pipe = load_sdxl(lora, 0.85)

@@ -96,7 +96,7 @@ Every frame of both attempts and the diagnostic passes gate 0.
 
 **Tree applied:** attempt 2's mean is 23.0. That is above attempt 1's 22.75 and below 28, so the **captions route is alive**.
 - **CH11 is R4-pending.** The pilot starts at once on CH09 and CH33. Attempt 2 is the better variant, so CH33 takes the youth wording and CH09 takes both_neg.
-- **Size of the improvement:** one frame, by one year (front 1509, 23 → 24). That is within the read's integer step.
+- **Size of the improvement:** one frame, by one year (front 1509, 23 → 24); the other three frames are equal. That is the read's smallest integer step. **23.0 against 22.75 is not a trend** and must not be read as one later: it kept the route alive by the tree's letter, nothing more.
 - **Neither attempt beats R1** (24.0), the same lock with the prompt alone. By the rev-5 deploy rule, neither CH11 lock would deploy; CH11 is "prompt sufficient" at 24.0, still under 28.
 
 **R4 options for CH11:**
@@ -115,7 +115,7 @@ B is the live lock with the live slot, on the four verdict frames. C is the live
 | CH09 (1020/1520) | 25 / 28† / 26 / 27 | 26.5 | 34 / 31 / 28 / 34 (clothed verdict) | 31.75 |
 | CH33 (1038/1538) | 23 / 20† / 22 / 22 | 21.75 | 25 / 27 / 23 / 23 | 24.5 |
 
-**Finding.** Each of the three **live locks with the live slot produced one frame that gate 0 turns down**: CH11 face classifier 0.54, CH09 0.60, CH33 age 20.
+**Finding (owner: the strongest signal of the session; adopted 2026-12-12 as the cast-wide prompt fix, independent of the pilot).** Each of the three **live locks with the live slot produced one frame that gate 0 turns down**: CH11 face classifier 0.54, CH09 0.60, CH33 age 20.
 - With the both_neg prompt, the same locks produced no gate failure, and every mean rose 2–5 years.
 - B's front frame at the hero seed is **not** the hero image: the verdict framing differs from the candidate prompt (CH09: 25 here, 28 for her hero).
 
