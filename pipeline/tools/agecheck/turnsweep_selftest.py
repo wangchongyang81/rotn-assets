@@ -23,6 +23,9 @@ are set per character, seed and |turn| (in the turn's own direction). Usage: pyt
                 records: CH16, CH17, CH19 cap; CH14, CH15 frontal; CH18, CH20, CH21 ladder. turn_for_33: the second
                 point lower (CH19, 44.69), a bracket past the first (CH10, 44.12), the origin pair (CH16 31.64), none.
                 retype's file order pinned both ways
+  down30    12. (owner, 11:3x) the down-probe: one render at 30 at the live seed per character, nothing in the cast
+                file: in band, recoverable; under 30, pose control; over 38, cap at 30; gate 0 empty, not typed. A planned
+                stop before the first character exits 8 with nothing rendered
 Every mode: no live anchor touched, CH09's two rows unchanged in any cast file used."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
 MODE = sys.argv[1]
@@ -87,6 +90,9 @@ elif MODE == "probe3":
             ("18", 0): pts(25.0, 36.0, 28.0), ("19", 0): pts(33.0, 45.0, 40.0), ("20", 0): lin(0.4),
             ("21", 0): lin(0.8, 2.0), ("22", 0): lin(1.1), ("23", 0): pts(33.0, 40.0, 39.5)}
     GATE = {("21", 0, 60.0), ("21", 0, 78.0)}
+elif MODE == "down30":   # owner (11:3x): one render at 30, the live seed
+    RESP = {("24", 0): lambda t: 31.0, ("13", 0): lambda t: 22.0, ("15", 0): lambda t: 40.0, ("25", 0): lin(0.8)}
+    GATE = {("25", 0, 30.0)}
 elif MODE == "control":
     RESP = {("04", 0): lin(0.7), ("04", 1000): lin(0.7, 0.5)}   # draw 2 at 8004 lands in band at the sweep's turn
 
@@ -207,7 +213,7 @@ if MODE == "probe3":
             "CH17": (True, "low_peak_turn_back"), "CH18": (True, "turn_back_after_band"), "CH19": (True, "turn_back_after_band"),
             "CH20": (True, "slow_under_30"), "CH21": (None, "unread"), "CH22": (False, "turns"), "CH23": (False, "turns")}
     for c, (b, shp) in want.items():
-        assert (sm[c]["bistable"], sm[c]["sub_shape"]) == (b, shp), (c, sm[c])
+        assert (sm[c]["falls_back"], sm[c]["shape"]) == (b, shp), (c, sm[c])
     assert [abs(t) for t in sm["CH14"]["probe"]["turns"]][1:] == [60.0, 78.0], sm["CH14"]["probe"]
     assert sm["CH16"]["how"] == "probe_under_30_at_60" and sm["CH17"]["how"] == "probe_under_30_at_60", (sm["CH16"], sm["CH17"])
     assert sm["CH18"]["how"] == "probe_under_30_at_78" and sm["CH18"]["probe"]["turn_back"], sm["CH18"]   # past 60: 78 catches it
@@ -276,13 +282,30 @@ if MODE == "probe3":
     rt = rt_of(TS.LOG, log)
     assert {c: rt[c]["type"] for c in ("CH14", "CH15", "CH16", "CH17")} == \
         {"CH14": "frontal", "CH15": "frontal", "CH16": "cap", "CH17": "cap"}, rt
-    assert rt["CH16"]["typed_by_probe"] == "bistable" and len(rt) == 10 and rt["CH22"]["type"] == "cap", rt
+    assert rt["CH16"]["falls_back"] is True and len(rt) == 10 and rt["CH22"]["type"] == "cap", rt
     assert rt["CH23"]["type"] == "ladder" and rt["CH16"]["along"] == [44.0, 64.0, 54.9], rt
     rs = rt_of(log, TS.LOG)
     assert {c: rs[c]["type"] for c in ("CH14", "CH15", "CH16", "CH17")} == \
         {"CH14": "ladder", "CH15": "frontal", "CH16": "frontal", "CH17": "frontal"}, rs
     assert rs["CH16"]["along"] == [-2.4, 6.4, 10.0] and len(rs) == 10, rs
     assert cast.read_bytes() == ch09, "the probe wrote to the cast file"
+if MODE == "down30":
+    os.environ["ROTN_PROBE_UNTIL"] = "00:00"
+    try:
+        TS.down_run("CH24"); code = None
+    except SystemExit as e:
+        code = e.code
+    assert code == 8 and len(calls) == n_cal, (code, len(calls) - n_cal)
+    del os.environ["ROTN_PROBE_UNTIL"]
+    TS.down_run("CH24", "CH13", "CH15", "CH25")
+    sm = {r["character"]: r for r in map(json.loads, TS.LOG.open()) if r["kind"] == "summary"}
+    assert list(sm) == ["CH24", "CH13", "CH15", "CH25"] and all(r["stage"] == "down30" for r in sm.values()), sm
+    assert [c[1] for c in calls[n_cal:]] == [f"down30-s{L0(c)}-t30" for c in ("24", "13", "15", "25")], calls[n_cal:]
+    assert all(abs(c[3]) == 30.0 and c[2] == L0(c[0]) for c in calls[n_cal:]), calls[n_cal:]   # the live seed, 30 deg
+    assert {c: (r["along"], r["type"]) for c, r in sm.items()} == {"CH24": (31.0, "recoverable"), "CH13": (22.0, "pose_control"),
+                                                                   "CH15": (40.0, "cap_at_30"), "CH25": (None, None)}, sm
+    assert sm["CH24"]["route"] == "ladder at 30" and sm["CH25"]["gate"] == "fail" and ("25", 7025, 30.0) in deleted, sm
+    assert all(r["installed"] is False for r in sm.values()) and cast.read_bytes() == ch09, "the down-probe wrote a row"
 if MODE == "summary":
     sweep("04", S); sweep("10", [44.7, 47.2, 49.7])
     sm = [r for r in map(json.loads, TS.LOG.open()) if r["kind"] == "summary"]

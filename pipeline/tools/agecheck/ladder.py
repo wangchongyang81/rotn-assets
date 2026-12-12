@@ -80,6 +80,27 @@ RETYPE = ["04", "10"]   # owner (09:0x): swept bistable; out of the ladder, not 
 # the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
 # on the 09:2x resume the window's last three slots: CH12, CH13, CH14 (CH03 and CH11 rendered in run 4)
 TRIP_N, TRIP_FRONTAL = 3, 3   # 3 hold:frontal in those: report and wait (exit 11), before the hold stop
+# Owner (11:3x), ladder phase 6: no rebuild; the ladder takes the 15 the probe typed ladder or cap, in this order, at the
+# turns of probe-retype-final.jsonl (turn_for_33). Draw 1 skipped; draw 2 at the live seed + 1000 at the planned turn (a
+# reseed at + 2000 when gate 0 kept nothing or no yaw read); CH01 and CH22 draw three (seeds + 0, 1000, 2000). A frontal
+# control each. Out of band: held on the turn, no second correction; the draw's own yaw and the plan's bracket give the
+# next aim, logged. Entries: (character, |turn|, kind, bracket [[turn, along], ...] or None, bracket width or None).
+PHASE6 = [("18", 42.18, "in_band", None, None), ("21", 42.18, "in_band", None, None),
+          ("27", 42.18, "in_band", None, None), ("30", 42.18, "in_band", None, None),
+          ("20", 45.4, "reaim_up", [[42.18, 29.2], [60.0, 50.2]], 17.82),
+          ("23", 50.68, "reaim_up", [[42.18, 29.9], [60.0, 36.4]], 17.82),
+          ("01", 51.96, "reaim_up", [[42.18, 27.4], [60.0, 37.6]], 17.82),
+          ("16", 31.64, "cap", [[0.0, 0.0], [42.18, 44.0]], 42.18), ("17", 32.91, "cap", [[0.0, 0.0], [42.18, 42.3]], 42.18),
+          ("26", 36.53, "cap", [[0.0, 0.0], [42.18, 38.1]], 42.18), ("31", 33.95, "cap", [[0.0, 0.0], [42.18, 41.0]], 42.18),
+          ("32", 29.74, "cap", [[0.0, 0.0], [42.18, 46.8]], 42.18),
+          ("19", 44.69, "cap", [[42.18, 40.1], [60.0, -10.3]], 17.82), ("22", 50.11, "cap", [[42.18, 44.8], [60.0, 18.3]], 17.82),
+          ("10", 44.12, "cap", [[42.18, -3.3], [44.7, 43.8]], 2.52)]
+THIRD6 = {"01", "22"}           # owner: the two tight (the widest re-aim, and an inverted cap with an age climb)
+AGE_FIRST = {"19", "10", "22"}  # cap re-entry past 42.18, where age is unmeasured: the age read at this turn, age pass first
+PLAN_NOTE = {"26": "first point 38.1, 0.1 over the cap, inside the 4.1-8.1 seed noise; run as cap (owner 11:3x)",
+             "16": "origin bracket 42.18 wide (linear from zero); this draw is its first real test",
+             "17": "origin bracket 42.18 wide (linear from zero); this draw is its first real test",
+             "10": "narrow window: -3.3 at 42.18 (+3.3 the wrong way) to 43.8 at 44.7"}
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
 OUT = P.ROOT / "ladder"; OUT.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "ladder.jsonl"
@@ -209,7 +230,7 @@ def yaw_diag(cid, turn, draws):
     return out
 
 
-def anchor(cid, forced):
+def anchor(cid, forced, plan=None):
     c = P.character(cid); shot = SHOT; L = P.live(c, shot); place, rc = P.place_for(cid, L, shot)
     cal = P.cal_for(cid)
     if abs(cal[shot].get("skeleton_scale", 1.0) - P.S.SCALE) > 1e-4:
@@ -217,11 +238,12 @@ def anchor(cid, forced):
                  f"running at {P.S.SCALE:.4f}")
     W, H = P.SIZE[shot]; sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
     rule = "control_exception" if cid in EXCEPTION else "control"; floor = 0.50 if cid in EXCEPTION else P.FLOOR
-    t = P.turn_for(cal, shot, sign * P.TARGET)
+    t = P.turn_for(cal, shot, sign * P.TARGET) if plan is None else sign * plan[1]
     rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc, "rule": rule,
            "target": P.TARGET, "band": list(P.BAND), "turn": round(t, 1), "skeleton_scale": round(P.S.SCALE, 4),
            "rate_per_deg": RATE_PER_DEG, "seed_test": forced}
-    third = cid in THIRD
+    planned = plan is not None
+    third = (cid in THIRD6) if planned else (cid in THIRD)
     draws, retry, bistable, sweep_used = [], "not_needed", None, None
 
     def draw(k, sd, turn, aim):
@@ -232,8 +254,19 @@ def anchor(cid, forced):
                       "predicted_bar": pred})
         return r, inb, pred
 
-    probe_on = int(cid) >= PROBE_FROM
-    if probe_on:   # owner (09:2x): the probe, then the full sweep; draw 2 aimed from the bracket, draw 1 skipped
+    probe_on = int(cid) >= PROBE_FROM and not planned
+    if planned:   # owner (11:3x): draw 1 skipped, draw 2 at the planned turn; the tight two draw three there
+        aim = f"plan_{plan[2]}_" + ("first_point_in_band" if plan[3] is None else f"bracket_{plan[4]:g}_wide"); retry = "plan"
+        rec["plan"] = {"kind": plan[2], "turn": plan[1], "bracket": plan[3], "bracket_width": plan[4]}
+        if third:
+            for k, step in ((1, 0), (2, P.REDRAW_SEED_STEP), (3, THIRD_SEED_STEP)):
+                draw(k, L["seed"] + step, t, aim)
+        else:
+            r2, _, _ = draw(2, L["seed"] + P.REDRAW_SEED_STEP, t, aim)
+            if r2 is None or r2.get("yaw") is None:   # gate 0 kept nothing, or no yaw read: a reseed at the same turn
+                draw(3, L["seed"] + THIRD_SEED_STEP, t, "same_turn_reseed_" + ("gate0" if r2 is None else "yaw_unreadable"))
+                retry = "plan_redraw_" + ("gate0" if r2 is None else "unreadable")
+    elif probe_on:   # owner (09:2x): the probe, then the full sweep; draw 2 aimed from the bracket, draw 1 skipped
         sweep_used = TS.probe(cid, t); retry = "probe"
         rec["sweep"] = {k: sweep_used.get(k) for k in ("chosen_seed", "seed_choice", "turn", "turn_interpolated", "how",
                                                        "bistable", "probe", "sweep_turns", "sweep_centre")}
@@ -259,7 +292,7 @@ def anchor(cid, forced):
                 retry = "probe_redraw_" + ("gate0" if r2 is None else "unreadable")
     else:
         r1, in1, pred1 = draw(1, L["seed"], t, "calibration")
-    if not probe_on and (forced or third or not in1 or r1["arc"] < pred1):
+    if not probe_on and not planned and (forced or third or not in1 or r1["arc"] < pred1):
         if r1 is not None and r1.get("yaw") is not None and not in1:   # owner: re-aim only from a draw outside the band
             t2, aim, sweep_used = aim_next(cid, t, r1["yaw"]); retry = "reaim"
             if t2 is None:
@@ -271,7 +304,7 @@ def anchor(cid, forced):
             retry = "seed_test" if forced else "third_draw" if third else "redraw_" + ("gate0" if r1 is None else "bar")
         if bistable is None:
             draw(2, L["seed"] + P.REDRAW_SEED_STEP, t2, aim)
-    if third and bistable is None and not probe_on:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
+    if third and bistable is None and not probe_on and not planned:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
         seen = [d for d in draws if d["row"] and d["row"].get("yaw") is not None]
         if not seen:
             t3, aim = t, "same_turn_no_yaw"
@@ -366,9 +399,23 @@ def anchor(cid, forced):
     row["draw_turns"] = [d["turn"] for d in draws]; row["draw_aims"] = [d["aim"] for d in draws]
     re_t = [d["turn"] for d in draws if d["aim"].startswith("reaim")]
     row["reaim_turn"] = re_t[0] if re_t else None   # owner: the rate can be back-computed from the pair later
-    row["turn_draw1"] = draws[0]["turn"] if draws[0]["draw"] == 1 and not probe_on else None
+    row["turn_draw1"] = draws[0]["turn"] if draws[0]["draw"] == 1 and not probe_on and not planned else None
     if probe_on:
         row["probe"] = sweep_used["probe"]; row["draw1"] = "skipped (probe; owner 09:2x)" if not third else "aimed at the bracket"
+    if planned:
+        row.update({"phase": "ladder6", "plan": rec["plan"], "draw1": "skipped (plan; owner 11:3x)" if not third
+                    else "three at the planned turn"})
+        if cid in PLAN_NOTE:
+            row["plan"]["note"] = PLAN_NOTE[cid]
+        if cid in AGE_FIRST:   # owner (10:5x): the age read at the re-aimed turn; queued first for the age pass
+            row.update({"age_pass_first": True, "age_at_turn": age})
+        if not turned:   # owner (10:5x): the draw's own yaw gives a true bracket; the next aim is logged, not drawn
+            pts = [(tt, aa) for tt, aa in (plan[3] or []) if tt > 0]
+            pts += [(plan[1], TS.along(d["turn"], d["row"]["yaw"])) for d in draws   # every phase draw is at the planned turn
+                    if d["row"] and d["row"].get("yaw") is not None]
+            nt, nh, npair = TS.turn_for_33(pts)
+            row["next_aim"] = {"turn": nt, "how": nh, "pair": npair,
+                               "width": round(npair[1][0] - npair[0][0], 2) if npair else None}
     if state == "held":
         row["hold_type"] = hold_type(row)
     return rec, row
@@ -485,5 +532,54 @@ def run(rows_path):
     print("LADDER DONE", flush=True)
 
 
+def run_phase(rows_path):
+    """python ladder.py phase <rows.jsonl>: ladder phase 6 (owner, 11:3x), PHASE6 in order. An anchor with a row already
+    written by this phase is skipped (a rerun resumes); CH01 and CH10, which hold rows from earlier runs, are re-entered and
+    their new row replaces the old one in the count. ROTN_LADDER_UNTIL, the frontal tripwire and the hold stop as run()."""
+    P.LAB_ROOT = "lab/ladder"; P.TIMING = OUT / "timing.jsonl"
+    rows_path = pathlib.Path(rows_path); P.check_rows(rows_path)
+    lines = [json.loads(l) for l in rows_path.open()]
+    line_of = {}; done = set()
+    for i, r in enumerate(lines, 1):
+        k = (r["character"], r["anchor"]); line_of[k] = (i, r)
+        if r.get("phase") == "ladder6":
+            done.add(k)
+    rendered = []
+    for plan in PHASE6:
+        cid = plan[0]; k = (f"CH{cid}", SHOT)
+        if k in done:
+            print(f"SKIP CH{cid} {SHOT}: its phase-6 row is already in the cast file", flush=True); continue
+        if UNTIL and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= UNTIL:
+            print(f"PLANNED STOP: {UNTIL} pod clock reached before CH{cid} (ROTN_LADDER_UNTIL); rerun to resume",
+                  flush=True); sys.exit(8)
+        rec, row = anchor(cid, False, plan); rendered.append(cid)
+        if k in line_of:   # owner (08:4x): a re-entered anchor's new row replaces its old one in the hold count
+            i, old = line_of[k]
+            row["replaces"] = rec["replaces"] = i
+            row["replaced"] = {"state": old["state"], "hold_type": old.get("hold_type"),
+                               "hold_reason": old.get("hold_reason"), "yaw": old.get("yaw")}
+            print(f"REPLACE CH{cid} {SHOT}: row {i} ({old['state']}, {old.get('hold_type')}) is replaced in the count by "
+                  f"this row ({row['state']}, {row.get('hold_type')})", flush=True)
+        with LOG.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        with rows_path.open("a") as f:   # the commit point: a rerun skips an anchor once its row is written
+            f.write(json.dumps(row) + "\n")
+        print(json.dumps({k2: row.get(k2) for k2 in ("character", "state", "yaw", "arc", "bar", "arc_control", "yaw_control",
+                                                     "covered", "age_est", "age_control", "age_pass_first", "judged_on",
+                                                     "arc_draws", "hold_reason", "hold_type", "draw_turns", "plan",
+                                                     "next_aim", "replaces")}), flush=True)
+        P.check_rows(rows_path)   # exit 3 at the 11th held, exit 2 on a bad row
+        allrows = latest_rows(rows_path)
+        held = sum(1 for r in allrows if r["state"] in ("held", "held_skipped"))
+        frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:TRIP_N] and hold_type(r) == "hold:frontal"]
+        if len(frontal) >= TRIP_FRONTAL:
+            print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors of the phase ({frontal}); report and "
+                  f"wait (owner). By type: " + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)
+        if held >= HOLD_REPORT and row["state"] != "kept":
+            print(f"STOP: {held} held of the 10 allowed; report and wait (owner). By type: "
+                  + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(9)
+    print("PHASE DONE", flush=True)
+
+
 if __name__ == "__main__":
-    {"run": run}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "phase": run_phase}[sys.argv[1]](*sys.argv[2:])

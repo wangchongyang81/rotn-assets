@@ -133,14 +133,15 @@ TURN_BACK_TOL = 1.0     # deg: a drop from the previous point larger than this i
 
 def classify(turns, a):
     """The probe's read (owner, 09:5x). a: along-yaw at turns (the calibration turn, 60, 78), None where unread.
-    Bistable when the yaw at 60 or 78 is under 30, or when a point turns back from the previous read point (by more than
-    TURN_BACK_TOL). No read at 60 or 78: not typed (None). Sub-shape, for pose control: sign_reversal (a point read the wrong
+    Owner (11:3x): the bistable flag is retired (16 of 19 flagged, 0 bistable at report); it is "falls_back", a shape fact,
+    and the type comes from type_at_report() alone. falls_back when the yaw at 60 or 78 is under 30, or when a point turns
+    back from the previous read point (by more than TURN_BACK_TOL). No read at 60 or 78: None. Shape: sign_reversal (a point read the wrong
     way), flat (every read under 15), low_peak_turn_back (turns back, peak under 30), turn_back_after_band (turns back from
     30 or more), slow_under_30 (still rising, under 30 at 60 or 78); and turns (with over_cap_at_calibration_turn when the
     first point is already past 38, and wrong_way_at_calibration_turn when it read the wrong way)."""
     rd = [(t, x) for t, x in zip(turns, a) if x is not None]
     if a[1] is None and a[2] is None:
-        return {"bistable": None, "sub_shape": "unread", "why": "no read at 60 or 78: not typed on no read",
+        return {"falls_back": None, "shape": "unread", "why": "no read at 60 or 78: not typed on no read",
                 "under_30": [], "turn_back": []}
     under = [t for t, x in zip(turns[1:], a[1:]) if x is not None and x < PROBE_MIN_YAW]
     back = [[rd[i - 1][0], rd[i][0]] for i in range(1, len(rd)) if rd[i][1] < rd[i - 1][1] - TURN_BACK_TOL]
@@ -149,11 +150,11 @@ def classify(turns, a):
     if not under and not back:
         flags = [f for f, on in (("over_cap_at_calibration_turn", a[0] is not None and a[0] > 38),
                                  ("wrong_way_at_calibration_turn", a[0] is not None and a[0] < 0)) if on]
-        return {**out, "bistable": False, "sub_shape": "turns", "flags": flags, "why": "turns: 30 or more at 60 and 78, no turn-back"}
+        return {**out, "falls_back": False, "shape": "turns", "flags": flags, "why": "turns: 30 or more at 60 and 78, no turn-back"}
     shape = ("sign_reversal" if min(vals) < 0 else "flat" if peak < 15 else
              "low_peak_turn_back" if back and peak < PROBE_MIN_YAW else "turn_back_after_band" if back else "slow_under_30")
     how = (f"probe_under_30_at_{int(under[0])}" if under else "probe_turn_back")
-    return {**out, "bistable": True, "sub_shape": shape, "why": how}
+    return {**out, "falls_back": True, "shape": shape, "why": how}
 
 
 CAP_YAW = 38.0          # the band's top: a first point past it is an over-turner
@@ -212,9 +213,9 @@ def type_at_report(a, info=None, t0=CAL_TURN_POD, age=None):
         return out("cap", "hold:cap", f"probe_over_cap_first_point_{a0:g}", "ladder re-entry at the estimated turn")
     if a0 is not None and turn is not None and how != "proportional_from_probe_turn":
         return out("ladder", None, f"probe_reaim_up_from_{a0:g}", "ladder, re-aim up to the estimated turn")
-    if info["bistable"] is None:
+    if info["falls_back"] is None:
         return out(None, None, info["why"], None)
-    if not info["bistable"]:
+    if not info["falls_back"]:
         return out("turns", None, info["why"], "ladder")
     rd = [x for x in a if x is not None]
     if rd and max(rd) < BAND_LO:
@@ -238,8 +239,8 @@ def retype(*paths):
                     last[r["character"]] = (r["probe"]["along"], r, abs(r["probe"]["turns"][0]), r["probe"].get("age"))
     for ch, (a, r, t0, age) in last.items():
         t = type_at_report(a, t0=t0, age=age)
-        print(json.dumps({"character": ch, "along": a, "typed_by_probe": "bistable" if r.get("bistable") else
-                          "turns" if r.get("bistable") is False else None, "sub_shape": r.get("sub_shape"),
+        print(json.dumps({"character": ch, "along": a, "falls_back": r.get("falls_back", r.get("bistable")),
+                          "shape": r.get("shape", r.get("sub_shape")),
                           "age": age, **t}), flush=True)
 
 
@@ -281,12 +282,12 @@ def probe(cid, t_cal):
     pr, turns, a, info, L, sign = probe_renders(cid, t_cal, "probe")
     live = L["seed"]; other = live + P.REDRAW_SEED_STEP; t0 = turns[0]
     base = {"kind": "summary", "stage": "probe", "character": f"CH{cid}", "anchor": SHOT, "probe": info}
-    if info["bistable"]:
+    if info["falls_back"]:   # the retired probe path (PROBE_FROM 99): kept for the record and its self-test
         return write_summary({**base, "seeds": [live], "per_seed": {str(live): {"points": [[r["turn"], r["yaw"]] for r in pr
                                                                                        if r["yaw"] is not None]}},
                               "bistable": True, "chosen_seed": None, "turn": None, "sweep_turns": None,
                               "how": info["why"], "route": "pose control (three-quarter reference), no more turns"})
-    if info["bistable"] is None:
+    if info["falls_back"] is None:
         info["note"] = "no read at 60 or 78 (gate 0 or no face): not typed on no read; full sweep"
     turns_sw, how = sweep_turns(t0, a[0], a[1])
     sw = renders(cid, turns_sw, [other], "sweep")
@@ -297,14 +298,14 @@ def probe(cid, t_cal):
 
 def probe_only(cid):
     """Owner (09:5x): the diagnostic probe of the remaining cast. Three renders at the live seed, no sweep, no draw, no
-    control, no row in the cast file. The summary (stage "probe3") carries the type and the sub-shape."""
+    control, no row in the cast file. The summary (stage "probe3") carries the shape and the type at report."""
     cal = P.cal_for(cid); c, L, place, sign = setup(cid)
     t = P.turn_for(cal, SHOT, sign * P.TARGET)
     pr, turns, a, info, L, sign = probe_renders(cid, t, "probe3")
+    rep = type_at_report(a, info, abs(turns[0]), info.get("age"))
     return write_summary({"kind": "summary", "stage": "probe3", "character": f"CH{cid}", "anchor": SHOT, "probe": info,
-                          "bistable": info["bistable"], "sub_shape": info["sub_shape"], "how": info["why"],
-                          "route": "pose control (three-quarter reference)" if info["bistable"] else None,
-                          "at_report": type_at_report(a, info, abs(turns[0]), info.get("age")), "installed": False})
+                          "shape": info["shape"], "falls_back": info["falls_back"], "how": info["why"],
+                          "type": rep["type"], "route": rep["route"], "at_report": rep, "installed": False})
 
 
 def probe_run(*cids):
@@ -317,10 +318,39 @@ def probe_run(*cids):
         if until and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= until:
             print(f"PLANNED STOP: {until} reached before {cc}; probed {i} of {len(cids)}", flush=True); sys.exit(8)
         s = probe_only(cc[-2:])
-        print("PROBE", json.dumps({"character": s["character"], "bistable": s["bistable"], "sub_shape": s["sub_shape"],
-                                   "how": s["how"], "along": s["probe"]["along"], "age": s["probe"]["age"],
+        print("PROBE", json.dumps({"character": s["character"], "type": s["type"], "shape": s["shape"],
+                                   "falls_back": s["falls_back"], "how": s["how"], "along": s["probe"]["along"], "age": s["probe"]["age"],
                                    "arc": s["probe"]["arc"], "gate": s["probe"]["gate"]}), flush=True)
     print(f"PROBE DONE {len(cids)}", flush=True)
+
+
+DOWN_TURN = 30.0   # owner (11:3x): a down-probe for the near-miss frontal anchors; their peak is at or below 42.18
+
+
+def down_run(*cids):
+    """python turnsweep.py down CH24 CH13 CH15 CH25: one render each at 30 deg at the live seed (stage "down30"), lab only,
+    no draw, no control, nothing in the cast file. Owner (11:3x): the frontal class peaks at or near the first point, so the
+    true peak is at or below 42.18 and unmeasured. In band at 30: recoverable, ladder at 30. Under 30: pose control. Over 38:
+    cap at 30 (the curve peaks between 30 and 42.18). Unread (gate 0 or no face): not typed. ROTN_PROBE_UNTIL as probe."""
+    import datetime, os
+    P.LAB_ROOT = "lab/sweep"; P.TIMING = OUT / "timing.jsonl"
+    until = os.environ.get("ROTN_PROBE_UNTIL")
+    for i, cc in enumerate(cids):
+        if until and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= until:
+            print(f"PLANNED STOP: {until} reached before {cc}; down-probed {i} of {len(cids)}", flush=True); sys.exit(8)
+        cid = cc[-2:]; c, L, place, sign = setup(cid)
+        r = renders(cid, [DOWN_TURN], [L["seed"]], "down30")[0]
+        a = None if r["yaw"] is None else round(along(r["turn"], r["yaw"]), 1)
+        ty = (None if a is None else "recoverable" if BAND_LO <= a <= CAP_YAW else "cap_at_30" if a > CAP_YAW
+              else "pose_control")
+        route = {"recoverable": "ladder at 30", "cap_at_30": "ladder, aim between 30 and the first point",
+                 "pose_control": "pose control (three-quarter reference)", None: None}[ty]
+        s = write_summary({"kind": "summary", "stage": "down30", "character": f"CH{cid}", "anchor": SHOT, "seed": L["seed"],
+                           "turn": r["turn"], "along": a, "gate": r["gate"], "age": r["age_est"], "arc": r["arc"],
+                           "type": ty, "route": route, "installed": False})
+        print("DOWN", json.dumps({k: s[k] for k in ("character", "turn", "along", "gate", "age", "arc", "type", "route")}),
+              flush=True)
+    print(f"DOWN DONE {len(cids)}", flush=True)
 
 
 def run(*specs):
@@ -332,4 +362,4 @@ def run(*specs):
 
 
 if __name__ == "__main__":
-    {"run": run, "probe": probe_run, "retype": retype}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "probe": probe_run, "retype": retype, "down": down_run}[sys.argv[1]](*sys.argv[2:])
