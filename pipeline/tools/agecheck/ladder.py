@@ -79,6 +79,7 @@ RETYPE = ["04", "10"]   # owner (09:0x): swept bistable; out of the ladder, not 
                         # hold:bistable on the pose-control route (it replaces the old row; the count does not change)
 # the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
 # on the 09:2x resume the window's last three slots: CH12, CH13, CH14 (CH03 and CH11 rendered in run 4)
+PHASE_IDENTITY_STOP = 3     # owner (phase count): a phase stops at its 3rd hold:identity row
 TRIP_N, TRIP_FRONTAL = 3, 3   # 3 hold:frontal in those: report and wait (exit 11), before the hold stop
 # Owner (11:3x), ladder phase 6: no rebuild; the ladder takes the 15 the probe typed ladder or cap, in this order, at the
 # turns of probe-retype-final.jsonl (turn_for_33). Draw 1 skipped; draw 2 at the live seed + 1000 at the planned turn (a
@@ -535,7 +536,9 @@ def run(rows_path):
 def run_phase(rows_path):
     """python ladder.py phase <rows.jsonl>: ladder phase 6 (owner, 11:3x), PHASE6 in order. An anchor with a row already
     written by this phase is skipped (a rerun resumes); CH01 and CH10, which hold rows from earlier runs, are re-entered and
-    their new row replaces the old one in the count. ROTN_LADDER_UNTIL, the frontal tripwire and the hold stop as run()."""
+    their new row replaces the old one in the count. ROTN_LADDER_UNTIL and the frontal tripwire as run(). Hold stop by phase
+    count (owner, after the probe): the 10 earlier held rows are set aside; the phase stops only at its 3rd hold:identity
+    row (exit 9, after repose_check's exit 3). Cap and frontal holds after a planned draw log a next aim and go on."""
     P.LAB_ROOT = "lab/ladder"; P.TIMING = OUT / "timing.jsonl"
     rows_path = pathlib.Path(rows_path); P.check_rows(rows_path)
     lines = [json.loads(l) for l in rows_path.open()]
@@ -568,15 +571,16 @@ def run_phase(rows_path):
                                                      "covered", "age_est", "age_control", "age_pass_first", "judged_on",
                                                      "arc_draws", "hold_reason", "hold_type", "draw_turns", "plan",
                                                      "next_aim", "replaces")}), flush=True)
-        P.check_rows(rows_path)   # exit 3 at the 11th held, exit 2 on a bad row
+        P.check_rows(rows_path)   # exit 3 at the phase's 3rd hold:identity (or an 11th held outside phases), 2 on a bad row
         allrows = latest_rows(rows_path)
-        held = sum(1 for r in allrows if r["state"] in ("held", "held_skipped"))
         frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:TRIP_N] and hold_type(r) == "hold:frontal"]
         if len(frontal) >= TRIP_FRONTAL:
             print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors of the phase ({frontal}); report and "
                   f"wait (owner). By type: " + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)
-        if held >= HOLD_REPORT and row["state"] != "kept":
-            print(f"STOP: {held} held of the 10 allowed; report and wait (owner). By type: "
+        ident = [r["character"] for r in allrows if r.get("phase") == "ladder6" and r["state"] == "held"
+                 and hold_type(r) == "hold:identity"]
+        if len(ident) >= PHASE_IDENTITY_STOP:   # repose_check exits 3 first; this is the ladder's own copy of the stop
+            print(f"STOP: {len(ident)} hold:identity in phase 6 ({ident}); report and wait (owner). By type: "
                   + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(9)
     print("PHASE DONE", flush=True)
 

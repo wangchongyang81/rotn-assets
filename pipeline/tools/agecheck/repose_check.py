@@ -20,6 +20,9 @@ States:
                   for rebuild; no render, so no yaw or arc; needs a reason
   frontal         yaw under 30 after two tries: logged, not held
 held and held_skipped both count toward the stop: the 11th stops the run (exit 3).
+Phase count (owner, after the probe): a row with a "phase" field is a planned draw and is set aside from the 11-held
+count. Each phase stops on its own at its 3rd hold:identity row (exit 3): the bar check the guard exists for. Cap and
+frontal holds after a planned draw are expected, log a next aim, and do not stop it.
 Re-entry (owner, 08:4x): a later row for the same character and anchor must name the row it replaces ("replaces": its
 line number); only the latest row counts, and each replacement is logged. A repeat without "replaces" fails loudly.
 A missing or unknown rule, state or field, a bar that does not match its rule, or a state that does not
@@ -27,6 +30,7 @@ match the numbers fails loudly (exit 2). Nothing defaults.
 Usage: repose_check.py <rows.jsonl>"""
 import json, sys
 FLOOR, STOP, YAW, STOP_AT = 0.55, 0.50, (30.0, 45.0), 11
+PHASE_IDENTITY_STOP = 3
 YAW_CONTROL, COVERED = (30.0, 38.0), 0.45
 CONTROL_RULES = {"control", "control_exception"}
 RULES = {"flat", "cast_allowance", "exception"} | CONTROL_RULES
@@ -37,6 +41,7 @@ def need(r, k, who):
     if k not in r or r[k] is None: fail(f"{who}: no {k} (got {r.get(k, 'missing')!r})")
     return r[k]
 held, seen = {}, {}   # held: (character, anchor) -> description, latest row only; seen: key -> (line, state)
+phase_held = {}       # key -> (phase, hold_type, description) for rows with a phase field, latest row only
 for n, line in enumerate(open(sys.argv[1]), 1):
     if not line.strip(): continue
     r = json.loads(line); who = f"row {n} {r.get('character')} {r.get('anchor')}"
@@ -45,7 +50,7 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         if r.get("replaces") != seen[key][0]:
             fail(f"{who}: a second row for {key} must name the row it replaces ({seen[key][0]}), got {r.get('replaces')!r}")
         print(f"{who}: REPLACES row {seen[key][0]} ({seen[key][1]}; {seen[key][2]}): only this row counts now")
-        held.pop(key, None)
+        held.pop(key, None); phase_held.pop(key, None)
     elif r.get("replaces") is not None:
         fail(f"{who}: replaces row {r['replaces']}, but no earlier row for {key}")
     seen[key] = (n, r.get("state"), r.get("hold_type"))
@@ -83,7 +88,10 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         if r.get("hold_reason") not in (None, "draw_unstable", "mean_of_three_under_bar", "over_cap_after_reaim", "under_band_after_reaim", "bistable_no_bracket", "bistable_under_15_no_sweep"): fail(f"{who}: hold_reason {r.get('hold_reason')!r}")
         if state == "held" and cleared and turned and r.get("hold_reason") != "draw_unstable": fail(f"{who}: held but it clears its bar")
         if state == "frontal" and (turned or abs(yaw) > band[1]): fail(f"{who}: frontal but yaw {yaw} is not under {band[0]:g}")
-        if state == "held": held[key] = f"{who} (arc {arc} under bar {bar:.3f}, rule {rule})"
+        if state == "held":
+            desc = f"{who} (arc {arc} under bar {bar:.3f}, rule {rule}, {r.get('hold_type')})"
+            if r.get("phase"): phase_held[key] = (r["phase"], r.get("hold_type"), desc)
+            else: held[key] = desc
         print(f"{who}: {state} | rule {rule}" + (f" rate {rate}/deg" if rule != "flat" else "")
               + f" | yaw {yaw} ({'control' if rule in CONTROL_RULES else 'live'} {yref}, gain {gain:.1f})"
               + f" | arc {arc} vs bar {bar:.3f} (live {live}" + (f", control {ref}" if rule in CONTROL_RULES else "") + ")")
@@ -91,4 +99,16 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         print(f"STOP: {len(held)} anchors held (limit 10 of 63); the rule is over-tight, report before continuing")
         for h in held.values(): print("  held:", h)
         sys.exit(3)
+    by_phase = {}
+    for ph, ht, d in phase_held.values():
+        if ht == "hold:identity": by_phase.setdefault(ph, []).append(d)
+    for ph, ds in by_phase.items():
+        if len(ds) >= PHASE_IDENTITY_STOP:
+            print(f"STOP: phase {ph}: {len(ds)} hold:identity rows (stop at {PHASE_IDENTITY_STOP}); report before continuing")
+            for d in ds: print("  held:", d)
+            sys.exit(3)
 print(f"held so far: {len(held)} of the 10 allowed")
+for ph in sorted({v[0] for v in phase_held.values()}):
+    rows = [v for v in phase_held.values() if v[0] == ph]
+    ident = sum(1 for v in rows if v[1] == "hold:identity")
+    print(f"phase {ph}: {len(rows)} held, {ident} hold:identity of the {PHASE_IDENTITY_STOP} that stop it")
