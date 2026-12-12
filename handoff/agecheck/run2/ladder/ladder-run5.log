@@ -1,0 +1,30 @@
+PHASE ladder0938 START 2026-12-12T09:38:26Z src=570c48b (agecheck ladder.py, turnsweep.py, repose_check.py; the rest 615a77a) locks=68
+cast held-count file: held so far: 8 of the 10 allowed
+cast held-count file: held so far: 8 of the 10 allowed
+SKIP CH00 face-34: its row is already in the cast file
+SKIP CH01 face-34: its row is already in the cast file
+SKIP CH03 face-34: its row is already in the cast file
+SKIP CH04 face-34: its row is already in the cast file
+SKIP CH05 face-34: its row is already in the cast file
+SKIP CH06 face-34: its row is already in the cast file
+SKIP CH07 face-34: its row is already in the cast file
+SKIP CH08 face-34: its row is already in the cast file
+SKIP CH09 face-34: its row is already in the cast file
+SKIP CH10 face-34: its row is already in the cast file
+SKIP CH11 face-34: its row is already in the cast file
+SWEEP {"kind": "render", "stage": "probe", "character": "CH12", "anchor": "face-34", "seed": 7010, "turn": -42.18, "gate": "pass", "yaw": 2.4, "arc": 0.729, "age_est": 28, "covered": 0.536, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "stage": "probe", "character": "CH12", "anchor": "face-34", "seed": 7010, "turn": -60.0, "gate": "pass", "yaw": -6.4, "arc": 0.654, "age_est": 42, "covered": 0.543, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "stage": "probe", "character": "CH12", "anchor": "face-34", "probe": {"seed": 7010, "turns": [42.18, 60.0], "along": [-2.4, 6.4], "gate": ["pass", "pass"]}, "seeds": [7010], "per_seed": {"7010": {"points": [[-42.18, 2.4], [-60.0, -6.4]]}}, "bistable": true, "chosen_seed": null, "turn": null, "sweep_turns": null, "how": "probe_yaw_at_60_under_30", "route": "pose control (three-quarter reference), no more turns"}
+{"character": "CH12", "state": "held", "yaw": null, "arc": null, "bar": null, "arc_control": null, "yaw_control": null, "selected": null, "selection_effect": null, "age_est": null, "age_flag": null, "reason": null, "judged_on": null, "arc_best": null, "arc_draws": null, "hold_reason": "bistable_probe_under_30_at_60", "hold_type": "hold:bistable", "predicted": null, "draw_turns": null, "reaim_turn": null}
+YAW DIAG {"character": "CH12", "ladder_yaws": [], "turn": -42.2}
+cast held-count file: held so far: 9 of the 10 allowed
+SWEEP {"kind": "render", "stage": "probe", "character": "CH13", "anchor": "face-34", "seed": 7010, "turn": -42.18, "gate": "pass", "yaw": -28.5, "arc": 0.615, "age_est": 27, "covered": 0.999, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "stage": "probe", "character": "CH13", "anchor": "face-34", "seed": 7010, "turn": -60.0, "gate": "pass", "yaw": -21.1, "arc": 0.574, "age_est": 28, "covered": 0.999, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "stage": "probe", "character": "CH13", "anchor": "face-34", "probe": {"seed": 7010, "turns": [42.18, 60.0], "along": [28.5, 21.1], "gate": ["pass", "pass"]}, "seeds": [7010], "per_seed": {"7010": {"points": [[-42.18, -28.5], [-60.0, -21.1]]}}, "bistable": true, "chosen_seed": null, "turn": null, "sweep_turns": null, "how": "probe_yaw_at_60_under_30", "route": "pose control (three-quarter reference), no more turns"}
+{"character": "CH13", "state": "held", "yaw": null, "arc": null, "bar": null, "arc_control": null, "yaw_control": null, "selected": null, "selection_effect": null, "age_est": null, "age_flag": null, "reason": null, "judged_on": null, "arc_best": null, "arc_draws": null, "hold_reason": "bistable_probe_under_30_at_60", "hold_type": "hold:bistable", "predicted": null, "draw_turns": null, "reaim_turn": null}
+YAW DIAG {"character": "CH13", "ladder_yaws": [], "turn": -42.2}
+cast held-count file: held so far: 10 of the 10 allowed
+STOP: 10 held of the 10 allowed; report and wait (owner). By type: {"hold:skipped": ["CH09", "CH09"], "hold:bistable": ["CH04", "CH10", "CH11", "CH12", "CH13"], "hold:identity": ["CH06", "CH07", "CH08"]}
+PHASE ladder0938 END 2026-12-12T09:44:47Z exit=9
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none

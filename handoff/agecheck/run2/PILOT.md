@@ -1541,3 +1541,26 @@ The probe (owner's order; adopted from CH12):
   - probe: 21 anchors probed; CH12 and CH16 bistable with no draw; CH13, CH14, CH15 and CH17 kept; CH22 and CH33 three at the bracket.
   - resume12: the real cast file after run 4, starting at CH12; two probe holds give 10 held and exit 9.
   The 10 sweep modes and the deadline stop also pass.
+
+## Ladder run 5: the probe, CH12 and CH13 bistable, the 10-hold stop (2026-12-12, 09:38:26 to 09:44:47; ladder0938, 570c48b)
+
+- Start: 8 held. CH00 to CH11 skipped (rows in the cast file), CH12 on the probe. ROTN_LADDER_UNTIL=10:00. The 10:30 relaunch the owner ordered (if CH12 to CH14 were free of frontal holds) never came up.
+- **CH12: held, hold:bistable, bistable_probe_under_30_at_60.** Seed 7010, live yaw −6.8. 2 renders, no draw, no control.
+  - −42.18 read +2.4, which is 2.4 the wrong way. Likeness 0.729, age 28.
+  - −60 read −6.4 (6.4 in the turn's direction). Likeness 0.654, age 42.
+  - Sub-shape: **sign reversal.** She turns backwards at the nearer point; CH04 and CH11 only stay flat.
+  - **Age climb:** +14 years over 17.8°, about 7.9 years per 10° against the calibration's 0.85 (about nine times). That is the second reason for pose control. Both notes are on her row (pose_notes).
+- **CH13: held, hold:bistable, bistable_probe_under_30_at_60.** Seed 7010. 2 renders, no draw, no control.
+  - −42.18 read −28.5 (in direction, 1.5 under the band floor). Likeness 0.615, age 27, coverage 0.999.
+  - −60 read −21.1. Likeness 0.574, age 28.
+  - Sub-shape: **turn-back.** Past 42.18, more turn gives less yaw. Age is flat.
+  - The rate at the probe turn is 0.676° per degree, so a linear 33 would need about 48.8. The 60 point shows the line does not hold. No sweep ran. Notes are on her row.
+- Count: 9 after CH12, 10 after CH13. **10-hold stop, exit 9.** By type: skipped 2 (CH09, CH09), bistable 5 (CH04, CH10, CH11, CH12, CH13), identity 3 (CH06, CH07, CH08). One more hold is the 11th, which triggers a rebuild.
+- Tripwire: CH12 and CH13 bistable, no frontal hold; CH14 did not run. The window is unresolved.
+- Probe-seed fallback: not used (no sweep ran).
+- Timing: CH12's first probe render took 170.2 s, then 62.0, 60.0 and 59.4. Cold start versus contention is still open: the first render of a new process would settle it.
+- Gate 0: 4 renders, none failed, nothing deleted.
+- Locks: 68 unchanged at 09:44:47. Stray: none. CH09's two rows: 1ba4743f.
+- The pose_notes were added to rows 16 and 17 after the run stopped, with no writer running. Rows 1 to 15 are byte-identical, and repose_check.py passes at 10 held.
+- Cost: 4 renders, about 0.05 dollars.
+- Data: ladder-run5.jsonl, rows-after-run5.jsonl (with the notes), sweep-after-run5.jsonl, timing-after-run5.jsonl, ladder-run5.log (onnxruntime CUDA-provider noise filtered).
