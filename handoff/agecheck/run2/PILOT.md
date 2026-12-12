@@ -1,0 +1,46 @@
+# Pilot record (retrain on both_neg captions), 2026-12-12
+
+Pod d3vl36351595bb, RTX PRO 4500, $0.72/h. Scores from `logs/agecheck2/verdict/<tag>/CHNN/scores.json` and the lab lock's `verify/report.json` and `check-dry.json` on the volume.
+
+## 01:50 check: the render path carries the fix
+
+`throwaway-A/CH16/scores.json`, read before any CH09/CH33 pilot frame rendered (CH09 was still training):
+- family `both_neg`
+- subject: "adult Indigenous Amazonian Brazilian woman in her early thirties, with Indigenous Amazonian Brazilian facial features, mature face, defined jaw, no baby fat"
+- extra negative: "child, teen, baby face, youthful"; the full negative ends "…, child, teen, baby face, youthful"
+- lock: the lab lock `work/16-bhavani/lab/throwaway/lora/rotn16.safetensors`, weight 0.85
+
+Column D (`throwaway-D`) carries the live slot ("adult … woman age 27, in her late 20s …") and no extra negative, as designed. **PASS; the pilot was not halted.**
+
+## Throwaway: CH16 on both_neg captions
+
+| Column | front 1013 | front 1513 | 3q 1013 | 3q 1513 | mean | gate 0 |
+|---|---|---|---|---|---|---|
+| A (lab lock + both_neg) | 28 | 32 | **27** | 33 | **30.0** | 4/4 pass |
+| D (lab lock + live slot) | 25 | 31 | 26 | 28 | 27.5 | 4/4 pass |
+
+Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046, bare 0.0.
+
+- **verify.py:** locked True. Best epoch 4: mean ArcFace 0.694, hero mean 0.53 (HERO bar 0.50), min 0.523, 11 faces.
+- **idcheck.py:** accepted True (body, expression, neck and age all ok). Neck 0.556 against the 0.68 cap.
+- Resume check: the rerun printed "16 checkpointed (d04e5b3e…); skipped". PASS.
+
+**Keep decision: HELD, not installed.**
+- Three conditions: gate 0 on all four A frames (pass); face model ≥ 28; verify locked and idcheck accepted (pass).
+- Face model: the mean is 30.0, but frame 3q-1013 reads 27.
+- Read as a mean, all three pass. Read per frame, the face-model condition fails.
+- The order says "only if", and step 6 reads per frame. The live CH16 lock (`work/16-bhavani/lora/rotn16.safetensors`) is untouched. The lab lock stays on the volume with its sha in the manifest, pending the owner's reading.
+
+## Measured durations (file mtimes)
+
+| Step | From → to | Minutes |
+|---|---|---|
+| Set and captions | 00:37:18 → about 00:39 | ~2 |
+| Training (8 epochs) | about 00:39 → 01:18:21 | ~39 |
+| verify.py | 01:18:21 → 01:27:48 | 9.5 |
+| idcheck.py | 01:27:49 → 01:41:46 | 13.6 (its own log: 13.6) |
+| A and D frames (8 renders) | 01:42:19 → 01:44:21 | 2.0 |
+
+- **verify + idcheck: 23.4 minutes measured.** This replaces the 35-minute guess.
+- Scoring one lock (verify, idcheck and the frames) takes 25.4 minutes.
+- The whole throwaway took 67 minutes, about $0.81 at $0.72/h.
