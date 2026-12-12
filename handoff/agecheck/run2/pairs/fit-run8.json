@@ -1,0 +1,260 @@
+{
+ "pairs": 4,
+ "carried": 4,
+ "in_fit": 6,
+ "skipped_body": [
+  {
+   "character": "CH00",
+   "anchor": "body-34",
+   "why": "non-monotonic",
+   "series": [
+    [
+     25.0,
+     15.7
+    ],
+    [
+     40.0,
+     20.9
+    ],
+    [
+     50.0,
+     24.8
+    ],
+    [
+     55.0,
+     1.9
+    ],
+    [
+     60.0,
+     0.3
+    ],
+    [
+     65.0,
+     -0.8
+    ],
+    [
+     70.0,
+     4.3
+    ]
+   ]
+  },
+  {
+   "character": "CH01",
+   "anchor": "body-34",
+   "why": "no own body-34 calibration (calibration-CH01.json)",
+   "series": []
+  },
+  {
+   "character": "CH02",
+   "anchor": "body-34",
+   "why": "no own body-34 calibration (calibration-CH02.json)",
+   "series": []
+  }
+ ],
+ "slope_per_deg": 0.0018,
+ "per_10": 0.018,
+ "r": 0.116,
+ "tracks": false,
+ "respec": {
+  "rate_range_per_10": [
+   0.0009,
+   0.0317
+  ],
+  "rate_range_new_scale_per_10": [
+   0.0009,
+   0.0317
+  ],
+  "new_scale_pairs_in_fit": 3,
+  "carried_pairs_in_fit": 3,
+  "cast_rate_per_10": null,
+  "cast_rate_note": "set by the owner from the new-scale pairs; not computed here",
+  "pooled_new_scale_per_10_not_a_rate": 0.0191,
+  "pooled_with_carried_per_10_floor": 0.0171,
+  "rate_min": 0.0009,
+  "rate_max": 0.0317,
+  "rate_spread_x": 35.2,
+  "offset_mean": -0.012,
+  "offset_mean_valid": -0.018,
+  "note_rate": "control and re-posed share the skeleton's scale, so size cancels within a pair; the rate itself depends on the scale, and carried (scale 1.0) rates are biased low",
+  "pairs": [
+   {
+    "character": "CH00",
+    "anchor": "face-34",
+    "offset": 0.001,
+    "offset_provisional": true,
+    "size_ratio": 1.058,
+    "skeleton_scale": 0.8333,
+    "carried": false,
+    "size_floor_applied": null,
+    "drop": 0.109,
+    "gain": 34.4,
+    "rate_per_10": 0.0317,
+    "drop_in_noise": false,
+    "drop_from_live": 0.108
+   },
+   {
+    "character": "CH01",
+    "anchor": "face-34",
+    "offset": -0.018,
+    "offset_provisional": false,
+    "size_ratio": 1.038,
+    "skeleton_scale": 0.8333,
+    "carried": false,
+    "size_floor_applied": null,
+    "drop": 0.084,
+    "gain": 34.1,
+    "rate_per_10": 0.0246,
+    "drop_in_noise": false,
+    "drop_from_live": 0.102
+   },
+   {
+    "character": "CH03",
+    "anchor": "face-34",
+    "offset": -0.085,
+    "offset_provisional": true,
+    "size_ratio": 0.923,
+    "skeleton_scale": 0.8333,
+    "carried": false,
+    "size_floor_applied": null,
+    "drop": 0.003,
+    "gain": 34.3,
+    "rate_per_10": 0.0009,
+    "drop_in_noise": true,
+    "drop_from_live": 0.088
+   },
+   {
+    "character": "CH00",
+    "anchor": "face-34",
+    "offset": 0.004,
+    "offset_provisional": true,
+    "size_ratio": null,
+    "skeleton_scale": 1.0,
+    "carried": true,
+    "size_floor_applied": null,
+    "drop": 0.073,
+    "gain": 33.5,
+    "rate_per_10": 0.0218,
+    "drop_in_noise": false,
+    "drop_from_live": 0.069
+   },
+   {
+    "character": "CH01",
+    "anchor": "face-34",
+    "offset": -0.017,
+    "offset_provisional": true,
+    "size_ratio": null,
+    "skeleton_scale": 1.0,
+    "carried": true,
+    "size_floor_applied": null,
+    "drop": 0.049,
+    "gain": 27.8,
+    "rate_per_10": 0.0176,
+    "drop_in_noise": false,
+    "drop_from_live": 0.066
+   },
+   {
+    "character": "CH00",
+    "anchor": "body-34",
+    "offset": 0.045,
+    "offset_provisional": true,
+    "size_ratio": null,
+    "skeleton_scale": 1.0,
+    "carried": true,
+    "size_floor_applied": null,
+    "drop": 0.02,
+    "gain": 33.6,
+    "rate_per_10": 0.006,
+    "drop_in_noise": false,
+    "drop_from_live": -0.025
+   }
+  ],
+  "note": "drop_from_live = -offset + rate x gain holds per pair by construction"
+ },
+ "labels": [
+  {
+   "character": "CH00",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken",
+   "carried": false
+  },
+  {
+   "character": "CH01",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken",
+   "carried": false
+  },
+  {
+   "character": "CH03",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken",
+   "carried": false
+  },
+  {
+   "character": "CH03",
+   "anchor": "body-34",
+   "in_fit": false,
+   "prompt_confounded": true,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken",
+   "carried": false
+  },
+  {
+   "character": "CH00",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken",
+   "carried": true
+  },
+  {
+   "character": "CH01",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "band_edge",
+   "carried": true
+  },
+  {
+   "character": "CH00",
+   "anchor": "body-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "not_needed",
+   "carried": true
+  },
+  {
+   "character": "CH01",
+   "anchor": "body-34",
+   "in_fit": false,
+   "prompt_confounded": false,
+   "skeleton_confounded": true,
+   "non_monotonic": false,
+   "retry": "cap",
+   "carried": true
+  }
+ ],
+ "pair_states": {
+  "held": 4
+ },
+ "pairs_held": 4,
+ "held_stop": false
+}

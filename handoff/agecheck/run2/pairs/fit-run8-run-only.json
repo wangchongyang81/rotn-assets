@@ -1,0 +1,76 @@
+{
+ "pairs": 2,
+ "in_fit": 2,
+ "slope_per_deg": 0.0833,
+ "per_10": 0.833,
+ "r": 1.0,
+ "tracks": true,
+ "respec": {
+  "rate_range_per_10": [
+   0.0246,
+   0.0317
+  ],
+  "cast_rate_conservative_per_10": 0.0317,
+  "pooled_per_10_not_a_rate": 0.0282,
+  "rate_min": 0.0246,
+  "rate_max": 0.0317,
+  "rate_spread_x": 1.3,
+  "offset_mean": -0.008,
+  "offset_mean_valid": -0.018,
+  "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate",
+  "pairs": [
+   {
+    "character": "CH00",
+    "anchor": "face-34",
+    "offset": 0.001,
+    "offset_provisional": true,
+    "size_ratio": 1.058,
+    "skeleton_scale": 0.8333,
+    "drop": 0.109,
+    "gain": 34.4,
+    "rate_per_10": 0.0317,
+    "drop_in_noise": false,
+    "drop_from_live": 0.108
+   },
+   {
+    "character": "CH01",
+    "anchor": "face-34",
+    "offset": -0.018,
+    "offset_provisional": false,
+    "size_ratio": 1.038,
+    "skeleton_scale": 0.8333,
+    "drop": 0.084,
+    "gain": 34.1,
+    "rate_per_10": 0.0246,
+    "drop_in_noise": false,
+    "drop_from_live": 0.102
+   }
+  ],
+  "note": "drop_from_live = -offset + rate x gain holds per pair by construction"
+ },
+ "labels": [
+  {
+   "character": "CH00",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken"
+  },
+  {
+   "character": "CH01",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken"
+  }
+ ],
+ "pair_states": {
+  "held": 4
+ },
+ "pairs_held": 4,
+ "held_stop": false
+}

@@ -1239,3 +1239,43 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
 - Negative path works: −45.7° first, then the retry gave −35.0° at ArcFace 0.603, age 31.
 - Control failed size (0.923); offset −0.085 is provisional.
 - Drop 0.003 at a gain of 34.3; in the fit; pair row held.
+
+## Run 8 (2026-12-12, 06:53–07:10; src 500e517, fit at b1f451d; skeleton scale 1/1.2)
+
+Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combined, render-free), `fit-run8-run-only.json` (the run's own fit, CH00 and CH01 face only), `carried-run8.jsonl`, `probe-CH00-body-34-s7040-x0.833-run8.json` (turns 55–70 merged), `calibration-CH02-s7011-fail-run8.json`, `timing-run8.jsonl`. Every phase: locks unchanged, STRAY none.
+
+**CH00 body-34 probe, seed 7040, at true scale: every turn fails on yaw.**
+- Turn 55: yaw 1.9, coverage 0.621, ArcFace 0.570, age 31.
+- Turn 60: yaw 0.3, coverage 0.693, ArcFace 0.594, age 29.
+- Turn 65 (pre-decided escalation): yaw −0.8, coverage 0.617, ArcFace 0.572, age 34.
+- Turn 70: yaw 4.3, coverage 0.315, ArcFace 0.570, age 32. It fails coverage as well: the face box sits 25 px lower, so the frame shows less outfit.
+- **CH00 body-34's calibration at the new scale is non-monotonic: 15.7, 20.9, 24.8, 1.9, 0.3, −0.8, 4.3 at turns 25 to 70.** Past turn 50 the head falls back to frontal. **CH00 body is out.** Body pairs stay for characters whose own calibration passes (`fit.json` `skipped_body`).
+- The coverage expectation was backwards (owner). Coverage rose as the head went frontal. Coverage and yaw anti-correlate at the cliff, so coverage cannot guard it.
+- The cliff is CH00's own: CH03 body-34 read 35.2° at turn 50 at the same scale.
+- Observation, not a proposal: run 5 (scale 1.0, seed 7040) also fell to 2.7 at turn 55, while seed 7041 at turn 55 read 34.0 (run 7). The fall at this seed holds at both scales.
+- Age reads at these deep turns (31, 29, 34, 32, against 27 in run 5) are noise per the owner's ruling. A single deep-turn age read is not reliable.
+
+**CH02, second seed (7011), face-34, a method test: FAIL LOUD, non-monotonic, 14.9 / −2.9 / 0.6.** Three seeds, the same shape (16.6/−0.4/3.2, 14.4/−1.4/4.5, 14.9/−2.9/0.6). **CH02 is closed**; her age reads 41–42, so she would not have shipped whatever the seed gave. No fourth seed.
+
+**CH00 face-34, re-run at true scale (target 37.5):**
+- Turn 47.5 gave 38.5° at ArcFace 0.555. In band but under her bar, so it was eased to 44.0, which gave 36.5° at 0.538 (coverage 0.801, age 25).
+- Control 0.647 at 2.1° (age 38); no-skeleton shift −0.018.
+- **Offset +0.001. Drop 0.109 at gain 34.4, 0.032 per 10°. Held, 0.012 under the 0.55 floor.**
+- **Size check: the control came out 17.4 px over the asked 302.5 px (ratio 1.058) against a 15.1 px tolerance. By the pre-registered rule this offset is provisional.** The owner called +0.001 the validation of the scale fix. The control is 0.8% over the line, and a larger control face usually reads higher, so the true offset may be a little below zero. Flagged to the owner.
+
+**CH01 face-34, re-run at true scale:**
+- Turn 47.5 gave 29.3° at ArcFace 0.567 (age 27), 0.7° under the band. The correction retry at turn 57.3 gave 35.2° at **0.484, under the 0.50 absolute stop** (coverage 0.866, age 24). Lab render only, held, never kept or sent.
+- Control 0.568 at 1.1° (age 27); no-skeleton shift +0.009.
+- **Offset −0.018, valid** (size 1.038: 7.5 px over the asked 196.4, inside 9.8). Unchanged from −0.017 at the old scale. **Drop 0.084 at gain 34.1, 0.025 per 10°.** Held.
+- Her first try supports the 30° target: just under 30° she stayed over the floor.
+
+**Combined fit, render-free (`pairs.py fit`, from pairs.jsonl and carried.jsonl):**
+- New-scale per-pair rates per 10°: **CH00 face 0.032, CH01 face 0.025, CH03 face 0.001** (drop 0.003, inside the 0.006 noise band). The range is 0.001–0.032; without the noise pair, 0.025–0.032.
+- Carried pairs (scale 1.0; spread only, biased low): CH00 face 0.022, CH01 face 0.018, CH00 body 0.006. CH01 body is skeleton-confounded and not in the fit.
+- **The scale factor repeats across characters: CH00 face 0.032/0.022 = 1.45, CH01 face 0.025/0.018 = 1.40.** An observation for the owner, not applied to anything.
+- **No cast rate is set** (`cast_rate_per_10: null`); the owner sets it from the new-scale pairs. Pooled new-scale 0.019 (not a rate; it includes the noise pair). Pooled with carried pairs 0.017, labelled a floor.
+- Valid offsets at true scale: CH01 face −0.018, CH03 body −0.052. Provisional: CH00 face +0.001, CH03 face −0.085.
+- Pair rows at true scale: 4 of 4 held (CH00 face, CH01 face, CH03 face, CH03 body). Held stop not reached.
+- Body pairs skipped by the own-calibration rule: CH00 (non-monotonic), CH01 and CH02 (no own body calibration). CH03 body's run 7 record stands as recorded: it used CH00's calibration before the rule, and it is prompt-confounded and out of the fit.
+
+**Cost.** Run 8: 15 renders, 14.9 GPU minutes (probe 4, CH02 calibration 3, face pairs 8; the fit renders nothing). Pod nojaetf4iio3my (RTX PRO 4500, 0.72 dollars an hour) has been up since 04:31:55, about 1.95 dollars at 07:14. No deletion is scheduled.

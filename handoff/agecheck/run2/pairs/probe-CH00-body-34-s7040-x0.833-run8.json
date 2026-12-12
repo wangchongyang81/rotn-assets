@@ -1,0 +1,119 @@
+{
+ "character": "CH00",
+ "anchor": "body-34",
+ "live": {
+  "seed": 7040,
+  "arc": 0.593,
+  "yaw": 0.8,
+  "box": [
+   403.5,
+   160.6,
+   574.7,
+   387.2
+  ],
+  "master_box": [
+   605.2,
+   240.9,
+   862.1,
+   580.7
+  ],
+  "face_share": 0.148,
+  "centre_share": 0.178
+ },
+ "recrop": null,
+ "probes": [
+  {
+   "turn": 55.0,
+   "torso": 38.5,
+   "gap": 16.5,
+   "seed": 7040,
+   "skeleton_scale": 0.8333,
+   "kept": true,
+   "yaw": 1.9,
+   "covered": 0.621,
+   "age_est": 31,
+   "under20": 0.0518,
+   "arc": 0.57,
+   "box": [
+    430.4,
+    156.8,
+    593.9,
+    374.6
+   ],
+   "yaw_ok": false,
+   "coverage_ok": true,
+   "lives": false
+  },
+  {
+   "turn": 60.0,
+   "torso": 42.0,
+   "gap": 18.0,
+   "seed": 7040,
+   "skeleton_scale": 0.8333,
+   "kept": true,
+   "yaw": 0.3,
+   "covered": 0.693,
+   "age_est": 29,
+   "under20": 0.0557,
+   "arc": 0.594,
+   "box": [
+    431.9,
+    157.3,
+    594.3,
+    372.9
+   ],
+   "yaw_ok": false,
+   "coverage_ok": true,
+   "lives": false
+  },
+  {
+   "turn": 65.0,
+   "torso": 45.5,
+   "gap": 19.5,
+   "seed": 7040,
+   "skeleton_scale": 0.8333,
+   "kept": true,
+   "yaw": -0.8,
+   "covered": 0.617,
+   "age_est": 34,
+   "under20": 0.0393,
+   "arc": 0.572,
+   "box": [
+    431.0,
+    158.4,
+    593.3,
+    373.3
+   ],
+   "yaw_ok": false,
+   "coverage_ok": true,
+   "lives": false
+  },
+  {
+   "turn": 70.0,
+   "torso": 49.0,
+   "gap": 21.0,
+   "seed": 7040,
+   "skeleton_scale": 0.8333,
+   "kept": true,
+   "yaw": 4.3,
+   "covered": 0.315,
+   "age_est": 32,
+   "under20": 0.0652,
+   "arc": 0.57,
+   "box": [
+    447.1,
+    183.6,
+    601.4,
+    387.5
+   ],
+   "yaw_ok": false,
+   "coverage_ok": false,
+   "lives": false
+  }
+ ],
+ "living_turns": [],
+ "merged_from": [
+  "t5560 (06:53 probe)",
+  "t6570 (07:07 probe)"
+ ]
+}
