@@ -491,3 +491,19 @@ Not decided here. Until the owner decides, the bar stands as coded.
 - Total about 52 min, **about 0.62 dollars**.
 
 **Whole pilot:** throwaway 16, pilot 09 and pilot 33, from the first training to PILOT DONE at 03:56:26.
+
+## Proof frame (03:59 to 04:01 UTC): the 3q wording does not turn the head
+
+This is a wording test on CH09's **live** lock, run from the staged source (7854037), with ROTN_REPO pointing at `proof3q/src`.
+- **Controls reproduced.** front 1020 age 34 = reference 34; front 1520 age 31 = reference 31.
+- **PROOF3Q exit 1, a hold.** Both 3q frames are held as **"yaw outside 30–45"**. This is **neither a floor miss nor below the absolute stop**: identity cleared, the head did not turn.
+  - 3q 1020: yaw **17.7** (its front frame 17.5); arc 0.627, which passes the proof frame's 0.55 bar and is 0.030 under the 0.657 target; front arc 0.723, so 3q minus front is −0.096; age 35.
+  - 3q 1520: yaw **15.2** (its front frame 20.6); arc 0.670, which passes 0.55 and is 0.013 over 0.657; front arc 0.732, so 3q minus front is −0.062; age 39.
+- **SUPPRESS exit 0.** It printed "anchors (lab lab/yawproof2/anchors, shot face-34): single-shot trial; incomplete-set exit suppressed as expected".
+
+**What this means:**
+- **The fix failed on yaw.** This is not the pre-registered identity-only hold, which needed yaw in band. The 3q frames turn no further than the front frames: +0.2° at seed 1020 and −5.4° at seed 1520. "Three-quarter view … head turned to one side, eyes looking past the camera", plus `NEG_3Q`, does not move the head on this checkpoint and lock.
+- **No preview points.** The yaw gain is about 0 or negative, so drop per 10° is undefined. The arc drop of 0.06–0.10 between front and 3q frames is not from the turn. It comes with the change of framing (the 3q view is half-body), at about the same yaw.
+  - This bears on the eight-pair fit: a pair whose framing differs carries a 0.06–0.10 drop with no turn, which is three to five times the 0.02 prompt-confounding limit. The pairs must hold framing fixed and vary only the turn. The no-skeleton control is what catches this.
+- **Ages:** 3q 35 and 39 under the new wording, against 28 and 34 under the old. Not compared to 31.75, as ordered; logged only.
+- **For the re-pose:** wording alone does not reach 30–45°. The re-pose needs pose control (the skeleton), and the yaw instrument must confirm every rendered turn. Not decided here; this is the evidence.
