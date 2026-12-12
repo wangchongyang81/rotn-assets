@@ -10,6 +10,11 @@ python ladder_selftest.py normal|heldstop|resume
             mean (age 25, flagged); CH22's best-of-two clears the bar, its mean does not (held, mean_of_three_under_bar);
             CH33's third draw swings 0.08 (held, draw_unstable, though its mean clears); CH07 has no draw (held_skipped,
             predicted). The run goes on to the 8th held and stops to report (exit 9)
+  reaim     re-aim guards (owner, 07:50), per-character yaw responses: CH06 (1.0 x turn) overshoots past 38 and re-aims
+            to 33 (kept); CH10 (0.3) reads under 15, a +10 bump, still under 30 (held, under_band_after_reaim); CH11 (0.6)
+            re-aims proportionally (kept); CH12 (0.5) re-aims past 60, clamped (kept); CH13's re-aimed draw overshoots past 38
+            (held, over_cap_after_reaim); CH22 (0.6, tight) re-aims draw 2, draw 3 at draw 2's turn, mean over draws 2 and 3
+            only; CH33 (0.6, tight; draw 2 six under) re-aims draw 3 from draw 2, clamped at 60
   diagstop  new-scale pairs for CH00 and CH01 read 6 deg above the ladder at its turn: exit 10 after CH01
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
@@ -51,7 +56,10 @@ def fake_anchors(c, shot, lab, env):
     if tag == "draw-1" and cid == "05": return None, (1536, 1920)          # gate 0 kept nothing
     if tag.startswith("draw") and cid == "07": return None, (1536, 1920)   # neither draw
     yaw = (0.8 * abs(t) + 2.0) * (1 if t >= 0 else -1)
-    if tag == "draw-1" and cid == "06": yaw += 7.0 * (1 if t >= 0 else -1)   # overshoot past the 38 cap
+    if cid == "06" and tag.startswith("draw"): yaw = 1.03 * t   # overshoots past the 38 cap; the re-aim lands it at 33
+    K = {"10": 0.3, "11": 0.6, "12": 0.5, "13": 1.05, "22": 0.6, "33": 0.6}
+    if MODE == "reaim" and cid in K and tag.startswith("draw"):
+        yaw = K[cid] * t + (8.0 if cid == "13" and tag == "draw-2" else -6.0 if cid == "33" and tag == "draw-2" else 0.0) * (1 if t >= 0 else -1)
     arc = 0.80 - 0.003 * abs(yaw) + (0.003 if redraw else 0)   # a drop under the cast rate: kept
     if MODE == "heldstop" and tag.startswith("draw"): arc -= 0.06   # the turned draws fall far under the control
     if MODE == "third" and cid == "22" and tag in ("draw-2", "draw-3"): arc -= 0.03   # best clears, mean does not
@@ -92,8 +100,13 @@ assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows), "a row w
 by = {r["character"]: r for r in rows[2:]}; rb = {r["character"]: r for r in recs}
 for r in recs:   # draw 1 at the live seed; any re-draw at the same turn and live seed + 1000; controls at the used seed
     d = r["draws"]; assert d[0]["seed"] == r["live"]["seed"], d
-    if len(d) >= 2: assert d[1]["turn"] == d[0]["turn"] and d[1]["seed"] == r["live"]["seed"] + 1000, d
-    if len(d) == 3: assert d[2]["turn"] == d[0]["turn"] and d[2]["seed"] == r["live"]["seed"] + 2000, d
+    if len(d) >= 2:
+        assert d[1]["seed"] == r["live"]["seed"] + 1000, d
+        reaimed = d[1]["aim"].startswith("reaim")
+        assert reaimed == (d[0]["row"] is not None and not d[0]["in_band"]), d   # re-aim only from a draw out of band
+        assert (d[1]["turn"] == d[0]["turn"]) or reaimed, d
+        assert all(abs(x["turn"]) <= 60 for x in d), d
+    if len(d) == 3: assert d[2]["seed"] == r["live"]["seed"] + 2000, d
     assert len(d) == 3 if r["character"][2:] in LD.THIRD else len(d) <= 2, (r["character"], len(d))
     assert "miss_from_target" in r["yaw_diag"] or not any(x["row"] for x in d), r["yaw_diag"]
     used = d[r["selected"]]["seed"]; cid = r["character"][2:]
@@ -108,7 +121,9 @@ if MODE == "normal":
     assert all(len(rb[c]["draws"]) == 2 and rb[c]["retry"] == "seed_test" for c in ("CH00", "CH01", "CH03"))
     assert rb["CH04"]["retry"] == "not_needed" and len(rb["CH04"]["draws"]) == 1
     assert rb["CH05"]["retry"] == "redraw_gate0" and rb["CH05"]["selected"] == 1 and by["CH05"]["state"] == "kept"
-    assert rb["CH06"]["retry"] == "redraw_band" and rb["CH06"]["selected"] == 1 and by["CH06"]["yaw"] < 38, rb["CH06"]
+    assert rb["CH06"]["retry"] == "reaim" and rb["CH06"]["selected"] == 1 and abs(by["CH06"]["yaw"] - 33) < 0.2, rb["CH06"]
+    assert by["CH06"]["turn"] == rb["CH06"]["draws"][1]["turn"] != rb["CH06"]["draws"][0]["turn"], by["CH06"]
+    assert by["CH06"]["aim"] == "reaim_proportional_from_draw_1", by["CH06"]
     assert by["CH07"]["state"] == "held_skipped" and "neither draw" in by["CH07"]["reason"], by["CH07"]
     assert by["CH14"]["rule"] == by["CH27"]["rule"] == "control_exception" and by["CH04"]["rule"] == "control"
     assert by["CH17"]["yaw"] < -30 and rb["CH17"]["turn"] < 0, by["CH17"]
@@ -132,6 +147,18 @@ if MODE == "third":
     assert by["CH33"]["state"] == "held" and by["CH33"]["hold_reason"] == "draw_unstable", by["CH33"]
     assert by["CH33"]["arc"] >= by["CH33"]["bar"] and by["CH33"]["third_swing"] > 0.05, by["CH33"]
     assert by["CH07"]["state"] == "held_skipped" and "predicted" in by["CH07"], by["CH07"]
+if MODE == "reaim":
+    assert code is None, code
+    ok = lambda c: by[c]["state"] == "kept"
+    assert ok("CH06") and ok("CH11") and ok("CH12"), [by[c] for c in ("CH06", "CH11", "CH12")]
+    assert rb["CH10"]["draws"][1]["aim"] == "reaim_bump_plus_10_from_draw_1" and by["CH10"]["hold_reason"] == "under_band_after_reaim"
+    d = rb["CH11"]["draws"]; assert abs(abs(d[1]["turn"]) - abs(d[0]["turn"]) * 33 / abs(d[0]["row"]["yaw"])) < 0.2, d
+    assert abs(rb["CH12"]["draws"][1]["turn"]) == 60 and "clamped_60" in rb["CH12"]["draws"][1]["aim"], rb["CH12"]["draws"]
+    assert by["CH13"]["state"] == "held" and by["CH13"]["hold_reason"] == "over_cap_after_reaim" and len(rb["CH13"]["draws"]) == 2
+    d = rb["CH22"]["draws"]; assert d[1]["aim"].startswith("reaim") and d[2]["aim"] == "same_turn_as_draw_2" and d[2]["turn"] == d[1]["turn"], d
+    assert rb["CH22"]["mean_n"] == 2 and by["CH22"]["judged_on"] == "mean_of_3", rb["CH22"]
+    d = rb["CH33"]["draws"]; assert not d[1]["in_band"] and d[2]["aim"] == "reaim_proportional_clamped_60_from_draw_2" and d[2]["in_band"], d
+    assert rb["CH33"]["mean_n"] == 1 and rb["CH33"]["third_swing"] is None, rb["CH33"]
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
     for c in ("CH00", "CH01"):
