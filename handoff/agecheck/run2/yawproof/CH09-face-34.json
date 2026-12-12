@@ -1,0 +1,3 @@
+{"what": "anchors.py yaw-field proof: CH09 face-34, live lock, code 2bf06f2 (prompt fix included), ROTN_ANCHOR_OUT=lab/yawproof/anchors (live anchors untouched)",
+ "face-34": {"seed": 7010, "arc": 0.586, "nsfw": 0.0001, "bare": 0.0, "under20": 0.1525, "face20": 0.1968, "age_est": 30, "yaw": 22.2, "covered": 0.513, "neck": 0.493},
+ "note": "Exit 3 'incomplete' is expected: a single-shot run into an empty lab dir. The kept row passed gate 0 (anchors.py keeps no gate-0 reject)."}

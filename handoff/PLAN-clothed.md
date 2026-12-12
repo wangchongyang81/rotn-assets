@@ -226,6 +226,16 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 2. **Re-pose** the 63 anchors (step 5).
 3. **Re-gate and re-score** (step 6). The 3q verdict frames are scored through the fixed `verdict.py`.
 
+**Why `verdict.py` is fixed first (restated by the owner).** It is now the **yaw instrument**. The re-pose's acceptance test needs a trustworthy read, so the instrument is fixed before the re-pose. The reason is not that anchors render through it.
+
+**The CH09 proof frame** for the fixed wording is expected to be more turned than her current anchors (23–25°) and her hero (15.6°). That is fine for proving the wording, but it is **not like-for-like against her current anchors**; the anchors catch up after the re-pose.
+
+**`anchors.py` records yaw (added 2bf06f2).** Before this it measured yaw only to rank profile shots and never wrote it.
+- Every kept anchor row in `anchors.json` now carries `yaw` (signed degrees, insightface `pose[1]`).
+- `ROTN_ANCHOR_OUT=<lab path>` renders into a lab dir, so a proof or re-pose trial leaves the live anchors and portraits alone.
+- **Proven on one anchor:** CH09 face-34, live lock, seed 7010. Passes gate 0; face model 30; **yaw 22.2°**; ArcFace 0.586 (`agecheck/run2/yawproof/`).
+- The proof anchor is still short of 30°, the same as her live face-34 (22.9°). Wording through `anchors.py` does not reach three-quarter, which is why the re-pose uses a skeleton.
+
 **Which tool renders what.** The anchors themselves render through `anchors.py`, not `verdict.py`.
 - `anchors.py` already leads with "three-quarter view" and has no camera clause, yet 29 of 34 characters still drew frontal three-quarter anchors. That is why step 5 holds the pose with a skeleton.
 - `verdict.py` is the lens the re-posed characters are **scored** through, so its fix still comes first.
