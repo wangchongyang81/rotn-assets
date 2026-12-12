@@ -605,3 +605,14 @@ It is a canonical compact form, written on the pod and copied here. **Its sha256
 - **4:** CH09, CH18, CH22.
 
 Laughter is held by every one of the six. The prerequisite in "Expression bar decided" is closed.
+
+## Pod deleted (04:21 UTC)
+
+- **Pod d3vl36351595bb** (rotn-clothed-agecheck, RTX PRO 4500, 0.72 dollars an hour) was deleted after the results above were pushed (24ce6dd). **get-pod returns 404.**
+- **Correction:** `/workspace` on this pod was the owner's network volume **39dhm3ia6u**, which survives pod deletion. The results were not at risk, but they were pushed first as ordered.
+  - The volume still holds `exprlive/` and `proof3q/`: staged sources, logs and counts, all small. No lock was changed.
+- **Cost.**
+  - Uptime 22:59:25 (2026-12-11) to about 04:21: about 5.36 h, so **about 3.86 dollars of GPU** at 0.72 dollars an hour, plus disk (40 GB, a few cents).
+  - RunPod billing showed **3.14 dollars** at 04:20, for 4.33 h billed. It lags; the uptime figure is the expected final.
+- **Self-check row 6 (pod deleted, confirmed 404): PASS.**
+- The next pod is limited to the skeleton build, then the eight pairs with the framing-matched control. Its hourly price is stated before it is created.
