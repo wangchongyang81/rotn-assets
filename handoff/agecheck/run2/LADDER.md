@@ -43,7 +43,11 @@ The age slot does not hold the winning string, so R3b is not a no-op.
 | R3b | 1 | same | same | same | lab `age-r3a` | front 1509 | 23 | +1 (vs R1 −1) | 0.066 / 0.017 | no |
 | R3b | 1 | same | same | same | lab `age-r3a` | 3q 1009 | 22 | 0 (vs R1 −4) | 0.079 / 0.014 | no |
 | R3b | 1 | same | same | same | lab `age-r3a` | 3q 1509 | 23 | +1 (vs R1 0) | 0.044 / 0.008 | no |
-| R3b | 2 | "adult Vietnamese woman with Vietnamese facial features, youthful-looking face, soft rounded cheeks" in the 72 captions | at render: R1's (negates it) | same as R1 | lab `age-r3b` | running (started 23:53 UTC) | | | | |
+| R3b | 2 | "adult Vietnamese woman with Vietnamese facial features, youthful-looking face, soft rounded cheeks" in the 72 captions | at render: R1's (negates the age words, not the shape words) | same as R1 | lab `age-r3b` | front 1009 | 23 | +1 (R1 0, a1 0) | 0.062 / 0.009 | no |
+| R3b | 2 | same | same | same | lab `age-r3b` | front 1509 | 24 | +2 (R1 0, a1 +1) | 0.047 / 0.012 | no |
+| R3b | 2 | same | same | same | lab `age-r3b` | 3q 1009 | 22 | 0 (R1 −4, a1 0) | 0.075 / 0.011 | no |
+| R3b | 2 | same | same | same | lab `age-r3b` | 3q 1509 | 23 | +1 (R1 0, a1 0) | 0.041 / 0.012 | no |
+| R3b | 2-diag | same lock | R1's + "soft rounded cheeks, rounded cheeks, soft cheeks" | same | lab `age-r3b` | front 1009 / 1509 / 3q 1009 / 3q 1509 | 23 / 23 / 22 / 22 | +1 / +1 / 0 / 0 | 0.057 / 0.026 / 0.088 / 0.047 (face) | no |
 
 **R1 finding.** The string moves the face model: the mean goes from 22 (live hero) to 24.0, with a best frame of 26. The classifier passes every frame. No frame reaches 28, so R1 does not clear. Under the rule "R1 is a predictor, not a gate for R3b", R3b runs anyway.
 
@@ -75,6 +79,45 @@ The age slot does not hold the winning string, so R3b is not a no-op.
 - So the shape words are **not negated**, and they may pull the face young in form while the age words are negated. That is a confound in attempt 2.
 - Attempt 2 was already training, so it was not restarted.
 - It is scored as specified (like-for-like with R1 and attempt 1). It is also scored on the same four frames with "soft rounded cheeks, rounded cheeks, soft cheeks" added to the render negative. That second set is a **diagnostic column only** and does not decide the rung.
+
+## R3b attempt 2 result and the tree (owner rev 4/5)
+
+| | front 1009 | front 1509 | 3q 1009 | 3q 1509 | mean | best |
+|---|---|---|---|---|---|---|
+| live hero (cand-1009) | 22 | | | | | |
+| R1 (live lock, both_neg prompt) | 23 | 24 | 26 | 23 | 24.0 | 26 |
+| attempt 1 (both_neg in captions) | 23 | 23 | 22 | 23 | 22.75 | 23 |
+| **attempt 2** (truthful youth wording in captions) | 23 | 24 | 22 | 23 | **23.0** | 24 |
+| attempt 2, shape words negated (diagnostic) | 23 | 23 | 22 | 22 | 22.5 | 23 |
+
+Every frame of both attempts and the diagnostic passes gate 0.
+
+**Shape-word rule:** the specified frames fail, and so do the negated ones. The diagnostic does not decide the rung, so the route is judged on the specified wording. Negating the shape words did **not** help here (22.5 against 23.0).
+
+**Tree applied:** attempt 2's mean is 23.0. That is above attempt 1's 22.75 and below 28, so the **captions route is alive**.
+- **CH11 is R4-pending.** The pilot starts at once on CH09 and CH33. Attempt 2 is the better variant, so CH33 takes the youth wording and CH09 takes both_neg.
+- **Size of the improvement:** one frame, by one year (front 1509, 23 → 24). That is within the read's integer step.
+- **Neither attempt beats R1** (24.0), the same lock with the prompt alone. By the rev-5 deploy rule, neither CH11 lock would deploy; CH11 is "prompt sufficient" at 24.0, still under 28.
+
+**R4 options for CH11:**
+- (a) rebuild on an older base model;
+- (b) caption the target, not the truth: "mature face, defined jaw, strong cheekbones".
+
+Not started.
+
+## Live-lock baselines for the pilot (columns B and C), scored 2026-12-12
+
+B is the live lock with the live slot, on the four verdict frames. C is the live lock with the both_neg prompt. Frames marked † failed gate 0 and were deleted; their scores are kept.
+
+| Char | B front h / h+500 / 3q h / 3q h+500 | B mean | C front h / h+500 / 3q h / 3q h+500 | C mean |
+|---|---|---|---|---|
+| CH11 (seeds 1009/1509) | 21† / 22 / 23 / 22 | 22.0 | 23 / 24 / 26 / 23 (R1) | 24.0 |
+| CH09 (1020/1520) | 25 / 28† / 26 / 27 | 26.5 | 34 / 31 / 28 / 34 (clothed verdict) | 31.75 |
+| CH33 (1038/1538) | 23 / 20† / 22 / 22 | 21.75 | 25 / 27 / 23 / 23 | 24.5 |
+
+**Finding.** Each of the three **live locks with the live slot produced one frame that gate 0 turns down**: CH11 face classifier 0.54, CH09 0.60, CH33 age 20.
+- With the both_neg prompt, the same locks produced no gate failure, and every mean rose 2–5 years.
+- B's front frame at the hero seed is **not** the hero image: the verdict framing differs from the candidate prompt (CH09: 25 here, 28 for her hero).
 
 ## Prediction, stated before R3b scores
 

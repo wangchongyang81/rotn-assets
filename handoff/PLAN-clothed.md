@@ -53,6 +53,14 @@ GPU cost is at the current pod rate ($0.72/h).
   - So if attempt 2 is the better one: CH33 (reads 23, like CH11) takes attempt 2's wording, and CH09 (reads 28) takes both_neg in captions, because captioning her as youthful-looking would be false.
   - The driver takes the wording as `CAPTION_MODE` (`both_neg` or `youth`).
 
+**Shape-word rule for the rung (owner rev 5).**
+- Attempt 2 is scored as specified **and** with its youth shape words ("soft rounded cheeks, rounded cheeks, soft cheeks") added to the render negative.
+- If the specified frames fail and the negated frames clear, the negated result **is the rung's result**, logged as **"cleared with shape words negated"**: same caption set, one confound removed.
+- If both fail, the route is judged on the specified wording.
+
+**Caption rule for the cast fix (owner rev 5).** Any **shape word that describes youth** (soft, rounded, cheeks, baby fat and the like) that a caption names must be **negated at render alongside the age tokens**, or it fights them. This applies to every caption set the cast fix writes, not as a one-off.
+- So the `youth` wording renders with "soft rounded cheeks, rounded cheeks, soft cheeks" in the negative, next to "child, teen, baby face, youthful".
+
 **R4 options, if CH11 goes to R4.**
 - **(a) Rebuild on an older base model** (the original R4).
 - **(b) Caption the target, not the truth:** "mature face, defined jaw, strong cheekbones". This was not tried, because the cap is 2 attempts. It is offered here as an R4 option, not as attempt 3.
@@ -106,7 +114,12 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 **Note on what A against B measures.** It mixes a prompt change with a lock change. A lock can pass it while doing worse than the live lock on the same prompt.
 - Attempt 1 would pass (22.75 against 22) while losing to C (24.0).
 - Column C is that comparison, and C needs no retrain.
-- So where A beats B but loses to C, the owner's rule applies: the pilot lock is deployed, and C is logged as the **stronger variant**.
+**Deploy rule (owner rev 5): a pilot lock deploys only if it beats C.**
+- C is the free alternative: the live lock with the both_neg prompt, no retrain. It is what the route-dead branch does anyway.
+- **Beating B (the live hero and its siblings) is a precondition, not the test.**
+- **The test:** on the same frames and seeds, no frame of A below C and the mean of A above C's. The lock must also pass gate 0 and the identity checks.
+- **A beats B but loses to C:** logged as **"prompt sufficient, lock not deployed"**. That character takes the prompt-only route, and the lock is strictly worse than doing nothing.
+- **A deployed lock whose mean is within 1 year of C's is flagged:** the lock is doing nothing.
 
 **Baselines (B and C) are scored before the pilot. No baseline, no pilot entry.**
 - C exists for CH11 and CH09.
@@ -121,9 +134,13 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 
 | Age | Identity | Reading | Action |
 |---|---|---|---|
-| holds | passes | string holds | continue; the lock may be deployed (owner rule: CH09's lock is deployed if it beats B, even if it loses to C) |
+| holds | passes | string holds | continue; the lock deploys only if A beats C (deploy rule) |
 | holds | fails (e.g. CH09's expression) | **not a string drop**; a separate defect | log it for separate repair; the pilot continues; the lock is **not deployed** (a lock that misses the identity checks does not replace the live one) |
 | drops | any | **string drop** | **stop the pilot**, report all three on both dimensions, wait |
+
+**CH09 dropout.** If CH09's lock fails the face or identity checks, the pilot is CH33 alone. That is n=1 for the generalisation question, so it is **reported before the other 31**, with no rollout on one character.
+
+**Cap.** The 30 h wall-clock cap governs the pilot too. Past it, the current lock finishes and is checkpointed, then the run is killed and reported. The pod is deleted when no pilot work remains.
 
 **After the pilot:** every pilot character holds on age → report both dimensions for each and wait for the owner's go before the other 31. Any age drop → stop, report, wait.
 
