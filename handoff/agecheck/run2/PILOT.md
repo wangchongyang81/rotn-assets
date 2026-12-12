@@ -1048,3 +1048,30 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
 - The body calibration is narrowed to turns 25, 40 and 50 (17.0 < 28.1 < 33.9 on these readings). It still sets the retry correction and the low-yaw control's turn.
 - **Pair rows now need coverage of at least 0.45 to count as kept, on both shots, as a kept anchor does.** Coverage and age read are recorded on every pair row.
 - The body re-calibration re-renders those three turns, so it also checks body reproducibility.
+
+## Face pairs and CH02's calibration (05:52 to 06:05:34, 8ba561b, face-34 only)
+
+**CH00 face calibration: 19.2, 32.0, 39.5,** the fourth identical reading.
+
+**CH00 face-34 pair reproduces run 3 exactly:**
+- offset +0.004, drop 0.073, gain 33.5;
+- prompt shift −0.018;
+- retry taken; pair row held.
+- **The pair-level determinism check passes.**
+
+**CH01 face-34 pair reproduces run 3 exactly:**
+- offset −0.017, drop 0.049, gain 27.8;
+- prompt shift +0.009;
+- no retry (band edge); pair row held.
+
+**CH02 face calibration, skeleton placed for a 0.22 face share (scale 0.721): 16.6, −0.4, 3.2 at turns 25/40/55. FAIL LOUD, non-monotonic.** No calibration-CH02.json, so her pairs cannot run.
+- Her head turns at 25 (16.6, close to CH00's 19.2), then falls back to frontal by turn 40. That is earlier than CH00's body, which held to turn 50.
+- **The test did not reach 0.22.** The model drew her face larger than the skeleton asked: a face box of 348 canvas px at turn 25 and 341 at turn 40, about 0.27 of the frame, against the 282 px (0.22) the skeleton drew. CH00's body renders show the same overshoot, about 1.24×. So the crop moved from 0.305 to about 0.27, not to 0.22.
+- As tested (0.305 down to about 0.27), the smaller crop did not make her turn. Whether a true 0.22 would is untested.
+- Torso gap at turn 40 is 12°, which CH00 survives on both shots. So the gap does not explain her failure either.
+- **Side readings, lab only:**
+  - age read 47, 40, 37;
+  - under-20 probability 0.084, 0.152, 0.183, rising with the turn;
+  - coverage 0.989, 0.991, 0.933;
+  - ArcFace 0.628, 0.658, 0.562.
+  - Gate 0 passed all three.
