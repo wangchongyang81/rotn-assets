@@ -264,7 +264,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - A missing `arc` field is never read as a pass.
 
 **Proof-frame bar (fixed `verdict.py` wording, CH09 3q): two parts, both judged.**
-- **Yaw 30–45° and ArcFace ≥ 0.55 (floor), reported against the 0.657 target and her front frame's ArcFace.** Her front frame's ArcFace is reported beside it for context.
+- **Yaw 30–45° and ArcFace ≥ 0.55 (floor), reported against the 0.657 target and her front frame's ArcFace.**
 - If it turns but falls under 0.55, the wording buys angle at the cost of the face. It is not used alone, both numbers are reported, and the work holds for the skeleton.
 - Outside 30–45°: the yaw is reported, and the work holds.
 
