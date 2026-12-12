@@ -9,9 +9,13 @@ replaced render() whole, conversion included, and so passed a bug that the first
   badframe  no control frames; two pairs in, the run stops (exit 4)
   heldstop  every re-posed anchor misses its identity bar: 8 of 8 held, the fit is still written, then exit 7
   resume    the first run is killed mid-pair; the rerun keeps the finished pairs and renders none of them again
+  noturn    CH02's head ignores the skeleton (yaw 5 whatever the turn): the correction retry would pass 1.5x the base
+            turn, so no retry ("cap"); both CH02 pairs are skeleton-confounded and out of the fit
+  stopafter ROTN_PAIRS_STOP_AFTER="CH02 body-34": exit 8 after that pair, six records
 In every mode the cast held-count file (CH09's two rows) must come out byte for byte unchanged."""
 import sys, types, json, pathlib, importlib, importlib.util, os
 MODE = sys.argv[1]
+if MODE == "stopafter": os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH02 body-34"
 import tempfile; HERE = pathlib.Path(__file__).resolve(); root = pathlib.Path(tempfile.mkdtemp()); os.chdir(root)
 fake = types.ModuleType("common")
 fake.ROOT = root
@@ -51,6 +55,7 @@ def fake_row(c, shot, tag, posed):
         return {"arc": 0.62 + (0.08 if (c["id"], shot) == ("02", "face-34") else 0.01), "yaw": 9.0, "box": [430, 300, 600, 520]}
     t = fake_anchors.turn
     yaw = 0.8 * t + 2.0
+    if MODE == "noturn" and c["id"] == "02": yaw = 5.0
     framing_off = 1.12 if (MODE == "badframe" or (MODE == "fallback" and tag.startswith("frontal"))) else 1.0
     h = 220 * (framing_off if not tag.startswith("reposed") else 1.0)
     if MODE == "badframe" and not tag.startswith("reposed") and tag.endswith("-2"): h = 220 * 1.12  # rescale never fixes it
@@ -102,7 +107,16 @@ assert len(prows) == len(recs) and all(r["rule"] == "pair" and r["counts_toward_
 assert cast.read_bytes() == before, "the cast held-count file changed"
 fit = json.loads((P.OUT / "fit.json").read_text()) if (P.OUT / "fit.json").exists() else None
 print("pair states", [r["state"] for r in prows], "| fit", fit and {k: fit.get(k) for k in ("in_fit", "pairs_held", "held_stop")})
-want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None}[MODE]
+want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8}[MODE]
+if MODE == "noturn":
+    for r in recs:
+        if r["character"] == "CH02":
+            assert r["retry"] == "cap" and len(r["reposed"]) == 1 and r["skeleton_confounded"] and not r["in_fit"], r
+            assert abs(r["retry_turn_wanted"]) > 1.5 * abs(r["reposed"][0]["turn"])
+        else:
+            assert r["retry"] == "not_needed" and not r["skeleton_confounded"] and r["in_fit"] == (r["prompt_shift"] <= 0.06)
+    assert [l["skeleton_confounded"] for l in fit["labels"]].count(True) == 2
+if MODE == "stopafter": assert len(recs) == 6 and recs[-1]["character"] == "CH02" and recs[-1]["anchor"] == "body-34"
 assert code == want_code, (code, want_code)
 if fit and fit.get("respec"):
     rs = fit["respec"]; assert all(abs(x["drop_from_live"] - (-x["offset"] + x["drop"])) < 0.0015 for x in rs["pairs"]), rs

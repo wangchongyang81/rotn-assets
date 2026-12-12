@@ -38,6 +38,8 @@ BAND, TARGET = (30.0, 45.0), 37.5
 # low-yaw fallback target per shot (owner 04:58): face 12 deg; body 30 deg, because on body-34 a 12 deg target maps to
 # turn 33, inside the step between turn 25 (-4.4) and turn 40 (30.5) where the small head ignores the skeleton
 LOW = {"face-34": 12.0, "body-34": 30.0}
+RETRY_CAP = 1.5   # owner 2026-12-12: a retry's turn may not exceed 1.5x the base turn; at the cap, no retry ("cap")
+STOP_AFTER = os.environ.get("ROTN_PAIRS_STOP_AFTER", "")   # e.g. "CH02 body-34": a planned stop after that pair (exit 8)
 HELD_STOP = 6   # pre-registered (owner 04:58): six or more of the eight pairs held -> the fit fails as a whole; stop before anchor 9
 FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
 PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34")]
@@ -139,6 +141,18 @@ def check_rows(rows_path):
         print(r.stdout + r.stderr, flush=True); sys.exit(r.returncode)
 
 
+def label(rec):
+    """Skeleton-confounded: the re-posed render never turned (final |yaw| under the band), so the pair has no gain to
+    measure, whatever its prompt shift. Non-monotonic: the retry asked for more turn and got less (or the other side)."""
+    ys = [x["row"]["yaw"] for x in rec["reposed"] if x["row"] and x["row"].get("yaw") is not None]
+    rec["skeleton_confounded"] = bool(ys) and abs(ys[-1]) < BAND[0]
+    tr = rec["reposed"]
+    rec["non_monotonic"] = (len(tr) == 2 and len(ys) == 2 and abs(tr[1]["turn"]) > abs(tr[0]["turn"])
+                            and (abs(ys[1]) < abs(ys[0]) or ys[1] * ys[0] < 0))
+    rec.setdefault("retry", "recorded before the retry field")
+    return rec
+
+
 def pair_row(rec):
     """The pair's own re-posed anchor, scored under the flat rule for the record. It does NOT count toward the
     11-held stop (owner 04:58): a held pair still yields yaw and ArcFace and still enters the fit unless
@@ -164,7 +178,7 @@ def run(rows_path):
     have_rows = {(r["character"], r["anchor"]) for r in map(json.loads, PROWS.open())} if PROWS.exists() else set()
     for cid, shot in PAIRS:
         if (f"CH{cid}", shot) in have:
-            rec = have[(f"CH{cid}", shot)]
+            rec = label(have[(f"CH{cid}", shot)])   # labels recomputed in memory for records written before them
             if (rec["character"], shot) not in have_rows:
                 with PROWS.open("a") as f:
                     f.write(json.dumps(pair_row(rec)) + "\n")
@@ -177,18 +191,26 @@ def run(rows_path):
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign}
         # re-posed, one retry with the turn corrected
-        t = turn_for(cal, shot, sign * TARGET); tries = []
+        t0 = t = turn_for(cal, shot, sign * TARGET); tries = []; retry = "not_needed"
         for k in (1, 2):
             r = render(c, shot, f"reposed-{k}", L["seed"], S.skeleton(t, place, shot, (W, H)))
             tries.append({"turn": round(t, 1), "row": r})
+            if k == 2:
+                break
             if r is None or r.get("yaw") is None:
-                continue
+                retry = "taken"; continue
             if BAND[0] <= abs(r["yaw"]) <= BAND[1]:
-                if r["arc"] >= max(FLOOR, L["arc"]) or abs(r["yaw"]) - 3 < BAND[0]:
+                if r["arc"] >= max(FLOOR, L["arc"]):
                     break
-                t += (sign * (abs(r["yaw"]) - 3) - r["yaw"]) / cal[shot]["a"]
+                if abs(r["yaw"]) - 3 < BAND[0]:
+                    retry = "band_edge"; break       # easing 3 deg would leave the band: one identity draw
+                t_new = t + (sign * (abs(r["yaw"]) - 3) - r["yaw"]) / cal[shot]["a"]
             else:
-                t += (sign * TARGET - r["yaw"]) / cal[shot]["a"]
+                t_new = t + (sign * TARGET - r["yaw"]) / cal[shot]["a"]
+            if abs(t_new) > RETRY_CAP * abs(t0):
+                retry = "cap"; rec["retry_turn_wanted"] = round(t_new, 1); break
+            t = t_new; retry = "taken"
+        rec["retry"] = retry
         rec["reposed"] = tries; rp = tries[-1]["row"]; rp_place = place
         # frontal control framed to the re-posed frame, then the low-yaw fallback
         ctl, matched = [], None
@@ -216,15 +238,20 @@ def run(rows_path):
         if matched and rp is not None and rp.get("yaw") is not None and matched["row"].get("yaw") is not None:
             rec["drop"] = round(matched["row"]["arc"] - rp["arc"], 3)
             rec["gain"] = round(abs(rp["yaw"]) - abs(matched["row"]["yaw"]), 1)
-        rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and nk is not None)
+        label(rec)
+        rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and not rec["skeleton_confounded"]
+                             and nk is not None)
         with LOG.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         row = pair_row(rec)
         with PROWS.open("a") as f:
             f.write(json.dumps(row) + "\n")
         print(json.dumps({**{k: rec.get(k) for k in ("character", "anchor", "framing_matched", "drop", "gain", "prompt_shift",
-                                                     "prompt_confounded", "in_fit")}, "pair_state": row["state"]}), flush=True)
+                                                     "prompt_confounded", "skeleton_confounded", "retry", "in_fit")},
+                          "pair_state": row["state"]}), flush=True)
         done.append(rec)
+        if STOP_AFTER == f"CH{cid} {shot}":
+            print(f"PLANNED STOP after CH{cid} {shot} (owner: check CH02 before CH03); rerun to resume", flush=True); sys.exit(8)
         fails_in_a_row = 0 if matched else fails_in_a_row + 1
         if fails_in_a_row >= 2:
             print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
@@ -260,6 +287,8 @@ def run(rows_path):
                          "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
                          "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3), "pairs": per,
                          "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
+    out["labels"] = [{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
+                                             "non_monotonic", "retry")} for r in done]
     states = [json.loads(l)["state"] for l in PROWS.open()]
     held = sum(st in ("held", "held_skipped") for st in states)
     out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held
