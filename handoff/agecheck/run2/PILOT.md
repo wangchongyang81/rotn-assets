@@ -161,3 +161,23 @@ Question: insightface's GPU provider fails to load. If any scored run ever loade
 - **Re-run (normal after an exit 2):** clear the earlier output, then start again. The command is in `run.sh`'s header and in its refusal message:
   `rm -rf /workspace/rotn/logs/agecheck2/verdict/fix3q /workspace/rotn/work/09-raudri/lab/yawproof2`
 - **Live-lock framing:** the proof frame renders CH09's **live** lock. It is a **wording test, not a deploy validation**. If CH09's pilot lock deploys at 03:38, the proof frame says nothing about that lock's three-quarter behaviour; the re-pose and re-gate cover the deployed lock.
+
+## CH09: the 31.75 bar's composition, and the identity prediction (pre-registered 03:00 UTC)
+
+**31.75 is a four-frame mean, both front frames included.** Read from the run that produced it, `logs/agecheck2/verdict/clothed/CH09/scores.json`:
+- family both_neg, live hub lock, seeds 1020 and 1520;
+- front 1020 = 34, front 1520 = 31, 3q 1020 = 28, 3q 1520 = 34, all four passing gate 0;
+- sum 127, n = 4, mean 31.75.
+- The 3q frames carry the first (frozen) wording: "half-body three-quarter view portrait from the waist up, body and head turned…".
+
+**The pilot deploy score uses the same four frames.** The pilot scores through the pod's copy of `verdict.py`, the same old script that made the 31.75 run (same `VIEWS`, seeds hs and hs + 500, same wording). So pilot-A is front and 3q at 1020 and 1520, a four-frame mean, like for like.
+- Neither column is ever scored on 3q frames alone: the bar's 3q-only mean is 31.0, so a 3q-only pilot score would look like a failure when it is not.
+- The proof frame's ages (fixed wording) are not compared to 31.75. The proof frame is a wording and identity test, not an age bar.
+
+**CH09 identity prediction: an identity hold on the proof frame is likely, and is not the fix failing.**
+- Her live verify: mean 0.727, **hero 0.513**, min 0.597, locked. Her hero is already under the 0.55 floor, as CH16's is (0.524).
+- Her live anchors: face-front 0.677; **face-34 0.569** (22.9° yaw); body-34 0.627.
+  - Her nearest-to-three-quarter live anchor sits only 0.019 above the floor at about 23° of turn, and 0.108 under her front anchor.
+  - A 30–45° turn is expected to take her under 0.55.
+- **So the proof frame's 0.55 identity bar sits above her own live hero.** A hold on identity alone, with the yaw in band and the front control reproduced, is the predicted outcome. It reads as "the wording turns her; her identity was marginal before the turn". It does not read as the wording fix failing. It is still a hold and is reported with both numbers, as ordered.
+- **Pilot lock identity, per-anchor rule:** a deployed CH09 pilot lock must beat her live hero of 0.513. 0.50 is the absolute stop. If it deploys, it is logged identity-marginal in the same form as CH16: "verify locked, hero H against 0.50, margin H − 0.50, identity-marginal", with her live 0.513 beside it.
