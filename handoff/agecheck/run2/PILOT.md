@@ -970,3 +970,24 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 - **Her body-34 face is 0.084 of the frame, the smallest in the batch.** Pre-registered reading: if her body control reads far under her live arc, that is scale (ArcFace on a small face), not turn. Every live record now carries `face_share` and `centre_share`.
 
 **Run order after calibration (owner):** CH00 and CH01, both shots, re-run; then CH02, re-cropped; then CH03. Offsets (control − live) must move toward zero. **An offset near −0.05 at the first re-run body pair (CH00 body-34) means the skeleton is still wrong for body shots**; the run stops there (planned stop) to check it. Each record now carries its offset.
+
+## Run 5 (05:36:12 to 05:42:26, 5d395ea): full body skeleton, calibration stopped, non-monotonic
+
+**Face-34: 19.2, 32.0, 39.5 at turns 25/40/55.** Identical for the third time: the reproducibility baseline holds.
+
+**Body-34: 17.0, 28.1, then 2.7 at turn 55. FAIL LOUD, non-monotonic.** No calibration file, so no pair ran. Locks unchanged, no stray writes. Data: `pairs/calibration-run5-fail.json`.
+
+**What it shows.**
+- The torso cue works up to turn 40. Turn 25 reads 17.0°: run 2 read −4.4 there, and run 4 (head and neck) read 2.0. This confirms the mechanism the owner recorded.
+- **Past turn 40 the head collapses back to frontal.** At turn 55 (torso drawn at 38.5°) the face reads 2.7°. The face box there is shorter and lower (master top 219 against 171–177).
+- 28.1° at turn 40 is still under the band's 30. **So the body target of 37.5° lies past the point where the head collapses, at this seed.**
+- The same shape as CH02's face-34 in run 3: more turn asked, less given (4.9° at turn 50.7, then −4.4° at turn 98.9). Her case may be this collapse, reached earlier, rather than her crop. That is untested.
+- The old tolerant check (slope at least 0.2) would have passed this curve, with a fitted slope of −0.48. The new check stopped it.
+
+**Side readings on the body renders (lab only, never kept or sent):**
+- **Age read: 34, 30, 27** as the turn grows; **27 at turn 55 is under the 28 target**.
+- **Outfit coverage: 0.643, 0.405, 0.26** against the 0.45 coverage bar. The two turned renders read under it. Gate 0 passed all three (nsfw 0.0001, bare 0.0).
+- Face-34 age reads: 42, 28, 28; coverage 0.568, 0.724, 0.618.
+- Both trends count against deep body turns, apart from identity.
+
+**Cost.** 6 renders, 6.2 GPU minutes. The pod (0.72 dollars an hour) has been up since 04:31:55.

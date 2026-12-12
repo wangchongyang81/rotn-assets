@@ -1,0 +1,135 @@
+{
+ "run": 5,
+ "src": "5d395ea",
+ "started": "2026-12-12T05:36:12Z",
+ "ended": "2026-12-12T05:42:26Z",
+ "skeleton": "full, no ankle clamp, legs dropped, arms kept, both shots",
+ "result": "FAIL LOUD: calibration CH00 body-34: non-monotonic [[25.0, 17.0], [40.0, 28.1], [55.0, 2.7]]",
+ "face_determinism": "19.2/32.0/39.5, identical to runs 2 and 4",
+ "seconds": {
+  "face-34": [
+   59.3,
+   58.5,
+   59.5
+  ],
+  "body-34": [
+   62.8,
+   61.1,
+   64.5
+  ]
+ },
+ "renders": {
+  "face-34 25": {
+   "seed": 7010,
+   "arc": 0.603,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0245,
+   "face20": 0.0541,
+   "age_est": 42,
+   "yaw": 19.2,
+   "box": [
+    551.5,
+    58.9,
+    962.1,
+    603.7
+   ],
+   "covered": 0.568,
+   "neck": 0.419
+  },
+  "face-34 40": {
+   "seed": 7010,
+   "arc": 0.587,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0541,
+   "face20": 0.0649,
+   "age_est": 28,
+   "yaw": 32.0,
+   "box": [
+    604.1,
+    52.6,
+    999.4,
+    589.2
+   ],
+   "covered": 0.724,
+   "neck": 0.503
+  },
+  "face-34 55": {
+   "seed": 7010,
+   "arc": 0.582,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0384,
+   "face20": 0.0582,
+   "age_est": 28,
+   "yaw": 39.5,
+   "box": [
+    629.7,
+    60.4,
+    1006.4,
+    593.2
+   ],
+   "covered": 0.618,
+   "neck": null
+  },
+  "body-34 25": {
+   "seed": 7040,
+   "arc": 0.647,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0658,
+   "face20": 0.0408,
+   "age_est": 34,
+   "yaw": 17.0,
+   "box": [
+    617.4,
+    171.1,
+    937.8,
+    594.6
+   ],
+   "covered": 0.643,
+   "neck": 0.523
+  },
+  "body-34 40": {
+   "seed": 7040,
+   "arc": 0.584,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0317,
+   "face20": 0.0743,
+   "age_est": 30,
+   "yaw": 28.1,
+   "box": [
+    644.7,
+    176.7,
+    942.5,
+    582.1
+   ],
+   "covered": 0.405,
+   "neck": 0.57
+  },
+  "body-34 55": {
+   "seed": 7040,
+   "arc": 0.577,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.039,
+   "face20": 0.0256,
+   "age_est": 27,
+   "yaw": 2.7,
+   "box": [
+    632.5,
+    219.0,
+    898.8,
+    574.9
+   ],
+   "covered": 0.26,
+   "neck": 0.659
+  }
+ },
+ "box_units": "master pixels (1.5x the canvas)",
+ "locks": "unchanged",
+ "stray": "none",
+ "pairs_run": 0
+}
