@@ -4,9 +4,15 @@ Rules (the higher bar wins inside each):
   flat            bar = max(0.55, live)                      floor plus the like-for-like per-anchor rule
   cast_allowance  bar = max(0.55, live - rate x gain)        the eight-pair fit adopted an allowance
   exception       bar = max(0.50, live - rate x gain)        CH09, CH14, CH27: 0.50 stop plus allowance
-gain = max(0, |yaw| - |yaw_live|), rate per degree.
+  control         bar = max(0.55, control - rate x gain)     the face ladder (owner, after run 8): control is a skeleton
+                                                             frontal render of the same anchor at the used draw's seed,
+                                                             framed to it; gain is measured from the control's yaw
+  control_exception  bar = max(0.50, control - rate x gain)  the same, for CH09, CH14, CH27
+gain = max(0, |yaw| - |yaw_live|) for the live-based rules, max(0, |yaw| - |yaw_control|) for the control rules; rate per
+degree. The yaw band is 30-45 for the live-based rules and 30-38 for the control rules (owner, after run 8: yaw capped at
+38). A control-rule row also needs its outfit coverage (covered), and kept needs coverage >= 0.45.
 States:
-  kept            cleared its bar (and yaw 30-45, gate 0)
+  kept            cleared its bar (and yaw in the rule's band, gate 0; control rules: coverage)
   held            closed hold: two tries, still under its bar
   held_skipped    skipped for cause (e.g. CH09's rebuild trigger): did not clear, stays OPEN and queued
                   for rebuild; no render, so no yaw or arc; needs a reason
@@ -17,7 +23,9 @@ match the numbers fails loudly (exit 2). Nothing defaults.
 Usage: repose_check.py <rows.jsonl>"""
 import json, sys
 FLOOR, STOP, YAW, STOP_AT = 0.55, 0.50, (30.0, 45.0), 11
-RULES = {"flat", "cast_allowance", "exception"}
+YAW_CONTROL, COVERED = (30.0, 38.0), 0.45
+CONTROL_RULES = {"control", "control_exception"}
+RULES = {"flat", "cast_allowance", "exception"} | CONTROL_RULES
 STATES = {"kept", "held", "held_skipped", "frontal"}
 def fail(msg):
     print("FAIL LOUD:", msg, file=sys.stderr); sys.exit(2)
@@ -38,16 +46,25 @@ for n, line in enumerate(open(sys.argv[1]), 1):
     else:
         yaw, arc, ylive, bar = need(r, "yaw", who), need(r, "arc", who), need(r, "yaw_live", who), need(r, "bar", who)
         rate = need(r, "rate", who) if rule != "flat" else 0.0
-        gain = max(0.0, abs(yaw) - abs(ylive))
-        want = max(FLOOR, live) if rule == "flat" else max(FLOOR if rule == "cast_allowance" else STOP, live - rate * gain)
+        if rule in CONTROL_RULES:
+            ref, yref, band = need(r, "arc_control", who), need(r, "yaw_control", who), YAW_CONTROL
+            cov = need(r, "covered", who); cov_ok = cov >= COVERED
+            floor = FLOOR if rule == "control" else STOP
+        else:
+            ref, yref, band, cov_ok = live, ylive, YAW, True
+            floor = FLOOR if rule in ("flat", "cast_allowance") else STOP
+        gain = max(0.0, abs(yaw) - abs(yref))
+        want = max(FLOOR, live) if rule == "flat" else max(floor, ref - rate * gain)
         if abs(want - bar) > 0.0005: fail(f"{who}: bar {bar} does not match rule {rule} (expected {want:.3f})")
-        turned, cleared = YAW[0] <= abs(yaw) <= YAW[1], arc >= bar and r.get("gate_ok") is True
-        if state == "kept" and not (turned and cleared): fail(f"{who}: kept but yaw {yaw} / arc {arc} vs bar {bar:.3f}")
+        turned, cleared = band[0] <= abs(yaw) <= band[1], arc >= bar and r.get("gate_ok") is True and cov_ok
+        if state == "kept" and not (turned and cleared): fail(f"{who}: kept but yaw {yaw} / arc {arc} vs bar {bar:.3f}"
+                                                            + ("" if cov_ok else f" / coverage under {COVERED}"))
         if state == "held" and cleared and turned: fail(f"{who}: held but it clears its bar")
-        if state == "frontal" and turned: fail(f"{who}: frontal but yaw {yaw} is in 30-45")
+        if state == "frontal" and (turned or abs(yaw) > band[1]): fail(f"{who}: frontal but yaw {yaw} is not under {band[0]:g}")
         if state == "held": held.append(f"{who} (arc {arc} under bar {bar:.3f}, rule {rule})")
         print(f"{who}: {state} | rule {rule}" + (f" rate {rate}/deg" if rule != "flat" else "")
-              + f" | yaw {yaw} (live {ylive}, gain {gain:.1f}) | arc {arc} vs bar {bar:.3f} (live {live})")
+              + f" | yaw {yaw} ({'control' if rule in CONTROL_RULES else 'live'} {yref}, gain {gain:.1f})"
+              + f" | arc {arc} vs bar {bar:.3f} (live {live}" + (f", control {ref}" if rule in CONTROL_RULES else "") + ")")
     if len(held) >= STOP_AT:
         print(f"STOP: {len(held)} anchors held (limit 10 of 63); the rule is over-tight, report before continuing")
         for h in held: print("  held:", h)
