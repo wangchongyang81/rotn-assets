@@ -507,3 +507,25 @@ This is a wording test on CH09's **live** lock, run from the staged source (7854
   - This bears on the eight-pair fit: a pair whose framing differs carries a 0.06–0.10 drop with no turn, which is three to five times the 0.02 prompt-confounding limit. The pairs must hold framing fixed and vary only the turn. The no-skeleton control is what catches this.
 - **Ages:** 3q 35 and 39 under the new wording, against 28 and 34 under the old. Not compared to 31.75, as ordered; logged only.
 - **For the re-pose:** wording alone does not reach 30–45°. The re-pose needs pose control (the skeleton), and the yaw instrument must confirm every rendered turn. Not decided here; this is the evidence.
+
+## Self-check rows (as of 04:08 UTC)
+
+- **4.** CH16: result and measured duration PASS. **Closed: DISCARDED.** Live with both_neg scored 32.0, at or above the throwaway's 30.0; the expression flag is logged.
+- **5.** Pilot scored, both dimensions, both bars: **PASS (as a measurement).**
+  - CH09: age blocked by the lock (31.25 vs 31.75); identity verify locked (hero 0.529 vs 0.513); expressions 4 = 4, which passes the v1 rule.
+  - CH33: age 23.25 / 23.0 vs 24.5; verify not locked (hero 0.499 vs 0.50).
+  - Nothing deploys.
+- **6.** Pod deleted, confirmed 404: pending. It runs after the six-character measurement is pushed.
+- **10.** Suppression proof on GPU: **PASS** (SUPPRESS exit 0, with the expected line).
+- **13.** Eight-pair yaw/ArcFace measurement: in plan.
+  - **New constraint from the proof frame:** the wording does not turn the head, and a framing change alone costs 0.06–0.10 ArcFace. The pairs need pose control and fixed framing.
+- **14.** Held-count threshold 10 of 63: in plan and enforced in code. **2 used** (CH09's two `held_skipped` rows; `repose_check.py` exit 0).
+- **15.** CH14/CH27 allowance and CH09's exception: in plan. CH09's rebuild is now an age job only.
+- **16.** CH16 baseline before install or discard: **PASS.** Run at 03:58, decided before any install. No install happened.
+- **17.** `verdict.py` fix proven on GPU: **FAIL on yaw.**
+  - The code runs with the fixed wording, and the controls reproduced.
+  - The 3q frames turn 17.7° and 15.2°, no more than the front frames.
+  - The wording fix does not do its job. The yaw instrument works, and caught it.
+- **18.** CPU ArcFace fallback uniform: PASS.
+- **19.** `repose_check.py` gate: built, tested, and **used once**, on CH09's two `held_skipped` rows (exit 0). Still pending its first rendered row on the new pod.
+- **20 (new).** Expression bar stage-aware in code (`stage.py`, `idcheck.py`): tested locally. Its live-only mode is proven on GPU on CH07: lock unchanged, no stray writes. The six-character measurement is running.
