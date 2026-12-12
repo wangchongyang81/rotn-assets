@@ -13,8 +13,8 @@ replaced render() whole, conversion included, and so passed a bug that the first
             turn, so no retry ("cap"); both CH02 pairs are skeleton-confounded and out of the fit
   stopafter ROTN_PAIRS_STOP_AFTER="CH00 body-34,CH02 body-34": exit 8 after two records; the rerun resumes and stops again
             after six
-  calflat   CH00's body-34 head barely turns (2.0, 1.8, 2.2): the calibration stops before any pair, no calibration file
-  calnonmono CH00's body-34 reads 15, 30, 25: the calibration stops (non-monotonic)
+  calflat   CH00's body-34 head barely turns (2.0, 1.8, 2.2 at turns 25, 40, 50): the calibration stops before any pair, no calibration file
+  calnonmono CH00's body-34 reads 15, 30, 25 (turns 25, 40, 50): the calibration stops (non-monotonic)
   nocal02   CH02's own calibration is missing: the run stops at her first pair, four records
   faceonly  ROTN_PAIRS_SHOTS=face-34: CH00 and CH02 calibrate face-34 only, the run renders face pairs only and stops
             (planned) after CH01 face-34; calibrating body-34 afterwards keeps the face entry
@@ -71,13 +71,13 @@ def fake_row(c, shot, tag, posed):
     yaw = ((0.6 if c["id"] == "02" else 0.8) * abs(t) + 2.0) * (1 if t >= 0 else -1)   # mirror-symmetric
     if MODE == "noturn" and c["id"] == "02" and not tag.startswith("cal-"): yaw = 5.0   # her calibration turned; her pairs do not
     if c["id"] == "00" and shot == "body-34" and tag.startswith("cal-"):
-        if MODE == "calflat": yaw = {"cal-25": 2.0, "cal-40": 1.8, "cal-55": 2.2}[tag]
-        if MODE == "calnonmono": yaw = {"cal-25": 15.0, "cal-40": 30.0, "cal-55": 25.0}[tag]
+        if MODE == "calflat": yaw = {"cal-25": 2.0, "cal-40": 1.8, "cal-50": 2.2}[tag]
+        if MODE == "calnonmono": yaw = {"cal-25": 15.0, "cal-40": 30.0, "cal-50": 25.0}[tag]
     framing_off = 1.12 if (MODE == "badframe" or (MODE == "fallback" and tag.startswith("frontal"))) else 1.0
     h = 220 * (framing_off if not tag.startswith("reposed") else 1.0)
     if MODE == "badframe" and not tag.startswith("reposed") and tag.endswith("-2"): h = 220 * 1.12  # rescale never fixes it
     arc = (0.72 - 0.005 * abs(yaw) if MODE == "heldstop" else 0.80 - 0.004 * abs(yaw)) - (0.02 if c["id"] == "03" else 0)
-    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h], "covered": round(0.73 - 0.006 * abs(t), 3),
+    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h], "covered": round(0.73 - 0.006 * abs(t), 3) if MODE == "probe" else 0.6,
             "age_est": 33}
 orig_skel = P.S.skeleton
 def spy(t, place, shot, size):
@@ -159,15 +159,18 @@ fit = json.loads((P.OUT / "fit.json").read_text()) if (P.OUT / "fit.json").exist
 print("pair states", [r["state"] for r in prows], "| fit", fit and {k: fit.get(k) for k in ("in_fit", "pairs_held", "held_stop")})
 for r in recs:
     if r["character"] == "CH02":   # her own calibration and, on face-34, the re-crop
-        assert r["calibration"] == "calibration-CH02.json" and abs(r["reposed"][0]["turn"] - cal02[r["anchor"]]["turn_for_target"]) < 0.06, r["reposed"][0]
+        want = 50.0 if r["anchor"] == "body-34" else cal02[r["anchor"]]["turn_for_target"]
+        assert r["calibration"] == "calibration-CH02.json" and abs(r["reposed"][0]["turn"] - want) < 0.06, r["reposed"][0]
         rc = r["recrop"]
         if r["anchor"] == "face-34": assert rc["applied"] and rc["share_live"] == 0.305 and abs(rc["scale"] - 0.22 / 0.305) < 0.002, rc
         else: assert not rc["applied"] and rc["share_live"] == 0.214, rc
     else:
         assert r["calibration"] == "calibration.json" and r["recrop"] is None
     if r["character"] == "CH03":   # negative yaw: the mirrored turn, landing on -37.5
-        assert r["sign"] == -1 and r["live"]["yaw"] == -20.2 and abs(r["reposed"][0]["turn"] + cal[r["anchor"]]["turn_for_target"]) < 0.06, r["reposed"][0]
-        assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2 and r["gain"] > 0, r
+        want = 50.0 if r["anchor"] == "body-34" else cal[r["anchor"]]["turn_for_target"]
+        assert r["sign"] == -1 and r["live"]["yaw"] == -20.2 and abs(r["reposed"][0]["turn"] + want) < 0.06, r["reposed"][0]
+        assert r["reposed"][0]["row"]["yaw"] < -30 and r["gain"] > 0, r
+        if r["anchor"] == "face-34": assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2, r
     assert "face_share" in r["live"] and "centre_share" in r["live"]
     if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
 want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8}[MODE]
@@ -181,6 +184,13 @@ if MODE == "noturn":
         else:
             assert r["retry"] == "not_needed" and not r["skeleton_confounded"] and r["in_fit"] == (r["prompt_shift"] <= 0.06)
     assert [l["skeleton_confounded"] for l in fit["labels"]].count(True) == 2
+for r in recs:   # body pairs start at turn 50 (signed) and never go past it; face pairs from the calibration
+    if r["anchor"] == "body-34":
+        assert abs(r["reposed"][0]["turn"]) == 50.0 and all(abs(x["turn"]) <= 50.0 for x in r["reposed"]), r["reposed"]
+for pr in prows: assert "covered" in pr or pr["state"] == "held_skipped", pr
+if MODE == "normal":   # an in-band anchor over its bar but under the 0.45 coverage bar is held, not kept
+    import copy; k = next(r for r in recs if P.pair_row(r)["state"] == "kept"); low = copy.deepcopy(k)
+    low["reposed"][-1]["row"]["covered"] = 0.40; assert P.pair_row(low)["state"] == "held" and not P.pair_row(low)["coverage_ok"]
 if MODE == "stopafter": assert len(recs) == 6 and recs[-1]["character"] == "CH02" and recs[-1]["anchor"] == "body-34"
 assert code == want_code, (code, want_code)
 if fit and fit.get("respec"):

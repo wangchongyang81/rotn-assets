@@ -62,7 +62,12 @@ FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
 SHOTS = tuple(x.strip() for x in os.environ.get("ROTN_PAIRS_SHOTS", "face-34,body-34").split(",") if x.strip())
 assert SHOTS and set(SHOTS) <= {"face-34", "body-34"}, SHOTS
 PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34") if shot in SHOTS]
-CAL_TURNS = {"face-34": (25.0, 40.0, 55.0), "body-34": (25.0, 40.0, 55.0)}
+# Body turns narrowed to what the probe supports (owner 2026-12-12, after the probe): CH00 body-34 read 17.0, 28.1, 28.7,
+# 33.9 at turns 25, 40, 45, 50 and snapped back to 2.7 at 55. Body pairs live at turn 50 (yaw 33.9, coverage 0.567): it
+# is their base turn, and no retry may go past it.
+CAL_TURNS = {"face-34": (25.0, 40.0, 55.0), "body-34": (25.0, 40.0, 50.0)}
+BASE_TURN = {"body-34": 50.0}
+MAX_TURN = {"body-34": 50.0}
 COVERED = 0.45   # common.Outfit.COVERED, the outfit coverage bar a kept anchor must reach (loose read, as anchors.py)
 face = Face()
 
@@ -246,8 +251,10 @@ def pair_row(rec):
         return {**base, "state": "held_skipped",
                 "reason": "gate 0 kept no re-posed render" if rp is None else "no single face read on the re-posed render"}
     yaw = rp["yaw"]; turned = BAND[0] <= abs(yaw) <= BAND[1]
-    state = "kept" if turned and rp["arc"] >= bar else "held" if turned or abs(yaw) > BAND[1] else "frontal"
-    return {**base, "state": state, "yaw": yaw, "yaw_live": L["yaw"], "arc": rp["arc"], "bar": bar, "gate_ok": True}
+    cov = rp.get("covered"); cov_ok = cov is not None and cov >= COVERED   # the anchor rule's outfit coverage bar
+    state = ("kept" if turned and rp["arc"] >= bar and cov_ok else "held" if turned or abs(yaw) > BAND[1] else "frontal")
+    return {**base, "state": state, "yaw": yaw, "yaw_live": L["yaw"], "arc": rp["arc"], "bar": bar, "gate_ok": True,
+            "covered": cov, "coverage_ok": cov_ok, "age_est": rp.get("age_est")}
 
 
 def run(rows_path):
@@ -276,7 +283,8 @@ def run(rows_path):
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
                "calibration": cal_path(cid).name if cid in RECROP else CAL.name}
         # re-posed, one retry with the turn corrected
-        t0 = t = turn_for(cal, shot, sign * TARGET); tries = []; retry = "not_needed"
+        t0 = t = sign * BASE_TURN[shot] if shot in BASE_TURN else turn_for(cal, shot, sign * TARGET)
+        tries = []; retry = "not_needed"
         for k in (1, 2):
             r = render(c, shot, f"reposed-{k}", L["seed"], S.skeleton(t, place, shot, (W, H)))
             tries.append({"turn": round(t, 1), "row": r})
@@ -294,6 +302,8 @@ def run(rows_path):
                 t_new = t + (sign * TARGET - r["yaw"]) / cal[shot]["a"]
             if abs(t_new) > RETRY_CAP * abs(t0):
                 retry = "cap"; rec["retry_turn_wanted"] = round(t_new, 1); break
+            if shot in MAX_TURN and abs(t_new) > MAX_TURN[shot]:
+                retry = "max_turn"; rec["retry_turn_wanted"] = round(t_new, 1); break   # past it the head snapped back
             t = t_new; retry = "taken"
         rec["retry"] = retry
         rec["reposed"] = tries; rp = tries[-1]["row"]; rp_place = place

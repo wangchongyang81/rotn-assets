@@ -1019,3 +1019,32 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 - age 34, 30, 27; 27 is under the 28 target;
 - coverage 0.64, 0.41, 0.26;
 - gate 0 passed all three.
+
+## Probe of body turns 45 and 50 (05:49:40 to 05:51:56, 8ba561b): turn 50 lives
+
+CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no stray writes. Data: `pairs/probe-CH00-body-34.json`. Its boxes are in canvas pixels; run 5's file holds master pixels.
+
+**Turn 45** (torso 31.5°, gap 13.5°):
+- yaw **28.7**, 1.3 short of the band;
+- coverage **0.577**, passes;
+- age read 30, ArcFace 0.597.
+- Does not live (yaw).
+
+**Turn 50** (torso 35.0°, gap 15.0°):
+- yaw **33.9**, in the band;
+- coverage **0.567**, passes;
+- age read 32, ArcFace 0.618.
+- **Lives. On the owner's rule, body pairs live at turn 50.**
+
+**The predicted failure did not come.**
+- The body curve at this seed: 17.0, 28.1, 28.7, 33.9 at turns 25, 40, 45, 50, then 2.7 at 55.
+- The snap-back sits between turns 50 and 55, between gaps of 15° and 16.5°. That is still consistent with a head/torso gap effect, but with a threshold in that narrow window, and one seed cannot tell a threshold from a single bad draw at 55.
+- **Coverage does not fall steadily with the turn:** 0.643, 0.405, 0.577, 0.567, 0.26. Turn 40 was a low draw, not a trend. Only turn 55 (the snapped-back render) is far under the bar.
+- Age reads: 34, 30, 30, 32, 27. Only the snapped-back render is under 28.
+
+**Wired in (pairs.py):**
+- Body pairs start at turn 50, signed (−50 for CH03), instead of the calibration's turn for 37.5. That would be about 54.7 on these readings, at the edge where the head snapped back.
+- No retry goes past 50 ("no retry, max turn").
+- The body calibration is narrowed to turns 25, 40 and 50 (17.0 < 28.1 < 33.9 on these readings). It still sets the retry correction and the low-yaw control's turn.
+- **Pair rows now need coverage of at least 0.45 to count as kept, on both shots, as a kept anchor does.** Coverage and age read are recorded on every pair row.
+- The body re-calibration re-renders those three turns, so it also checks body reproducibility.
