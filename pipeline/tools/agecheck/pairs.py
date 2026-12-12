@@ -33,6 +33,8 @@ skeleton for -t is the mirror of the skeleton for t; the fitted line extended th
   probe      python pairs.py probe <rows.jsonl> <character id> <shot> <turn> [turn ...]
   run        python pairs.py run <rows.jsonl>   (needs the calibration file; CH02 needs hers)
   fit        python pairs.py fit <rows.jsonl>   (rewrites fit.json from pairs.jsonl and carried.jsonl; renders nothing)
+Body pairs (owner, after run 8's probe) run only where the character's own body-34 calibration passes, probes at its seed
+and scale included (own_body_cal); otherwise the pair is skipped, listed in fit.json, never escalated per character.
 carried.jsonl (beside pairs.jsonl) holds pairs from an earlier skeleton scale: they enter the rate fit with provisional
 offsets (size cancels in the rate) and are never resumed or counted as held.
 Size test: size_ratio is always recorded; size_floor_applied marks a control the 8 px floor passed and the 5% would not.
@@ -222,7 +224,8 @@ def cal_check(what, pts):
 def probe(rows_path, cid, shot, *turns):
     """Owner 2026-12-12 (after run 5): renders at the given skeleton turns, recording yaw, coverage, age read and ArcFace.
     A turn "lives" if gate 0 kept the render, its |yaw| is at least the band's 30 and its coverage at least 0.45: a turn that
-    passes yaw and fails coverage does not live. Writes probe-CH<id>-<shot>.json; writes no calibration."""
+    passes yaw and fails coverage does not live. Writes probe-CH<id>-<shot>-s<seed>-x<scale>.json, merged by turn with
+    earlier probes there; writes no calibration (own_body_cal reads the probes beside it)."""
     c = character(cid); L = live(c, shot); place, rc = place_for(cid, L, shot); out = []
     seed = int(os.environ.get("ROTN_PROBE_SEED", L["seed"]))   # a second seed (owner: turn 55 again at another seed)
     for t in map(float, turns):
@@ -234,9 +237,41 @@ def probe(rows_path, cid, shot, *turns):
         rec["yaw_ok"] = bool(r is not None and r.get("yaw") is not None and abs(r["yaw"]) >= BAND[0])
         rec["coverage_ok"] = bool(r is not None and r.get("covered") is not None and r["covered"] >= COVERED)
         rec["lives"] = rec["yaw_ok"] and rec["coverage_ok"]; out.append(rec); print(json.dumps(rec), flush=True)
+    path = probe_path(cid, shot, seed)   # merged by turn with earlier probes at this seed and scale (a re-probed turn is replaced)
+    old = {x["turn"]: x for x in json.loads(path.read_text())["probes"]} if path.exists() else {}
+    old.update({x["turn"]: x for x in out}); out = [old[t] for t in sorted(old)]
     res = {"character": f"CH{cid}", "anchor": shot, "live": L, "recrop": rc, "probes": out,
            "living_turns": [x["turn"] for x in out if x["lives"]]}
-    (OUT / f"probe-CH{cid}-{shot}-s{seed}-x{S.SCALE:.3f}.json").write_text(json.dumps(res, indent=1)); print("PROBE", json.dumps(res["living_turns"]), flush=True)
+    path.write_text(json.dumps(res, indent=1)); print("PROBE", json.dumps(res["living_turns"]), flush=True)
+
+
+def probe_path(cid, shot, seed):
+    return OUT / f"probe-CH{cid}-{shot}-s{seed}-x{S.SCALE:.3f}.json"
+
+
+def own_body_cal(cid):
+    """Owner (after run 8's probe): body pairs only where the character's own calibration passes; no per-character
+    escalation. Turnability is per character (CH00's body falls back to frontal past turn 50; CH03's turned at 50). The
+    series is her own body-34 calibration plus every probe of hers at the same seed and scale, by turn; it passes under
+    the calibration check's rules (every turn reads, the first at least 10 deg, strictly rising).
+    Returns (passes, why, series)."""
+    p = cal_path(cid)
+    if not p.exists() or "body-34" not in json.loads(p.read_text()):
+        return False, f"no own body-34 calibration ({p.name})", []
+    cb = json.loads(p.read_text())["body-34"]
+    if abs(cb.get("skeleton_scale", 1.0) - S.SCALE) > 1e-4:
+        return False, f"own body-34 calibration at skeleton scale {cb.get('skeleton_scale', 1.0)}", []
+    pts = {t: y for t, y in cb["points"]}; pp = probe_path(cid, "body-34", cb.get("seed", cb["live"]["seed"]))
+    if pp.exists():
+        pts.update({x["turn"]: x.get("yaw") for x in json.loads(pp.read_text())["probes"]})
+    series = [[t, pts[t]] for t in sorted(pts)]; ys = [y for _, y in series]
+    if any(y is None for y in ys):
+        return False, "a turn read no yaw", series
+    if ys[0] < CAL_MIN_25:
+        return False, f"flat (first turn reads {ys[0]})", series
+    if not all(a < b for a, b in zip(ys, ys[1:])):
+        return False, "non-monotonic", series
+    return True, "passes", series
 
 
 def turn_for(cal, shot, want):
@@ -294,7 +329,13 @@ def write_fit(done):
             c = label(c); c["carried"] = True; c["offset_provisional"] = True; carried.append(c)
     pool = done + carried
     fit = [(r["gain"], r["drop"]) for r in pool if r["in_fit"]]
-    out = {"pairs": len(done), "carried": len(carried), "in_fit": len(fit)}
+    have = {(r["character"], r["anchor"]) for r in done}; skipped = []
+    for cid, shot in PAIRS:   # body pairs not run because her own calibration does not pass (the same check as run's)
+        if shot == "body-34" and (f"CH{cid}", shot) not in have:
+            ok, why, series = own_body_cal(cid)
+            if not ok:
+                skipped.append({"character": f"CH{cid}", "anchor": shot, "why": why, "series": series})
+    out = {"pairs": len(done), "carried": len(carried), "in_fit": len(fit), "skipped_body": skipped}
     if len(fit) >= 2:
         n = len(fit); mx = sum(g for g, _ in fit) / n; my = sum(d for _, d in fit) / n
         sxx = sum((g - mx) ** 2 for g, _ in fit); syy = sum((d - my) ** 2 for _, d in fit)
@@ -367,7 +408,13 @@ def run(rows_path):
             if fails_in_a_row >= 2:
                 print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
             continue
-        cal = cal_for(cid)
+        if shot == "body-34":
+            ok, why, series = own_body_cal(cid)
+            if not ok:
+                print(f"SKIP CH{cid} {shot}: her own calibration does not pass ({why}) {series}; body pairs only where it does",
+                      flush=True)
+                continue
+        cal = json.loads(cal_path(cid).read_text()) if shot == "body-34" else cal_for(cid)
         if shot not in cal:
             sys.exit(f"FAIL LOUD: CH{cid} {shot}: the calibration file holds no {shot} calibration")
         if abs(cal[shot].get("skeleton_scale", 1.0) - S.SCALE) > 1e-4:
@@ -376,7 +423,8 @@ def run(rows_path):
         c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place, rc = place_for(cid, L, shot)
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
-               "calibration": cal_path(cid).name if cid in RECROP else CAL.name, "skeleton_scale": round(S.SCALE, 4)}
+               "calibration": cal_path(cid).name if (cid in RECROP or shot == "body-34") else CAL.name,
+               "skeleton_scale": round(S.SCALE, 4)}
         # re-posed, one retry with the turn corrected
         t0 = t = sign * BASE_TURN[shot] if shot in BASE_TURN else turn_for(cal, shot, sign * TARGET)
         tries = []; retry = "not_needed"

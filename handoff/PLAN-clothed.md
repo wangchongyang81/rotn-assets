@@ -319,6 +319,15 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - CH01 body is expected dead (19.7° at turn 50 at the old scale, about turn 85 at the new one, near profile). No probe is spent on it.
   - CH02's second calibration seed is a method test, not a deploy test: her age reads 41–42, 13 years over target, so she does not ship whatever it gives.
   - The size test records the ratio even when the 8 px floor, not the 5%, decides it (`size_floor_applied`).
+- **After run 8's probe (owner, 2026-12-12):**
+  - The coverage expectation was backwards. Coverage rose as the head went frontal (0.62 at turn 55, 0.69 at 60): frontal shows more outfit. Coverage and yaw anti-correlate at the cliff, so coverage cannot guard it.
+  - The cliff is CH00's own. CH03 body-34 at turn 50 at the same scale read 35.2°, in band. Turnability is per character, not a property of the method.
+  - **Rule: body pairs run only where the character's own body calibration passes, her probes at that seed and scale included. No per-character escalation** (`pairs.py` `own_body_cal`; a skipped pair is listed in `fit.json` under `skipped_body`).
+  - CH00 body-34 calibration at the new scale is recorded non-monotonic: 15.7, 20.9, 24.8, 1.9, 0.3 at turns 25, 40, 50, 55, 60.
+  - Turns 65 and 70 are probed once, with low expectation (the head/torso gap at 70 is 21°). If both fail, CH00 body is out and body pairs stay for the characters that turn.
+  - CH02 is closed: three seeds, the same shape. A method test (her age reads 41–42). No fourth seed.
+  - Age reads are noisy at deep turns (31 and 29 at turns 55 and 60, where run 5 read 27). A single deep-turn age read is not reliable.
+  - The fit's body contribution is thin (CH00 body dead, CH03 body prompt-confounded). Face carries the rate, so the carried old-scale pairs matter more.
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;

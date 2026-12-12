@@ -24,6 +24,8 @@ replaced render() whole, conversion included, and so passed a bug that the first
   carried   a normal run; then CH00 face-34's record moves to carried.jsonl as an old-scale pair (scale 1.0, its drop
             doubled): the rerun renders CH00 face-34 again, and the fit holds both, the carried one with a provisional
             offset, its own rate the conservative one, never in pair_rows or the held count
+  bodyrule  CH01 and CH03 have no calibration of their own and CH00's body probes at 55 and 60 read 1.9 and 0.3: the
+            three body pairs are skipped (listed in fit.json, never rendered); CH02's own passes and her body pair runs
   probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
 Every mode (but the calibration stops) also checks: CH02's face-34 skeleton is placed for a 0.22 face share (live 0.305;
 her body-34 0.214 is within 5% and left), her pairs use her own calibration (the fake turns her head 0.6 deg a degree,
@@ -96,13 +98,15 @@ assert L["box"] == [430.0, 300.0, 600.0, 520.0], L      # master 645..900 x 450.
 assert L["master_box"] == [645.0, 450.0, 900.0, 780.0], L
 cast = pathlib.Path("rows.jsonl"); cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/repose_rows.jsonl").read_bytes())
 before = cast.read_bytes()
-fake_anchors.cal_calls = 0
+fake_anchors.cal_calls = 10 ** 9   # no kill while calibrating; set to the count once the calibrations are done
 if MODE == "probe":
     P.probe(str(cast), "00", "body-34", "45", "50"); pr = json.loads(next(P.OUT.glob("probe-CH00-body-34-s7030-x0.833.json")).read_text())
     a, b = pr["probes"]; print("PROBE", a, b)
     assert a["yaw_ok"] and a["coverage_ok"] and a["lives"] and a["gap"] == 13.5, a
     assert b["yaw_ok"] and not b["coverage_ok"] and not b["lives"] and b["gap"] == 15.0, b
     assert pr["living_turns"] == [45.0] and not P.CAL.exists() and cast.read_bytes() == before
+    P.probe(str(cast), "00", "body-34", "55"); pr = json.loads(P.probe_path("00", "body-34", 7030).read_text())
+    assert [x["turn"] for x in pr["probes"]] == [45.0, 50.0, 55.0], pr   # a later probe merges by turn, never overwrites
     print("OK probe | a turn that passes yaw and fails coverage does not live; no calibration written"); sys.exit(0)
 if MODE in ("calflat", "calnonmono"):
     try:
@@ -122,6 +126,11 @@ if MODE == "oldscale":
 if MODE != "nocal02":
     P.calibrate(str(cast), "02"); cal02 = json.loads(P.cal_path("02").read_text())
     print("CAL CH02", cal02["face-34"]["a"], cal02["face-34"]["turn_for_target"], cal02["face-34"]["recrop"])
+if MODE != "bodyrule":   # body pairs need her own calibration (owner, after run 8's probe): CH01 and CH03 calibrate too
+    P.calibrate(str(cast), "01"); P.calibrate(str(cast), "03")
+else:   # CH00's body falls back to frontal past her calibrated turns, as on the pod (1.9 at 55, 0.3 at 60)
+    cb = cal["body-34"]; pp = P.probe_path("00", "body-34", cb["seed"])
+    pp.write_text(json.dumps({"probes": [{"turn": 55.0, "yaw": 1.9}, {"turn": 60.0, "yaw": 0.3}]}))
 fake_anchors.cal_calls = len(calls)
 code = None
 try:
@@ -183,7 +192,8 @@ for r in recs:
         if r["anchor"] == "face-34": assert rc["applied"] and rc["share_live"] == 0.305 and abs(rc["scale"] - 0.22 / 0.305) < 0.002, rc
         else: assert not rc["applied"] and rc["share_live"] == 0.214, rc
     else:
-        assert r["calibration"] == "calibration.json" and r["recrop"] is None
+        want_cal = f"calibration-{r['character']}.json" if (r["anchor"] == "body-34" and r["character"] != "CH00") else "calibration.json"
+        assert r["calibration"] == want_cal and r["recrop"] is None, r["calibration"]
     if r["character"] == "CH03":   # negative yaw: the mirrored turn, landing on -37.5
         want = 50.0 if r["anchor"] == "body-34" else cal[r["anchor"]]["turn_for_target"]
         assert r["sign"] == -1 and r["live"]["yaw"] == -20.2 and abs(r["reposed"][0]["turn"] + want) < 0.06, r["reposed"][0]
@@ -191,7 +201,7 @@ for r in recs:
         if r["anchor"] == "face-34": assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2, r
     assert "face_share" in r["live"] and "centre_share" in r["live"]
     if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
-want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8, "chars03": None, "carried": None}[MODE]
+want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8, "chars03": None, "carried": None, "bodyrule": None}[MODE]
 if MODE == "nocal02":
     assert len(recs) == 4 and "calibration-CH02.json" in str(code) and code.startswith("FAIL LOUD"), (len(recs), code); code = "x"
 if MODE == "noturn":
@@ -228,6 +238,15 @@ if fit and fit.get("respec"):
     assert "rate_per_10" not in rs and rs["cast_rate_conservative_per_10"] == rs["rate_max"] and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
     print("respec conservative rate", rs["cast_rate_conservative_per_10"], "spread", rs["rate_min"], rs["rate_max"], "offset mean", rs["offset_mean"])
 if MODE == "heldstop": assert fit and fit["pairs_held"] == 8 and fit["held_stop"] and fit["in_fit"] == 7
+if MODE == "bodyrule":   # body pairs only where her own calibration passes; no escalation
+    assert [(r["character"], r["anchor"]) for r in recs] == [("CH00", "face-34"), ("CH01", "face-34"), ("CH02", "face-34"),
+                                                             ("CH02", "body-34"), ("CH03", "face-34")], recs
+    sk = {x["character"]: x for x in fit["skipped_body"]}; assert set(sk) == {"CH00", "CH01", "CH03"}, sk
+    assert sk["CH00"]["why"] == "non-monotonic" and [y for _, y in sk["CH00"]["series"]][-2:] == [1.9, 0.3], sk["CH00"]
+    assert len(sk["CH00"]["series"]) == 5 and sk["CH01"]["why"].startswith("no own body-34 calibration"), sk
+    assert not [k for k in calls[fake_anchors.cal_calls:] if k[1] == "body-34" and k[0] != "02"], "a skipped body pair rendered"
+    before_fit = (P.OUT / "fit.json").read_text(); P.fit(str(cast)); assert (P.OUT / "fit.json").read_text() == before_fit
+    print("bodyrule: skipped", {k: v["why"] for k, v in sk.items()})
 if MODE == "carried":   # owner (after run 7): old-scale pairs stay in the rate fit, offsets provisional
     old = next(r for r in recs if (r["character"], r["anchor"]) == ("CH00", "face-34"))
     old["skeleton_scale"] = 1.0; old["offset_provisional"] = False; old["drop"] = round(2 * old["drop"], 3)
