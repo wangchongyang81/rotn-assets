@@ -247,21 +247,37 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
    - Below its own baseline it is retried, even when above 0.55.
    - After two tries still below its own baseline, it is **held and reported, not kept**.
 
-**Exceptions: the two live body-34 anchors under 0.55.**
+**Exceptions: the two live body-34 anchors under 0.55 (owner rev 2, 2026-12-12).**
 - **CH14 Rutu body-34, 0.539** (seed 7043).
 - **CH27 Pushpa body-34, 0.523** (seed 7045).
-- For these two only, the floor is their own live value: the re-pose must beat it, not reach 0.55. Exception logged.
+- For these two only, the floor is their own live value, and **they carry the yaw allowance from the start**, whatever the eight-pair measurement finds. A documented pass at their live value with the yaw recorded beats a held anchor.
+  - Their bar is `live value − rate × yaw gain`. The rate is the measured slope if the measurement adopts an allowance, otherwise 0.002 per degree (the 0.02-per-10° threshold).
+  - Neither is in the first eight, so the rate exists before they render.
+  - If either is held on the flat rule before the allowance is set, it is re-run under the allowance, not logged held.
+  - **Proposed lower stop, pending owner:** neither bar goes below 0.50, `verify.py`'s HERO bar. Without a stop, a large yaw gain could carry the bar well under any identity check in the repo.
 - Close to the floor, kept and not excepted: CH07 face-34 0.554, CH33 body-34 0.555, CH29 body-34 0.557.
 
-**Risk to measure on the first trials: ArcFace falls with yaw.**
-- Every live counterpart is near-frontal (that is the defect), and a frontal face scores higher ArcFace than the same face turned 30–45°.
-- So rule 3 may penalise the turn itself.
-- The first re-pose trials report each anchor's ArcFace against its own frontal anchor's. If turned anchors fall systematically below their frontal baselines while staying on the same face, that is reported for a decision, and the rule is not relaxed quietly.
+**The yaw/ArcFace conflict: resolved by measurement, not by relaxing (owner, 2026-12-12).** ArcFace is trained mostly on frontal faces, and every live counterpart is near-frontal (that is the defect), so rule 3 may penalise the turn itself.
+
+- **The first eight re-posed anchors:** CH00, CH01, CH02 and CH03, both three-quarter anchors each (cast order among the 29 two-anchor characters; CH14 and CH27 are not among them).
+- **Each pair:** the re-posed anchor against its live counterpart, same character, same seed (the live anchor's seed), same lock. Recorded per pair: live yaw, re-posed yaw, yaw gain; live ArcFace, re-posed ArcFace, ArcFace drop.
+  - The re-pose also carries the both_neg prompt, so one render per pair at the same seed, same prompt and no skeleton is added as a control. It splits the prompt's effect on ArcFace from the pose's. Reported beside the pair; the decision uses the pair, as ordered.
+- **The test:** a least-squares fit of drop on yaw gain over the eight.
+  - **Tracks:** slope above 0.002 per degree (0.02 per 10°) **and** Pearson r ≥ 0.62 (one-sided p < 0.05 at n = 8). Then rule 3 gets a **yaw allowance**: the anchor's bar is `live ArcFace − slope × yaw gain`. The 0.55 floor stays absolute, and the measured rate is logged.
+  - **Uncorrelated** (r < 0.62): rule 3 stands as written, and a drop is a real identity regression. Logged.
+  - **Correlated but at or under 0.002 per degree:** rule 3 stands; the rate is logged as within tolerance.
+  - The target (rule 2) is not adjusted by this test.
+- **During the first eight**, rule 3 is flat. If an allowance is then adopted, any of the eight held on the flat rule is re-scored against its allowance bar (same frames, no re-render).
+- **The eight pairs are reported before the ninth anchor renders.** Step 5's batch stop of 8 enforces this. The decision is then applied without waiting, per the owner's self-correction order.
+
+**Held-count threshold: 10 of 63.** An anchor counts as held when it fails rules 1–3 after two tries under the bar in force. Anchors logged frontal (yaw under 30° after two) and gate failures do not count.
+- If the 11th anchor is held, the rule is over-tight, not the anchors. **Work stops** and the count is reported before anything continues.
 
 **Pilot identity comes from the checks, not the frames.**
 - The pod's `verdict.py` copy (used by the pilot) predates the `arc` field, so pilot frames carry no ArcFace.
 - The pilot's identity dimension is `verify.py` (face bars: `locked`, with mean, min and hero ArcFace over 12 test renders) plus `idcheck.py` (body, neck, expression, age: `accepted`).
 - A missing `arc` field is never read as a pass.
+- **CH33 reads marginal by construction.** Her body-34 anchor is 0.555, already marginal before any frame renders. If her pilot identity dimension reads marginal, that is reported as expected, not as a drop or a pilot failure.
 
 **Proof-frame bar (fixed `verdict.py` wording, CH09 3q): two parts, both judged.**
 - **Yaw 30–45° and ArcFace ≥ 0.55 (floor), reported against the 0.657 target and her front frame's ArcFace.**
@@ -285,6 +301,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - A candidate is kept only if its measured yaw is 30–45° **and** it passes gate 0.
 - Two tries per anchor. Still under 30° after two: logged as frontal, not blocked. A gate failure is re-posed again; it is not counted as frontal.
 - This step uses the same checkpointing as the retrain: per character, the cap, and a stop per batch of 8.
+- The first batch of 8 is CH00–CH03. At that stop the eight yaw/ArcFace pairs are reported and the allowance decision applied before anchor nine. The held-count threshold (10 of 63) is checked after every anchor.
 
 ### Step 6: re-gate, then re-score
 
