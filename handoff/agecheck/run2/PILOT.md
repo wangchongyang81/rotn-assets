@@ -35,6 +35,12 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - **Identity on the throwaway is marginal either way:** hero ArcFace 0.53 against the 0.50 bar, min 0.523. Recorded beside the decision.
 - The live CH16 lock (`work/16-bhavani/lora/rotn16.safetensors`, dated Dec 10) is untouched until then.
 
+**CH16 identity gate: decided (owner, 2026-12-12).** The gate is `verify.py`'s 0.50 hero bar, not the 0.55 anchor band, and there is no retrain.
+- Every lock bar in `verify.py` passes: mean 0.694 (bar 0.55), min 0.523 (bar 0.40), hero 0.53 (bar 0.50).
+- The 0.55 floor and retry band were written for re-posed anchors, not locks.
+- **Log line if she installs:** "verify locked, hero 0.53 against 0.50, margin 0.03, identity-marginal".
+- **Live lock beside it** (`work/16-bhavani/verify/report.json`): mean 0.694, hero 0.524, min 0.414, locked True. Against it the throwaway holds the mean, gains 0.006 on hero and gains 0.109 on min. That is the like-for-like check shown for the record; it does not gate.
+
 **Hard-link pre-check (02:40 UTC, read-only).**
 - `work/16-bhavani/lora/rotn16.safetensors` and `hub/characters/16-bhavani/lora/rotn16.safetensors` are one file: inode 38166699, link count 2, 170,545,156 bytes.
 - sha256 on both paths: `d3ab0bd2dc33015ec094f78b2b2fa00d347b186aef77de1a6481f79094b80b55`.
