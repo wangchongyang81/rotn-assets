@@ -40,7 +40,11 @@ else:
                         f"wearing {c['evening']}, elegant evening light, sultry half-lidded gaze")
     deliver["evening"] = (f"portraits/npc-{int(c['id'])}-evening.webp", (800, 1200))
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
-out = cdir(c, "anchors"); dl = cdir(c, "deliver")
+# ROTN_ANCHOR_OUT=<path under work/NN> renders into a lab dir (a proof or a re-pose trial): the live
+# anchors and the delivered portraits are not touched.
+LAB_OUT = os.environ.get("ROTN_ANCHOR_OUT")
+out = cdir(c, *LAB_OUT.split("/")) if LAB_OUT else cdir(c, "anchors")
+dl = cdir(c, *LAB_OUT.split("/"), "deliver") if LAB_OUT else cdir(c, "deliver")
 # anchors.json marks the set complete (run.sh); progress is kept in anchors-partial.json so a crash
 # (e.g. out of memory beside the other lane) resumes at the first missing shot.
 part = out / "anchors-partial.json"
@@ -136,6 +140,10 @@ for i, (name, desc) in enumerate(shots.items()):
         if not ok:
             continue                     # a gate-0 reject is never kept
         f = face.find(img); arc = cos(hero_emb, f.normed_embedding) if f is not None else None
+        # Head yaw (insightface pose[1], signed degrees) on every kept row: the re-pose's acceptance test
+        # (three-quarter anchors at 30-45 degrees, handoff/PLAN-clothed.md) reads it from anchors.json.
+        gr["yaw"] = (round(float(f.pose[1]), 1) if f is not None and getattr(f, "pose", None) is not None
+                     else None)
         gr["covered"] = outfit.covered(img, None if f is None else f.bbox, strict=False)
         fine = not ranked or gr["covered"] >= Outfit.COVERED
         necked, gr["neck"] = neck_ok(c, shape, img, f)
