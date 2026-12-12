@@ -1679,3 +1679,14 @@ not run (each needs a route).
   (control 30). Next aim 42.76. Replaces row 31.
 Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, timing7.jsonl, rows-after-phase7.jsonl
 (41 lines), END.phase71418, locks.phase71418.before/after.
+
+### Phase 7 by name (owner, after the pod went down)
+
+- Kept 3: CH16 (at 25.91, row 36, replaces row 25), CH31 (at 36.45, row 37, replaces row 28), CH19 (at -42.61, row 38,
+  replaces row 30).
+- Held 3:
+  - CH10, hold:cap, row 39: next aim 43.25 (off 43.62 reading -45.4; 42.18 reads -3.3, so the window is under 1.5 deg).
+  - CH21, row 40: in band (34.3), arc 0.647 over 0.55, coverage 0.371 under 0.45. No next aim: the turn landed, so
+    there is no turn to re-aim. Retyped hold:likeness in the next commit.
+  - CH22, hold:cap, row 41: next aim 42.76 (mean of three 41.9 at 44.27).
+- Not run in phase 7: CH01 (exhausted, three draws all at 52.0) and CH26 (parked). Neither has a route.
