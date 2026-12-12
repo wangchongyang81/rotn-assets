@@ -408,6 +408,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 
 - Gate 0 runs on every re-posed anchor. A failure goes back to step 5.
 - Then face-model age and yaw on all 8 anchors. A read below 28 is flagged to the owner and held, as in step 4.
+- **Superseded for skeleton renders (owner, 2026-12-12, after run 8):** the skeleton is not age-neutral, so until an age calibration exists a re-posed anchor's 28-target read is recorded and flagged, not held. Gate 0's clearly-adult check is unchanged and still deletes any failing image.
 
 ### Step 7: clothed verdicts
 
