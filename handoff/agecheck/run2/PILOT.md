@@ -41,6 +41,19 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - **Log line if she installs:** "verify locked, hero 0.53 against 0.50, margin 0.03, identity-marginal".
 - **Live lock beside it** (`work/16-bhavani/verify/report.json`): mean 0.694, hero 0.524, min 0.414, locked True. Against it the throwaway holds the mean, gains 0.006 on hero and gains 0.109 on min. That is the like-for-like check shown for the record; it does not gate.
 
+**CH16 is an age-only play (owner, 2026-12-12).**
+- Against the live lock the throwaway matches the mean (0.694 both), is +0.006 on hero and +0.109 on min.
+- **It does not improve identity; it only avoids worsening it.**
+- The live lock's own hero, 0.524, is already under the 0.55 floor, so both locks are identity-marginal by the same standard.
+- Min is a floor metric (the worst of 12 test renders), not a face read, and carries no weight in the decision.
+- Whatever the install decision, it is made on age alone.
+
+**Pre-registered: the "lock doing nothing" flag is likely to fire.**
+- Install fires when live + both_neg < 30.0, and the throwaway's A mean is 30.0. So the lock's age gain is 30.0 minus the live mean.
+- If live lands at 29.0 or above (and under 30.0), the gain is under one year and the flag fires. That is an **expected outcome**, not a surprise.
+- If it does: an age gain under a year on top of a 0.006 hero gap means the lock buys almost nothing and **the prompt did the work**. The summary says exactly that.
+- The install rule still applies as ordered (below 30.0 installs); the flag is logged beside it.
+
 **Hard-link pre-check (02:40 UTC, read-only).**
 - `work/16-bhavani/lora/rotn16.safetensors` and `hub/characters/16-bhavani/lora/rotn16.safetensors` are one file: inode 38166699, link count 2, 170,545,156 bytes.
 - sha256 on both paths: `d3ab0bd2dc33015ec094f78b2b2fa00d347b186aef77de1a6481f79094b80b55`.
@@ -69,3 +82,32 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - Scoring one lock (verify, idcheck and the frames) takes 25.4 minutes.
 - The whole throwaway took 67 minutes, about $0.81 at $0.72/h.
 - **Checks for the pilot's two locks: about 47 minutes** (2 × 23.4).
+
+## verdict.py: fixed in code, not yet proven on GPU (checked 02:45 UTC)
+
+The order is verdict.py fix, then re-pose, then re-gate. This is the state of the fix.
+
+**In the branch: fixed.** Commits bd6d12f (three-quarter wording) and 4935725 (arc field). In `pipeline/tools/agecheck/verdict.py` (compiles):
+- The 3q framing leads with the view: "three-quarter view, half-body portrait from the waist up of".
+- The camera clause is removed and replaced: `FACE_3Q` drops ", looking into the camera" from `HERO_FACE` and adds ", head turned to one side, eyes looking past the camera". An `assert HERO_FACE in prompt` guards the swap, so the wording cannot silently fail to apply.
+- Frontal is negated on 3q frames only: `NEG_3Q` = "looking into the camera, frontal view, facing the camera, straight-on face".
+- Every row records `yaw` (insightface `pose[1]`), `arc` (ArcFace cosine to her approved hero crop), `wording` and the full negative.
+- `WORDING=frozen` reproduces the old wording, for like-for-like comparisons.
+
+**On the pod: not deployed, on purpose.** The pilot scores through the old copy in `logs/agecheck2/verdict.py` (old wording, no yaw or arc). It is left alone so all pilot columns share one renderer. The proof frame runs the branch copy from a separate directory.
+
+**On the GPU: not yet proven.** No frame has rendered through the fixed wording.
+- The yaw proof so far (CH09 face-34, 22.2°) went through `anchors.py`, not `verdict.py`.
+- The CH09 fix3q proof frame is the first GPU run of the fix. It is the test that the fix turns the head (yaw 30–45°) without losing the face (arc ≥ 0.55).
+- Added to the self-check as row 17: "verdict.py fix proven on GPU". Pending; closes on the proof frame.
+
+## 02:45 check-in (pilot progress)
+
+- CH09's pilot lock finished training at 02:28.
+- CH33: epoch-2 checkpoint at 02:42:15; step 929 of 2896 at 02:45, 1.17 it/s, 28 minutes left. **Training ends about 03:13**, on the 03:12 estimate.
+- GPU 10.6 GB, 97% busy, steady.
+- `c16.sh` is waiting (log empty), not started.
+- **No real errors.** The log's error lines are:
+  - 40 onnxruntime "failed to load library" lines at 01:19 and 02:29: the CUDA execution provider library does not load, so insightface runs on CPU. The throwaway run hit the same lines and scored cleanly. Pre-existing, not new.
+  - The tokenizer's "> 77 tokens" warning.
+  - Kohya's "mean ar error" info line.
