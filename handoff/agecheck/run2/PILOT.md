@@ -304,3 +304,58 @@ Self-check rows:
 - 18. CPU ArcFace fallback uniform across scored runs: PASS.
 - **19. `repose_check.py` gate: built and tested locally; it must run on every re-posed anchor row before any anchor is kept.** Pending first use on the new pod.
 
+
+## CH09 pilot result (03:46 UTC): deploy blocked on identity, and age misses too
+
+**Age.** Each column is a four-frame mean: front and 3q at seeds 1020 and 1520, the same old `verdict.py`, the same prompt per column. Only the lock differs between pilot and live. Gate 0 passed on all frames; highest under-20 read 0.18 (frame) / 0.31 (face crop, live C).
+- **pilot-A** (pilot lock + both_neg): 31 / 33 / 30 / 31 = **31.25**.
+- **C** (live lock + both_neg, the bar, run `clothed`): 34 / 31 / 28 / 34 = **31.75**.
+  - **The pilot lock does not beat C: −0.5.** By the reframe rule ("beats live but loses to its both_neg baseline → do not deploy, prompt-only"), age alone also blocks deploy.
+- **pilot-D** (pilot lock + live slot): 26 / 29 / 28 / 29 = **28.0**.
+- **B** (live lock + live slot, re-rendered 2026-12-12 00:33): 25 / 28 / 26 / 27 = **26.5**.
+  - Under the old prompt the retrain adds +1.5. Under the fix it adds nothing. **The prompt fix carries her age; the retrain's age gain does not survive it.**
+- Per frame, A against C: front 1020 −3, front 1520 +2, 3q 1020 +2, 3q 1520 −3. A flatter spread at a slightly lower mean.
+- Reproduction control: A and C differ only in the lock, as do D and B. The live-lock reproduction control proper (34 / 31 at the front) runs in the proof frame.
+- **This read is the prompt-fix evidence and the lock's value, not the deploy gate.**
+
+**Identity: blocks deploy.** Rule: `verify.py` locked plus `idcheck.py` accepted.
+- `verify.py`: locked. Best epoch 6, mean 0.717, hero 0.529, min 0.601, 9 faces.
+  - Bar under the exception: 0.513 (gain 0); stop 0.50 beneath it. **Clears by 0.016, outside the 0.006 noise band.**
+  - Unlike CH16, this lock does improve her ArcFace (live hero 0.513). It is not doing nothing on identity.
+- `idcheck.py`: **NOT accepted.** Expressions: 4 held (anger, joy, laughter, tenderness) against 5 needed. Body, neck and age pass. Neck 0.518 against the 0.68 cap (live 0.487).
+- **The deploy is blocked on identity**, and age misses as well. Recorded as both, identity first.
+
+**Cause of the expression miss: a base and source-set property, not a training artifact.**
+- Three independent trainings of her hold **exactly the same four**: her stage-2 retrain (2026-12-11, rejected, she kept v1), her expression-diverse lab `expr2` (2026-12-11 21:08), and this pilot. Her live v1 holds the same four.
+- The misses are on **showing** the expression, not on identity:
+  - contempt, fear, sorrow and surprise all keep ArcFace 0.63–0.84;
+  - the expression classifier reads them at 0.00–0.46 against the 0.5 bar.
+  - `expr2` moved fear and surprise a little (shows 0.12–0.42), not over the bar.
+- So more steps will not fix it. The expression-diverse route has already been tried once for her and moved her partway. `expr2` took CH00, CH05 and CH31 from 2–3 to 5–7, so it works for others.
+
+**Scope: the 5-expression bar across the 34 live locks** (read 03:45 from each character's `idset/check.json`, matched to the lock actually live by file comparison: 21 stage-2, 13 v1, as known).
+- **Where it lives:** `HELD = 5` in `pipeline/scripts/idcheck.py`. It gates `accepted`, and `accepted` gated every stage-2 install.
+- **Enforced at install, not on the live set:**
+  - all **21 stage-2 live locks hold 5 or more** (5 ×3, 6 ×8, 7 ×9, 8 ×1);
+  - all **7 v1 live locks that were read hold fewer** (CH29 1, CH32 2, CH15 3, CH16 3, CH09 4, CH18 4, CH22 4);
+  - **6 v1 locks were never read** (CH07, CH08, CH12, CH21, CH23, CH25).
+- **4 is not typical of the live set:** it is under every stage-2 lock. **It is typical of the v1 locks**, and CH09 sits at the top of the v1 range.
+- The bar has never been applied to the 13 v1 locks that stayed live. So her pilot failing it is disqualifying under the order as written, while her live lock is already below it.
+
+**Correction to the CH16 record (found in this scope check).** Her live v1 lock holds **3** expressions. The throwaway's idcheck holds **6** (anger, fear, joy, laughter, surprise, tenderness) and is accepted.
+- So the throwaway **does** improve CH16's identity: it lifts her over the 5-expression bar that her live lock fails.
+- The record's "identity passes either way, so identity is not the reason to install" holds for ArcFace (margin 0.006), **not for expressions**.
+- Reported for the owner. The install rule is unchanged (age, live + both_neg against 30.0) until the owner says otherwise.
+
+**Sequencing: the expression rebuild and the older-base rebuild are not the same job by cause.**
+- The older-base rebuild targets her identity line (ArcFace margin under the turn) and her age line.
+- The expression miss is a showing problem at high ArcFace, so a base change does not obviously fix it. The data route (`expr2`) moved it partway.
+- They **can share one training run** (older base plus her expression-diverse set) if both go ahead. Whether a new base lets her show the four is not known until tried.
+- **If a rebuild is coming for her**, her two re-pose tries belong on the new base, not this one. The fitted-rate rebuild trigger is then moot for her.
+- Not decided here.
+
+**Cost.** `idcheck.py` took **17.1 min** on CH09 (13.6 on CH16), and `verify.py` 9.5 on CH16. CH09's scoring ran from 03:15 to 03:46:
+- verify 03:15–03:23;
+- idcheck 03:23–03:40;
+- frames 03:40–03:46.
+- **31 minutes, about $0.37** at $0.72/h.
