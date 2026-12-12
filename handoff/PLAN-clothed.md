@@ -84,6 +84,7 @@ The evidence is a clean paired comparison: same lock, same seed, prompt only, n=
 - Her rule-compliant frames are `pilot-Ashape`: `verdict.py both_neg` with `EXTRA_NEG` = "soft rounded cheeks, rounded cheeks, soft cheeks". Her negative ends "…, child, teen, baby face, youthful, soft rounded cheeks, rounded cheeks, soft cheeks".
 - `pilot-Ashape` is the column her deploy bar is tested on.
 - `pilot-A` (the same lock, shape words not negated) is the comparator for the shape-word rule's last test.
+- **Edge case (owner):** if `pilot-A` beats `pilot-Ashape` **and** clears her bar while Ashape does not, she **deploys on the un-negated render**, and the shape-word rule is logged dead separately. The rule's death does not take her lock with it.
 
 **What the pilot tests now:** one thing only. **Does retraining add anything on top of the prompt fix?** That is why the deploy test is A against C.
 
@@ -210,6 +211,26 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 **After the pilot:** every pilot character holds on age → report both dimensions for each and wait for the owner's go before the other 31. Any age drop → stop, report, wait.
 
 **Below 28 after retrain:** that character is flagged to the owner and **does not proceed to re-pose until the owner answers**. R4 is the default fallback, not a silent skip.
+
+### Order after the pilot (owner, 2026-12-12)
+
+**The pilot closing closes the retrain branch, not the age work.** The re-pose is the next real work and is independent of the pilot.
+
+1. **`verdict.py` three-quarter fix first.** Written and committed. It is not yet run on the GPU, and the pod's copy (which the pilot uses) is untouched.
+   - The view leads ("three-quarter view, half-body portrait…").
+   - The "looking into the camera" clause is dropped for 3q, and "head turned to one side, eyes looking past the camera" is added.
+   - A frontal head is negated.
+   - Every frame now records its yaw.
+   - `WORDING=frozen` reproduces the ladder's frames.
+   - **Proof before use:** one CH09 3q frame with the fixed wording must measure 30–45° of yaw.
+2. **Re-pose** the 63 anchors (step 5).
+3. **Re-gate and re-score** (step 6). The 3q verdict frames are scored through the fixed `verdict.py`.
+
+**Which tool renders what.** The anchors themselves render through `anchors.py`, not `verdict.py`.
+- `anchors.py` already leads with "three-quarter view" and has no camera clause, yet 29 of 34 characters still drew frontal three-quarter anchors. That is why step 5 holds the pose with a skeleton.
+- `verdict.py` is the lens the re-posed characters are **scored** through, so its fix still comes first.
+
+**Pod.** It is deleted when the pilot closes, as ordered. A pod is created again for the re-pose, at the same rate.
 
 ### Step 5: anchor re-pose, target 30–45°
 

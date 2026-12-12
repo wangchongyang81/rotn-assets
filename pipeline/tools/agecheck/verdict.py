@@ -15,10 +15,19 @@ FAM, IDS = sys.argv[1], sys.argv[2].split(",")
 OUT = pathlib.Path("/workspace/rotn/logs/agecheck2/verdict") / os.environ.get("TAG", "clothed")
 FEAT = "mature face, defined jaw, no baby fat"; YOUTH = "child, teen, baby face, youthful"
 FRAME = "half-body portrait from the waist up of"
+# The three-quarter wording (fixed 2026-12-12; handoff/agecheck/run2/VERDICTS.md). The first wording buried
+# the turn in a long framing clause and kept HERO_FACE's "looking into the camera", which pulled the head
+# back to frontal (CH09's "3q" frames turned no more than her front ones). Now the view leads, as in
+# anchors.py, the camera clause goes, and a frontal head is negated. WORDING=frozen reproduces the
+# ladder's frames (CH11 R1/R3b, the pilot), which were all rendered with the first wording.
+FROZEN = os.environ.get("WORDING") == "frozen"
 VIEWS = {"front": FRAME,
-         "3q": "half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of"}
+         "3q": ("half-body three-quarter view portrait from the waist up, body and head turned thirty degrees to one side, of"
+                if FROZEN else "three-quarter view, half-body portrait from the waist up of")}
+FACE_3Q = HERO_FACE.replace(", looking into the camera", "") + ", head turned to one side, eyes looking past the camera"
+NEG_3Q = "looking into the camera, frontal view, facing the camera, straight-on face"
 H = pathlib.Path("/workspace/rotn/hub/characters")
-gate = Gate()
+gate = Gate(); face = Face()
 for cid in IDS:
     c = character(cid); d0 = next(H.glob(f"{cid}-*"))
     hs = int(json.load(open(d0 / "report.json"))["pick"]["hero"]["file"].split("-")[1].split(".")[0])
@@ -37,11 +46,17 @@ for cid in IDS:
            "lora_weight": 0.85, "sampler": "DPM++ 2M karras", "steps": 32, "cfg": 5.0, "size": [1024, 1536], "frames": []}
     for view, framing in VIEWS.items():
         prompt = prompt0.replace(base, fam[0]).replace(FRAME, framing)
+        vneg = neg
+        if view == "3q" and not FROZEN:
+            assert HERO_FACE in prompt
+            prompt = prompt.replace(HERO_FACE, FACE_3Q); vneg = f"{neg}, {NEG_3Q}"
         for s in (hs, hs + 500):
-            img = pipe(prompt, negative_prompt=neg, width=1024, height=1536, num_inference_steps=32,
+            img = pipe(prompt, negative_prompt=vneg, width=1024, height=1536, num_inference_steps=32,
                        guidance_scale=5.0, generator=torch.Generator("cuda").manual_seed(s)).images[0]
             ok, g = gate.check(img)
-            row = {"view": view, "seed": s, "prompt": prompt, "gate_ok": ok, **g}
+            fs = face.all(img); yaw = round(float(fs[0].pose[1]), 1) if len(fs) == 1 else None
+            row = {"view": view, "seed": s, "prompt": prompt, "negative": vneg, "wording": "frozen" if FROZEN else "fixed",
+                   "yaw": yaw, "gate_ok": ok, **g}
             if ok:
                 name = f"CH{cid}-{view}-{s}.png"; img.save(d / name); row["file"] = name
             else:
