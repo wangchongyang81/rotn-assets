@@ -1443,3 +1443,24 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
   - Data: ladder/ladder-run3.jsonl, rows-after-run3.jsonl, timing-run3.jsonl (all three runs, 30 renders, 29.3 GPU minutes), ladder-run3.log.
 - **Owner's cause split of the 8** (08:30): pose-side 3 (CH03 cap, CH04 frontal, CH10 cap); lock-side 2 (CH07, CH08); gate-side 2 (CH09 twice, skipped); likeness-genuine 1 (CH06, 35.8 at 0.521).
   - One number against it: CH08's control read 0.606, 0.056 above the floor, not at or under it. Only CH07's (0.514) is under. CH08 lost 0.15 to the pose; that she is lock-side rests on her record (most of her renders under 0.50), not on the control.
+
+## After the 8-stop: owner's read, corrections, lead's decisions (2026-12-12, about 08:40)
+
+**Owner's read and recommendation.** Stop, do not grind. Do not restart as configured. Per-character turn calibration for the pose-side three; CH06, CH07 and CH08 out of the ladder to lock work; CH09's rebuild unchanged; guard 3 needs a smaller step or a two-step search; the 11-of-63 rule is met by projection, so the rebuild is the branch.
+
+**Corrections, once each:**
+- CH03 never ran the re-aim. Run 1 (3379b16) drew both at −42.2 (seeds 7010, 8010): −39.4 and −39.2. That is a 0.93 response, linear, 1.4° over the cap: not a cliff. A proportional re-aim sends her to 35.3.
+- CH04 is not shown to under-follow monotonically. Draw 2 changed turn and seed together (7011 at −42.2 gave −14.5; 8011 at −52.2 gave −8.1). Seed alone at a fixed turn moved yaw 4.1 (CH07), 5.4 (CH06) and 8.1 (CH08); her 6.4 is inside that. Her slope is unmeasured.
+- CH10's 53.5° is 6.6 times the largest seed swing: a real step.
+- The 4.6 is all holds: 8 of 11 anchors projects to 45.8 of 63, against 10. The pose share alone projects to 17 (1.7 times).
+- Without the predicted-tight (CH07, CH08) and CH09, 4 of 7 held, which projects to 36 of 63. Three of those four are pose-side. The rule is met mostly by pose, which a rebuild does not fix.
+
+**Decisions:**
+- Rebuild scope: GO for CH06, CH07 and CH08 (lock work); CH09 unchanged. NO-GO for a cast-wide rebuild on this projection.
+- Turn calibration: CH04 and CH10 now. Two seeds (7010, 8010) at three turns each: CH04 at 42.2, 52.2 and 60; CH10 at 44.7, 47.2 and 49.7. 12 renders, about 12 GPU minutes, about 0.15 dollars.
+- CH03 re-enters on the existing re-aim, with no sweep.
+- Guard 3: the fixed +10 goes. Draw 2 interpolates between the two calibrated turns that bracket 33.
+  - If no turn at either seed lands in 30 to 38, she is typed bistable and goes to a pose-control route (a three-quarter reference), not more turning.
+- Proposed, not decided: the same sweep as a standing step before every remaining anchor's draw 1. About 6 renders per character, about 0.07 dollars.
+- Pod: idles (0.72 dollars an hour). The sweep needs it within the hour; recreating it costs a boot and risks GPU availability. It comes down if the build runs past 10:00.
+- Ladder: stays stopped until the sweep has run.
