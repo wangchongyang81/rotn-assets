@@ -236,14 +236,35 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **Proven on one anchor:** CH09 face-34, live lock, seed 7010. Passes gate 0; face model 30; **yaw 22.2°**; ArcFace 0.586 (`agecheck/run2/yawproof/`).
 - The proof anchor is still short of 30°, the same as her live face-34 (22.9°). Wording through `anchors.py` does not reach three-quarter, which is why the re-pose uses a skeleton.
 
-**Identity bar (ArcFace to her approved hero crop): 0.55.**
-- This is `anchors.py`'s own bar: a try at or above it ends the search ("first good match wins").
-- On the live hub every face-34 clears it (34 of 34; min 0.554, median 0.657). Body-34 clears it for 32 of 34 (min 0.523, median 0.649); `anchors.py` kept the two under it as best-of-tries fallbacks.
-- **For the re-pose it is a hard bar.** A re-posed anchor is accepted only with yaw 30–45°, gate 0 passed, **and** ArcFace ≥ 0.55. Below the bar it is re-posed again, not kept as a fallback.
-- `verdict.py` now records ArcFace (`arc`) on every frame next to `yaw`.
+**Identity bars for re-posed anchors (owner rev, 2026-12-12).** ArcFace is measured against her approved hero crop. A re-posed anchor must pass all three bars below, plus yaw 30–45° and gate 0.
+
+1. **Floor 0.55, hard.** Nothing below it is ever kept.
+   - 0.55 is `anchors.py`'s search-stop threshold, not a quality bar. The live face-34 low is 0.554, so 0.55 alone would admit an anchor worse than every existing one.
+2. **Target: the live median for that shot.** That is 0.657 for face-34 and 0.649 for body-34 (all 34 live anchors).
+   - An anchor between the floor and the target is retried once.
+   - If it lands in that band twice, it is kept and logged **identity-marginal**.
+3. **Per-anchor, like-for-like:** a re-posed anchor must also **beat its own live counterpart's ArcFace**, the same principle as the age bars.
+   - Below its own baseline it is retried, even when above 0.55.
+   - After two tries still below its own baseline, it is **held and reported, not kept**.
+
+**Exceptions: the two live body-34 anchors under 0.55.**
+- **CH14 Rutu body-34, 0.539** (seed 7043).
+- **CH27 Pushpa body-34, 0.523** (seed 7045).
+- For these two only, the floor is their own live value: the re-pose must beat it, not reach 0.55. Exception logged.
+- Close to the floor, kept and not excepted: CH07 face-34 0.554, CH33 body-34 0.555, CH29 body-34 0.557.
+
+**Risk to measure on the first trials: ArcFace falls with yaw.**
+- Every live counterpart is near-frontal (that is the defect), and a frontal face scores higher ArcFace than the same face turned 30–45°.
+- So rule 3 may penalise the turn itself.
+- The first re-pose trials report each anchor's ArcFace against its own frontal anchor's. If turned anchors fall systematically below their frontal baselines while staying on the same face, that is reported for a decision, and the rule is not relaxed quietly.
+
+**Pilot identity comes from the checks, not the frames.**
+- The pod's `verdict.py` copy (used by the pilot) predates the `arc` field, so pilot frames carry no ArcFace.
+- The pilot's identity dimension is `verify.py` (face bars: `locked`, with mean, min and hero ArcFace over 12 test renders) plus `idcheck.py` (body, neck, expression, age: `accepted`).
+- A missing `arc` field is never read as a pass.
 
 **Proof-frame bar (fixed `verdict.py` wording, CH09 3q): two parts, both judged.**
-- **Yaw 30–45° and ArcFace ≥ 0.55.** Her front frame's ArcFace is reported beside it for context.
+- **Yaw 30–45° and ArcFace ≥ 0.55 (floor), reported against the 0.657 target and her front frame's ArcFace.** Her front frame's ArcFace is reported beside it for context.
 - If it turns but falls under 0.55, the wording buys angle at the cost of the face. It is not used alone, both numbers are reported, and the work holds for the skeleton.
 - Outside 30–45°: the yaw is reported, and the work holds.
 
