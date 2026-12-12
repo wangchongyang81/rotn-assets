@@ -1155,3 +1155,47 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
 - coverage is not monotonic; turn 40 was a low draw.
 
 **The new scale needs a new reproducibility baseline:** face 19.2/32.0/39.5 was the baseline at scale 1.0. The first face calibration at 1/1.2 becomes the new one.
+
+## Run 7 (06:25:56 to 06:45:19, 77ec68b): scale fix in, second seed at 55, CH02 fails at true size, CH03 pairs
+
+**Second seed at turn 55** (CH00 body-34, seed 7041, old scale 1.0, only the seed changed):
+- yaw **34.0**, coverage 0.745, ArcFace 0.553, **age read 26** (under 28).
+- **It lives. On the owner's reading, run 5's turn 55 (2.7°) was a bad draw, not a threshold.**
+
+**The scale fix lands.** CH00 calibration renders at 1/1.2:
+- face 0.245, 0.240, 0.233 of the frame against live 0.236;
+- body 0.153, 0.148, 0.141 against live 0.148;
+- at scale 1.0 the face was 0.284.
+
+**New reproducibility baseline (scale 1/1.2), CH00:**
+- face-34: **19.2, 29.9, 44.4** at turns 25/40/55, passes;
+- body-34: **15.7, 20.9, 24.8** at turns 25/40/50, passes the check.
+- **At this scale, body turn 50 gives CH00 only 24.8°: under the band.** The smaller torso cue turns her head less. Turn 50 "lived" at scale 1.0; at 1/1.2 it does not, for CH00.
+
+**CH02 at true size: her crop theory is tested, and fails at this seed.**
+- Her face calibration renders landed at 0.238, 0.220, 0.206 of the frame: on target.
+- She read **14.4, −1.4, 4.5** at turns 25/40/55, non-monotonic: FAIL LOUD again.
+- Her head turns at 25 and falls back by 40, at 0.305 (run 3), at 0.27 (run 6) and at 0.22 (now). **The crop is not what stops her turning.**
+- Side readings: age 41, 41, 42; under-20 probability 0.18 to 0.22; coverage 0.97 to 0.99; gate 0 passed all three.
+- She has no calibration, so her two pairs did not run.
+
+**CH03 face-34** (live 0.691, yaw −20.2, face share 0.260):
+- **Negative path works:** mirrored turn −47.5 gave −45.7°, just past the band. The correction retry, turn −37.8, gave **−35.0°** at ArcFace 0.603, coverage 0.725, age 31.
+- Frontal control 0.7°, ArcFace 0.606. **Size ratio 0.923: fails the 5% size test**, so offset **−0.085 is provisional**.
+- No-skeleton 0.687 (shift −0.004).
+- Drop **0.003** at a gain of 34.3 (0.001 per 10°). In the fit; pair row held.
+- At this seed the turn costs her almost nothing beyond the control. Her whole loss against live is the control's (provisional) offset.
+
+**CH03 body-34** (live 0.657, yaw +5.3, face share 0.084):
+- Turn 50 gave **35.2°** at ArcFace 0.542. In band, under the bar, so it was eased to 41.7, which gave 38.5° at 0.568 (coverage 0.918, **age 24**). Her body turns at 50 where CH00's no longer does.
+- Frontal control 3.8°, ArcFace 0.605. **Size ratio 0.987: passes.** So **offset −0.052 is valid**: at the right size her control reads under live, and **that is skeleton cost, not scale**. No scale-up parameter is needed.
+- **No-skeleton 0.536: shift −0.121, prompt-confounded, out of the fit.** Drop 0.037 at a gain of 34.7. Pair row held.
+- **Age reads on her body renders: re-posed 23 and 24, control 22, no-skeleton 24. All under 28, including the no-skeleton render**, so the low read is hers, as with CH01. Flagged for her age check. Face reads: 29, 31, 28, 27.
+
+**Six of eight pairs recorded; CH02's two have no data.**
+- Pair rows: 1 kept (CH00 body), 4 held, 1 frontal. The held-stop needs 6.
+- In the fit: CH00 face, CH01 face, CH00 body, CH03 face.
+- Rates per 10°: 0.022, 0.018, 0.006, 0.001. Pooled through-origin rate **0.011**; spread 24×.
+- **Only one valid offset so far (CH03 body, −0.052)**, and it is out of the fit (prompt-confounded). The four in-fit offsets are provisional: three at scale 1.0, and CH03 face failed the size test.
+
+**Data:** `pairs/pairs-run7.jsonl` (all six records), `pair_rows-run7.jsonl`, `calibration-run7.json` (CH00 at 1/1.2), `cal-renders-run7.json` (CH00 and CH02 calibration rows), `probe-CH00-body-34-s7041-x1.000-run7.json`, `fit-run7-ch03.json` (the run's own fit over CH03 only), `timing-run7.jsonl` (18 renders, 18.1 GPU minutes). The cast file is byte-identical (sha 1ba4743f…); locks unchanged and no stray writes after every phase.

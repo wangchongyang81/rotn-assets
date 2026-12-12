@@ -1,0 +1,56 @@
+{
+ "pairs": 2,
+ "in_fit": 1,
+ "why_no_fit": "1 pair(s) in the fit; two or more are needed",
+ "respec": {
+  "rate_per_10": 0.0009,
+  "rate_min": 0.0009,
+  "rate_max": 0.0009,
+  "rate_spread_x": 1.0,
+  "offset_mean": -0.085,
+  "offset_mean_valid": null,
+  "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate",
+  "pairs": [
+   {
+    "character": "CH03",
+    "anchor": "face-34",
+    "offset": -0.085,
+    "offset_provisional": true,
+    "size_ratio": 0.923,
+    "skeleton_scale": 0.8333,
+    "drop": 0.003,
+    "gain": 34.3,
+    "rate_per_10": 0.0009,
+    "drop_from_live": 0.088
+   }
+  ],
+  "note": "drop_from_live = -offset + rate x gain holds per pair by construction"
+ },
+ "labels": [
+  {
+   "character": "CH03",
+   "anchor": "face-34",
+   "in_fit": true,
+   "prompt_confounded": false,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken"
+  },
+  {
+   "character": "CH03",
+   "anchor": "body-34",
+   "in_fit": false,
+   "prompt_confounded": true,
+   "skeleton_confounded": false,
+   "non_monotonic": false,
+   "retry": "taken"
+  }
+ ],
+ "pair_states": {
+  "frontal": 1,
+  "held": 4,
+  "kept": 1
+ },
+ "pairs_held": 4,
+ "held_stop": false
+}
