@@ -7,8 +7,11 @@ skipped (CH09: held_skipped for her rebuild; and any anchor of an earlier ladder
 Per anchor, through anchors.py in lab mode (work/NN/lab/ladder), with the shot's own prompt and lock:
   draw 1     skeleton turned to the target, 33 deg (signed with the live yaw; CH00's face calibration, as the pairs)
   draw 2     (owner, 07:50; supersedes "the retry is a reseed, not a yaw effect") when draw 1 is outside the 30-38 band,
-             a re-aim: turn x 33 / |yaw of draw 1|, or a fixed +10 turn when that yaw is under 15, capped at 60, at the live
-             seed + 1000. When draw 1 is in band but under the predicted bar (the live anchor standing in for the control),
+             a re-aim at the live seed + 1000: a swept character (turnsweep.py) aims at the sweep's bracket, the turn where
+             yaw = 33 between the two adjacent swept turns that straddle it at one seed (the live seed's when both do),
+             or is held bistable with no bracket (pose-control route, no more turns); an unswept one aims turn x 33 /
+             |yaw of draw 1|, or is held bistable when that yaw is under 15 (08:4x: guard 3's fixed +10 is gone). Capped
+             at 60, floored at 20. When draw 1 is in band but under the predicted bar (the live anchor standing in for the control),
              or gate 0 kept nothing, or the seed test: a plain reseed at the same turn. Draw 2 still outside the band: held
              on the turn, no second correction. (Before 07:50: always a reseed at the same turn; the first three anchors.)
   used draw  the best in-band draw (higher ArcFace); with none in band, the draw nearest the band. All draws recorded,
@@ -46,6 +49,7 @@ Outputs: /workspace/rotn/ladder (ladder.jsonl, timing.jsonl, seed_test.json); ro
 import json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pairs as P   # noqa: E402  render, live, placement, calibration, framing and size checks: the pairs' own code
+import turnsweep as TS   # noqa: E402  the turn sweep: guard 3's bracket
 
 SHOT = "face-34"
 ANCHORS = ["00", "01", "03"] + [f"{n:02d}" for n in range(4, 34) if n != 28]   # 32: CH02 out, CH28 already turned
@@ -59,7 +63,8 @@ PREDICTED_HOLD = {"07": "predicted hold: 0.004 of room against the 0.55 floor, u
 THIRD_SEED_STEP = 2000
 UNSTABLE = 0.05            # a third draw this far from the mean of the first two: draw-unstable, held
 HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
-REAIM_MIN_YAW, REAIM_BUMP, REAIM_MAX, REAIM_MIN = 15.0, 10.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60)
+REAIM_MIN_YAW, REAIM_MAX, REAIM_MIN = 15.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60); the +10 bump is gone (08:4x)
+POSE_ROUTE = "pose control (three-quarter reference), no more turns"
 RESTART_FROM = "04"        # owner (07:50): the re-aim restart; the frontal tripwire reads its first five anchors
 TRIP_N, TRIP_FRONTAL = 5, 3   # 3 hold:frontal in those five: report and wait (exit 11), before the 8-stop
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
@@ -93,19 +98,33 @@ def band_dist(yaw):
 
 
 def reaim(turn, yaw, origin="from_draw_1"):
-    """Owner (07:50): a draw outside the band re-aims the next one. Proportional, turn x 33 / |yaw| (assumes linearity
-    through the origin; a one-step correction bounds the error). Under 15 deg the estimate is unreliable: a fixed +10 turn
-    bump instead. Capped at 60, floored at 20 (guard 7). The sign of the turn is kept. Returns the turn and how it was found (logged)."""
+    """Proportional re-aim (owner, 07:50): turn x 33 / |yaw|, assuming linearity through the origin; a one-step correction
+    bounds the error. Capped at 60 (guard 2), floored at 20 (guard 7). The sign of the turn is kept. Returns the turn and how
+    it was found (logged)."""
     sign = 1.0 if turn >= 0 else -1.0
-    if abs(yaw) < REAIM_MIN_YAW:
-        nt, how = abs(turn) + REAIM_BUMP, "bump_plus_10"
-    else:
-        nt, how = abs(turn) * P.TARGET / abs(yaw), "proportional"
+    nt, how = abs(turn) * P.TARGET / abs(yaw), "proportional"
     if nt > REAIM_MAX:
         nt, how = REAIM_MAX, how + "_clamped_60"
     if nt < REAIM_MIN:   # owner, guard 7: a draw 1 far past the band on a high-rate character
         nt, how = REAIM_MIN, how + "_floored_20"
     return sign * nt, f"reaim_{how}_{origin}"
+
+
+def aim_next(cid, turn, yaw, origin="from_draw_1"):
+    """The re-aim for a draw outside the band (owner, 08:4x: guard 3 replaced). A swept character aims at the sweep's
+    bracket (the two adjacent swept turns whose yaws straddle 33 at one seed, interpolated; clamp 60, floor 20, in the
+    summary). A sweep with no bracket at either seed: bistable, no further draw. No sweep: the proportional re-aim, unless
+    the yaw in the turn's direction is under 15, where it is unreliable: bistable (no sweep to bracket), no further draw.
+    Returns (turn or None, aim, sweep summary or None)."""
+    sw = TS.latest_summary(cid)
+    if sw is not None:
+        if sw["bistable"]:
+            return None, "bistable_no_bracket", sw
+        return sw["turn"], f"reaim_sweep_{sw['how']}_seed_{sw['chosen_seed']}_{sw['seed_choice']}", sw
+    if TS.along(turn, yaw) < REAIM_MIN_YAW:
+        return None, "bistable_under_15_no_sweep", None
+    t, aim = reaim(turn, yaw, origin)
+    return t, aim, None
 
 
 def hold_type(row):
@@ -118,6 +137,8 @@ def hold_type(row):
     if row["state"] != "held":
         return None
     y = abs(row.get("yaw") or 0.0)
+    if str(row.get("hold_reason") or "").startswith("bistable"):
+        return "hold:bistable"
     if y > P.BAND[1]:
         return "hold:cap"
     if y < P.BAND[0]:
@@ -187,7 +208,7 @@ def anchor(cid, forced):
            "target": P.TARGET, "band": list(P.BAND), "turn": round(t, 1), "skeleton_scale": round(P.S.SCALE, 4),
            "rate_per_deg": RATE_PER_DEG, "seed_test": forced}
     third = cid in THIRD
-    draws, retry = [], "not_needed"
+    draws, retry, bistable, sweep_used = [], "not_needed", None, None
 
     def draw(k, sd, turn, aim):
         r = P.render(c, shot, f"draw-{k}", sd, P.S.skeleton(turn, place, shot, (W, H)))
@@ -200,33 +221,46 @@ def anchor(cid, forced):
     r1, in1, pred1 = draw(1, L["seed"], t, "calibration")
     if forced or third or not in1 or r1["arc"] < pred1:
         if r1 is not None and r1.get("yaw") is not None and not in1:   # owner: re-aim only from a draw outside the band
-            t2, aim = reaim(t, r1["yaw"]); retry = "reaim"
+            t2, aim, sweep_used = aim_next(cid, t, r1["yaw"]); retry = "reaim"
+            if t2 is None:
+                bistable, retry = aim, "bistable"
         elif r1 is not None and r1.get("yaw") is None:   # owner, guard 8: nothing to divide by
             t2, aim = t, "same_turn_reseed_yaw_unreadable"; retry = "redraw_unreadable"
         else:
             t2, aim = t, "same_turn_reseed"
             retry = "seed_test" if forced else "third_draw" if third else "redraw_" + ("gate0" if r1 is None else "bar")
-        draw(2, L["seed"] + P.REDRAW_SEED_STEP, t2, aim)
-    if third:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
+        if bistable is None:
+            draw(2, L["seed"] + P.REDRAW_SEED_STEP, t2, aim)
+    if third and bistable is None:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
         seen = [d for d in draws if d["row"] and d["row"].get("yaw") is not None]
         if not seen:
             t3, aim = t, "same_turn_no_yaw"
         else:
             near = min(seen, key=lambda d: band_dist(d["row"]["yaw"]))
-            t3, aim = ((near["turn"], f"same_turn_as_draw_{near['draw']}") if near["in_band"]
-                       else reaim(near["turn"], near["row"]["yaw"], f"from_draw_{near['draw']}"))
-        draw(3, L["seed"] + THIRD_SEED_STEP, t3, aim)
+            if near["in_band"]:
+                t3, aim = near["turn"], f"same_turn_as_draw_{near['draw']}"
+            else:
+                t3, aim, sw3 = aim_next(cid, near["turn"], near["row"]["yaw"], f"from_draw_{near['draw']}")
+                sweep_used = sweep_used or sw3
+                if t3 is None:
+                    bistable = aim
+        if bistable is None:
+            draw(3, L["seed"] + THIRD_SEED_STEP, t3, aim)
     inb = [i for i, d in enumerate(draws) if d["in_band"]]
     seen = [i for i, d in enumerate(draws) if d["row"] and d["row"].get("yaw") is not None]
     sel = (max(inb, key=lambda i: draws[i]["row"]["arc"]) if inb
            else min(seen, key=lambda i: band_dist(draws[i]["row"]["yaw"])) if seen else len(draws) - 1)
     a0 = (draws[0]["row"] or {}).get("arc"); a1 = (draws[sel]["row"] or {}).get("arc")
+    if sweep_used is not None:
+        rec["sweep"] = {k: sweep_used.get(k) for k in ("chosen_seed", "seed_choice", "turn", "turn_interpolated", "how", "bistable")}
+    if bistable:
+        rec["bistable"] = bistable
     rec.update({"draws": draws, "retry": retry, "selected": sel,
                 "selection_effect": round(a1 - a0, 3) if a0 is not None and a1 is not None else None})
     if len(draws) == 2 and all(d["row"] and d["row"].get("arc") is not None for d in draws):
         rec["redraw_recovery"] = round(draws[1]["row"]["arc"] - draws[0]["row"]["arc"], 3)
     rec["yaw_diag"] = yaw_diag(cid, t, draws)
-    if third:   # owner: the mean is over in-band draws only; out-of-band draws are logged, not averaged in
+    if third and len(draws) == 3:   # owner: the mean is over in-band draws only; out-of-band draws are logged, not averaged in
         rec["arc_draws"] = [(d["row"] or {}).get("arc") for d in draws]
         ib = [d["row"]["arc"] for d in draws if d["in_band"]]
         rec["arc_mean"] = round(sum(ib) / len(ib), 3) if ib else None; rec["mean_n"] = len(ib)
@@ -261,9 +295,12 @@ def anchor(cid, forced):
     cov = rp.get("covered"); cov_ok = cov is not None and cov >= P.COVERED
     turned = P.BAND[0] <= abs(rp["yaw"]) <= P.BAND[1]
     judged = rec["arc_mean"] if third and rec.get("arc_mean") is not None else rp["arc"]
+    third = third and len(draws) == 3   # a bistable tight anchor stops short of its third draw
     state = "kept" if (turned and judged >= bar and cov_ok) else "held"
     hold_reason = None
-    if not turned:   # owner (07:50): no draw in band after the correction: held, on the turn, no second correction
+    if not turned and bistable:   # owner (08:4x): no bracket, so no further turn; the pose-control route
+        hold_reason = bistable
+    elif not turned:   # owner (07:50): no draw in band after the correction: held, on the turn, no second correction
         hold_reason = "over_cap_after_reaim" if abs(rp["yaw"]) > P.BAND[1] else "under_band_after_reaim"
     elif third and turned and rec.get("draw_unstable"):
         state, hold_reason = "held", "draw_unstable"
@@ -282,6 +319,10 @@ def anchor(cid, forced):
                     "ages": [(d["row"] or {}).get("age_est") for d in draws]})
     if hold_reason:
         row["hold_reason"] = hold_reason
+    if hold_reason and hold_reason.startswith("bistable"):
+        row["route"] = POSE_ROUTE
+    if sweep_used is not None:
+        row["sweep"] = rec["sweep"]
     row["draw_turns"] = [d["turn"] for d in draws]; row["draw_aims"] = [d["aim"] for d in draws]
     re_t = [d["turn"] for d in draws if d["aim"].startswith("reaim")]
     row["reaim_turn"] = re_t[0] if re_t else None   # owner: the rate can be back-computed from the pair later
