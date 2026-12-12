@@ -1500,3 +1500,19 @@ Deploy (10a3bcb: ladder.py 90577a90, repose_check.py 1b33786a, turnsweep.py cc1c
 - **Projection for the restart.** CH04 and CH10 are bistable, so their re-entries hold again (hold:bistable). CH03 runs first.
   - If CH03 holds, the count stays at 8 and the ladder stops after her (exit 9).
   - If she is kept, the count reads 7 after the three, leaving one hold before the 8-stop from CH11 on.
+
+## Ladder run 4: CH03 re-entry, CH04 and CH10 routed out (2026-12-12, 09:11:02 to 09:16:15; ladder0910, 61d2fd3)
+
+- Start: held count 8. CH04's row 6 (hold:frontal) and CH10's row 11 (hold:cap) were retyped hold:bistable on their sweep summaries. Each new row names the old one and carries the route "pose control (three-quarter reference), no more turns". Neither was re-rendered, and the count stayed 8.
+- **CH03: kept.** She replaces row 5 (held) in the count.
+  - Draw 1: seed 7010, turn −42.2, aimed by calibration. Yaw −39.4, likeness 0.594, age 29, coverage 0.79. Out of band; it repeats run 1's −39.4.
+  - Draw 2: seed 8010, turn −34.3, aimed at the sweep's interpolated turn (bracket_at_second_seed_only). Yaw −30.5, likeness 0.561, age 26, coverage 0.745. In band.
+  - Control (frontal, seed 8010): yaw 2.3, likeness 0.648, age 33, framed, height ratio 1.02.
+  - Bar: 0.648 − 0.0032 × 28.2 = 0.558. Likeness 0.561 clears it by 0.003. Judged best of two on draw 2 (selection effect −0.033).
+  - Age flag set: 26 is under the target. Gate 0 passed. The sweep predicted −34.3 for this seed and turn; it read −30.5, 3.8 short and inside the band.
+- **CH11: held, hold:bistable** (bistable_under_15_no_sweep). Draw 1: seed 7010, turn −42.2, yaw −6.8, likeness 0.551, age 29, coverage 0.919. She is unswept and her along-yaw is under 15, so there is no draw 2. Control: yaw 3.9, likeness 0.589, age 30. Bar 0.58.
+- Count: 7 after CH03, 8 after CH11. **8-stop, exit 9.** By type: skipped 2 (CH09, CH09), bistable 3 (CH04, CH10, CH11), identity 3 (CH06, CH07, CH08).
+- Tripwire window: two of five rendered (CH03 kept, CH11 bistable). No frontal holds.
+- Gate 0: 5 renders, none failed, nothing deleted. About 5 GPU minutes (59 s each).
+- Locks: 68 unchanged. Stray: none. CH09's two rows: 1ba4743f.
+- Data: ladder-run4.jsonl, rows-after-run4.jsonl, timing-after-run4.jsonl, ladder-run4.log.

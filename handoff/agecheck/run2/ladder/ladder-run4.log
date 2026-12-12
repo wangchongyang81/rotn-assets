@@ -1,0 +1,41 @@
+PHASE ladder0910 START 2026-12-12T09:11:02Z src=61d2fd3 (agecheck ladder.py; repose_check.py, turnsweep.py at 10a3bcb; the rest 615a77a) locks=68
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA.
+[1;31m2026-12-12 09:11:06.860926825 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /workspace/rotn/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-12 09:11:07.279659152 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /workspace/rotn/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-12 09:11:07.304436440 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /workspace/rotn/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-12 09:11:07.332579860 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /workspace/rotn/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-12 09:11:07.436120375 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /workspace/rotn/venv/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory
+[m
+cast held-count file: held so far: 8 of the 10 allowed
+ROUTE CH04 face-34: row 6 (held, hold:frontal) retyped hold:bistable, pose control (three-quarter reference), no more turns; out of the ladder
+ROUTE CH10 face-34: row 11 (held, hold:cap) retyped hold:bistable, pose control (three-quarter reference), no more turns; out of the ladder
+cast held-count file: held so far: 8 of the 10 allowed
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+REPLACE CH03 face-34: row 5 (held, None) is replaced in the count by this row (kept, None)
+{"character": "CH03", "state": "kept", "yaw": -30.5, "arc": 0.561, "bar": 0.558, "arc_control": 0.648, "yaw_control": 2.3, "selected": 1, "selection_effect": -0.033, "age_est": 26, "age_flag": true, "reason": null, "judged_on": "best_of_2", "arc_best": null, "arc_draws": null, "hold_reason": null, "hold_type": null, "predicted": null, "draw_turns": [-42.2, -34.3], "reaim_turn": -34.3}
+YAW DIAG {"character": "CH03", "ladder_yaws": [-39.4, -30.5], "turn": -42.2, "ladder_mean_abs": 35.0, "miss_from_target": 2.0, "pair_draws": [[-47.5, -45.7], [-37.8, -35.0]], "pair_yaw": -39.8, "how": "interpolated", "ladder_minus_pair": -4.8, "under_pair": true}
+cast held-count file: held so far: 7 of the 10 allowed
+SKIP CH00 face-34: its row is already in the cast file
+SKIP CH01 face-34: its row is already in the cast file
+SKIP CH04 face-34: its row is already in the cast file
+SKIP CH05 face-34: its row is already in the cast file
+SKIP CH06 face-34: its row is already in the cast file
+SKIP CH07 face-34: its row is already in the cast file
+SKIP CH08 face-34: its row is already in the cast file
+SKIP CH09 face-34: its row is already in the cast file
+SKIP CH10 face-34: its row is already in the cast file
+{"character": "CH11", "state": "held", "yaw": -6.8, "arc": 0.551, "bar": 0.58, "arc_control": 0.589, "yaw_control": 3.9, "selected": 0, "selection_effect": 0.0, "age_est": 29, "age_flag": false, "reason": null, "judged_on": "one_draw", "arc_best": null, "arc_draws": null, "hold_reason": "bistable_under_15_no_sweep", "hold_type": "hold:bistable", "predicted": null, "draw_turns": [-42.2], "reaim_turn": null}
+YAW DIAG {"character": "CH11", "ladder_yaws": [-6.8], "turn": -42.2, "ladder_mean_abs": 6.8, "miss_from_target": -26.2}
+cast held-count file: held so far: 8 of the 10 allowed
+STOP: 8 held of the 10 allowed; report and wait (owner). By type: {"hold:skipped": ["CH09", "CH09"], "hold:bistable": ["CH04", "CH10", "CH11"], "hold:identity": ["CH06", "CH07", "CH08"]}
+PHASE ladder0910 END 2026-12-12T09:16:15Z exit=9
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none
