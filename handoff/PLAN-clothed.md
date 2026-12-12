@@ -415,7 +415,19 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - **Held count.** At 8 of the 10 allowed (held and held_skipped, as repose_check counts them), the ladder stops (exit 9), reports and waits.
   - **Yaw diagnostic.** Every anchor logs its draws' yaw against the new-scale pair's yaw for the same anchor where a pair exists, read at the ladder's turn (the pair's draws interpolated, or extrapolated from two turns). If the ladder reads more than 3° under the pair on two of the first three anchors after a restart: stop (exit 10), report, re-derive the rate. Every anchor also logs its miss from the 33° target.
     - Only CH00, CH01 and CH03 have new-scale face pairs, and all three are done. The diagnostic therefore records nothing for any anchor still to run, and its stop cannot fire.
-  - **Not restarted (see PILOT, "The ladder stopped").** At the same turn the ladder matches the pairs within 0.7° on all three. It is not under-turning. The aim is character-specific: CH00's calibration lands CH01 about 6° short and CH03 about 6° over. Re-aiming is an owner decision.
+  - **Not restarted at first (see PILOT, "The ladder stopped").** At the same turn the ladder matched the pairs within 0.7° on all three; the aim is character-specific.
+  - **The diagnostic is inert (owner, 07:50).** No new-scale pair remains for any anchor still to run. It stays in code for the record.
+- **Re-aim adopted, with guards (owner, 2026-12-12, about 07:50).** The ruling "the retry is a reseed at the same turn, not a yaw effect" is **superseded**. The proportional form assumes a line through the origin, which two points can't prove; a one-step correction bounds the error.
+  1. Re-aim only when draw 1 is outside the 30–38 band. An in-band draw 1 that needs a second draw gets a plain reseed at the same turn (the old ruling, where it applies). So do a gate-0 loss and the seed test.
+  2. The re-aimed turn is turn × 33 / |yaw of draw 1|, capped at 60. A turn over 60 is clamped and logged.
+  3. Draw 1 yaw under 15: the estimate is unreliable, so a fixed +10 turn bump is used instead, and logged.
+  4. The control takes the used draw's seed and is framed to it; the row records the used draw's turn. The control itself stays frontal (or the 12° fallback): it is the reference.
+  5. The mean is over in-band draws only. Out-of-band draws are logged, not averaged in.
+  6. On the four tight anchors, the third draw re-aims from whichever draw landed nearest the band, with the same guards (at that draw's turn when it is in band).
+  - Draw 2 still outside the band on a non-tight anchor: held, with no second correction. Under 30 is now held too (hold_reason under_band_after_reaim), not frontal.
+  - A re-aim that overshoots past the cap: held on the turn, with the overshoot and the turn used logged (over_cap_after_reaim).
+  - Draw 2 outside the band on a tight anchor: the third draw re-aims from the nearest draw.
+  - Restarted from CH04 at 07:54 on a9bfada. CH04's lost draw is redone.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;

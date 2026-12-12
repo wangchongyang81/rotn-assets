@@ -1391,3 +1391,13 @@ Restart code is ready (`ladder.py`, self-test modes normal, heldstop, resume, th
 **Delete permission, option 1 (owner, 07:40).** `.claude/settings.json` in rotn-assets now allows `mcp__runpod__delete-pod` and `mcp__runpod__exec-pod`. It is inert here, because this session has three repositories. It has not been tested against auto mode's action check: verify it in a future session with rotn-assets alone; do not assume it. Option 2 stays for this session: a delete is the last call of a turn, and the owner approves it on screen. The rule allows deleting any pod; that pods are touched only when this conversation created them stays a standing order the setting does not enforce.
 
 Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes, about 0.11 dollars). The pod has been up since 04:31:55, about 3.2 hours, about 2.35 dollars at 07:45.
+
+## Re-aim adopted; the ladder restarts from CH04 (2026-12-12, 07:54, a9bfada)
+
+- The owner adopted the re-aim with six guards (see the plan, step 5). **Superseded:** "the retry is a reseed, not a yaw effect".
+- Under the new rule, a draw out of band after the correction is held, so an anchor under 30 now uses a hold where it used to log frontal for free. CH01's frontal row stands as written before the ruling.
+- The yaw diagnostic is inert: no new-scale pair remains for any anchor still to run.
+- CH03 is accepted as held on the turn, not on likeness: 3 of 10 used.
+- The seed test is accepted: identity moved 0.038, −0.063 and −0.073; age moved +8, −2 and −3 years. Two draws stay, three for the four tight anchors.
+- Deployed: ladder.py and repose_check.py, by hash (sha256 prefixes a1a3d36c and e0b0fe49). The 3379b16 copies are kept as pairs/*.3379b16. The cast file reads 3 of 10 held under the new repose_check.
+- Self-test modes: normal, heldstop, resume, third, diagstop and reaim. The reaim mode covers a re-aim to 33, the bump under 15, the clamp at 60, an overshoot held over the cap, and the tight anchors' third draw from the nearest draw.
