@@ -35,6 +35,11 @@ calm face falls by up to 0.2 when the same picture of her is given a broad smile
 lock that laughs as her expression set does would otherwise be marked down for laughing. The new lock passes
 when it holds at least HELD of the eight and no fewer than the first lock, which is rendered the same
 way beside it. The first locks hold a smile and a laugh: their sets were nine tenths calm faces.
+STAGE-AWARE (owner, 2026-12-12 03:55, see stage.py): HELD applies where the live lock is a stage-2 lock.
+Where the live lock is still the first (v1) lock, the new lock must hold no fewer than the live lock,
+with no tolerance and no floor of HELD. HELD is not lowered for stage 2.
+ROTN_IDCHECK_LIVE=1 measures only the live lock's expressions (the same renders and reads as the
+check) into idset/expr-live.json and exits: the measured live count the v1 rule needs.
 
 The neck check asks: does the lock draw her neck in proportion? Eight figures standing to the camera
 with their arms down are rendered with the first lock and with the new one, same seeds, and each
@@ -76,12 +81,13 @@ the checks above now read:
   neck         its figures are drawn as every set image and anchor is drawn, with the stretched
                neck named in the negative prompt (not for the dossier that names a long neck).
 Usage: idcheck.py <id>"""
-import json, pathlib, random, shutil, sys, time, torch
+import hashlib, json, pathlib, random, shutil, sys, time, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
 from common import *
 from body import Shape, MEASURE, MEASURE_NEG, push, middle, neck_cap, NECK_CAP, NECK_NEG
 import numpy as np
 from expr import EXPR, Reader, SHOWN, expressive
+import stage
 
 READS, TRIES = 12, 18
 TRIES_TOLD = 36   # a pushed build is read less often (18 Vama's "generous hips": 4 of 18, and no reference)
@@ -90,7 +96,7 @@ TRIES_SHORT = 96  # where a build's wording pulls the arms down (30 Vaishnavi's 
 NEED = 6          # readable figures a lock's median needs
 GAP = 0.10        # two to three times the error of a difference of two medians of twelve
 DRIFT = 0.15      # a build and a half: further than the curvier build sits from the slim one
-HELD = 5
+HELD = stage.HELD  # stage 2 only; v1 lives get the no-regression rule (stage.py)
 AGE_MORE = 0.25   # see the age check below
 STILL_HER = 0.50  # the lock test's bar against the hero, for all 34 (the owner, 2026-12-10 21:40 UTC)
 c = character(sys.argv[1]); t0 = time.time()
@@ -98,12 +104,14 @@ CLOSE = set_bars(c)[0]      # the close-up bar her face set was built to
 live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
 # The first lock, for comparison: where a retrained lock was accepted before (the pilot's 18), it is the -v1 file.
 v1 = cdir(c, "lora") / f"{c['trigger']}-v1.safetensors"; first = v1 if v1.exists() else live
+V1_LIVE = stage.live_is_v1(live, v1)   # decided before any install below creates a -v1 file
+LIVE_ONLY = bool(os.environ.get("ROTN_IDCHECK_LIVE"))
 DRY = os.environ.get("ROTN_IDCHECK_DRY"); LAB = os.environ.get("ROTN_LAB")
 if LAB and not DRY:
     DRY = str(cdir(c, "lab", LAB, "lora") / f"{c['trigger']}.safetensors")
 if DRY:
     new = pathlib.Path(DRY)
-if not new.exists():
+if not LIVE_ONLY and not new.exists():
     sys.exit("no retrained lock; run verify.py with ROTN_STAGE=2 first")
 where = cdir(c, "lab", LAB) if LAB else cdir(c, "idset"); tag = f"lab-{LAB}-" if LAB else ""
 proof = cdir(c, "lab", LAB, "proof") if LAB else cdir(c, "idset", "proof")
@@ -195,6 +203,15 @@ def necks():
             reads.append(r["neck"])
     return reads
 
+if LIVE_ONLY:
+    use(live); x_live = faces(None); h_live = held(x_live)
+    out = {"stage": "v1" if V1_LIVE else "stage2", "count": len(h_live), "held": h_live, "of": len(EXPR),
+           "rule": stage.expr_rule(V1_LIVE), "lock": str(live),
+           "lock_sha256": hashlib.sha256(live.read_bytes()).hexdigest(), "expressions": x_live,
+           "minutes": round((time.time() - t0) / 60, 1)}
+    (cdir(c, "idset") / "expr-live.json").write_text(json.dumps(out, indent=1))
+    log(c, f"idcheck live-only: {out['stage']} live lock holds {len(h_live)} of {len(EXPR)} ({', '.join(h_live) or 'none'})")
+    sys.exit(0)
 for stale in proof.glob("*"):
     stale.unlink()
 use(first); ref = figures(True); alone = figures(False); x_first = faces(None); n_first = necks()
@@ -230,7 +247,7 @@ else:
            + f"; allowed {DRIFT}"
            + (f" (the build named sits {abs(w_ref - w_first):.3f} from the first lock's own and is carried by the prompt)" if lead else ""))
 h_first, h_new = held(x_first), held(x_new)
-expr_ok = len(h_new) >= HELD and len(h_new) >= len(h_first)
+expr_ok = stage.expr_ok(len(h_new), len(h_first), V1_LIVE)
 cap = neck_cap(c); mid = lambda v: round(float(np.median(v)), 3) if len(v) >= 4 else None
 k_first, k_new = mid(n_first), mid(n_new)
 neck_fine = k_new is not None and k_new <= max(cap, k_first or 0.0)
@@ -245,7 +262,8 @@ log(c, f"idcheck age: {'passed' if age_fine else 'NOT passed'}; gate 0 on the wh
        f"{share(gate_first)[0]} of {share(gate_first)[1]} (age read, middle: {age(gate_first)}), new lock {share(gate_new)[0]} of "
        f"{share(gate_new)[1]} (age read, middle: {age(gate_new)})")
 log(c, f"idcheck expressions: the first lock holds {len(h_first)} of {len(EXPR)} ({', '.join(h_first) or 'none'}); "
-       f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); expression check {'passed' if expr_ok else 'NOT passed'}")
+       f"the new lock holds {len(h_new)} ({', '.join(h_new) or 'none'}); rule {stage.expr_rule(V1_LIVE)} "
+       f"({'v1' if V1_LIVE else 'stage-2'} live lock); expression check {'passed' if expr_ok else 'NOT passed'}")
 
 # Proof sheets from the new lock (still loaded). The expression sheet shows the better render of each.
 best = {}
@@ -280,7 +298,7 @@ del pipe; torch.cuda.empty_cache()
 accepted = bool(body_ok and expr_ok and neck_fine and age_fine)
 report = {"accepted": accepted, "body_ok": bool(body_ok), "expr_ok": bool(expr_ok), "neck_ok": bool(neck_fine), "age_ok": bool(age_fine),
           "neck": {"cap": cap, "first": k_first, "new": k_new, "reads_first": n_first, "reads_new": n_new},
-          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": STILL_HER, "shown": SHOWN, "held": HELD,
+          "bars": {"reads": READS, "need": NEED, "gap": GAP, "drift": DRIFT, "close": STILL_HER, "shown": SHOWN, "held": HELD, "expr_rule": stage.expr_rule(V1_LIVE), "live_stage": "v1" if V1_LIVE else "stage2",
                    "age_more": AGE_MORE},
           "push": {"lead": lead, "against": against}, "reference": m_ref, "first_alone": m_first, "new_alone": m_new,
           "width": {"reference": w_ref, "first": w_first, "new": w_new, "new_told": w_new_told}, "body": why,

@@ -417,3 +417,36 @@ Not decided here. Until the owner decides, the bar stands as coded.
 - **One run: an older base plus her expression set.** It is the only combination not yet tried; her expression set has only been trained on the current base.
 - **The re-pose runs on the new base.** The fitted-rate rebuild trigger is moot for her (PLAN-clothed.md, CH09 exception).
 - **Count:** both anchors are logged `held_skipped`, rule `exception`, in `repose_rows.jsonl`. `repose_check.py` reads them as **2 held so far of the 10 allowed** (exit 0). The 11th held anchor stops the run.
+
+## Expression bar decided: narrower, strict (owner, 2026-12-12 03:55)
+
+**Rule.** For a character whose live lock is v1, the 5 is dropped. The new lock must hold **no fewer expressions than the live lock**, with no tolerance.
+- No tolerance, because CH09's count is stable across three trainings and the classifier fails clearly, not marginally.
+- Waiving the bar would admit CH18's 4-to-2 regression. Holding it admits nothing.
+- Stage-2 live locks keep `HELD = 5` plus no-regression. The constant is not lowered globally.
+
+**Code** (`pipeline/scripts/stage.py`, new; `idcheck.py`):
+- **Stage of the live lock, read from files.**
+  - v1 means there is no `rotnNN-v1.safetensors`, or there is one that is byte-identical to the live lock (CH18's revert).
+  - stage2 means a `-v1` file that differs from the live lock.
+  - Checked on the pod at 03:55, this matches the known split exactly: 13 v1, 21 stage 2.
+  - The stage is decided at start, before idcheck's own install step can create a `-v1` file.
+- **The check.** `expr_ok = new >= need and new >= first`, where need is 5 for stage 2 and 0 for v1. The report records `expr_rule` and `live_stage`, and so does the log line.
+- **`ROTN_IDCHECK_LIVE=1 idcheck.py NN`** measures only the live lock's expressions, using the same renders, seeds and reads as the check. It writes `idset/expr-live.json` (stage, count, held, lock sha256) and exits.
+- **Tested locally** (`stage.py`; idcheck compiles):
+  - the stage rule on missing, identical and differing `-v1` files;
+  - every measured v1 case: CH09 4→4 passes, CH15 3→7, CH16 3→7, CH16 throwaway 3→6, CH22 4→8, CH29 1→6, CH32 2→6 all pass, and CH18 4→2 is refused;
+  - stage 2 keeps its bar: 4 against 4 is refused, 5 against 3 passes, 5 against 6 is refused.
+- **Not yet run on GPU.** The pod's pilot checkout (74ff149) is untouched while CH33 scores.
+
+**Prerequisite before the ladder.** Measure the live expression count of the unmeasured v1 characters with the live-only mode. This is a required step.
+- **Correction to the order's list:** it names seven (CH07, 08, 12, 18, 21, 23, 25). **CH18 is measured**: her live v1 lock holds 4 (`idset/check.json`, `held_first`). The unmeasured are six: **CH07, CH08, CH12, CH21, CH23, CH25**. None of these six has ever had a stage-2 retrain.
+- Every idcheck run also measures the live count beside the new lock (`held_first`). The step gives the count before the ladder plans around it.
+- Estimated cost: 16 head-and-shoulders renders per character, a few minutes each. Not measured yet.
+
+**CH09 record, amended.** Her expression block is removed: the pilot lock holds 4 against her live 4, which passes the v1 rule.
+- She is **blocked on age alone**: 31.25 against 31.75, spreads as logged above. One block, one cause.
+- **The rebuild is an age job only.** The older base no longer needs her expression set. The rebuilt lock must still hold at least 4 (no regression).
+- Her anchors stay `held_skipped`, 2 of the 10 allowed. Their reason now reads "older-base rebuild, an age job only".
+
+**CH18.** Refused on expressions (4 to 2) under the v1 rule, and blocked on age anyway (`age_ok` false, `idset/check.json`). The refusal changes nothing for her, but the rule governs.
