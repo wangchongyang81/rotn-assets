@@ -30,6 +30,7 @@ skeleton for -t is the mirror of the skeleton for t; the fitted line extended th
 -37.5 on face-34, past the calibrated 25-55.
 
   calibrate  python pairs.py calibrate <rows.jsonl> [character id, default 00]
+  probe      python pairs.py probe <rows.jsonl> <character id> <shot> <turn> [turn ...]
   run        python pairs.py run <rows.jsonl>   (needs the calibration file; CH02 needs hers)
 ROTN_PAIRS_STOP_AFTER takes a comma-separated list of pairs ("CH00 body-34,CH01 body-34"): a planned stop (exit 8) after
 each; a rerun resumes past it.
@@ -56,7 +57,13 @@ RECROP_TOL = 0.05       # a live share within 5% of the target is left as it is
 CAL_MIN_25 = 10.0       # calibration: turn 25 must read at least this many degrees
 HELD_STOP = 6   # pre-registered (owner 04:58): six or more of the eight pairs held -> the fit fails as a whole; stop before anchor 9
 FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
-PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34")]
+# ROTN_PAIRS_SHOTS (owner 2026-12-12, after run 5): e.g. "face-34" runs and calibrates the face pairs alone while the body
+# question is open. A calibration file keeps the shots it already holds and updates only the shots calibrated.
+SHOTS = tuple(x.strip() for x in os.environ.get("ROTN_PAIRS_SHOTS", "face-34,body-34").split(",") if x.strip())
+assert SHOTS and set(SHOTS) <= {"face-34", "body-34"}, SHOTS
+PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34") if shot in SHOTS]
+CAL_TURNS = {"face-34": (25.0, 40.0, 55.0), "body-34": (25.0, 40.0, 55.0)}
+COVERED = 0.45   # common.Outfit.COVERED, the outfit coverage bar a kept anchor must reach (loose read, as anchors.py)
 face = Face()
 
 
@@ -150,10 +157,11 @@ def framed(a, b, H):
 def calibrate(rows_path, cid="00"):
     """Skeleton build: one character (CH00 by default) at her live seeds and her placement, skeleton turns 25/40/55 deg,
     per shot; measured yaw against turn. Checked before it is written: see cal_check."""
-    c = character(cid); cal = {}
-    for shot in ("face-34", "body-34"):
+    c = character(cid); old = json.loads(cal_path(cid).read_text()) if cal_path(cid).exists() else {}
+    cal = {k: v for k, v in old.items() if k not in SHOTS}
+    for shot in SHOTS:
         L = live(c, shot); place, rc = place_for(cid, L, shot); pts = []
-        for t in (25.0, 40.0, 55.0):
+        for t in CAL_TURNS[shot]:
             r = render(c, shot, f"cal-{int(t)}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
             y = None if r is None or r.get("yaw") is None else r["yaw"]
             pts.append([t, y]); print(json.dumps({"calibrate": shot, "turn": t, "yaw": y}), flush=True)
@@ -164,19 +172,39 @@ def calibrate(rows_path, cid="00"):
         if abs(a) < 0.2:
             sys.exit(f"FAIL LOUD: calibration {shot}: the skeleton barely turns the head (slope {a:.2f}); {pts}")
         cal[shot] = {"points": pts, "a": round(a, 4), "b": round(b, 3),
-                     "turn_for_target": round((TARGET - b) / a, 1), "live": L, "recrop": rc}
+                     "turn_for_target": round((TARGET - b) / a, 1), "live": L, "recrop": rc,
+                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     cal_path(cid).write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
 
 
 def cal_check(what, pts):
-    """Owner 2026-12-12: all three turns read; turn 25 reads at least 10 deg; 25 < 40 < 55. Flat or non-monotonic stops."""
+    """Owner 2026-12-12: every turn reads; the first (turn 25) reads at least 10 deg; the readings rise strictly with the
+    turn (25 < 40 < 55 for the turns in CAL_TURNS). Flat or non-monotonic stops."""
     ys = [y for _, y in pts]
     if any(y is None for y in ys):
         sys.exit(f"FAIL LOUD: calibration {what}: a turn read no yaw {pts}")
     if ys[0] < CAL_MIN_25:
         sys.exit(f"FAIL LOUD: calibration {what}: flat, turn 25 reads {ys[0]} (needs at least {CAL_MIN_25}); {pts}")
-    if not ys[0] < ys[1] < ys[2]:
+    if not all(a < b for a, b in zip(ys, ys[1:])):
         sys.exit(f"FAIL LOUD: calibration {what}: non-monotonic {pts}")
+
+
+def probe(rows_path, cid, shot, *turns):
+    """Owner 2026-12-12 (after run 5): renders at the given skeleton turns, recording yaw, coverage, age read and ArcFace.
+    A turn "lives" if gate 0 kept the render, its |yaw| is at least the band's 30 and its coverage at least 0.45: a turn that
+    passes yaw and fails coverage does not live. Writes probe-CH<id>-<shot>.json; writes no calibration."""
+    c = character(cid); L = live(c, shot); place, rc = place_for(cid, L, shot); out = []
+    for t in map(float, turns):
+        r = render(c, shot, f"probe-{t:g}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
+        rec = {"turn": t, "torso": round(0.7 * t, 1), "gap": round(0.3 * t, 1), "kept": r is not None}
+        if r is not None:
+            rec.update({k: r.get(k) for k in ("yaw", "covered", "age_est", "under20", "arc", "box")})
+        rec["yaw_ok"] = bool(r is not None and r.get("yaw") is not None and abs(r["yaw"]) >= BAND[0])
+        rec["coverage_ok"] = bool(r is not None and r.get("covered") is not None and r["covered"] >= COVERED)
+        rec["lives"] = rec["yaw_ok"] and rec["coverage_ok"]; out.append(rec); print(json.dumps(rec), flush=True)
+    res = {"character": f"CH{cid}", "anchor": shot, "live": L, "recrop": rc, "probes": out,
+           "living_turns": [x["turn"] for x in out if x["lives"]]}
+    (OUT / f"probe-CH{cid}-{shot}.json").write_text(json.dumps(res, indent=1)); print("PROBE", json.dumps(res["living_turns"]), flush=True)
 
 
 def turn_for(cal, shot, want):
@@ -240,7 +268,10 @@ def run(rows_path):
             if fails_in_a_row >= 2:
                 print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
             continue
-        cal = cal_for(cid); c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place, rc = place_for(cid, L, shot)
+        cal = cal_for(cid)
+        if shot not in cal:
+            sys.exit(f"FAIL LOUD: CH{cid} {shot}: the calibration file holds no {shot} calibration")
+        c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place, rc = place_for(cid, L, shot)
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
                "calibration": cal_path(cid).name if cid in RECROP else CAL.name}
@@ -359,4 +390,4 @@ def run(rows_path):
 
 
 if __name__ == "__main__":
-    {"calibrate": calibrate, "run": run}[sys.argv[1]](*sys.argv[2:])
+    {"calibrate": calibrate, "run": run, "probe": probe}[sys.argv[1]](*sys.argv[2:])

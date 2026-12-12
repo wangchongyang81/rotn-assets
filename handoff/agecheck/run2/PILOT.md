@@ -991,3 +991,31 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 - Both trends count against deep body turns, apart from identity.
 
 **Cost.** 6 renders, 6.2 GPU minutes. The pod (0.72 dollars an hour) has been up since 04:31:55.
+
+## Owner rulings after run 5 (2026-12-12, about 05:50)
+
+**Coverage is the deciding constraint for body turns.**
+- At turn 40: yaw 28.1, 1.9 short of the band; coverage 0.41, 0.04 short of 0.45.
+- A deeper turn raises yaw and lowers coverage, so a yaw-only probe could find a turn that passes yaw and still fails coverage.
+
+**Probe of turns 45 and 50, recording coverage** (`pairs.py probe`).
+- A turn lives if gate 0 keeps the render, its yaw is at least 30 and its coverage is at least 0.45. Age read and ArcFace are recorded beside them.
+- If either turn lives, body pairs live at that turn. If neither does, body pairs come out of the fit and the fit is face-only.
+
+**Expected to fail; the mechanism to record.**
+- The snap-back looks like a head/torso discrepancy effect. The torso is drawn at 0.7 of the head's turn, so the gap is 0.3 of the turn: 12° at turn 40 works, 16.5° at turn 55 breaks. Turns 45 and 50 sit at 13.5° and 15°, inside the break zone.
+- If both fail, the next test is the torso at the head's own angle. That will not help coverage.
+
+**Calibration check narrowed to what the probe supports.** 25 < 40 < 55 cannot pass while 55 is bad. The check now reads "the first turn at least 10, then strictly rising" over whatever turns `CAL_TURNS` names per shot. The body turns are set once the probe is in.
+
+**The face pairs run now, independent of the body question:** CH00 and CH01 face-34, and CH02's face calibration (`ROTN_PAIRS_SHOTS=face-34`). A calibration file keeps the shots it holds and updates only those calibrated. CH00's face pair is on unchanged face code and seed, so it should reproduce run 3's record exactly; it is read as a pair-level determinism check.
+
+**CH02: her crop stays the live theory, and her calibration is its test. Her body framing stays as built.**
+- Owner's reasoning: her face readings cannot be the torso gap, because there is no torso on a face shot.
+- **Correction to the premise, not the conclusion:** the face-shot skeleton does draw a torso. Neck, shoulders, arms and hips are drawn, with only the legs dropped, at 0.7 of the head's turn. On CH02's face-34 her drawn shoulders sit inside the frame.
+- But the same gap does not break CH00's face shot: at turn 55 (gap 16.5°) her face-34 reads 39.5°. So the gap alone does not explain CH02's face readings, and the conclusion stands.
+
+**Age and coverage side readings, recorded (owner)** on the run 5 body renders as the turn grows:
+- age 34, 30, 27; 27 is under the 28 target;
+- coverage 0.64, 0.41, 0.26;
+- gate 0 passed all three.

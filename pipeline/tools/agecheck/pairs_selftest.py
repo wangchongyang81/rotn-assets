@@ -16,6 +16,9 @@ replaced render() whole, conversion included, and so passed a bug that the first
   calflat   CH00's body-34 head barely turns (2.0, 1.8, 2.2): the calibration stops before any pair, no calibration file
   calnonmono CH00's body-34 reads 15, 30, 25: the calibration stops (non-monotonic)
   nocal02   CH02's own calibration is missing: the run stops at her first pair, four records
+  faceonly  ROTN_PAIRS_SHOTS=face-34: CH00 and CH02 calibrate face-34 only, the run renders face pairs only and stops
+            (planned) after CH01 face-34; calibrating body-34 afterwards keeps the face entry
+  probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
 Every mode (but the calibration stops) also checks: CH02's face-34 skeleton is placed for a 0.22 face share (live 0.305;
 her body-34 0.214 is within 5% and left), her pairs use her own calibration (the fake turns her head 0.6 deg a degree,
 the others 0.8); CH03 (live yaw -20.2) takes the mirrored turn and lands at -37.5. The fake generator is mirror-symmetric.
@@ -23,6 +26,7 @@ In every mode the cast held-count file (CH09's two rows) must come out byte for 
 import sys, types, json, pathlib, importlib, importlib.util, os
 MODE = sys.argv[1]
 if MODE == "stopafter": os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH00 body-34,CH02 body-34"
+if MODE == "faceonly": os.environ["ROTN_PAIRS_SHOTS"] = "face-34"; os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH01 face-34"
 import tempfile; HERE = pathlib.Path(__file__).resolve(); root = pathlib.Path(tempfile.mkdtemp()); os.chdir(root)
 fake = types.ModuleType("common")
 fake.ROOT = root
@@ -73,7 +77,8 @@ def fake_row(c, shot, tag, posed):
     h = 220 * (framing_off if not tag.startswith("reposed") else 1.0)
     if MODE == "badframe" and not tag.startswith("reposed") and tag.endswith("-2"): h = 220 * 1.12  # rescale never fixes it
     arc = (0.72 - 0.005 * abs(yaw) if MODE == "heldstop" else 0.80 - 0.004 * abs(yaw)) - (0.02 if c["id"] == "03" else 0)
-    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h]}
+    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h], "covered": round(0.73 - 0.006 * abs(t), 3),
+            "age_est": 33}
 orig_skel = P.S.skeleton
 def spy(t, place, shot, size):
     fake_anchors.turn = t; return orig_skel(t, place, shot, size)
@@ -85,6 +90,13 @@ assert L["master_box"] == [645.0, 450.0, 900.0, 780.0], L
 cast = pathlib.Path("rows.jsonl"); cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/repose_rows.jsonl").read_bytes())
 before = cast.read_bytes()
 fake_anchors.cal_calls = 0
+if MODE == "probe":
+    P.probe(str(cast), "00", "body-34", "45", "50"); pr = json.loads((P.OUT / "probe-CH00-body-34.json").read_text())
+    a, b = pr["probes"]; print("PROBE", a, b)
+    assert a["yaw_ok"] and a["coverage_ok"] and a["lives"] and a["gap"] == 13.5, a
+    assert b["yaw_ok"] and not b["coverage_ok"] and not b["lives"] and b["gap"] == 15.0, b
+    assert pr["living_turns"] == [45.0] and not P.CAL.exists() and cast.read_bytes() == before
+    print("OK probe | a turn that passes yaw and fails coverage does not live; no calibration written"); sys.exit(0)
 if MODE in ("calflat", "calnonmono"):
     try:
         P.calibrate(str(cast)); raise AssertionError("the calibration passed")
@@ -112,6 +124,12 @@ except Killed:
     print("resume: pairs finished before the kill rendered again:", len(rendered_twice))
 except SystemExit as e:
     code = e.code
+if MODE == "faceonly":
+    assert code == 8 and [(r["character"], r["anchor"]) for r in map(json.loads, open(P.LOG))] == [("CH00", "face-34"), ("CH01", "face-34")], code
+    assert set(json.loads(P.CAL.read_text())) == {"face-34"} and set(json.loads(P.cal_path("02").read_text())) == {"face-34"}
+    assert not [k for k in calls if k[1] == "body-34"], "a body render in a face-only run"
+    P.SHOTS = ("body-34",); P.calibrate(str(cast)); assert set(json.loads(P.CAL.read_text())) == {"face-34", "body-34"}
+    assert json.loads(P.CAL.read_text())["face-34"] == cal["face-34"], "the face entry changed"
 if MODE == "stopafter":
     assert code == 8 and len(open(P.LOG).readlines()) == 2, code
     print("first planned stop after", len(open(P.LOG).readlines()), "records; rerunning"); first = len(calls)
@@ -152,7 +170,7 @@ for r in recs:
         assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2 and r["gain"] > 0, r
     assert "face_share" in r["live"] and "centre_share" in r["live"]
     if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
-want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x"}[MODE]
+want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8}[MODE]
 if MODE == "nocal02":
     assert len(recs) == 4 and "calibration-CH02.json" in str(code) and code.startswith("FAIL LOUD"), (len(recs), code); code = "x"
 if MODE == "noturn":
