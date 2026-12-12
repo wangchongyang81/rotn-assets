@@ -734,3 +734,50 @@ The eight pairs started 04:48:55, with `rows.jsonl` holding CH09's two `held_ski
 - The fake now replaces only `_anchors`, the anchors.py subprocess, and returns what anchors.py writes (master-pixel boxes, master size). Everything pairs.py does after that runs for real.
 - Five modes: normal, fallback (low-yaw turns asserted per shot), badframe (exit 4), heldstop (8 of 8 held, fit written, exit 7), and resume (killed mid-pair, rerun, no finished pair rendered again).
 - Every mode asserts that the cast file is unchanged and that the pair rows do not count.
+
+## Pair 1 recorded, and CH00 body-34 in progress (owner 05:0x; body figures read 05:01)
+
+**Pair 1, CH00 face-34:**
+- Turn 50.7 read **39.0°**; the retry at turn 46.3 read **35.2°**. Identity **0.577** at both, against a bar of 0.646 (her live).
+- Skeleton frontal control: **1.7°, 0.650**, against her live 0.646.
+- No-skeleton render: shift **−0.018**.
+- As a pair row it is **held** and does not count. **In the fit:** drop 0.073 over a gain of 33.5°.
+
+**Rate straddles the 0.02 tracking line.**
+- 0.073 over 33.5° (retry frame against control) is **0.022 per 10°**.
+- From the first frame, 0.073 over 39.0 − 1.7 = 37.3° is **0.0196 per 10°**.
+- One is just above 0.02 per 10° (0.002 per degree) and one just under. **This pair barely tracks.**
+
+**The retry recovered nothing here.** 0.577 at 39.0° and 0.577 at 35.2°: 3.8° of yaw and zero identity change.
+- Flat ArcFace in that range would explain it, and would also explain why the retry moved nothing.
+- The 3° identity retry is **flagged as possibly dead weight**, pending a second case.
+
+**Rate about 4 times below the preview.** 0.022 per 10° against CH09's 0.093 preview, which was one contaminated pair (front anchor at 11.3°, framing change).
+- The first clean pair supersedes it. One pair is still not the fit.
+
+**CH09: the trigger fires, the rebuild stands, the reason restated.**
+- At cast rate r (per 10°), her face-34 bar at 30° is `max(0.50, 0.569 − 0.71 r)` (gain 7.1° = 0.71 tens).
+- Her predicted identity at 30° is `0.569 − 0.71 × (her own rate)`. If her own rate equals the cast rate, bar and prediction are equal: a coin flip at any r.
+- She fails because **her own rate is about 4 times the cast rate**: at r = 0.022 her bar is 0.553, and her preview predicts 0.503. **A small allowance against her high own rate**, not "low rate means easy".
+- The pre-committed trigger (fitted rate under 0.097 per 10°) fires on this pair, provisional until the eight-pair slope.
+- It is moot for her: the rebuild was already decided. The rebuild also serves her age (31.25 pilot against 31.75 live, 0.5 short).
+
+**Watch the trend:**
+- Pairs trending toward 0.09: CH00 was an outlier and the preview was right.
+- Staying near 0.022: the cast cost is low and the allowance is small cast-wide.
+
+**CH00 ladder outlook (corrected arithmetic).** `repose_check.py` takes gain against her **live yaw, 3.2°**, not against the control's 1.7°, so 0.572 does not reproduce.
+- At 0.022 per 10°, her cast_allowance bar is `max(0.55, 0.646 − 0.0022 × gain)`.
+- **At 39.0°** (gain 35.8): **0.567**. She read 0.577: a pass by **0.010**.
+- **At 35.2°** (gain 32.0; the retry frame, which is the one the row uses): **0.576**. A pass by **0.001**.
+- The retry moved her closer to the bar, not further. Either way it is a coin flip when the ladder reaches her.
+
+**CH00 body-34, read 05:01 (pair still running):**
+- **Re-posed try 1, turn 51.0: yaw 38.2°, in band.** The body mapping holds above the step. This is not the jump, and there is no re-calibration.
+- Identity **0.485**, under the 0.50 **absolute stop**. Logged as a below-stop frame, not a near miss.
+- **Retry:** turn eased by 2.1° (on the body slope of 1.44) read **37.9°**: 0.3° of yaw for **+0.040 identity, to 0.525**. That is a floor miss, still under her bar of 0.593.
+- **Second retry case, and it is not the pattern:** this time the retry moved identity a lot and yaw hardly at all. The identity change is render-to-render variation at a fixed seed with a slightly different skeleton, not a yaw effect. The retry rule is therefore neither confirmed as dead weight nor shown to work through yaw; it reads as a reroll. Flagged for the fit discussion.
+- **Skeleton frontal control:** yaw 2.0°, identity **0.542**, against her live body-34 at **0.593**. Framed on the first try (height ratio about 1.02, vertical offset about 0.1% of the frame).
+  - **At no turn, the body skeleton already costs 0.051.** On face-34 the frontal control reproduced her live identity (0.650 against 0.646).
+  - The no-skeleton render, still to come, separates a prompt shift from a skeleton cost.
+- **Provisional measures:** drop 0.542 − 0.525 = 0.017 over a gain of 35.9°, **0.005 per 10°**. If it stands, it pulls the fit flat. Its pair row will be held.
