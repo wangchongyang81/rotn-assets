@@ -8,6 +8,7 @@ Per pair, all at the live anchor's seed, with the shot's own prompt and lock, th
              two tries, the second rescaled to the re-posed face box; then the fallback, a low-yaw
              skeleton at 12 deg, two tries the same way
   noskel     no skeleton: the prompt control
+Face boxes are read on the 1.5x masters and converted to the skeleton canvas (to_canvas) before any use.
 Framing match (frontal against re-posed): face-box height within 5% and face-box vertical centre within 5% of
 the frame height. The horizontal placement is fixed by construction, and a face box's horizontal centre moves
 with yaw itself, so it is not used.
@@ -43,12 +44,22 @@ def live(c, shot):
     if not (d / "anchors.json").exists():
         d = ROOT / "work" / f"{c['id']}-{c['name'].lower()}" / "anchors"
     row = json.loads((d / "anchors.json").read_text())[shot]
-    fs = face.all(Image.open(d / f"{shot}.png").convert("RGB"))
+    im = Image.open(d / f"{shot}.png").convert("RGB"); fs = face.all(im)
     if len(fs) != 1:
         sys.exit(f"FAIL LOUD: CH{c['id']} live {shot}: {len(fs)} faces; no placement")
     f = fs[0]
     return {"seed": row["seed"], "arc": row["arc"], "yaw": round(float(f.pose[1]), 1),
-            "box": [round(float(v), 1) for v in f.bbox]}
+            "box": to_canvas([float(v) for v in f.bbox], im.size, shot), "master_box": [round(float(v), 1) for v in f.bbox]}
+
+
+def to_canvas(box, master_size, shot):
+    """A face box read on a master (1.5x hires-fixed, e.g. 1536x1920) in the skeleton canvas's pixels (SIZE, e.g. 1024x1280).
+    The skeleton is drawn on the canvas, so placement and the framing match both work in canvas pixels."""
+    W, H = SIZE[shot]
+    if abs(master_size[0] / W - master_size[1] / H) > 0.01:
+        sys.exit(f"FAIL LOUD: master {master_size} is not a uniform scale of the {shot} canvas {SIZE[shot]}")
+    k = W / master_size[0]
+    return [round(v * k, 1) for v in box]
 
 
 def render(c, shot, tag, seed, pose=None):
@@ -59,15 +70,23 @@ def render(c, shot, tag, seed, pose=None):
     if pose is not None:
         p = cdir(c, *lab.split("/")) / "pose.png"; pose.save(p); env["ROTN_ANCHOR_POSE"] = str(p)
     t0 = time.time()
-    r = subprocess.run([PY, str(SCRIPTS / "anchors.py"), c["id"], shot], env=env, cwd=SCRIPTS,
-                       capture_output=True, text=True)
+    row, master_size = _anchors(c, shot, lab, env)
     with (OUT / "timing.jsonl").open("a") as f:
         f.write(json.dumps({"character": c["id"], "shot": shot, "tag": tag, "seconds": round(time.time() - t0, 1)}) + "\n")
+    if row is not None and row.get("box"):
+        row["master_box"] = row["box"]; row["box"] = to_canvas(row["box"], master_size, shot)
+    return row
+
+
+def _anchors(c, shot, lab, env):
+    """anchors.py itself: the shot's row as written (box in master pixels) and the master's size; (None, None) if gate 0 kept nothing."""
+    r = subprocess.run([PY, str(SCRIPTS / "anchors.py"), c["id"], shot], env=env, cwd=SCRIPTS,
+                       capture_output=True, text=True)
     if r.returncode != 0:
-        sys.exit(f"FAIL LOUD: anchors.py exit {r.returncode} for CH{c['id']} {shot} {tag}\n{r.stderr[-1500:]}")
-    part = cdir(c, *lab.split("/")) / "anchors-partial.json"
-    rows = json.loads(part.read_text()) if part.exists() else {}
-    return rows.get(shot)
+        sys.exit(f"FAIL LOUD: anchors.py exit {r.returncode} for CH{c['id']} {lab}\n{r.stderr[-1500:]}")
+    d = cdir(c, *lab.split("/")); part = d / "anchors-partial.json"
+    row = (json.loads(part.read_text()) if part.exists() else {}).get(shot)
+    return (row, Image.open(d / f"{shot}.png").size) if row is not None else (None, None)
 
 
 def framed(a, b, H):
