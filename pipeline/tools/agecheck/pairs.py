@@ -32,6 +32,9 @@ skeleton for -t is the mirror of the skeleton for t; the fitted line extended th
   calibrate  python pairs.py calibrate <rows.jsonl> [character id, default 00]
   probe      python pairs.py probe <rows.jsonl> <character id> <shot> <turn> [turn ...]
   run        python pairs.py run <rows.jsonl>   (needs the calibration file; CH02 needs hers)
+carried.jsonl (beside pairs.jsonl) holds pairs from an earlier skeleton scale: they enter the rate fit with provisional
+offsets (size cancels in the rate) and are never resumed or counted as held.
+Size test: size_ratio is always recorded; size_floor_applied marks a control the 8 px floor passed and the 5% would not.
 ROTN_PAIRS_STOP_AFTER takes a comma-separated list of pairs ("CH00 body-34,CH01 body-34"): a planned stop (exit 8) after
 each; a rerun resumes past it.
 Run from pipeline/scripts on the pod (ROTN_REPO pointing at the staged checkout). Writes under
@@ -51,6 +54,7 @@ BAND, TARGET = (30.0, 45.0), 37.5
 # turn 33, inside the step between turn 25 (-4.4) and turn 40 (30.5) where the small head ignores the skeleton
 LOW = {"face-34": 12.0, "body-34": 30.0}
 RETRY_CAP = 1.5   # owner 2026-12-12: a retry's turn may not exceed 1.5x the base turn; at the cap, no retry ("cap")
+CARRIED = OUT / "carried.jsonl"   # pairs from an earlier skeleton scale: in the rate fit only (offsets provisional)
 STOP_AFTER = {x.strip() for x in os.environ.get("ROTN_PAIRS_STOP_AFTER", "").split(",") if x.strip()}   # planned stops (exit 8)
 RECROP = {"02": 0.22}   # owner 2026-12-12: CH02's skeleton drawn as for a face box of 0.22 of the frame height (live 0.305 face-34)
 RECROP_TOL = 0.05       # a live share within 5% of the target is left as it is
@@ -365,6 +369,9 @@ def run(rows_path):
             rec["size_asked_px"] = round(ah, 1); rec["size_diff_px"] = round((cb[3] - cb[1]) - ah, 1)
             rec["size_tol_px"] = round(max(SIZE_TOL * ah, SIZE_FLOOR_PX), 1)
             rec["size_ok"] = abs(rec["size_diff_px"]) <= rec["size_tol_px"]
+            # owner (after run 7): the ratio is recorded even when the pixel floor, not the 5%, decides the gate
+            rec["size_ratio_ok"] = abs(rec["size_ratio"] - 1) <= SIZE_TOL
+            rec["size_floor_applied"] = rec["size_ok"] and not rec["size_ratio_ok"]
         # the offset cannot separate the skeleton's cost from a size gain: it is valid only when the control landed at size
         rec["offset_provisional"] = not rec.get("size_ok", False)
         label(rec)
@@ -384,8 +391,15 @@ def run(rows_path):
         fails_in_a_row = 0 if matched else fails_in_a_row + 1
         if fails_in_a_row >= 2:
             print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
-    fit = [(r["gain"], r["drop"]) for r in done if r["in_fit"]]
-    out = {"pairs": len(done), "in_fit": len(fit)}
+    # owner (after run 7): pairs from an earlier skeleton scale stay in the fit for the rate (size cancels in the rate);
+    # their offsets are provisional. They sit in carried.jsonl: never resumed, never in pair_rows or the held count.
+    carried = []
+    if CARRIED.exists():
+        for c in map(json.loads, CARRIED.open()):
+            c = label(c); c["carried"] = True; c["offset_provisional"] = True; carried.append(c)
+    pool = done + carried
+    fit = [(r["gain"], r["drop"]) for r in pool if r["in_fit"]]
+    out = {"pairs": len(done), "carried": len(carried), "in_fit": len(fit)}
     if len(fit) >= 2:
         n = len(fit); mx = sum(g for g, _ in fit) / n; my = sum(d for _, d in fit) / n
         sxx = sum((g - mx) ** 2 for g, _ in fit); syy = sum((d - my) ** 2 for _, d in fit)
@@ -402,13 +416,14 @@ def run(rows_path):
     # (control - live, the skeleton's own cost at 0 deg; it goes to 0 if the skeleton is fixed); the rate is fitted on the
     # control drop through the origin (a control cannot drop against itself). Bar for the ladder: control - rate x gain.
     per = []
-    for r in done:
+    for r in pool:
         if not r["in_fit"]:
             continue
         ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
         per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
                     "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
-                    "skeleton_scale": r.get("skeleton_scale", 1.0),
+                    "skeleton_scale": r.get("skeleton_scale", 1.0), "carried": r.get("carried", False),
+                    "size_floor_applied": r.get("size_floor_applied"),
                     "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
                     "drop_in_noise": abs(r["drop"]) < NOISE_DROP,
                     "drop_from_live": round(L["arc"] - rp["arc"], 3)})
@@ -429,8 +444,8 @@ def run(rows_path):
                                                if any(not x["offset_provisional"] for x in per) else None),
                          "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate", "pairs": per,
                          "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
-    out["labels"] = [{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
-                                             "non_monotonic", "retry")} for r in done]
+    out["labels"] = [{**{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
+                                                "non_monotonic", "retry")}, "carried": r.get("carried", False)} for r in pool]
     states = [json.loads(l)["state"] for l in PROWS.open()]
     held = sum(st in ("held", "held_skipped") for st in states)
     out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held
