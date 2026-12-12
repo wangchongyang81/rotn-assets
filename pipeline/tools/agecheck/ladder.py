@@ -238,8 +238,8 @@ def anchor(cid, forced):
         rec["sweep"] = {k: sweep_used.get(k) for k in ("chosen_seed", "seed_choice", "turn", "turn_interpolated", "how",
                                                        "bistable", "probe", "sweep_turns", "sweep_centre")}
         if sweep_used["bistable"]:   # no ladder draw, no control: the type and the route are the row
-            why = ("bistable_probe_under_30_at_60" if sweep_used["how"] == "probe_yaw_at_60_under_30"
-                   else "bistable_no_bracket")
+            why = ("bistable_" + sweep_used["how"] if sweep_used["how"].startswith("probe_")
+                   else "bistable_no_bracket")   # bistable_probe_under_30_at_60 / _at_78 / bistable_probe_turn_back
             rec.update({"draws": [], "retry": "probe_bistable", "bistable": why, "controls": [],
                         "yaw_diag": yaw_diag(cid, t, [])})
             return rec, {"character": f"CH{cid}", "anchor": shot, "rule": rule, "arc_live": L["arc"], "yaw_live": L["yaw"],

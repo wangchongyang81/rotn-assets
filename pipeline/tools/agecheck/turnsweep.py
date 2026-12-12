@@ -127,6 +127,33 @@ def sweep(cid, turns, seeds=None):
 
 
 PROBE_MAX, PROBE_MIN_YAW, PROBE_STEP = 60.0, 30.0, 6.0
+PROBE_FAR = 78.0        # owner (09:5x): a third point at 78 closes the peak-past-60 hole CH13 exposed
+TURN_BACK_TOL = 1.0     # deg: a drop from the previous point larger than this is a turn-back (repeat spread was 0.2)
+
+
+def classify(turns, a):
+    """The probe's read (owner, 09:5x). a: along-yaw at turns (the calibration turn, 60, 78), None where unread.
+    Bistable when the yaw at 60 or 78 is under 30, or when a point turns back from the previous read point (by more than
+    TURN_BACK_TOL). No read at 60 or 78: not typed (None). Sub-shape, for pose control: sign_reversal (a point read the wrong
+    way), flat (every read under 15), low_peak_turn_back (turns back, peak under 30), turn_back_after_band (turns back from
+    30 or more), slow_under_30 (still rising, under 30 at 60 or 78); and turns (with over_cap_at_calibration_turn when the
+    first point is already past 38, and wrong_way_at_calibration_turn when it read the wrong way)."""
+    rd = [(t, x) for t, x in zip(turns, a) if x is not None]
+    if a[1] is None and a[2] is None:
+        return {"bistable": None, "sub_shape": "unread", "why": "no read at 60 or 78: not typed on no read",
+                "under_30": [], "turn_back": []}
+    under = [t for t, x in zip(turns[1:], a[1:]) if x is not None and x < PROBE_MIN_YAW]
+    back = [[rd[i - 1][0], rd[i][0]] for i in range(1, len(rd)) if rd[i][1] < rd[i - 1][1] - TURN_BACK_TOL]
+    vals = [x for _, x in rd]; peak = max(vals)
+    out = {"under_30": under, "turn_back": back, "peak": peak}
+    if not under and not back:
+        flags = [f for f, on in (("over_cap_at_calibration_turn", a[0] is not None and a[0] > 38),
+                                 ("wrong_way_at_calibration_turn", a[0] is not None and a[0] < 0)) if on]
+        return {**out, "bistable": False, "sub_shape": "turns", "flags": flags, "why": "turns: 30 or more at 60 and 78, no turn-back"}
+    shape = ("sign_reversal" if min(vals) < 0 else "flat" if peak < 15 else
+             "low_peak_turn_back" if back and peak < PROBE_MIN_YAW else "turn_back_after_band" if back else "slow_under_30")
+    how = (f"probe_under_30_at_{int(under[0])}" if under else "probe_turn_back")
+    return {**out, "bistable": True, "sub_shape": shape, "why": how}
 
 
 def sweep_turns(t0, a0, a60):
@@ -143,31 +170,68 @@ def sweep_turns(t0, a0, a60):
     return [round(c - PROBE_STEP, 2), round(c, 2), round(c + PROBE_STEP, 2)], how
 
 
-def probe(cid, t_cal):
-    """Owner (09:2x): sweep-before-draw-1, CH12 on. Two renders at the live seed, the calibration turn (42.18) and 60.
-    Yaw at 60 (in the turn's direction) under 30: bistable, the pose-control route, no ladder draw. Otherwise a full sweep
-    (three turns) at the other seed, the draw-2 seed; the bracket there is preferred, the probe seed's is the fallback;
-    neither: bistable. The summary (stage "probe") carries the probe's reads; the ladder aims draw 2 at its turn and
-    skips draw 1."""
-    c, L, place, sign = setup(cid); live = L["seed"]; other = live + P.REDRAW_SEED_STEP
-    t0 = round(abs(t_cal), 2)
-    pr = renders(cid, [t0, PROBE_MAX], [live], "probe")
+def probe_renders(cid, t_cal, stage):
+    """The three probe points at the live seed: the calibration turn, 60 and 78. Returns (rows, turns, along, info)."""
+    c, L, place, sign = setup(cid); live = L["seed"]
+    turns = [round(abs(t_cal), 2), PROBE_MAX, PROBE_FAR]
+    pr = renders(cid, turns, [live], stage)
     at = {round(abs(r["turn"]), 2): r for r in pr}
-    a = [None if at[t]["yaw"] is None else round(along(at[t]["turn"], at[t]["yaw"]), 1) for t in (t0, PROBE_MAX)]
-    info = {"seed": live, "turns": [t0, PROBE_MAX], "along": a, "gate": [at[t]["gate"] for t in (t0, PROBE_MAX)]}
+    a = [None if at[t]["yaw"] is None else round(along(at[t]["turn"], at[t]["yaw"]), 1) for t in turns]
+    info = {"seed": live, "turns": turns, "along": a, "gate": [at[t]["gate"] for t in turns],
+            "age": [at[t]["age_est"] for t in turns], "arc": [at[t]["arc"] for t in turns]}
+    info.update(classify(turns, a))
+    return pr, turns, a, info, L, sign
+
+
+def probe(cid, t_cal):
+    """Owner (09:2x; third point 09:5x): sweep-before-draw-1, CH12 on. Three renders at the live seed: the calibration turn
+    (42.18), 60 and 78. Bistable by classify(): the pose-control route, no ladder draw. Otherwise (or with no read at 60
+    and 78) a full sweep (three turns) at the other seed, the draw-2 seed; the bracket there is preferred, the probe seed's
+    is the fallback (logged: bracket_at_probe_seed_only); neither: bistable. The summary (stage "probe") carries the
+    probe's reads; the ladder aims draw 2 at its turn and skips draw 1."""
+    pr, turns, a, info, L, sign = probe_renders(cid, t_cal, "probe")
+    live = L["seed"]; other = live + P.REDRAW_SEED_STEP; t0 = turns[0]
     base = {"kind": "summary", "stage": "probe", "character": f"CH{cid}", "anchor": SHOT, "probe": info}
-    if a[1] is not None and a[1] < PROBE_MIN_YAW:
+    if info["bistable"]:
         return write_summary({**base, "seeds": [live], "per_seed": {str(live): {"points": [[r["turn"], r["yaw"]] for r in pr
                                                                                        if r["yaw"] is not None]}},
                               "bistable": True, "chosen_seed": None, "turn": None, "sweep_turns": None,
-                              "how": "probe_yaw_at_60_under_30", "route": "pose control (three-quarter reference), no more turns"})
-    if a[1] is None:
-        info["note"] = "yaw at 60 unread (gate 0 or no face): not typed on no read; full sweep"
-    turns, how = sweep_turns(t0, a[0], a[1])
-    sw = renders(cid, turns, [other], "sweep")
+                              "how": info["why"], "route": "pose control (three-quarter reference), no more turns"})
+    if info["bistable"] is None:
+        info["note"] = "no read at 60 or 78 (gate 0 or no face): not typed on no read; full sweep"
+    turns_sw, how = sweep_turns(t0, a[0], a[1])
+    sw = renders(cid, turns_sw, [other], "sweep")
     summ = summarize(cid, pr + sw, other, sign, ("both_seeds_bracket_draw2_seed_used", "bracket_at_draw2_seed_only",
                                                  "bracket_at_probe_seed_only"))
-    return write_summary({**summ, **base, "sweep_turns": turns, "sweep_centre": how})
+    return write_summary({**summ, **base, "sweep_turns": turns_sw, "sweep_centre": how})
+
+
+def probe_only(cid):
+    """Owner (09:5x): the diagnostic probe of the remaining cast. Three renders at the live seed, no sweep, no draw, no
+    control, no row in the cast file. The summary (stage "probe3") carries the type and the sub-shape."""
+    cal = P.cal_for(cid); c, L, place, sign = setup(cid)
+    t = P.turn_for(cal, SHOT, sign * P.TARGET)
+    pr, turns, a, info, L, sign = probe_renders(cid, t, "probe3")
+    return write_summary({"kind": "summary", "stage": "probe3", "character": f"CH{cid}", "anchor": SHOT, "probe": info,
+                          "bistable": info["bistable"], "sub_shape": info["sub_shape"], "how": info["why"],
+                          "route": "pose control (three-quarter reference)" if info["bistable"] else None,
+                          "installed": False})
+
+
+def probe_run(*cids):
+    """python turnsweep.py probe CH14 CH15 ...: probe_only per character, in order. ROTN_PROBE_UNTIL=HH:MM (UTC): no
+    character starts at or after it (a planned stop, exit 8)."""
+    import datetime, os
+    P.LAB_ROOT = "lab/sweep"; P.TIMING = OUT / "timing.jsonl"
+    until = os.environ.get("ROTN_PROBE_UNTIL")
+    for i, cc in enumerate(cids):
+        if until and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= until:
+            print(f"PLANNED STOP: {until} reached before {cc}; probed {i} of {len(cids)}", flush=True); sys.exit(8)
+        s = probe_only(cc[-2:])
+        print("PROBE", json.dumps({"character": s["character"], "bistable": s["bistable"], "sub_shape": s["sub_shape"],
+                                   "how": s["how"], "along": s["probe"]["along"], "age": s["probe"]["age"],
+                                   "arc": s["probe"]["arc"], "gate": s["probe"]["gate"]}), flush=True)
+    print(f"PROBE DONE {len(cids)}", flush=True)
 
 
 def run(*specs):
@@ -179,4 +243,4 @@ def run(*specs):
 
 
 if __name__ == "__main__":
-    {"run": run}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "probe": probe_run}[sys.argv[1]](*sys.argv[2:])

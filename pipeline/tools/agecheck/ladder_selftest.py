@@ -28,7 +28,7 @@ python ladder_selftest.py normal|heldstop|resume
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
   probe     (owner, 09:2x) sweep-before-draw-1 from CH12: CH12 (0.3 x turn) reads under 30 at 60, bistable, no draw, no
             control; CH13 (0.6) turns, its sweep centres on the line through the probe points, draw 2 kept; CH14 (1.0)
-            centres proportionally; CH15's probe at 60 is turned down by gate 0, not typed, swept, kept; CH16 reads 40
+            centres proportionally; CH15's probe at 60 is turned down by gate 0, typed on the calibration turn and 78 (turns), swept, kept; CH16 reads 40
             at the probe and 45 at the sweep, no bracket at either seed: bistable_no_bracket, no draw; CH17's draw 2 is
             turned down by gate 0, a reseed at the same turn (seed + 2000), kept; CH22 and CH33 draw three at the bracket
             turn. No draw 1 from CH12 on but the two mean-of-three anchors; nothing before CH12 is probed. 5 held, done
@@ -265,8 +265,9 @@ if MODE == "probe":
         assert not [t for cc, t, _ in calls if cc == c[2:] and not t.startswith(("probe", "sweep"))], "a draw or control"
     assert by["CH12"]["hold_reason"] == "bistable_probe_under_30_at_60" and by["CH12"]["probe"]["along"][1] == 18.0, by["CH12"]
     t12 = [t for cc, t, _ in calls if cc == "12"]; tc = round(abs(P.turn_for(P.cal_for("12"), "face-34", P.TARGET)), 2)
-    assert t12 == [f"probe-s7012-t{tc:g}", "probe-s7012-t60"], (t12, tc)   # the calibration turn (42.18 on the pod) and 60
-    assert by["CH16"]["hold_reason"] == "bistable_no_bracket" and len([1 for cc, t, _ in calls if cc == "16"]) == 5
+    assert t12 == [f"probe-s7012-t{tc:g}", "probe-s7012-t60", "probe-s7012-t78"], (t12, tc)   # the calibration turn (42.18 on the pod), 60, 78
+    assert by["CH12"]["probe"]["sub_shape"] == "slow_under_30", by["CH12"]["probe"]
+    assert by["CH16"]["hold_reason"] == "bistable_no_bracket" and len([1 for cc, t, _ in calls if cc == "16"]) == 6
     for c in ("CH13", "CH14", "CH15", "CH17"):
         r = by[c]; assert r["state"] == "kept" and r["draw_turns"] and r["turn_draw1"] is None and r["draw_aims"][0].startswith("reaim_sweep"), r
         assert abs(abs(r["yaw"]) - 33) < 0.6, r
@@ -274,7 +275,7 @@ if MODE == "probe":
         [abs(x) for x in rb["CH13"]["sweep"]["sweep_turns"]] == [48.0, 54.0, 60.0], rb["CH13"]["sweep"]
     assert rb["CH14"]["sweep"]["sweep_centre"] == "proportional_from_probe_turn", rb["CH14"]["sweep"]
     assert by["CH13"]["lab"].endswith("draw-2") and by["CH13"]["seed"] == 8013, by["CH13"]
-    assert by["CH15"]["probe"]["gate"] == ["pass", "fail"] and "note" in by["CH15"]["probe"], by["CH15"]
+    assert by["CH15"]["probe"]["gate"] == ["pass", "fail", "pass"] and by["CH15"]["probe"]["sub_shape"] == "turns", by["CH15"]   # typed on 38.75 and 78
     d = rb["CH17"]["draws"]; assert [x["draw"] for x in d] == [2, 3] and d[1]["seed"] == 9017 and d[1]["turn"] == d[0]["turn"], d
     assert rb["CH17"]["retry"] == "probe_redraw_gate0" and by["CH17"]["lab"].endswith("draw-3"), rb["CH17"]
     for c in ("CH22", "CH33"):

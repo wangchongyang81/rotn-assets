@@ -54,7 +54,7 @@ for n, line in enumerate(open(sys.argv[1]), 1):
     if state not in STATES: fail(f"{who}: unknown state {state!r}")
     live = need(r, "arc_live", who)
     if state == "held" and r.get("no_draw") is True:   # owner (09:2x): typed bistable by the probe or its sweep, no draw
-        if r.get("hold_type") != "hold:bistable" or r.get("hold_reason") not in ("bistable_probe_under_30_at_60", "bistable_no_bracket"):
+        if r.get("hold_type") != "hold:bistable" or r.get("hold_reason") not in ("bistable_probe_under_30_at_60", "bistable_probe_under_30_at_78", "bistable_probe_turn_back", "bistable_no_bracket"):
             fail(f"{who}: a no-draw hold must be hold:bistable (probe or no bracket), got {r.get('hold_type')!r} {r.get('hold_reason')!r}")
         need(r, "probe", who); need(r, "route", who)
         held[key] = f"{who} (bistable, no draw: {r['hold_reason']}; {r['route']})"

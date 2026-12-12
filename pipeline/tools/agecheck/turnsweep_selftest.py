@@ -12,6 +12,12 @@ are set per character, seed and |turn| (in the turn's own direction). Usage: pyt
   control    9. the ladder's draw 2 aims at the sweep's turn at its own seed (live + 1000) while the bracket came from the
                 live seed; the control renders at the used draw's seed (draw 2's), not the bracket's seed
   summary   10. a summary row for every character swept, bistable included
+  probe3    11. (owner, 09:5x) the diagnostic probe, three points at the live seed (the calibration turn, 38.75 in the
+                stub; 60; 78), no sweep, no draw, no row in the cast file: CH14 turns; CH15 flat; CH16 sign reversal;
+                CH17 low peak, turn-back (CH13's shape); CH18 peaks past 60 and turns back under 30 at 78 (the hole the
+                third point closes); CH19 turns back from above the band; CH20 slow, under 30 at 60; CH21 unread at 60 and
+                78 (gate 0), not typed; CH22 over the cap at the calibration turn, turns; CH23 drops 0.5 at 78, inside the
+                tolerance, turns. A planned stop (ROTN_PROBE_UNTIL) before the first character exits 8 with nothing rendered
 Every mode: no live anchor touched, CH09's two rows unchanged in any cast file used."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
 MODE = sys.argv[1]
@@ -70,6 +76,12 @@ elif MODE == "gatefail":
 elif MODE == "gatebist":
     RESP = {("04", 0): lambda t: {42.2: 25.0, 52.2: 40.0, 60.0: 30.0}[t], ("04", 1000): lin(0.15)}
     GATE = {("04", 0, 52.2)}   # the only point past 33 goes; 25 and 30 sit under it
+elif MODE == "probe3":
+    pts = lambda a, b, c: (lambda t: a if t < 50 else b if t < 70 else c)   # the calibration turn, 60, 78
+    RESP = {("14", 0): lin(0.8, 2.0), ("15", 0): lin(0.15), ("16", 0): pts(-2.4, 6.4, 10.0), ("17", 0): pts(28.5, 21.1, 15.0),
+            ("18", 0): pts(25.0, 36.0, 28.0), ("19", 0): pts(33.0, 45.0, 40.0), ("20", 0): lin(0.4),
+            ("21", 0): lin(0.8, 2.0), ("22", 0): lin(1.1), ("23", 0): pts(33.0, 40.0, 39.5)}
+    GATE = {("21", 0, 60.0), ("21", 0, 78.0)}
 elif MODE == "control":
     RESP = {("04", 0): lin(0.7), ("04", 1000): lin(0.7, 0.5)}   # draw 2 at 8004 lands in band at the sweep's turn
 
@@ -173,6 +185,32 @@ if MODE == "control":
     assert ctl and all(c[2] == L0("04") + 1000 for c in ctl), ctl   # the used draw's seed, not the bracket's 7004
     assert all(c[3] == 0.0 for c in ctl if c[1].startswith("frontal")), ctl   # a turned control is not a control
     assert row["sweep"]["chosen_seed"] == L0("04") and row["reaim_turn"] == s["turn"], row
+if MODE == "probe3":
+    os.environ["ROTN_PROBE_UNTIL"] = "00:00"
+    try:
+        TS.probe_run("CH14"); code = None
+    except SystemExit as e:
+        code = e.code
+    assert code == 8 and len(calls) == n_cal, (code, len(calls) - n_cal)
+    del os.environ["ROTN_PROBE_UNTIL"]
+    ids = [f"CH{n}" for n in range(14, 24)]
+    TS.probe_run(*ids)
+    sm = {r["character"]: r for r in map(json.loads, TS.LOG.open()) if r["kind"] == "summary"}
+    assert list(sm) == ids and all(r["stage"] == "probe3" for r in sm.values()), list(sm)
+    assert len(calls) - n_cal == 30 and not [c for c in calls[n_cal:] if not c[1].startswith("probe3")], calls[n_cal:]
+    want = {"CH14": (False, "turns"), "CH15": (True, "flat"), "CH16": (True, "sign_reversal"),
+            "CH17": (True, "low_peak_turn_back"), "CH18": (True, "turn_back_after_band"), "CH19": (True, "turn_back_after_band"),
+            "CH20": (True, "slow_under_30"), "CH21": (None, "unread"), "CH22": (False, "turns"), "CH23": (False, "turns")}
+    for c, (b, shp) in want.items():
+        assert (sm[c]["bistable"], sm[c]["sub_shape"]) == (b, shp), (c, sm[c])
+    assert [abs(t) for t in sm["CH14"]["probe"]["turns"]][1:] == [60.0, 78.0], sm["CH14"]["probe"]
+    assert sm["CH16"]["how"] == "probe_under_30_at_60" and sm["CH17"]["how"] == "probe_under_30_at_60", (sm["CH16"], sm["CH17"])
+    assert sm["CH18"]["how"] == "probe_under_30_at_78" and sm["CH18"]["probe"]["turn_back"], sm["CH18"]   # past 60: 78 catches it
+    assert sm["CH19"]["how"] == "probe_turn_back" and sm["CH19"]["probe"]["under_30"] == [], sm["CH19"]
+    assert sm["CH21"]["probe"]["gate"] == ["pass", "fail", "fail"] and ("21", 7021, 60.0) in deleted, sm["CH21"]
+    assert "over_cap_at_calibration_turn" in sm["CH22"]["probe"]["flags"] and sm["CH23"]["probe"]["turn_back"] == [], sm["CH23"]
+    assert all(r["installed"] is False for r in sm.values())
+    assert cast.read_bytes() == ch09, "the probe wrote to the cast file"
 if MODE == "summary":
     sweep("04", S); sweep("10", [44.7, 47.2, 49.7])
     sm = [r for r in map(json.loads, TS.LOG.open()) if r["kind"] == "summary"]
