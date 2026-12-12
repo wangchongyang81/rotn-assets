@@ -52,6 +52,7 @@ import skeleton as S          # noqa: E402
 PY = sys.executable; HERE = pathlib.Path(__file__).resolve(); SCRIPTS = HERE.parents[2] / "scripts"
 OUT = ROOT / "pairs"; OUT.mkdir(parents=True, exist_ok=True)
 CAL = OUT / "calibration.json"; LOG = OUT / "pairs.jsonl"
+LAB_ROOT = "lab/pairs"; TIMING = OUT / "timing.jsonl"   # the face ladder (ladder.py) points these at its own places
 SIZE = {"face-34": (1024, 1280), "body-34": (1024, 1536)}
 # owner (after run 8): yaw capped at 38 (past it CH00 read 0.538, CH01 0.484) and the target is 33, not mid-band (at 30
 # half the tries miss low and the retry overshoots onto the shelf). Was (30, 45) and 37.5 for runs 1-8.
@@ -158,7 +159,7 @@ def to_canvas(box, master_size, shot):
 
 def render(c, shot, tag, seed, pose=None):
     """One anchors.py lab render; returns its row (arc, yaw, box, gate fields) or None if gate 0 kept nothing."""
-    lab = f"lab/pairs/{shot}/{tag}"
+    lab = f"{LAB_ROOT}/{shot}/{tag}"
     env = {**os.environ, "ROTN_ANCHOR_OUT": lab, "ROTN_ANCHOR_SEED": str(seed)}
     env.pop("ROTN_ANCHOR_POSE", None)
     if pose is not None:
@@ -168,7 +169,7 @@ def render(c, shot, tag, seed, pose=None):
         stale.unlink()
     t0 = time.time()
     row, master_size = _anchors(c, shot, lab, env)
-    with (OUT / "timing.jsonl").open("a") as f:
+    with TIMING.open("a") as f:
         f.write(json.dumps({"character": c["id"], "shot": shot, "tag": tag, "seconds": round(time.time() - t0, 1)}) + "\n")
     if row is not None and row.get("box"):
         row["master_box"] = row["box"]; row["box"] = to_canvas(row["box"], master_size, shot)
