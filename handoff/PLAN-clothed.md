@@ -170,7 +170,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **CH09 must beat 31.75.** Frame bars: 34 / 31 / 28 / 34.
 - **CH33 must beat 24.5.** Frame bars: 25 / 27 / 23 / 23.
 
-**If neither deploys:** the caption route produced nothing deployable, and the pilot is reported as **failed on retraining**.
+**If neither deploys:** the caption route produced nothing deployable. Per the reframe, the pilot is logged as **"prompt fix sufficient, retrain adds nothing"**, not as a retrain failure.
 - CH11 is R4-only.
 - The pilot's value was the prompt finding.
 - Report and stop; the other 31 are not touched.
