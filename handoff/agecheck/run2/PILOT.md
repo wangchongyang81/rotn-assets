@@ -265,7 +265,14 @@ Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are 
 - **Under 0.513 gates; under 0.50 is not the test.** A pilot lock with hero 0.505 fails.
 - It is the same error the validator caught in its own test fixture (0.50 written where the rule gives 0.503). The 03:40 check-in carried it ("the 0.50 stop governs her lock's hero") and is corrected.
 - **Log line if a CH09 pilot lock deploys:** "verify locked, hero H against 0.513 (exception, gain 0), margin H − 0.513, identity-marginal", with the 0.50 stop named beneath it.
-- CH16 is not on the exception list. Its gate stays the owner's decision, `verify.py`'s 0.50 hero bar. Its throwaway hero 0.53 also beats its own live 0.524, so the result is the same under either reading.
+- CH16 is not on the exception list. Its gate stays the owner's decision, `verify.py`'s 0.50 hero bar.
+
+## CH16 identity margin: both logged, 0.006 is the real one (owner, 03:25 UTC)
+
+- **Under the 0.50 hero gate:** the throwaway's 0.530 clears by **0.030**.
+- **Under the per-anchor rule** (beat its own live 0.524): it clears by **0.006**, inside the noise band. The 0.006 hero gap between CH16's two locks is the same figure used as CH09's noise reference.
+- **0.006 is the real margin.** The 0.03 is the margin to a stop, not to the lock it would replace.
+- **Identity passes either way, so identity is not the reason to install. Age is.** The install decision rests only on live + both_neg against 30.0. If she installs, the log line carries both margins: "verify locked, hero 0.53 against 0.50 (margin 0.03); against her live 0.524 (margin 0.006, the real margin, inside noise); identity-marginal; installed on age".
 
 ## repose_check.py: the 11th held anchor stops the run (tested 03:20 UTC)
 
