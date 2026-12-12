@@ -1,0 +1,29 @@
+PHASE ladder0802 START 2026-12-12T08:02:51Z src=615a77a locks=68
+[m
+[m
+[m
+[m
+[m
+cast held-count file: held so far: 5 of the 10 allowed
+SKIP CH00 face-34: its row is already in the cast file
+SKIP CH01 face-34: its row is already in the cast file
+SKIP CH03 face-34: its row is already in the cast file
+SKIP CH04 face-34: its row is already in the cast file
+SKIP CH05 face-34: its row is already in the cast file
+SKIP CH06 face-34: its row is already in the cast file
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+{"character": "CH07", "state": "held", "yaw": -34.9, "arc": 0.433, "bar": 0.55, "arc_control": 0.514, "yaw_control": -3.8, "selected": 2, "selection_effect": 0.006, "age_est": 32, "age_flag": false, "reason": null, "judged_on": "mean_of_3", "arc_best": 0.435, "arc_draws": [0.429, 0.434, 0.435], "hold_reason": null, "hold_type": "hold:identity", "predicted": "predicted hold: 0.004 of room against the 0.55 floor, under the 0.038 seed swing", "draw_turns": [-42.2, -42.2, -42.2], "reaim_turn": null}
+YAW DIAG {"character": "CH07", "ladder_yaws": [-32.2, -30.8, -34.9], "turn": -42.2, "ladder_mean_abs": 32.6, "miss_from_target": -0.4}
+cast held-count file: held so far: 6 of the 10 allowed
+{"character": "CH08", "state": "held", "yaw": 30.3, "arc": 0.455, "bar": 0.55, "arc_control": 0.606, "yaw_control": -8.9, "selected": 2, "selection_effect": 0.019, "age_est": 30, "age_flag": false, "reason": null, "judged_on": "mean_of_3", "arc_best": 0.464, "arc_draws": [0.445, 0.503, 0.464], "hold_reason": null, "hold_type": "hold:identity", "predicted": null, "draw_turns": [42.2, 42.2, 42.2], "reaim_turn": null}
+YAW DIAG {"character": "CH08", "ladder_yaws": [33.2, 25.1, 30.3], "turn": 42.2, "ladder_mean_abs": 29.5, "miss_from_target": -3.5}
+cast held-count file: held so far: 7 of the 10 allowed
+SKIP CH09 face-34: its row is already in the cast file
+{"character": "CH10", "state": "held", "yaw": -50.2, "arc": 0.517, "bar": 0.55, "arc_control": 0.573, "yaw_control": 1.6, "selected": 1, "selection_effect": -0.022, "age_est": 30, "age_flag": false, "reason": null, "judged_on": "best_of_2", "arc_best": null, "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "predicted": null, "draw_turns": [-42.2, -52.2], "reaim_turn": -52.2}
+YAW DIAG {"character": "CH10", "ladder_yaws": [3.3, -50.2], "turn": -42.2, "ladder_mean_abs": 26.8, "miss_from_target": -6.2}
+cast held-count file: held so far: 8 of the 10 allowed
+STOP: 8 held of the 10 allowed; report and wait (owner). By type: {"hold:skipped": ["CH09", "CH09"], "hold:cap": ["CH03", "CH10"], "hold:frontal": ["CH04"], "hold:identity": ["CH06", "CH07", "CH08"]}
+PHASE ladder0802 END 2026-12-12T08:14:52Z exit=9
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none

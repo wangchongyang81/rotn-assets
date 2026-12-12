@@ -1430,3 +1430,14 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
 - **Held: 7 of 10.** hold:skipped 2, hold:cap 1, hold:frontal 1, hold:identity 3.
 - **Tripwire window closed** (CH04 to CH08): 1 hold:frontal. Not fired.
 - The cast file's first two rows (CH09's) still hash 1ba4743f, the same as the repo's repose_rows.jsonl. The ladder appends its rows after them by design.
+- **CH10: held, hold:cap. The 8th hold; the run stopped itself (exit 9) at 08:14:52.**
+  - Draw 1 at −42.2: yaw +3.3, under 15, so the +10 bump applied. ArcFace 0.539, age 29.
+  - Draw 2 at −52.2: yaw −50.2, over the 38 cap; ArcFace 0.517, age 30. Held over_cap_after_reaim, no second correction.
+  - The control needed one framing retry (height ratio 1.052, then 0.974): 0.573 at 1.6°. Bar 0.55 (floor; the rate term is 0.417 at gain 48.6).
+  - Both draws also read under the bar, so in band she would likely have held on likeness too.
+  - Response: 10° more turn moved her yaw by 53°. The proportional rule could not have helped from a near-frontal draw 1; the bump is the right rule, and it overshot.
+- **Held: 8 of 10. The ladder stopped to report and wait.** By type: hold:skipped 2 (CH09 twice), hold:cap 2 (CH03, CH10), hold:frontal 1 (CH04), hold:identity 3 (CH06, CH07, CH08).
+  - Kept: CH00 (thin) and CH05. CH01 frontal and free.
+  - Locks unchanged (68 files: inode, links, size, mtime, sha). Stray writes: none.
+  - The cast file's first two rows still hash 1ba4743f.
+  - Data: ladder/ladder-run3.jsonl, rows-after-run3.jsonl, timing-run3.jsonl (all three runs, 30 renders, 29.8 GPU minutes), ladder-run3.log.

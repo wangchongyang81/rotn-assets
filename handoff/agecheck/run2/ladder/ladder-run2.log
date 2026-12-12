@@ -1,0 +1,21 @@
+PHASE ladder0754 START 2026-12-12T07:54:22Z src=a9bfada locks=68
+[m
+[m
+[m
+[m
+[m
+cast held-count file: held so far: 3 of the 10 allowed
+SKIP CH00 face-34: its row is already in the cast file
+SKIP CH01 face-34: its row is already in the cast file
+SKIP CH03 face-34: its row is already in the cast file
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+{"character": "CH04", "state": "held", "yaw": -14.5, "arc": 0.622, "bar": 0.55, "arc_control": 0.58, "yaw_control": -1.4, "selected": 0, "selection_effect": 0.0, "age_est": 43, "age_flag": false, "reason": null, "judged_on": "best_of_2", "arc_best": null, "arc_draws": null, "hold_reason": "under_band_after_reaim", "predicted": null}
+YAW DIAG {"character": "CH04", "ladder_yaws": [-14.5, -8.1], "turn": -42.2, "ladder_mean_abs": 11.3, "miss_from_target": -21.7}
+cast held-count file: held so far: 4 of the 10 allowed
+{"character": "CH05", "state": "kept", "yaw": 37.3, "arc": 0.617, "bar": 0.55, "arc_control": 0.636, "yaw_control": 0.5, "selected": 0, "selection_effect": 0.0, "age_est": 31, "age_flag": false, "reason": null, "judged_on": "one_draw", "arc_best": null, "arc_draws": null, "hold_reason": null, "predicted": null}
+YAW DIAG {"character": "CH05", "ladder_yaws": [37.3], "turn": 42.2, "ladder_mean_abs": 37.3, "miss_from_target": 4.3}
+cast held-count file: held so far: 4 of the 10 allowed
+{"character": "CH06", "state": "held", "yaw": 35.8, "arc": 0.521, "bar": 0.55, "arc_control": 0.622, "yaw_control": 1.1, "selected": 0, "selection_effect": 0.0, "age_est": 34, "age_flag": false, "reason": null, "judged_on": "best_of_2", "arc_best": null, "arc_draws": null, "hold_reason": null, "predicted": null}
+YAW DIAG {"character": "CH06", "ladder_yaws": [35.8, 30.4], "turn": 42.2, "ladder_mean_abs": 33.1, "miss_from_target": 0.1}
+cast held-count file: held so far: 5 of the 10 allowed
