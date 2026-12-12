@@ -202,3 +202,39 @@ Question: insightface's GPU provider fails to load. If any scored run ever loade
   - There is no correlation with one pair.
   - It is above the 0.02-per-10° tracking threshold, but it does not set or preview the allowance; the eight-pair fit does that.
 - **A better preview arrives with the proof frame itself.** Its two front/3q pairs share seed, lock, run and all wording except the turn, so each gives a cleaner drop per degree for CH09. They are logged as preview points too, still not the rate.
+
+## CH09: consequences of the preview line (recorded 03:10 UTC, before the frame runs)
+
+Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are her **two three-quarter anchors**, face-34 and body-34; face-front is not re-posed. Predicted ArcFace on that line:
+- **face-34** (live 0.569 at 22.9°): 0.503 at 30°, 0.494 at 31°, 0.484 at 32°, 0.363 at 45°. Crosses 0.55 at 24.9° and **0.50 at 30.3°**.
+- **body-34** (live 0.627 at 25.2°): 0.582 at 30°, 0.573 at 31°, 0.564 at 32°, 0.554 at 33°. Crosses 0.55 at 33.5° and 0.50 at 38.8°. This assumes the face-shot rate carries to a body shot, which is not shown.
+
+**1. Noise: the re-pose is a coin flip and the expected outcome is a hold.**
+- At 30° face-34 clears the 0.50 stop by 0.003, inside the 0.006 hero difference already seen between two locks on CH16.
+- A 30° pass is not a margin and is never reported as one.
+
+**2. Rate sensitivity: true without an exception, not with one.**
+- **As the plan stands** (CH09 not on the exception list): her face-34 bar is `max(0.55, 0.569 − rate × gain)`, which is at least 0.55 at every rate. The 0.55 floor takes over above 0.027 per 10° (at 30°). Her predicted 0.503 misses it at any rate, so **nothing waits on the eight-pair fit for CH09**. She holds either way.
+- **The owner's figures (bar 0.339, floor governing above 0.007 per 10) do not reproduce** from the plan's formula and her anchors. The thresholds above are the reproducible ones.
+- **With an exception** (the CH14/CH27 treatment, below): her bar at 30° is `max(0.50, 0.569 − rate × 7.1)`. The 0.50 stop takes over only above **0.097 per 10**. Below that, the cast-wide fitted rate sets her bar:
+  - 0.02 per 10 → 0.555;
+  - 0.05 → 0.533;
+  - 0.093 (her own preview) → 0.503, equal to her predicted value, a coin flip.
+  - So with an exception she **does** wait on the fit, and passes only if the cast rate comes out about as steep as her own.
+
+**3. Exception: NEEDS AN OWNER DECISION (flagged, not decided).** CH09 is not on the allowance list.
+- **Without it:** her face-34 bar is 0.55, and no angle in the 30–45° band clears it on the preview line. Hold.
+- **With it** (floor replaced by the 0.50 stop and her allowance from the start, like CH14/CH27): 30° passes by 0.003 if the fitted rate is 0.097 per 10 or more, and is a coin flip or worse below that.
+
+**4. Both anchors: two holds expected under the flat rule, for different reasons.**
+- **face-34:** holds on the 0.55 floor (see 3).
+- **body-34:** clears the floor on the preview at 30–33°, but under the flat per-anchor rule it must beat its own live 0.627, and any turn costs ArcFace. So it holds on rule 3, not on the floor.
+  - If the fit adopts an allowance, its bar becomes `max(0.55, 0.627 − rate × gain)`. At her own preview rate that is again equal to its predicted value: a coin flip.
+- **Both holds count toward the 11-of-63 stop.**
+- Correction to the order's wording: it named her front and three-quarter anchors as converging. Her front anchor is not re-posed, and her two re-posed anchors do not converge: body-34 sits about 0.08 above face-34 at every angle.
+
+**5. Re-pose target narrows to 30–31°, both tries at the bottom of the band** (not one at 30° and one at 40°). 32° already fails.
+- Flag: on the preview line face-34 is already under the stop at 31° (0.494); only 30.0–30.3° clears it. body-34 has preview room to about 33° on the floor.
+- The order's 30–31° is applied to both anchors as given.
+
+**6. Escape hatch, named, not decided:** an older-base rebuild, as listed for CH11 (R4), would raise her whole identity line and give margin at 30°+.

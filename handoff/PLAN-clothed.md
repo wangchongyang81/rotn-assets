@@ -302,7 +302,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - A candidate is kept only if its measured yaw is 30–45° **and** it passes gate 0.
 - Two tries per anchor. Still under 30° after two: logged as frontal, not blocked. A gate failure is re-posed again; it is not counted as frontal.
 - This step uses the same checkpointing as the retrain: per character, the cap, and a stop per batch of 8.
-- **CH09 re-pose target (owner, 2026-12-12):** if her proof frame's three-quarter ArcFace lands under the 0.50 absolute stop, her re-pose targets 30–32°, not 45°. A single-pair preview puts her at about 0.50 at 30° and under it by 32° (`agecheck/run2/PILOT.md`), so the bottom edge is the only reach.
+- **CH09 re-pose target (owner, 2026-12-12):** if her proof frame's three-quarter ArcFace lands under the 0.50 absolute stop, both her re-posed anchors target **30–31°**, both tries at the bottom of the band. Her expected outcome is two holds (face-34 on the floor, body-34 on the flat per-anchor rule), counting toward the 11-of-63 stop. Whether she joins the CH14/CH27 exception list is an **open owner decision**. The escape hatch is an older-base rebuild (as CH11 R4), named, not decided. Preview figures are in `agecheck/run2/PILOT.md`.
 - The first batch of 8 is CH00–CH03. At that stop the eight yaw/ArcFace pairs are reported and the allowance decision applied before anchor nine. The held-count threshold (10 of 63) is checked after every anchor.
 
 ### Step 6: re-gate, then re-score
