@@ -1279,3 +1279,36 @@ Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combine
 - Body pairs skipped by the own-calibration rule: CH00 (non-monotonic), CH01 and CH02 (no own body calibration). CH03 body's run 7 record stands as recorded: it used CH00's calibration before the rule, and it is prompt-confounded and out of the fit.
 
 **Cost.** Run 8: 15 renders, 14.9 GPU minutes (probe 4, CH02 calibration 3, face pairs 8; the fit renders nothing). Pod nojaetf4iio3my (RTX PRO 4500, 0.72 dollars an hour) has been up since 04:31:55, about 1.95 dollars at 07:14. No deletion is scheduled.
+
+## Owner rulings after run 8 (2026-12-12, about 07:20)
+
+**Recorded as ordered:**
+- CH00 face-34 re-run: offset +0.001, **accepted as an upper bound**. The control came out 5.8% large and reads high, so the true offset is at or below +0.001, and the skeleton's cost is zero or better; the direction is safe. Drop 0.109 at gain 34.4, 0.032 per 10°. Held, 0.012 under the floor.
+- CH01 face-34 re-run: offset −0.018, valid at size 1.038. Drop 0.084 at gain 34.1, 0.025 per 10°. Her first try read 29.3° at 0.567 (above the floor, under the band); her retry read 35.2° at 0.484 (under the 0.50 stop, lab only). Held.
+- CH00 body is out (series above; coverage also fails at 70), skipped under the own-calibration rule. CH02 is closed: three seeds, a method test. The scale factors 1.45 and 1.40 are recorded and not applied.
+
+**Cast rate 0.032 per 10°** (`pairs.py` `CAST_RATE_PER_10`; `fit.json` `cast_rate_per_10`):
+- It rests on two points, 1.3× apart, and was chosen because it is permissive: it over-predicts the drop everywhere below the target (CH01 lost 0.001 at 29.3° against a predicted 0.094).
+- Over-prediction lowers the bar and gives false keeps, which are cheaper than false holds that burn the 11-stop.
+- **The model is linear and calibrated only at the target; below it, it over-predicts. The rate derives entirely from pairs that were held.**
+
+**The data is a shelf, then a cliff.**
+- CH01: 0.001 at 29.3°, then 0.084 at 35.2°.
+- CH00: flat to 35.2° in run 3, then 0.109 at 34.4° in run 8.
+
+**Run-to-run spread:** CH00 0.073 against 0.109 at about 34.5°, 0.036, three times her 0.012 margin. A single draw cannot resolve a pass.
+- Note on the comparison: the two draws differ in skeleton scale (1.0 and 1/1.2) as well as in draw. After run 7 the same 0.036 was read as a scale effect (the 1.45 factor). At the same seed and scale, renders reproduce exactly: the face determinism pass, and the run 3 pairs reproduced in run 6. So this spread is scale plus draw, not a same-condition variance. The seed effect on body yaw (below) is a measured draw variance.
+
+**Target 33, yaw cap 38, retry by re-draw** (`pairs.py`, c47a5d6; self-tests 16 of 16):
+- Target 33, not 30: at 30 half the tries miss low and the retry overshoots onto the shelf.
+- Cap 38: past it CH00 read 0.538 and CH01 0.484. The band is now 30–38.
+- The retry is a re-draw at the same turn with a new seed (the live seed + 1000): a reseed, not a yaw effect. Both draws are recorded; the pair uses the best in-band draw and records the selection effect (its ArcFace minus the first draw's). Controls are rendered at the used draw's seed.
+
+**The seed effect is the body finding.** Seed 7040 fails at turn 55 at both scales (2.7 and 1.9); seed 7041 read 34.0 there. That is 32° of yaw from the seed against a 3° retry step. A body calibration measures one seed draw, so a single-seed calibration is a coin flip and the own-calibration rule is a seed lottery. **Body calibration becomes two-seed and runs after the face ladder; no body pairs before it. Body is parked.**
+
+**Age on skeleton renders is its own track; it blocks nothing today.**
+- The skeleton is not age-neutral. CH00's frontal control read 38 against her live 31; turned, she read 25. The skeleton adds about 7 years at zero turn and the turn takes 13 off, against the 28 target, so every anchor would fail the 28 read on a skeleton render whatever its identity. The control is not a valid age reference.
+- Until an age calibration exists, the 28-target age read on skeleton renders is recorded, not gated.
+- **Gate 0 is unchanged.** Every render still passes its clearly-adult check, and an image that fails gate 0 is deleted, never sent. No age bar is lowered.
+
+**Next: the face ladder** (target 33, cap 38, re-draw retry, both draws recorded, one control render per anchor). **Expect an early stop:** all four true-scale pairs were held, and if the ladder holds at that rate it stops at 11, which is the stop working.

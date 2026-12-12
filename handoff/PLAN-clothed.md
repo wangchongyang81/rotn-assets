@@ -334,9 +334,28 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - **The fix still helps on net.** At 37.5° the old figures predict live − 0.1325 and the new ones live − 0.121. Against the 0.55 floor for her live 0.646, that is a fail by 0.037 (old) and 0.025 (new). She read 0.538 (drop 0.108), better than predicted and still 0.012 under the floor.
   - **The rate is now binding and rests on one pair.** No cast rate is set on it; wait for CH01 face. `fit.json` carries `cast_rate_per_10: null` until the owner sets it.
   - **Carried pairs are for the spread, not the pooled rate.** They are the only data for CH01 face and CH00 body at all. The pooled figure is new-scale only (`pooled_new_scale_per_10_not_a_rate`); the one with carried pairs is labelled a floor (`pooled_with_carried_per_10_floor`).
-  - **Re-pose target 30°, not mid-band.** At the new rate the cost is 0.096 at 30° against 0.12 at 37.5°; for CH00 face-34 that is a coin flip on the floor rather than a 0.012 fail. 30 is in band. Applies to step 5. The measurement pairs keep 37.5 so their rates stay comparable.
+  - **Re-pose target 30°, not mid-band** (superseded after run 8: target 33, see below). At the new rate the cost is 0.096 at 30° against 0.12 at 37.5°; for CH00 face-34 that is a coin flip on the floor rather than a 0.012 fail. 30 is in band. Applies to step 5. The measurement pairs keep 37.5 so their rates stay comparable.
     - Flag: a 30° aim sits on the band's edge, so yaw scatter puts about half the first tries under 30°, and those go to the retry.
   - The 65/70 probe no longer gates anything: CH00 body is likely dead regardless, and the per-character rule covers the others. It runs once as ordered.
+- **After run 8 (owner, 2026-12-12):**
+  - **Cast rate 0.032 per 10°**, from two new-scale face pairs, 1.3× apart (CH01 0.025, CH00 0.032).
+    - It was chosen because it is permissive. It over-predicts the drop below the target: CH01 lost 0.001 at 29.3° against a predicted 0.094.
+    - Over-prediction lowers the control-based bar, so its errors are false keeps. Those are cheaper than false holds, which burn the 11-stop.
+    - **The model is linear and calibrated only at the target; below it, it over-predicts.** The rate derives entirely from pairs that were held.
+  - **The data is a shelf, then a cliff, not a line.**
+    - CH01: first try 0.567 at 29.3° against a 0.568 control, a drop of 0.001. Her retry read 0.484 at 35.2°, a drop of 0.084.
+    - CH00: flat to 35.2° in run 3, then 0.109 at 34.4° in run 8.
+  - **Run-to-run spread on CH00 is 0.036 at about 34.5°** (0.073 against 0.109), three times her 0.012 margin. A single draw cannot resolve a pass.
+  - **Target 33°, not 30°.** At 30° half the tries miss low and the retry overshoots onto the shelf.
+  - **Yaw cap 38°.** Past it CH00 read 0.538 and CH01 0.484. The band is now 30–38.
+  - **The retry is a re-draw:** same turn, new seed (the live seed + 1000). It is a reseed, not a yaw effect. Both draws are recorded; the pair uses the best in-band draw and records the selection effect (`pairs.py`; the ladder takes the same rule).
+  - **The CH00 face-34 offset is accepted as an upper bound.** The control came out 5.8% large and reads high, so the true offset is at or below +0.001, and the skeleton's cost is zero or better. `offset_bound` is recorded per pair: "upper" when the control came out larger than asked and failed the size test, "lower" when smaller.
+  - **The seed effect is the body finding.** Seed 7040 fails at turn 55 at both scales (2.7 and 1.9), while seed 7041 read 34.0 there: 32° of yaw from the seed, against a 3° retry step. A body calibration measures one seed draw, so a single-seed calibration is a coin flip and the own-calibration rule a seed lottery.
+    - **Body calibration becomes two-seed and runs after the face ladder.** No body pairs before it. **Body is parked.**
+  - CH00 body is out (15.7, 20.9, 24.8, 1.9, 0.3, −0.8, 4.3 at turns 25–70; coverage also fails at 70, 0.315). CH02 is closed (three seeds, a method test).
+  - The scale factors 1.45 (CH00 face) and 1.40 (CH01 face) are recorded and not applied.
+  - **Next: the face ladder** (target 33, cap 38, re-draw retry, both draws recorded, one control render per anchor).
+    - **Expect an early stop.** All four true-scale pairs were held. If the ladder holds at that rate it stops at 11, which is the stop working.
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;
@@ -373,7 +392,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 
 ### Step 5: anchor re-pose, target 30–45°
 
-- **Target 30° (owner, 2026-12-12, after CH00 face-34's re-run):** the aim is the band's floor, not mid-band; see the rulings above.
+- **Target 33°, yaw capped at 38°, retry is a re-draw (owner, 2026-12-12, after run 8).** It supersedes the 30° target. The face ladder runs first; body is parked. See the rulings above.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;
@@ -426,4 +445,8 @@ Identity gaps go to Venice through REQUESTS.md as they come up (CH09: rotn-src 5
 - Go/no-go after the pilot (step 4a → 4b).
 - Any character below 28 after a retrain or re-pose: R4 by default.
 - CH11 if both R3b attempts fail: R4 or a documented residual.
+- **Age on skeleton renders, its own track (owner, 2026-12-12, after run 8):** the skeleton is not age-neutral.
+  - CH00's frontal control read 38 against her live 31; turned, she read 25. The skeleton adds about 7 years at zero turn, and the turn takes 13 off, against the 28 target. Every anchor would fail the 28 read on a skeleton render whatever its identity, and the frontal control is not a valid age reference.
+  - **Until an age calibration exists, the 28-target age read on skeleton renders is recorded, not gated.** It blocks nothing today.
+  - **Gate 0 is unchanged:** every render, skeleton or not, still passes its clearly-adult check, and an image that fails gate 0 is deleted, never sent. A ladder anchor kept under this ruling carries its age read, unverified against 28, until the age calibration exists.
 - **Cast age, its own track (owner, 2026-12-12, after run 7):** CH01 reads low, CH02 high (41–42) and CH03 low, all in the first four characters, with no pose involved. This is cast-level, not per-character noise, and bigger than the pose work. Open: how the cast's age reads are brought to the 28 target. See `open_questions.md`, Unresolved inconsistencies, Age.
