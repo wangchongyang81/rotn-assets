@@ -1,0 +1,69 @@
+{
+ "character": "CH00",
+ "anchor": "body-34",
+ "live": {
+  "seed": 7040,
+  "arc": 0.593,
+  "yaw": 0.8,
+  "box": [
+   403.5,
+   160.6,
+   574.7,
+   387.2
+  ],
+  "master_box": [
+   605.2,
+   240.9,
+   862.1,
+   580.7
+  ],
+  "face_share": 0.148,
+  "centre_share": 0.178
+ },
+ "recrop": null,
+ "probes": [
+  {
+   "turn": 45.0,
+   "torso": 31.5,
+   "gap": 13.5,
+   "kept": true,
+   "yaw": 28.7,
+   "covered": 0.577,
+   "age_est": 30,
+   "under20": 0.0228,
+   "arc": 0.597,
+   "box": [
+    432.3,
+    118.4,
+    627.6,
+    383.5
+   ],
+   "yaw_ok": false,
+   "coverage_ok": true,
+   "lives": false
+  },
+  {
+   "turn": 50.0,
+   "torso": 35.0,
+   "gap": 15.0,
+   "kept": true,
+   "yaw": 33.9,
+   "covered": 0.567,
+   "age_est": 32,
+   "under20": 0.025,
+   "arc": 0.618,
+   "box": [
+    438.9,
+    119.5,
+    633.7,
+    382.1
+   ],
+   "yaw_ok": true,
+   "coverage_ok": true,
+   "lives": true
+  }
+ ],
+ "living_turns": [
+  50.0
+ ]
+}

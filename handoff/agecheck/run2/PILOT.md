@@ -1075,3 +1075,43 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
   - coverage 0.989, 0.991, 0.933;
   - ArcFace 0.628, 0.658, 0.562.
   - Gate 0 passed all three.
+
+## Run 6 body pairs (06:06:03 to 06:17:31, 4ff9618): CH00 kept at turn 50, CH01 does not turn
+
+**Body calibration on turns 25/40/50: 17.0, 28.1, 33.9. It passes and reproduces run 5 and the probe exactly.** Slope 0.681, used only for retry corrections and the low-yaw control.
+
+**CH00 body-34 (turn 50):**
+- yaw **33.9**, ArcFace 0.618 against live 0.593, coverage 0.567, age read 32; no retry needed.
+- Frontal control: 0.3°, ArcFace 0.638, framed (height ratio 1.034).
+- **Offset +0.045** (run 3: −0.051). Drop 0.020 at a gain of 33.6 (0.006 per 10°).
+- No-skeleton shift +0.003.
+- **Pair row kept.** The first pair kept in any run.
+
+**CH01 body-34 (turn 50):**
+- yaw **19.7**, ArcFace 0.579 against live 0.613, coverage 0.805, **age read 24**.
+- The correction retry wanted turn 76.1, past the 1.5× cap and the turn-50 ceiling: no retry ("cap").
+- Frontal control 1.9°, ArcFace 0.618, framed. **Offset +0.005** (run 3: −0.056). Drop 0.039 at a gain of 17.8.
+- No-skeleton shift −0.039 (the same as run 3).
+- **Skeleton-confounded (under 30°): out of the fit; pair row frontal.**
+- At this seed CH01's body turns less than CH00's at the same skeleton turn. In run 3 she had reached 30.0 on the old skeleton with its torso cue (turn 51.0, ankles clamped).
+
+**Offsets moved toward zero and past it: body −0.051 to +0.045 (CH00) and −0.056 to +0.005 (CH01); face +0.004 and −0.017, unchanged.** On the owner's test (near −0.05 means the body skeleton is still wrong), the body skeleton passes.
+- Caveat, untested: every skeleton render draws the face larger than the live anchor, by 1.16× to 1.23× in face-box height (controls and re-posed alike, both shots). The head unit (box/0.75) runs large. On body shots, where faces are small, a larger face may lift ArcFace by itself. So part of CH00's +0.045 may be scale, not pose. CH03's body face (0.084 of the frame) is where this matters most.
+
+**Interim re-specified fit (three pairs in the fit: CH00 face, CH01 face, CH00 body):**
+- per-pair rate per 10°: 0.022, 0.018, 0.006;
+- pooled through-origin rate 0.015;
+- offsets +0.004, −0.017, +0.045.
+- CH02 face (run 3) and CH01 body are skeleton-confounded and out.
+
+**Age reads on CH01's lab renders are low across all kinds:**
+- face-34: re-posed 25, control 25, **no-skeleton 26**;
+- body-34: re-posed 24, control 25, no-skeleton 30.
+- The no-skeleton render is the plain prompt at her seed, so the low read is hers, not the pose's. Gate 0 passed all of them.
+- This bears on the 28 target for CH01's cast anchors and is flagged for her own age check. These renders are lab only and are not sent.
+
+**Coverage on frontal controls is often under 0.45:** CH00 face 0.393, CH00 body 0.347. Controls are measurements, not anchors, and are never kept.
+
+**Run stopped before CH02 (planned stop after CH01 body-34).** CH02 has no calibration (failed, non-monotonic), so her pairs cannot run. CH03 waits behind her in the order.
+
+**Data:** `pairs/pairs-run6.jsonl` (four records), `pairs/pair_rows-run6.jsonl`, `pairs/calibration-run6.json` (CH00 face and body), `pairs/probe-CH00-body-34-run6.json`, `pairs/timing-run6.jsonl` (24 renders, 24.2 GPU minutes: probe 2, face calibration 3, face pairs 7, CH02 calibration 3, body calibration 3, body pairs 6). The cast file on the pod is byte-identical to `repose_rows.jsonl` (sha 1ba4743f…). Locks were unchanged and no stray writes were found after every phase.
