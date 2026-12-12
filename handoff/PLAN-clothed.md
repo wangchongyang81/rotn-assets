@@ -339,6 +339,16 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - Four frames each, using the step-3 wording, sent unlabelled.
 - The owner writes each verdict, recorded verbatim.
 
+## Files and gates
+
+- Plan: this file. Records: `handoff/agecheck/run2/VERDICTS.md`, `LADDER.md`, `PILOT.md`.
+- Gates, each failing loudly rather than defaulting:
+  - gate 0, `pipeline/scripts/common.py` (`Gate.check`), on every frame;
+  - `pipeline/tools/agecheck/proof3q.py`, the proof frame's two-part bar with the front control;
+  - **`pipeline/tools/agecheck/repose_check.py`**, every re-posed anchor row (rule field, bar, state) plus the 11-of-63 breaker. It runs before any anchor is kept.
+  - `pipeline/tools/agecheck/retrain_batch.sh`, the retrain checkpoint, manifest and cap.
+- Tools: `pipeline/tools/agecheck/verdict.py` (the yaw instrument), `yaw_inventory.py`, `r3_captions.py`; `pipeline/scripts/anchors.py`, `verify.py`, `idcheck.py`, `common.py`.
+
 ## Explicit columns: kept, parked
 
 - The explicit columns in `identity_locks/*.json` and `unknown_histogram.md` **stay as they are** and are marked **parked**.

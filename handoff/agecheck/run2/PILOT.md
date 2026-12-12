@@ -180,7 +180,7 @@ Question: insightface's GPU provider fails to load. If any scored run ever loade
   - Her nearest-to-three-quarter live anchor sits only 0.019 above the floor at about 23° of turn, and 0.108 under her front anchor.
   - A 30–45° turn is expected to take her under 0.55.
 - **So the proof frame's 0.55 identity bar sits above her own live hero.** A hold on identity alone, with the yaw in band and the front control reproduced, is the predicted outcome. It reads as "the wording turns her; her identity was marginal before the turn". It does not read as the wording fix failing. It is still a hold and is reported with both numbers, as ordered.
-- **Pilot lock identity, per-anchor rule:** a deployed CH09 pilot lock must beat her live hero of 0.513. 0.50 is the absolute stop. If it deploys, it is logged identity-marginal in the same form as CH16: "verify locked, hero H against 0.50, margin H − 0.50, identity-marginal", with her live 0.513 beside it.
+- **Pilot lock identity, per-anchor rule:** a deployed CH09 pilot lock must beat her live hero of 0.513; 0.50 is the absolute stop beneath it. (Corrected 03:20 below: under the exception the gating bar is still 0.513.)
 
 ## CH09 proof frame: the hold split, the re-pose target, and a preview rate (03:05 UTC)
 
@@ -258,3 +258,39 @@ Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are 
 **Caveats.**
 - **The tries are for the data point; a pass is not expected.** Her clear window is 30.0–30.3°, narrower than pose control (about one degree).
 - **A 30° pass is only a pass under the allowance.** Every re-posed anchor row carries a required `rule` field (`flat`, `cast_allowance` or `exception`) and the bar it produced. `repose_check.py` fails loudly on a missing or unknown rule or a bar that does not match it, as `proof3q.py` does for yaw and arc; it was tested locally on 9 cases, plus the stop at the 11th held anchor (exit 3). A number without its rule is not read.
+
+## Correction: CH09's lock identity bar is 0.513, not 0.50 (owner, 03:20 UTC)
+
+- The exception bar is `max(0.50, live − rate × yaw gain)`. A verify render has no yaw, so the gain is 0 and the formula returns her live hero, **0.513**. The 0.50 stop is the floor beneath it, not the bar.
+- **Under 0.513 gates; under 0.50 is not the test.** A pilot lock with hero 0.505 fails.
+- It is the same error the validator caught in its own test fixture (0.50 written where the rule gives 0.503). The 03:40 check-in carried it ("the 0.50 stop governs her lock's hero") and is corrected.
+- **Log line if a CH09 pilot lock deploys:** "verify locked, hero H against 0.513 (exception, gain 0), margin H − 0.513, identity-marginal", with the 0.50 stop named beneath it.
+- CH16 is not on the exception list. Its gate stays the owner's decision, `verify.py`'s 0.50 hero bar. Its throwaway hero 0.53 also beats its own live 0.524, so the result is the same under either reading.
+
+## repose_check.py: the 11th held anchor stops the run (tested 03:20 UTC)
+
+- 10 held anchors (5 `held_skipped` + 5 `held`, then a kept one): no stop, exit 0, "held so far: 10 of the 10 allowed".
+- 11 held anchors, the 11th being a `held_skipped`: "STOP: 11 anchors held", exit 3 at that row. The row after it is never read.
+- The stop fires on the 11th, counting `held_skipped`, not the 12th.
+
+## Gates and self-check rows (as of 03:20 UTC)
+
+Gates, each failing loudly rather than defaulting:
+- `pipeline/tools/agecheck/proof3q.py`: the proof frame's two-part bar, with the front control. Exit 0 pass, 1 hold, 2 fail loud.
+- `pipeline/tools/agecheck/repose_check.py`: every re-posed anchor row (required rule field, bar recomputed, states) and the 11-of-63 breaker. Exit 0, 2 fail loud, 3 stop.
+- `pipeline/tools/agecheck/retrain_batch.sh`: checkpoint, sha manifest and cap for retrains.
+- Gate 0 (`common.Gate.check`) on every frame.
+
+Self-check rows:
+- 4. CH16 result and measured duration: PASS; decision pending the live both_neg baseline (~04:09).
+- 5. Pilot scored, both dimensions, both bars: pending (CH09 ~03:41, CH33 ~04:07).
+- 6. Pod deleted, confirmed 404: pending.
+- 10. Suppression proof on GPU: pending (in `proof3q/run.sh`).
+- 13. Yaw/ArcFace eight-pair measurement: in plan.
+- 14. Held-count threshold 10 of 63: in plan, and **enforced in code** by `repose_check.py` (exit 3 on the 11th, tested).
+- 15. CH14/CH27 allowance, and now CH09's exception: in plan.
+- 16. CH16 baseline before install or discard: queued (`c16.sh`).
+- 17. `verdict.py` fix proven on GPU: pending; closes on the proof frame.
+- 18. CPU ArcFace fallback uniform across scored runs: PASS.
+- **19. `repose_check.py` gate: built and tested locally; it must run on every re-posed anchor row before any anchor is kept.** Pending first use on the new pod.
+
