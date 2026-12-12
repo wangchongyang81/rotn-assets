@@ -98,6 +98,17 @@ PHASE6 = [("18", 42.18, "in_band", None, None), ("21", 42.18, "in_band", None, N
           ("10", 44.12, "cap", [[42.18, -3.3], [44.7, 43.8]], 2.52)]
 THIRD6 = {"01", "22"}           # owner: the two tight (the widest re-aim, and an inverted cap with an age climb)
 AGE_FIRST = {"19", "10", "22"}  # cap re-entry past 42.18, where age is unmeasured: the age read at this turn, age pass first
+# Owner (12:5x), phase 6 rerun: resume at CH20 in PHASE6 order, then re-aim three held at the end, at the next aims of
+# their phase-6 draws, at the same seed (live + 1000) so the aim is read off that seed's own line. Each new row replaces
+# its phase-6 row. CH30 is proportional off one point, clamped at 60. Entries as PHASE6.
+PHASE6_REAIM = [("18", 36.53, "reaim_cap", [[0.0, 0.0], [42.18, 38.1]], 42.18),
+                ("30", 60.0, "reaim_frontal", [[42.18, 21.5]], None),
+                ("21", 34.71, "reaim_cap", [[0.0, 0.0], [42.18, 40.1]], 42.18)]
+REAIM6_NOTE = {"18": "phase-6 draw 38.1 at 42.18 (seed + 1000), 0.1 over the cap; next aim 36.53 off the origin bracket",
+               "30": "phase-6 draw 21.5 at 42.18 (seed + 1000); proportional 42.18 x 33 / 21.5 = 64.74, clamped to 60 "
+                     "(owner 12:5x)",
+               "21": "phase-6 draw 40.1 at 42.18 (seed + 1000); next aim 34.71 off the origin bracket"}
+PHASE_TRIP_N = 5             # owner (12:5x): the tripwire reads the first five anchors the rerun renders
 PLAN_NOTE = {"26": "first point 38.1, 0.1 over the cap, inside the 4.1-8.1 seed noise; run as cap (owner 11:3x)",
              "16": "origin bracket 42.18 wide (linear from zero); this draw is its first real test",
              "17": "origin bracket 42.18 wide (linear from zero); this draw is its first real test",
@@ -231,7 +242,7 @@ def yaw_diag(cid, turn, draws):
     return out
 
 
-def anchor(cid, forced, plan=None):
+def anchor(cid, forced, plan=None, reaim=False):
     c = P.character(cid); shot = SHOT; L = P.live(c, shot); place, rc = P.place_for(cid, L, shot)
     cal = P.cal_for(cid)
     if abs(cal[shot].get("skeleton_scale", 1.0) - P.S.SCALE) > 1e-4:
@@ -257,7 +268,8 @@ def anchor(cid, forced, plan=None):
 
     probe_on = int(cid) >= PROBE_FROM and not planned
     if planned:   # owner (11:3x): draw 1 skipped, draw 2 at the planned turn; the tight two draw three there
-        aim = f"plan_{plan[2]}_" + ("first_point_in_band" if plan[3] is None else f"bracket_{plan[4]:g}_wide"); retry = "plan"
+        aim = f"plan_{plan[2]}_" + ("first_point_in_band" if plan[3] is None else "extrapolated_clamped" if plan[4] is None
+                                    else f"bracket_{plan[4]:g}_wide"); retry = "plan"
         rec["plan"] = {"kind": plan[2], "turn": plan[1], "bracket": plan[3], "bracket_width": plan[4]}
         if third:
             for k, step in ((1, 0), (2, P.REDRAW_SEED_STEP), (3, THIRD_SEED_STEP)):
@@ -406,8 +418,10 @@ def anchor(cid, forced, plan=None):
     if planned:
         row.update({"phase": "ladder6", "plan": rec["plan"], "draw1": "skipped (plan; owner 11:3x)" if not third
                     else "three at the planned turn"})
-        if cid in PLAN_NOTE:
+        if cid in PLAN_NOTE and not reaim:
             row["plan"]["note"] = PLAN_NOTE[cid]
+        if reaim:   # owner (12:5x): the re-aim after a phase-6 draw; its row replaces that draw's row
+            row["reaim6"] = True; row["plan"]["note"] = REAIM6_NOTE[cid]
         if cid in AGE_FIRST:   # owner (10:5x): the age read at the re-aimed turn; queued first for the age pass
             row.update({"age_pass_first": True, "age_at_turn": age})
         if not turned:   # owner (10:5x): the draw's own yaw gives a true bracket; the next aim is logged, not drawn
@@ -538,7 +552,9 @@ def run_phase(rows_path):
     written by this phase is skipped (a rerun resumes); CH01 and CH10, which hold rows from earlier runs, are re-entered and
     their new row replaces the old one in the count. ROTN_LADDER_UNTIL and the frontal tripwire as run(). Hold stop by phase
     count (owner, after the probe): the 10 earlier held rows are set aside; the phase stops only at its 3rd hold:identity
-    row (exit 9, after repose_check's exit 3). Cap and frontal holds after a planned draw log a next aim and go on."""
+    row (exit 9, after repose_check's exit 3). Cap and frontal holds after a planned draw log a next aim and go on.
+    Rerun (owner, 12:5x): after PHASE6, PHASE6_REAIM re-aims the three held phase-6 rows, last, each replacing its row;
+    the frontal tripwire reads the first PHASE_TRIP_N (5) anchors this process renders."""
     P.LAB_ROOT = "lab/ladder"; P.TIMING = OUT / "timing.jsonl"
     rows_path = pathlib.Path(rows_path); P.check_rows(rows_path)
     lines = [json.loads(l) for l in rows_path.open()]
@@ -548,14 +564,25 @@ def run_phase(rows_path):
         if r.get("phase") == "ladder6":
             done.add(k)
     rendered = []
-    for plan in PHASE6:
+    for plan, reaim in [(p, False) for p in PHASE6] + [(p, True) for p in PHASE6_REAIM]:
         cid = plan[0]; k = (f"CH{cid}", SHOT)
-        if k in done:
+        if reaim:   # the line numbers move as this run writes rows: read them again
+            line_of = {}
+            for i, r in enumerate((json.loads(l) for l in rows_path.open()), 1):
+                line_of[(r["character"], r["anchor"])] = (i, r)
+            last = line_of.get(k, (None, {}))[1]
+            if last.get("reaim6"):
+                print(f"SKIP CH{cid} {SHOT}: its re-aim row is already in the cast file", flush=True); continue
+            if last.get("phase") != "ladder6" or last.get("state") == "kept":
+                print(f"SKIP CH{cid} {SHOT}: no held phase-6 row to re-aim ({last.get('state')})", flush=True); continue
+            if plan[4] is None:
+                print(f"PLAN CH{cid}: {REAIM6_NOTE[cid]}", flush=True)
+        elif k in done:
             print(f"SKIP CH{cid} {SHOT}: its phase-6 row is already in the cast file", flush=True); continue
         if UNTIL and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= UNTIL:
             print(f"PLANNED STOP: {UNTIL} pod clock reached before CH{cid} (ROTN_LADDER_UNTIL); rerun to resume",
                   flush=True); sys.exit(8)
-        rec, row = anchor(cid, False, plan); rendered.append(cid)
+        rec, row = anchor(cid, False, plan, reaim); rendered.append(cid)
         if k in line_of:   # owner (08:4x): a re-entered anchor's new row replaces its old one in the hold count
             i, old = line_of[k]
             row["replaces"] = rec["replaces"] = i
@@ -573,9 +600,9 @@ def run_phase(rows_path):
                                                      "next_aim", "replaces")}), flush=True)
         P.check_rows(rows_path)   # exit 3 at the phase's 3rd hold:identity (or an 11th held outside phases), 2 on a bad row
         allrows = latest_rows(rows_path)
-        frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:TRIP_N] and hold_type(r) == "hold:frontal"]
+        frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:PHASE_TRIP_N] and hold_type(r) == "hold:frontal"]
         if len(frontal) >= TRIP_FRONTAL:
-            print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors of the phase ({frontal}); report and "
+            print(f"STOP: {len(frontal)} hold:frontal in the first {PHASE_TRIP_N} anchors of the phase ({frontal}); report and "
                   f"wait (owner). By type: " + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)
         ident = [r["character"] for r in allrows if r.get("phase") == "ladder6" and r["state"] == "held"
                  and hold_type(r) == "hold:identity"]
