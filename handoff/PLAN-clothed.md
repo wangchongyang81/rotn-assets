@@ -41,7 +41,13 @@ The evidence is a clean paired comparison: same lock, same seed, prompt only, n=
 - With the live slot, each live lock had one gate-0 failure.
 - With both_neg there were none, and the means rose 2–5 years (CH11 22.0 → 24.0, CH09 26.5 → 31.75, CH33 21.75 → 24.5).
 
-**Applied cast-wide, independent of the pilot:**
+**Applied cast-wide, independent of the pilot (committed 6f08610; proven 2026-12-12).**
+
+**Single-render proof** (`pipeline/tools/agecheck/fixcheck.py`, scores in `agecheck/run2/fixcheck/CH09/`):
+- Setup: CH09, live lock, hero seed 1020, the new `common.py` from a clean `git archive` of ed2b8c9 on the pod.
+- **Fix:** passes gate 0, face model **31**, face classifier 0.141.
+- **Old prompt, same seed:** passes gate 0, face model **25**, face classifier 0.205. This reproduces the B baseline's 25 exactly.
+- The proof passes: **+6 years** on the same seed, and the gate passes.
 - **The render slot is now both_neg** (`common.subject()`). Its negative half, `AGE_NEG` = "baby face, youthful", is in `common.negative()`; "child, teen" were already in `HOUSE_NEG`.
 - **Edit count:** 2 functions in `pipeline/scripts/common.py`, covering all 34 characters. `negative()` is the single render-negative site, so **34 characters' render negatives change through 1 edit**. No per-character entry in `characters.json` was edited.
 - **Captions keep the live slot** (`common.live_subject()`), so the prompt fix cannot become the caption route by accident. The caption sites switched to it are:
@@ -51,8 +57,20 @@ The evidence is a clean paired comparison: same lock, same seed, prompt only, n=
 - **Prompt text only:** no retrain, reversible by reverting the commit.
 - Unit-checked on all 34: renders carry both_neg, captions carry the live slot, and the R3 caption regex still matches every companion caption.
 - `verdict.py` and `sweep.py` pin their `baseline` family to `live_subject()` and the pre-fix negative, so earlier frames still reproduce.
-- **Note:** the dossier ages are 24–27, and both_neg asks for "early thirties". It was the sweep's winner, chosen against that.
+- **Design tension (logged, owner 2026-12-12).** The dossiers say 24–27, and both_neg asks for "early thirties", so the render prompt overstates every written age.
+  - **Resolution:** the two routes are complementary, not competing.
+  - The **captions carry the true age**: `live_subject()`, the dossier's number.
+  - The **render prompt and negative push against youth**: both_neg's positive half, plus `AGE_NEG` and "child, teen".
+  - The overstatement is a correction for a base model that renders these faces younger than the number asks; the sweep measured the gap. It does not redesign the characters.
+  - Locks are scored on the age they read, and the dossier age stays the design.
 - **Takes effect** on the next render from this branch. Existing hub images were rendered before it. The pod's checkout is not updated mid-pilot: the pilot's caption rewrite depends on the old slot, and the pilot's frames are rendered with explicit families anyway.
+
+**Pilot renders and captions (confounds checked, 2026-12-12).**
+- **Renders:** the pilot's A and C frames carry both_neg **explicitly**. `verdict.py both_neg` swaps the subject string into the hero prompt and adds "child, teen, baby face, youthful" to the negative, independent of the pod's `common.py`. The pod's copy predates 6f08610 and is not updated mid-pilot. Every `scores.json` records the subject and negative it rendered with, so the first pilot frame is checked on that record.
+- **Captions:** the pod's pilot code is pre-split. Its captions carry the live slot, which `r3_captions.py` then rewrites. The split would not change this either, since the live slot is what the rewrite expects. Checked by building both pilot sets in a scratch lab with the pilot's exact code, then deleting them:
+  - **CH09, both_neg:** 79 captions rewritten, 0 left with the old slot. Text: "…photograph of adult Zulu South African woman in her early thirties, with Zulu South African facial features, mature face, defined jaw, no baby fat, …"
+  - **CH33, youth:** 81 captions rewritten, 0 left with the old slot. Text: "…photograph of adult Inuit Greenlandic woman with Inuit Greenlandic facial features, youthful-looking face, soft rounded cheeks, …"
+- **Ordering note:** the deployed fix (`common.py`) puts "baby face, youthful" mid-negative, before the hero negatives; `verdict.py` puts it at the end. A and C share `verdict.py`'s order, so the deploy test stays like-for-like.
 
 **What the pilot tests now:** one thing only. **Does retraining add anything on top of the prompt fix?** That is why the deploy test is A against C.
 
