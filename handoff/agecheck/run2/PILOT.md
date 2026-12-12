@@ -1580,3 +1580,22 @@ The probe (owner's order; adopted from CH12):
   - The next step needs a code change and a fresh deploy anyway.
   - CH14 runs after the rebuild decision, on a fresh pod, if at all.
 - Pod nojaetf4iio3my: deleted at about 09:5x pod clock, after this push. /workspace is the network volume (39dhm3ia6u, the user's) and stays. Total about 3.80 dollars (04:31:55 to about 09:51 at 0.72 an hour).
+
+## Probe of the remaining face-34 cast (2026-12-12, 10:00:36 to 11:22:42; probe1000, probe1050, probe1056, b084e06)
+
+- **Scope:** CH14 to CH33 without CH28 (19 anchors), then CH01 (the twelfth: frontal at 26.1 on one draw, never probed). Three renders each at the live seed (42.18, 60, 78), no draws, no controls, nothing written to the cast file. 60 renders, gate 0 pass on all 60.
+- **Runs:** run 1 (cap 10:31) probed CH14 to CH23 and stopped as planned. Run 2 (cap 10:54) probed CH24. Run 3 (cap 11:25) probed CH25 to CH33 and CH01, PROBE DONE. Locks 68 unchanged and STRAY none on runs 2 and 3. CH09's rows 1ba4743f, cast file 17 lines.
+- **The blind gap, 10:32:52 to 10:50:37:** run 1's stray scan flagged the chain script, written to /workspace/rotn at 10:07 after run 1's marker. The chain refused correctly and nothing surfaced it for 18 minutes (0.21 dollars, about 6 anchors' time). Fixes: the chain lives in ladder/ (skipped by the scan); a refusal writes ladder/CHAIN_REFUSED with the reason; the check-in after a planned stop is within 3 minutes of it.
+- **Timing:** first render 168.2 s (run 1) and 170.4 s (run 2, 18 minutes after run 1 ended); run 3, relaunched 11 s after run 2 ended, paid none (61.9 s). The cold cost follows the idle gap, not the process. The other 57 renders average 58.3 s.
+- **Typing at report (owner 10:2x, revised 10:3x and 10:5x; probe-retype-final.jsonl, db269e1):** first point in band, ladder at 42.18; over 38, cap, re-entry at the turn_for_33 estimate; under 30 with a pair straddling 33, ladder re-aim up; under 30 throughout, frontal; the rest bistable.
+  - Ladder, in band at the first point: CH18 37.0, CH21 37.3, CH27 36.7, CH30 35.1.
+  - Ladder, re-aim up: CH20 45.4, CH23 50.68, CH01 51.96 (bracket 17.82 wide, between 42.18 and 60).
+  - Cap, origin bracket 42.18 wide: CH16 31.64, CH17 32.91, CH26 36.53 (38.1, 0.1 over), CH31 33.95, CH32 29.74.
+  - Cap, inverted (the second point lower): CH19 44.69, CH22 50.11 (bracket 17.82).
+  - Frontal: CH14, CH15, CH24, CH25, CH29, CH33 (peaks 19.7, 27.5, 29.6, 24.2, 3.3, 19.0).
+  - Bistable: none.
+- **Sub-shapes (classify(), kept on the rows):** turn_back_after_band 9, low_peak_turn_back 4, turns 3, sign_reversal 2, slow_under_30 1. The probe's bistable flag (16 of 19) mostly marks a fall-back at 60 or 78, past any turn the ladder uses.
+- **The face-34 ladder cast, 31 anchors, three-way split:** turned into band 6 (CH00, CH03, CH05 kept; CH06, CH07, CH08 held on identity); ladder 7; cap 8 (CH10 at 44.12 plus the 7 above); frontal 10 (CH04, CH11, CH12, CH13 by yaw, plus the 6 above); bistable 0. Pose control is 10 of 31, 32%, against the 60% line.
+- **Age climb (9 years or more over the probe's points):** CH12 +14, CH16 +9, CH22 +13, CH32 +10. Age pass first (cap re-entry past 42.18, age unmeasured there): CH19, CH10, CH22. CH22's 50.11 lies between her 30 at 42.18 and 43 at 60. CH16, CH17, CH26, CH31, CH32 re-enter under 42.18 and are exempt.
+- **Pending:** none of the 19; CH01 probed. CH02 and CH09 are outside the face ladder; the body-34 anchors wait for a body calibration.
+- Pod nbu98uxkxzwy4b: created 09:54:33, 0.72 dollars an hour, deleted after this push on the owner's approval.

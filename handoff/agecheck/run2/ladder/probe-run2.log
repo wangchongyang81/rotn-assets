@@ -1,0 +1,17 @@
+PHASE probe1050 START 2026-12-12T10:50:37Z src=b084e06 (agecheck ladder.py, turnsweep.py, repose_check.py; the rest 615a77a) locks=68 until=10:54
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+SWEEP {"kind": "render", "stage": "probe3", "character": "CH24", "anchor": "face-34", "seed": 7010, "turn": -42.18, "gate": "pass", "yaw": -29.6, "arc": 0.646, "age_est": 35, "covered": 0.904, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "stage": "probe3", "character": "CH24", "anchor": "face-34", "seed": 7010, "turn": -60.0, "gate": "pass", "yaw": -13.9, "arc": 0.655, "age_est": 40, "covered": 0.849, "skeleton_scale": 0.8333, "installed": false}
+SWEEP {"kind": "render", "stage": "probe3", "character": "CH24", "anchor": "face-34", "seed": 7010, "turn": -78.0, "gate": "pass", "yaw": -24.4, "arc": 0.656, "age_est": 32, "covered": 0.873, "skeleton_scale": 0.8333, "installed": false}
+SWEEP SUMMARY {"kind": "summary", "stage": "probe3", "character": "CH24", "anchor": "face-34", "probe": {"seed": 7010, "turns": [42.18, 60.0, 78.0], "along": [29.6, 13.9, 24.4], "gate": ["pass", "pass", "pass"], "age": [35, 40, 32], "arc": [0.646, 0.655, 0.656], "under_30": [60.0, 78.0], "turn_back": [[42.18, 60.0]], "peak": 29.6, "bistable": true, "sub_shape": "low_peak_turn_back", "why": "probe_under_30_at_60"}, "bistable": true, "sub_shape": "low_peak_turn_back", "how": "probe_under_30_at_60", "route": "pose control (three-quarter reference)", "installed": false}
+PROBE {"character": "CH24", "bistable": true, "sub_shape": "low_peak_turn_back", "how": "probe_under_30_at_60", "along": [29.6, 13.9, 24.4], "age": [35, 40, 32], "arc": [0.646, 0.655, 0.656], "gate": ["pass", "pass", "pass"]}
+PLANNED STOP: 10:54 reached before CH25; probed 1 of 10
+PHASE probe1050 END 2026-12-12T10:55:53Z exit=8
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none
