@@ -685,3 +685,17 @@ Laughter is held by every one of the six. The prerequisite in "Expression bar de
 - The one file written outside the lab was `logs/00.log`: `anchors.py`'s own single-shot line, one per lab render, by design. The runner now lists those appends instead of stopping on them.
 
 Run 2 started 04:42:07 from 4d74262.
+
+## Skeleton build, run 2 (4d74262, 04:42:07 to 04:48:22): passed
+
+CH00 at her live seeds (7010 face, 7040 body). Measured yaw by skeleton turn:
+- **face-34:** turn 25° read 19.2°, turn 40° read 32.0°, turn 55° read 39.5°. Monotonic, flattening above 40. Fit 0.68 per degree, intercept 3.2. The 37.5° target maps to **turn 50.7°**.
+- **body-34:** turn 25° read **minus 4.4°**, turn 40° read 30.5°, turn 55° read 38.9°. A step, not a line: on the small body-shot head (unit 177 px against 403 on the face shot) the model ignores the skeleton's head turn until somewhere between 25 and 40. Linear fit 1.44 per degree, intercept minus 36.1. The 37.5° target maps to **turn 51.0°**, between two measured in-band points, so the re-posed body renders should land in band.
+- **Caveat:** the body low-yaw fallback (calibrated 12°) maps to turn 33, which is on the step. If it is ever needed, its yaw is the least predictable of the controls. Logged as found; nothing changed.
+
+**Checks:**
+- Six renders, about 1 minute each once warm; the first took 2.5 minutes with the model load. 6.3 minutes in all.
+- Locks unchanged. No stray writes. `logs/00.log` appended (9 lab lines across both runs).
+- `pairs/calibration.json` is in the repo.
+
+The eight pairs started 04:48:55, with `rows.jsonl` holding CH09's two `held_skipped` rows.
