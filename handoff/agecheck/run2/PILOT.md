@@ -35,6 +35,20 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - **Identity on the throwaway is marginal either way:** hero ArcFace 0.53 against the 0.50 bar, min 0.523. Recorded beside the decision.
 - The live CH16 lock (`work/16-bhavani/lora/rotn16.safetensors`, dated Dec 10) is untouched until then.
 
+**Hard-link pre-check (02:40 UTC, read-only).**
+- `work/16-bhavani/lora/rotn16.safetensors` and `hub/characters/16-bhavani/lora/rotn16.safetensors` are one file: inode 38166699, link count 2, 170,545,156 bytes.
+- sha256 on both paths: `d3ab0bd2dc33015ec094f78b2b2fa00d347b186aef77de1a6481f79094b80b55`.
+- Throwaway lock sha256: `b101b2f605e31b0deaa10c18303d4523841e04054c483873f588902d321a7103`.
+
+**Install procedure (only if live + both_neg < 30.0).** Never copy over either path; a copy writes into the shared file and changes both.
+1. Copy the live lock to `work/16-bhavani/lora/rotn16-v1.safetensors` (a new file). Its sha must be `d3ab0bd2…`.
+2. Copy the throwaway to a temp file in `work/16-bhavani/lora/`. Its sha must be `b101b2f6…`.
+3. Move the temp file over `work/…/rotn16.safetensors`.
+4. Force-link `hub/…/rotn16.safetensors` back to it (`ln -f`).
+5. Verify: same inode on both paths, link count 2, sha `b101b2f6…` on both. Log the old and new hashes.
+
+**Restore** is the same in reverse: copy `rotn16-v1` to a temp file, move it into place, force-link the hub path, and verify. Never restore with a plain copy over the linked file.
+
 ## Measured durations (file mtimes)
 
 | Step | From → to | Minutes |
