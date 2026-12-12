@@ -887,3 +887,51 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
   - re-calibrate (the body mapping changes with the skeleton; face-34 re-calibrated as a determinism check);
   - re-run the four pairs through the resume machinery (CH00 and CH01, both shots), with CH02 face-34's record kept (face code unchanged);
   - then CH02 body-34 and CH03.
+
+## Owner rulings after the tool stop, and run 4 (05:18:41 to 05:24:59): body skeleton fix failed
+
+**Corrections accepted (owner):** CH01 body offset −0.056; no-skeleton shift −0.039; fail by 0.080 under the old formula. The intercept correction is accepted: the drop was already control-relative, and the defect was gains clustered in 27–36°.
+
+**Rulings, recorded in PLAN-clothed.md:**
+- The 0.55 floor stays on top of the control-based bar, higher wins. **Consequence:** at offsets of −0.017 to −0.056, an anchor with live 0.60 has a control near 0.55 and sits on the floor at zero turn. **The ladder is unrunnable until the offset is near zero.**
+- A control render for every ladder anchor: about 63 minutes across the ladder.
+- **Retry turn capped at 1.5× the base turn** (4757480). At the cap there is no retry, recorded "no retry, cap", the same as the band edge. Self-test modes `noturn` and `stopafter` added; all seven modes pass.
+
+**CH02 face-34 relabelled skeleton-confounded, not prompt-confounded.**
+- The skeleton never turned her head. **Non-monotonic: 4.9° at turn 50.7, then −4.4° at turn 98.9.** The head turned back, to the other side.
+- Her no-skeleton shift (−0.061) is also 0.001 over the 0.06 line, recorded beside it. With no turn there was no gain to measure either way.
+- Out of the fit; pair row `frontal`.
+- `pairs.py` now labels this case itself (`skeleton_confounded`, `non_monotonic`) and lists the labels per pair in fit.json.
+- **CH02 body-34, partial (old full skeleton, stopped run): −1.5° at 0.438, then 6.8° at 0.420.** Both under the 0.50 stop, both frontal.
+
+**Run 2's body calibration is void.**
+- Its full skeleton fitted the ankles in the frame by shrinking the head to 177 px against CH00's 302 px face: 59% scale.
+- Recorded, as ordered, as the cause of the −4.4 step and the body cost. **But run 4 undercuts the first half; see below.**
+- Kept as `pairs/calibration-run2-void.json`.
+
+**Run 4: re-calibration on 247abe1 (body draws head and neck only, at the face's own scale).**
+- **Face-34: 19.2, 32.0, 39.5 at turns 25, 40, 55. Identical to run 2. The determinism check passes.**
+- **Body-34: 2.0, 1.8, −0.6. FAIL LOUD** (slope −0.09). The head no longer turns at all. No `calibration.json` was written, so no pair ran.
+- Locks unchanged, no stray writes. The chained pair run was detached before it could start, so nothing ran on old code.
+- **What this shows:**
+  - On a body shot, the head points alone do not move the head. In run 2 the head turned only once the drawn torso turned (at turn 40 the body is drawn at 28°).
+  - So the torso was carrying the turn. The −4.4 at turn 25 was the torso turn (17.5°) not yet being enough, not the 59% head alone.
+  - The 59% head remains a real placement error, and a candidate cause of the body offset, **untested**: the fix that removed it also removed the turn.
+
+**CH02 placement, against CH00 and CH01 at the same seeds** (live face box, canvas pixels; height as a share of the frame, centre height as a share):
+- **face-34 (seed 7010):**
+  - CH00: 302 px, 0.236 of the frame, centre at 0.185;
+  - CH01: 196 px, 0.153, centre at 0.140;
+  - **CH02: 390 px, 0.305, centre at 0.309**;
+  - CH03: 332 px, 0.260, centre at 0.256, live yaw **−20.2°** (she will turn to the left).
+- **body-34 (seed 7040):**
+  - CH00: 227 px, 0.148, centre at 0.178;
+  - CH01: 221 px, 0.144, centre at 0.138;
+  - **CH02: 329 px, 0.214, centre at 0.195**;
+  - CH03: 129 px, 0.084, centre at 0.139.
+- **Reading:** CH02's anchors are the tightest crops in the batch. Her face is 1.3× CH00's and 2× CH01's on face-34, sits lowest in the frame, and is 1.45× theirs on body-34. Her skeleton head is drawn at 520 px.
+- The skeleton is placed on her own box, so the placement is right by construction. But her frames leave the least room around the head, and that is where she failed to turn.
+- Size alone does not order the results: CH01, the smallest, turned to 31.9°, and CH00 to 39.0°. It is a candidate cause, not a finding.
+- CH02 body-34 also came out frontal (partial, old skeleton): **two pairs with no data. A character-level fix is due before CH03**, as ordered. What that fix is, is open.
+
+**Data in the repo:** `pairs/pairs-run3.jsonl` (the five pair records), `pairs/pair_rows-run3.jsonl`, `pairs/timing.jsonl` (34 renders, 34.1 GPU minutes), `pairs/logs-filtered.txt`. The cast file on the pod is byte-identical to `repose_rows.jsonl`.

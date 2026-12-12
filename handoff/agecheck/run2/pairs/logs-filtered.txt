@@ -1,0 +1,44 @@
+run3-toolstop/run.log:PHASE run START 2026-12-12T04:57:25Z src=6f18fb85cdeb9a17a6daa35e2c2d85b99dbd02a5
+run3-toolstop/run.log:cast held-count file: held so far: 2 of the 10 allowed
+run3-toolstop/run.log:RESUMED CH00 face-34 from pairs.jsonl (not rendered again)
+run3-toolstop/run.log:{"character": "CH00", "anchor": "body-34", "framing_matched": true, "drop": 0.017, "gain": 35.9, "prompt_shift": 0.003, "prompt_confounded": false, "in_fit": true, "pair_state": "held"}
+run3-toolstop/run.log:{"character": "CH01", "anchor": "face-34", "framing_matched": true, "drop": 0.049, "gain": 27.8, "prompt_shift": 0.009, "prompt_confounded": false, "in_fit": true, "pair_state": "held"}
+run3-toolstop/run.log:{"character": "CH01", "anchor": "body-34", "framing_matched": true, "drop": 0.059, "gain": 27.2, "prompt_shift": -0.039, "prompt_confounded": false, "in_fit": true, "pair_state": "held"}
+run3-toolstop/run.log:{"character": "CH02", "anchor": "face-34", "framing_matched": true, "drop": 0.019, "gain": 3.2, "prompt_shift": -0.061, "prompt_confounded": true, "in_fit": false, "pair_state": "frontal"}
+run3-toolstop/run.log:PHASE run END 2026-12-12T05:15:17Z exit=143
+run3-toolstop/run.log:LOCKS: CH00-03 work and hub inode, links, size, mtime and sha unchanged
+run3-toolstop/run.log:LOG: logs/00.log appended; lab lines now 18
+run3-toolstop/run.log:LOG: logs/01.log appended; lab lines now 6
+run3-toolstop/run.log:LOG: logs/02.log appended; lab lines now 7
+run3-toolstop/run.log:STRAY: none
+run3-toolstop/stopwatch.log:TOOL STOP 05:15:17 after 5 pair records
+calibrate.log:PHASE calibrate START 2026-12-12T05:18:41Z src=247abe17190c59c9a19fbe31e8761b73868b0096
+calibrate.log:{"calibrate": "face-34", "turn": 25.0, "yaw": 19.2}
+calibrate.log:{"calibrate": "face-34", "turn": 40.0, "yaw": 32.0}
+calibrate.log:{"calibrate": "face-34", "turn": 55.0, "yaw": 39.5}
+calibrate.log:{"calibrate": "body-34", "turn": 25.0, "yaw": 2.0}
+calibrate.log:{"calibrate": "body-34", "turn": 40.0, "yaw": 1.8}
+calibrate.log:{"calibrate": "body-34", "turn": 55.0, "yaw": -0.6}
+calibrate.log:FAIL LOUD: calibration body-34: the skeleton barely turns the head (slope -0.09); [[25.0, 2.0], [40.0, 1.8], [55.0, -0.6]]
+calibrate.log:PHASE calibrate END 2026-12-12T05:24:59Z exit=1
+calibrate.log:LOCKS: CH00-03 work and hub inode, links, size, mtime and sha unchanged
+calibrate.log:LOG: logs/00.log appended; lab lines now 24
+calibrate.log:STRAY: none
+run3-toolstop/calibrate.log:PHASE calibrate START 2026-12-12T04:42:07Z src=4d742623d3c2936f35ac24386baea064c510385e
+run3-toolstop/calibrate.log:{"calibrate": "face-34", "turn": 25.0, "yaw": 19.2}
+run3-toolstop/calibrate.log:{"calibrate": "face-34", "turn": 40.0, "yaw": 32.0}
+run3-toolstop/calibrate.log:{"calibrate": "face-34", "turn": 55.0, "yaw": 39.5}
+run3-toolstop/calibrate.log:{"calibrate": "body-34", "turn": 25.0, "yaw": -4.4}
+run3-toolstop/calibrate.log:{"calibrate": "body-34", "turn": 40.0, "yaw": 30.5}
+run3-toolstop/calibrate.log:{"calibrate": "body-34", "turn": 55.0, "yaw": 38.9}
+run3-toolstop/calibrate.log:{"face-34": {"points": [[25.0, 19.2], [40.0, 32.0], [55.0, 39.5]], "a": 0.6767, "b": 3.167, "turn_for_target": 50.7}, "body-34": {"points": [[25.0, -4.4], [40.0, 30.5], [55.0, 38.9]], "a": 1.4433, "b": -36.067, "turn_for_target": 51.0}}
+run3-toolstop/calibrate.log:PHASE calibrate END 2026-12-12T04:48:22Z exit=0
+run3-toolstop/calibrate.log:LOCKS: CH00-03 work and hub inode, links, size, mtime and sha unchanged
+run3-toolstop/calibrate.log:LOG: logs/00.log appended; lab lines now 9
+run3-toolstop/calibrate.log:STRAY: none
+run2-stopped/run.log:PHASE run START 2026-12-12T04:48:55Z src=4d742623d3c2936f35ac24386baea064c510385e
+run2-stopped/run.log:{"character": "CH00", "anchor": "face-34", "framing_matched": true, "drop": 0.073, "gain": 33.5, "prompt_shift": -0.018, "prompt_confounded": false, "in_fit": true}
+run2-stopped/run.log:PHASE run END 2026-12-12T04:54:38Z exit=143
+run2-stopped/run.log:LOCKS: CH00-03 work and hub inode, links, size, mtime and sha unchanged
+run2-stopped/run.log:LOG: logs/00.log appended; lab lines now 14
+run2-stopped/run.log:STRAY: none

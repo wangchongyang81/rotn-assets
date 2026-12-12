@@ -300,6 +300,13 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - `flat`: `max(0.55, live)`;
   - `cast_allowance`: `max(0.55, live − rate × gain)`;
   - `exception`: `max(0.50, live − rate × gain)` (CH09, CH14, CH27).
+- **Owner, 2026-12-12 (after the first pairs): the allowance becomes control-based.** `bar = max(floor, control − rate × gain)`, where the control is a skeleton frontal render of the same anchor at the re-posed frame's framing, gain is measured from the control's yaw, and `offset = control − live` is reported beside every row as the skeleton's own cost.
+  - **The floor stays on top, higher bar wins.** The deployed render is a skeleton render, so the skeleton cost is real.
+  - At offset 0 the formula reduces to the old one, so a skeleton fix is validated by the offset going to zero.
+  - **Consequence: at the measured offsets of −0.017 to −0.056, an anchor with live 0.60 has a control of about 0.55 and sits on the floor at zero turn.** The ladder is unrunnable until the offset is near zero.
+  - **One control render per ladder anchor:** about 63 minutes across the 63 anchors.
+  - `repose_check.py` takes this rule when the ladder is next run; it is not changed yet.
+- **Retry cap (owner, 2026-12-12):** a retry's turn may not exceed 1.5× the base turn. At the cap there is no retry, recorded "no retry, cap", as at the band edge ("no retry, band edge"). Every pair records why it had or lacked a retry (`pairs.py`, 4757480).
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;

@@ -1,0 +1,5 @@
+{"character": "CH00", "anchor": "face-34", "rule": "pair", "counts_toward_held_stop": false, "in_fit": true, "arc_live": 0.646, "state": "held", "yaw": 35.2, "yaw_live": 3.2, "arc": 0.577, "bar": 0.646, "gate_ok": true}
+{"character": "CH00", "anchor": "body-34", "rule": "pair", "counts_toward_held_stop": false, "in_fit": true, "arc_live": 0.593, "state": "held", "yaw": 37.9, "yaw_live": 0.8, "arc": 0.525, "bar": 0.593, "gate_ok": true}
+{"character": "CH01", "anchor": "face-34", "rule": "pair", "counts_toward_held_stop": false, "in_fit": true, "arc_live": 0.586, "state": "held", "yaw": 31.9, "yaw_live": 10.7, "arc": 0.52, "bar": 0.586, "gate_ok": true}
+{"character": "CH01", "anchor": "body-34", "rule": "pair", "counts_toward_held_stop": false, "in_fit": true, "arc_live": 0.613, "state": "held", "yaw": 30.0, "yaw_live": 7.4, "arc": 0.498, "bar": 0.613, "gate_ok": true}
+{"character": "CH02", "anchor": "face-34", "rule": "pair", "counts_toward_held_stop": false, "in_fit": false, "arc_live": 0.727, "state": "frontal", "yaw": -4.4, "yaw_live": -2.7, "arc": 0.626, "bar": 0.727, "gate_ok": true}
