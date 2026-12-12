@@ -359,3 +359,61 @@ Self-check rows:
 - idcheck 03:23–03:40;
 - frames 03:40–03:46.
 - **31 minutes, about $0.37** at $0.72/h.
+
+## CH09 discard (owner, 2026-12-12 03:50)
+
+**The pilot lock is discarded. There are two blocks, and they are different kinds.**
+
+**1. Age: blocked by the lock.** Pilot-A averages 31.25 against C's 31.75. The rule says the lock must beat C, so a tie or a loss fails.
+- **Spreads, logged beside the means:**
+  - C, live lock with both_neg: front 34 and 31 (spread 3), 3q 28 and 34 (**spread 6**), mean 31.75.
+  - Pilot-A: front 31 and 33 (spread 2), 3q 30 and 31 (**spread 1**), mean 31.25.
+- The half-year gap is well inside the live lock's own frame-to-frame spread. **The live lock's age clearance is noisier than its mean suggests.**
+- The pilot lock reads tighter, but its mean is no higher. The block stands under the rule as written.
+
+**2. Expressions: blocked by the bar.** The pilot lock holds 4 against `HELD = 5`.
+- 4 is the top of the measured v1 range, and the bar has never been enforced on the live set.
+- This block is the bar's doing, not the lock's: her live lock holds the same 4, and so do three separate trainings. It stands only as long as the bar is held (see the open decision below).
+
+**Prompt saturation: CH09's form of "retrain adds nothing".**
+- Under the old prompt the lock adds age: pilot-D 28.0 against live-B 26.5, +1.5.
+- Under both_neg it adds nothing: pilot-A 31.25 against C 31.75, −0.5, inside the spread above.
+- The prompt absorbs the lock's age gain.
+
+## CH16 rule (owner, 2026-12-12 03:50)
+
+The age rule stands. Her live lock with both_neg (L) is scored against the throwaway's 30.0.
+- If age fails (L at or above 30.0), the throwaway is discarded.
+- The discard line also logs the expression gain from 3 to 6.
+- It flags this: **the rule discarded a lock that fixes a separate failure** (her live lock fails the 5-expression bar; the throwaway clears it).
+
+## OPEN, OWNER DECISION: the expression bar on v1 characters
+
+**History.** `HELD = 5` (`pipeline/scripts/idcheck.py`) gated stage-2 installs only.
+- All 21 stage-2 live locks hold 5 or more.
+- All 7 measured v1 live locks hold fewer than 5.
+- 6 v1 locks are unmeasured: CH07, 08, 12, 21, 23, 25.
+
+**Correction to the premise "if held, no v1 lock can install and the ladder is dead for every v1 character".** The bar is applied to the **new** lock, not the live one (`expr_ok = new held >= 5 and new held >= first held`). The stage-2 retrains of the measured v1 characters mostly **cleared** it. From each character's `idset/check.json` (read 03:52), live held and then new held:
+- **CH15: 3 → 7.** Expressions pass; rejected on body.
+- **CH16: 3 → 7.** Accepted; v1 kept live (not used). Her throwaway: 3 → 6, accepted.
+- **CH22: 4 → 8.** Expressions pass; rejected on body.
+- **CH29: 1 → 6.** Expressions pass; rejected on body.
+- **CH32: 2 → 6.** Accepted; v1 kept live (not used).
+- **CH18: 4 → 2.** Fails expressions, and age.
+- **CH09: 4 → 4**, three times (stage-2, `expr2` and pilot). Fails expressions only.
+
+So holding the bar blocks **CH09 and CH18** among the seven measured. For the other five, the retrain lifts expressions over 5, and they failed on body or were not used. The six unmeasured are unknown. **The ladder is not dead for every v1 character.**
+
+**Options (owner's call):**
+- **Hold the bar.** CH09 and CH18 cannot install a new lock until a rebuild reaches 5.
+- **Waive it for v1 (the owner's recommendation).** Log the gap and run expressions as a separate track. This admits CH09 (4) and CH18 (2, below her live 4).
+- **Narrower: waive the 5 but keep the second half of the check** ("the new lock holds at least as many as the live one"). This admits CH09 (4 = 4) and still turns down CH18 (2 < 4), a regression.
+
+Not decided here. Until the owner decides, the bar stands as coded.
+
+## CH09 sequencing (owner, 2026-12-12 03:50)
+
+- **One run: an older base plus her expression set.** It is the only combination not yet tried; her expression set has only been trained on the current base.
+- **The re-pose runs on the new base.** The fitted-rate rebuild trigger is moot for her (PLAN-clothed.md, CH09 exception).
+- **Count:** both anchors are logged `held_skipped`, rule `exception`, in `repose_rows.jsonl`. `repose_check.py` reads them as **2 held so far of the 10 allowed** (exit 0). The 11th held anchor stops the run.
