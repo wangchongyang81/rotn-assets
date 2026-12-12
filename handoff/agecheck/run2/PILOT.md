@@ -816,3 +816,74 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 - The skeleton offset is not covered by an allowance built from control drops. Owner decision. This bears on whether the cast cost is low.
 
 **Held count among the pairs: 4 of 4.** The pre-registered stop (six of eight) fires after the fit if two of the remaining four hold.
+
+## Tool stop 05:15:17 (owner order), the five pairs, and the body skeleton fix
+
+**A tool stop, not the six-of-eight stop.**
+- The order was to stop after the current pair. When the stop watcher was armed, CH02 face-34 had already been written (five records), so it fired at once, inside CH02 body-34. That pair's two re-posed renders and a frontal render that never finished are set aside.
+- Locks unchanged, no stray writes. `logs/00.log`, `01.log` and `02.log` appended by anchors.py only.
+- **Six-of-eight:** four held of five so far. CH02 face-34 is `frontal`, not held, and CH02 body-34 was heading the same way (below). So the stop would have fired **only if both CH03 pairs held**: possible, but no longer the likely outcome it looked at 05:09.
+
+**The four pairs (owner's figures with two corrections):**
+- **CH00 face-34:**
+  - turned 39.0° at 0.577; retry 35.2° at 0.577;
+  - control 1.7° at 0.650; offset **+0.004**; no-skeleton shift −0.018;
+  - drop 0.073 over 33.5°, **0.022 per 10°**; two draws.
+- **CH00 body-34:**
+  - turned 38.2° at 0.485; retry 37.9° at **0.525**;
+  - control 0.542; no-skeleton 0.596 against live 0.593; offset **−0.051**;
+  - drop 0.017 over 35.9°, **0.005 per 10°**; two draws.
+- **CH01 face-34:**
+  - turned 31.9° at **0.520**, bar 0.586;
+  - control 0.569; no-skeleton 0.595; offset **−0.017**;
+  - drop 0.049 over 27.8°, **0.018 per 10°**; **one draw, no retry**.
+- **CH01 body-34:**
+  - turned 30.0° at **0.498**, under the 0.50 stop;
+  - control 0.557; no-skeleton 0.574;
+  - offset **−0.056** (correction: not −0.017; that figure is CH01 face's; 0.557 − 0.613 = −0.056);
+  - no-skeleton shift **−0.039** (correction: not 0.000);
+  - drop 0.059 over 27.2°, **0.022 per 10°**; **one draw, no retry**.
+
+**Fifth pair, CH02 face-34: the skeleton did not turn her head.**
+- Live −2.7° at 0.727. Turn 50.7 read **4.9°** at 0.601. The correction retry went to turn **98.9°** (past profile; the turn has no cap) and read **−4.4°** at 0.626.
+- Frontal control: first try unframed (height ratio 1.293); second try framed (1.038), 1.2° at 0.645, offset −0.082.
+- No-skeleton render **0.666**: shift **−0.061, over the 0.06 threshold. Prompt-confounded, out of the fit.** Pair row `frontal` (never turned).
+- **CH02 body-34** (stopped mid-pair): turn 51.0 read **−1.5° at 0.438**; retry **6.8° at 0.420**. Not turned either; both under the 0.50 stop.
+- **Flag:** on both of CH02's shots the head ignores the skeleton, while CH00 and CH01 turned at the same turn. This is character-specific. A re-calibration on CH00 cannot reach it.
+- **Flag:** the retry's turn has no ceiling. 98.9° asks for a head facing away. A cap is an owner decision; not changed.
+
+**Prompt: five shifts, not three.** −0.018, +0.003, +0.009, −0.039, and **−0.061 (CH02 face, confounded)**.
+- The four in the fit are inside 0.06, so the prompt is clean there and the skeleton is the defect on those pairs.
+- CH02 face-34 is the one exception: just over the line, and its skeleton did not turn her anyway.
+
+**Designed fit and its intercept (premise corrected).**
+- The designed fit's drop is already control minus turned, so the skeleton offset was never inside it. Its intercept is the drop at zero gain, not the skeleton cost.
+- What the design cannot do is find a slope when every gain lies between 27 and 36°: the r of −0.44 is the design, not the data. Agreed.
+- **Re-specified fit (247abe1, in fit.json as `respec`):** drop from live = −offset + rate × gain. The offset is measured per pair (control − live). The rate is fitted on the control drop through the origin. It is checked per pair that the identity holds.
+- **On the four pairs:**
+  - offsets +0.004, −0.051, −0.017, −0.056 (mean −0.030);
+  - rates 0.022, 0.005, 0.018, 0.022 per 10°;
+  - pooled **0.015 per 10°**;
+  - **spread 0.005 to 0.022, 4.6 times.** CH00 body-34 is the low end: the largest gain (35.9°) and the smallest drop.
+
+**Control-based bar (owner order):** bar = control − rate × gain, with offset = control − live reported as the skeleton cost.
+- At offset 0 it collapses to the old formula, so the skeleton fix is validated by the offset going to zero.
+- **CH01 body at 0.015 per 10°:** 0.557 − 0.0015 × 27.2 = **0.516** against 0.498, a fail by 0.018.
+- Under the old formula it was 0.613 − 0.0015 × 22.6 = 0.578: a fail by **0.080**, not 0.035.
+- **Flag:** the standing 0.55 hard floor (higher bar wins) makes her bar 0.55 under either formula, a fail by 0.052. Whether the floor sits over the control-based bar is for the owner.
+- **Flag:** a control-based bar needs a skeleton frontal control render for every ladder anchor, one more render each (about a minute). `repose_check.py` is unchanged until the owner confirms the floor.
+
+**Retry unavailable at the band's edge:**
+- No retry: CH01 face (31.9°) and CH01 body (30.0°). Easing 3° would leave the band, so each got **one identity draw**.
+- Two draws: CH00 face and CH00 body (mid-band).
+- CH02 face got a retry of the other kind (yaw correction).
+- Given the CH00 body retry gained 0.040 at 0.3° of yaw (a reroll, not a yaw effect), **mid-band pairs get a second chance that band-edge pairs do not.** The identity record is biased in favour of mid-band pairs.
+
+**Skeleton fix for body shots (247abe1): head and neck only, body free.**
+- Body-34 draws nose, neck, eyes and ears, and nothing below the neck.
+- **Found while making it:** the old body placement shrank the skeleton so its ankles fitted the frame. On CH00 that drew the head at 177 px against her 302 px face (0.59 of it). The skeleton was asking for a smaller head, a wider shot, than the anchor's own. That is a likely cause of both the body offset and the calibration step.
+- The clamp is gone: with no ankles, the head is placed at the face's own scale. Close-ups are unchanged.
+- **Next on the pod:**
+  - re-calibrate (the body mapping changes with the skeleton; face-34 re-calibrated as a determinism check);
+  - re-run the four pairs through the resume machinery (CH00 and CH01, both shots), with CH02 face-34's record kept (face code unchanged);
+  - then CH02 body-34 and CH03.
