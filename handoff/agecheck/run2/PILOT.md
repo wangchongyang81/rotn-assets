@@ -1509,7 +1509,7 @@ Deploy (10a3bcb: ladder.py 90577a90, repose_check.py 1b33786a, turnsweep.py cc1c
   - Draw 2: seed 8010, turn −34.3, aimed at the sweep's interpolated turn (bracket_at_second_seed_only). Yaw −30.5, likeness 0.561, age 26, coverage 0.745. In band.
   - Control (frontal, seed 8010): yaw 2.3, likeness 0.648, age 33, framed, height ratio 1.02.
   - Bar: 0.648 − 0.0032 × 28.2 = 0.558. Likeness 0.561 clears it by 0.003. Judged best of two on draw 2 (selection effect −0.033).
-  - Age flag set: 26 is under the target. Gate 0 passed. The sweep predicted −34.3 for this seed and turn; it read −30.5, 3.8 short and inside the band.
+  - Age flag set: 26 is under the target. Gate 0 passed. The sweep aimed this turn at 33; it read 30.5, 2.5 short and inside the band.
 - **CH11: held, hold:bistable** (bistable_under_15_no_sweep). Draw 1: seed 7010, turn −42.2, yaw −6.8, likeness 0.551, age 29, coverage 0.919. She is unswept and her along-yaw is under 15, so there is no draw 2. Control: yaw 3.9, likeness 0.589, age 30. Bar 0.58.
 - Count: 7 after CH03, 8 after CH11. **8-stop, exit 9.** By type: skipped 2 (CH09, CH09), bistable 3 (CH04, CH10, CH11), identity 3 (CH06, CH07, CH08).
 - Tripwire window: two of five rendered (CH03 kept, CH11 bistable). No frontal holds.
