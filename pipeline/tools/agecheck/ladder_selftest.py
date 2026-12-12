@@ -26,6 +26,15 @@ python ladder_selftest.py normal|heldstop|resume
             then CH11 on. Each new row names the row it replaces; the count goes 6 -> 5. Nothing from CH00 to CH10 but CH03
             renders again
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
+  probe     (owner, 09:2x) sweep-before-draw-1 from CH12: CH12 (0.3 x turn) reads under 30 at 60, bistable, no draw, no
+            control; CH13 (0.6) turns, its sweep centres on the line through the probe points, draw 2 kept; CH14 (1.0)
+            centres proportionally; CH15's probe at 60 is turned down by gate 0, not typed, swept, kept; CH16 reads 40
+            at the probe and 45 at the sweep, no bracket at either seed: bistable_no_bracket, no draw; CH17's draw 2 is
+            turned down by gate 0, a reseed at the same turn (seed + 2000), kept; CH22 and CH33 draw three at the bracket
+            turn. No draw 1 from CH12 on but the two mean-of-three anchors; nothing before CH12 is probed. 5 held, done
+  resume12  the real cast file after run 4 (8 held): the ladder skips CH00 to CH11 (no retype, no re-entry again) and starts
+            at CH12 on the probe; CH12 and CH13 read under 30 at 60: bistable, no draw; 10 held, the stop (exit 9) after CH13
+  Old modes run with the probe off (PROBE_FROM 99), the five-anchor tripwire window and the stop at 8, as written.
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
 MODE = sys.argv[1]
@@ -57,6 +66,7 @@ spec = importlib.util.spec_from_file_location("pairs", str(HERE.parent / "pairs.
 P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P); sys.modules["pairs"] = P
 spec = importlib.util.spec_from_file_location("ladder", str(HERE.parent / "ladder.py"))
 LD = importlib.util.module_from_spec(spec); spec.loader.exec_module(LD)
+if MODE not in ("probe", "resume12"): LD.PROBE_FROM, LD.TRIP_N, LD.HOLD_REPORT = 99, 5, 8   # the old modes, as written
 calls = []
 def fake_anchors(c, shot, lab, env):
     tag = lab.split("/")[-1]; seed = int(env["ROTN_ANCHOR_SEED"]); posed = "ROTN_ANCHOR_POSE" in env
@@ -77,6 +87,12 @@ def fake_anchors(c, shot, lab, env):
         return {"arc": 0.7, "yaw": None, "box": None, "covered": 0.6, "age_est": 33}, (1536, 1920)
     if MODE == "reaim" and cid in K and tag.startswith("draw"):
         yaw = K[cid] * t + (8.0 if cid == "13" and tag == "draw-2" else -6.0 if cid == "33" and tag == "draw-2" else 0.0) * (1 if t >= 0 else -1)
+    if MODE == "resume12" and cid in ("12", "13"): yaw = 0.3 * t
+    if MODE == "probe":
+        if cid == "15" and tag.startswith("probe") and abs(t) == 60: return None, (1536, 1920)   # gate 0 turns it down
+        if cid == "17" and tag == "draw-2": return None, (1536, 1920)
+        yaw = {"12": 0.3 * t, "13": 0.6 * t, "14": 1.0 * t}.get(cid, yaw)
+        if cid == "16" and tag.startswith(("probe", "sweep")): yaw = (40.0 if tag.startswith("probe") else 45.0) * (1 if t >= 0 else -1)
     arc = 0.80 - 0.003 * abs(yaw) + (0.003 if redraw else 0)   # a drop under the cast rate: kept
     if MODE == "heldstop" and tag.startswith("draw"): arc -= 0.06   # the turned draws fall far under the control
     if MODE == "third" and cid == "22" and tag in ("draw-2", "draw-3"): arc -= 0.03   # best clears, mean does not
@@ -92,6 +108,9 @@ P.S.skeleton = spy; P._anchors = fake_anchors
 cast = root / "rows.jsonl"; cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/repose_rows.jsonl").read_bytes())
 ch09 = cast.read_bytes()
 P.calibrate(str(cast)); n_cal = len(calls)
+if MODE == "resume12":
+    cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/ladder/rows-after-run4.jsonl").read_bytes())
+    assert cast.read_bytes().startswith(ch09)
 if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladder's at its turn
     t = P.turn_for(P.cal_for("00"), "face-34", P.TARGET)
     with P.LOG.open("a") as f:
@@ -136,16 +155,17 @@ if MODE == "reenter":
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
 assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows) - sum(1 for r in rows if r.get("replaces")), "a row written twice"
-for r in rows[2:]:   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
+for r in (rows[2:] if MODE != "resume12" else []):   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
     if r["state"] in ("held", "held_skipped"):
         assert r.get("hold_type") in ("hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped",
                                       "hold:bistable"), r
     else:
         assert "hold_type" not in r, r
-    if r["state"] != "held_skipped":
+    if r["state"] != "held_skipped" and "probe" not in r:
         assert r["turn_draw1"] == r["draw_turns"][0] and ("reaim_turn" in r), r
 by = {r["character"]: r for r in rows[2:]}; rb = {r["character"]: r for r in recs}
 for r in recs:   # draw 1 at the live seed; any re-draw at the same turn and live seed + 1000; controls at the used seed
+    if str(r.get("retry")).startswith("probe"): continue   # the probe's own checks are below
     d = r["draws"]; assert d[0]["seed"] == r["live"]["seed"], d
     if len(d) >= 2:
         assert d[1]["seed"] == r["live"]["seed"] + 1000, d
@@ -234,6 +254,43 @@ if MODE == "reenter":
         assert r["state"] == "held" and r["hold_type"] == "hold:bistable" and r["route"].startswith("pose control"), r
         assert r["retyped"].startswith("from the turn sweep") and r["sweep"]["bistable"], r
     lat = LD.latest_rows(cast); assert sum(r["state"] in ("held", "held_skipped") for r in lat) == 5, lat
+if MODE == "probe":
+    assert code is None and len(rows) == 2 + 31, (code, len(rows))
+    pr = {c: rb[c] for c in rb if int(c[2:]) >= 12}; assert len(pr) == 21 and all(r["retry"].startswith("probe") for r in pr.values())
+    assert not any(str(rb[c]["retry"]).startswith("probe") for c in rb if int(c[2:]) < 12)
+    assert not any(t.startswith(("probe", "sweep")) for c, t, _ in calls if int(c) < 12), "probed before CH12"
+    assert {c for c, t, _ in calls if t == "draw-1" and int(c) >= 12} == {"22", "33"}, "a draw 1 from CH12 on"
+    for c in ("CH12", "CH16"):
+        assert by[c]["state"] == "held" and by[c]["no_draw"] and by[c]["hold_type"] == "hold:bistable", by[c]
+        assert not [t for cc, t, _ in calls if cc == c[2:] and not t.startswith(("probe", "sweep"))], "a draw or control"
+    assert by["CH12"]["hold_reason"] == "bistable_probe_under_30_at_60" and by["CH12"]["probe"]["along"][1] == 18.0, by["CH12"]
+    t12 = [t for cc, t, _ in calls if cc == "12"]; tc = round(abs(P.turn_for(P.cal_for("12"), "face-34", P.TARGET)), 2)
+    assert t12 == [f"probe-s7012-t{tc:g}", "probe-s7012-t60"], (t12, tc)   # the calibration turn (42.18 on the pod) and 60
+    assert by["CH16"]["hold_reason"] == "bistable_no_bracket" and len([1 for cc, t, _ in calls if cc == "16"]) == 5
+    for c in ("CH13", "CH14", "CH15", "CH17"):
+        r = by[c]; assert r["state"] == "kept" and r["draw_turns"] and r["turn_draw1"] is None and r["draw_aims"][0].startswith("reaim_sweep"), r
+        assert abs(abs(r["yaw"]) - 33) < 0.6, r
+    assert rb["CH13"]["sweep"]["sweep_centre"] == "line_through_probe_points" and rb["CH13"]["sweep"]["sweep_turns"] == [-48.0, -54.0, -60.0] or \
+        [abs(x) for x in rb["CH13"]["sweep"]["sweep_turns"]] == [48.0, 54.0, 60.0], rb["CH13"]["sweep"]
+    assert rb["CH14"]["sweep"]["sweep_centre"] == "proportional_from_probe_turn", rb["CH14"]["sweep"]
+    assert by["CH13"]["lab"].endswith("draw-2") and by["CH13"]["seed"] == 8013, by["CH13"]
+    assert by["CH15"]["probe"]["gate"] == ["pass", "fail"] and "note" in by["CH15"]["probe"], by["CH15"]
+    d = rb["CH17"]["draws"]; assert [x["draw"] for x in d] == [2, 3] and d[1]["seed"] == 9017 and d[1]["turn"] == d[0]["turn"], d
+    assert rb["CH17"]["retry"] == "probe_redraw_gate0" and by["CH17"]["lab"].endswith("draw-3"), rb["CH17"]
+    for c in ("CH22", "CH33"):
+        d = rb[c]["draws"]; assert [x["draw"] for x in d] == [1, 2, 3] and len({x["turn"] for x in d}) == 1, d
+        assert by[c]["judged_on"] == "mean_of_3", by[c]
+    held = [r for r in LD.latest_rows(cast) if r["state"] in ("held", "held_skipped")]; assert len(held) == 5, held
+    summ = [json.loads(l) for l in LD.TS.LOG.open()]; summ = [x for x in summ if x["kind"] == "summary"]
+    assert len(summ) == 21 and all(x["stage"] == "probe" for x in summ), len(summ)
+if MODE == "resume12":
+    assert code == 9 and len(rows) == 15 + 2, (code, len(rows))
+    assert {c for c, t, _ in calls[n_cal:]} == {"12", "13"} and all(t.startswith("probe") for c, t, _ in calls[n_cal:]), calls[n_cal:]
+    assert [r["character"] for r in rows[15:]] == ["CH12", "CH13"] and all(r["no_draw"] for r in rows[15:]), rows[15:]
+    held = [r for r in LD.latest_rows(cast) if r["state"] in ("held", "held_skipped")]; assert len(held) == 10, len(held)
+    import subprocess as sp
+    chk = sp.run([sys.executable, str(HERE.parent / "repose_check.py"), str(cast)], capture_output=True, text=True)
+    assert chk.returncode == 0 and "held so far: 10 of" in chk.stdout, chk.stdout[-400:]
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
     for c in ("CH00", "CH01"):

@@ -14,6 +14,8 @@ degree. The yaw band is 30-45 for the live-based rules and 30-38 for the control
 States:
   kept            cleared its bar (and yaw in the rule's band, gate 0; control rules: coverage)
   held            closed hold: two tries, still under its bar
+  held (no draw)  typed bistable by the probe (yaw at 60 under 30) or its sweep (no bracket): no draw, no control, no bar;
+                  needs no_draw, hold:bistable, the probe's reads and the route (owner, 09:2x)
   held_skipped    skipped for cause (e.g. CH09's rebuild trigger): did not clear, stays OPEN and queued
                   for rebuild; no render, so no yaw or arc; needs a reason
   frontal         yaw under 30 after two tries: logged, not held
@@ -51,7 +53,13 @@ for n, line in enumerate(open(sys.argv[1]), 1):
     if rule not in RULES: fail(f"{who}: unknown rule {rule!r}")
     if state not in STATES: fail(f"{who}: unknown state {state!r}")
     live = need(r, "arc_live", who)
-    if state == "held_skipped":
+    if state == "held" and r.get("no_draw") is True:   # owner (09:2x): typed bistable by the probe or its sweep, no draw
+        if r.get("hold_type") != "hold:bistable" or r.get("hold_reason") not in ("bistable_probe_under_30_at_60", "bistable_no_bracket"):
+            fail(f"{who}: a no-draw hold must be hold:bistable (probe or no bracket), got {r.get('hold_type')!r} {r.get('hold_reason')!r}")
+        need(r, "probe", who); need(r, "route", who)
+        held[key] = f"{who} (bistable, no draw: {r['hold_reason']}; {r['route']})"
+        print(f"{who}: held, no draw | {r['hold_reason']} | probe along-yaw {r['probe'].get('along')}")
+    elif state == "held_skipped":
         need(r, "reason", who); held[key] = f"{who} (skipped for cause: {r['reason']}; open, queued for rebuild)"
         print(f"{who}: held_skipped | rule {rule} | {r['reason']}")
     else:

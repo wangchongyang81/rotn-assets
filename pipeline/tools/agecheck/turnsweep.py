@@ -49,9 +49,10 @@ def bracket_at(points):
     return None
 
 
-def summarize(cid, rows, live_seed, sign):
+def summarize(cid, rows, live_seed, sign, names=None):
     """The summary row from this character's render rows. Chosen seed: the live seed's bracket if it has one, else the
-    other seed's; neither is bistable. The chosen turn is signed and kept in 20..60 (logged)."""
+    other seed's; neither is bistable. The chosen turn is signed and kept in 20..60 (logged). The probe passes the draw-2
+    seed as the preferred one, with its own names for the choice (names: both, preferred only, other only)."""
     seeds = sorted({r["seed"] for r in rows}, key=lambda s: (s != live_seed, s))
     per = {}
     for s in seeds:
@@ -65,8 +66,8 @@ def summarize(cid, rows, live_seed, sign):
                     "route": "pose control (three-quarter reference), no more turns"})
         return out
     s = hit[0]; t = per[str(s)]["bracket"]["turn_33"]
-    why = ("both_seeds_bracket_live_seed_used" if len(hit) == 2 else
-           "bracket_at_live_seed_only" if s == live_seed else "bracket_at_second_seed_only")
+    nm = names or ("both_seeds_bracket_live_seed_used", "bracket_at_live_seed_only", "bracket_at_second_seed_only")
+    why = nm[0] if len(hit) == 2 else nm[1] if s == live_seed else nm[2]
     how = "interpolated"
     if t > TURN_MAX:
         t, how = TURN_MAX, how + "_clamped_60"
@@ -85,18 +86,23 @@ def latest_summary(cid):
     return s[-1] if s else None
 
 
-def sweep(cid, turns, seeds=None):
+def setup(cid):
     c = P.character(cid); L = P.live(c, SHOT); place, _ = P.place_for(cid, L, SHOT)
     cal = P.cal_for(cid)
     if abs(cal[SHOT].get("skeleton_scale", 1.0) - P.S.SCALE) > 1e-4:
         sys.exit(f"FAIL LOUD: CH{cid} {SHOT}: calibration at skeleton scale {cal[SHOT].get('skeleton_scale', 1.0)}, "
                  f"running at {P.S.SCALE:.4f}")
-    W, H = P.SIZE[SHOT]; sign = sign_for(L); seeds = seeds or seeds_for(L); rows = []
+    return c, L, place, sign_for(L)
+
+
+def renders(cid, turns, seeds, stage="sweep"):
+    """One render per (seed, turn), a render row each (logged); no summary. Turns kept to 0.01 deg (the probe's 42.18)."""
+    c, L, place, sign = setup(cid); W, H = P.SIZE[SHOT]; rows = []
     for s in seeds:
         for t in turns:
-            st = round(sign * abs(t), 1)
-            r = P.render(c, SHOT, f"sweep-s{s}-t{abs(t):g}", s, P.S.skeleton(st, place, SHOT, (W, H)))
-            row = {"kind": "render", "character": f"CH{cid}", "anchor": SHOT, "seed": s, "turn": st,
+            st = round(sign * abs(t), 2)
+            r = P.render(c, SHOT, f"{stage}-s{s}-t{abs(st):g}", s, P.S.skeleton(st, place, SHOT, (W, H)))
+            row = {"kind": "render", "stage": stage, "character": f"CH{cid}", "anchor": SHOT, "seed": s, "turn": st,
                    "gate": "pass" if r is not None else "fail", "yaw": (r or {}).get("yaw"), "arc": (r or {}).get("arc"),
                    "age_est": (r or {}).get("age_est"), "covered": (r or {}).get("covered"),
                    "skeleton_scale": round(P.S.SCALE, 4), "installed": False}
@@ -104,11 +110,64 @@ def sweep(cid, turns, seeds=None):
             with LOG.open("a") as f:
                 f.write(json.dumps(row) + "\n")
             print("SWEEP", json.dumps(row), flush=True)
-    summ = summarize(cid, rows, L["seed"], sign)
+    return rows
+
+
+def write_summary(summ):
     with LOG.open("a") as f:
         f.write(json.dumps(summ) + "\n")
     print("SWEEP SUMMARY", json.dumps(summ), flush=True)
     return summ
+
+
+def sweep(cid, turns, seeds=None):
+    c, L, place, sign = setup(cid)
+    rows = renders(cid, turns, seeds or seeds_for(L))
+    return write_summary(summarize(cid, rows, L["seed"], sign))
+
+
+PROBE_MAX, PROBE_MIN_YAW, PROBE_STEP = 60.0, 30.0, 6.0
+
+
+def sweep_turns(t0, a0, a60):
+    """The full sweep's three turns at the draw-2 seed, centred on the probe's estimate of the turn at 33: between the probe's
+    two points when 33 lies past the first (a straight line through both), else proportional through the origin from the
+    first; 6 deg either side, kept in 20..60. A probe point with no read: 30, the probe's turn and 60."""
+    if a0 is None or a0 <= 0:
+        return [30.0, t0, PROBE_MAX], "probe_turn_unread_fixed_30_t_60"
+    if a0 < P.TARGET and a60 is not None and a60 > a0:
+        c, how = t0 + (P.TARGET - a0) * (PROBE_MAX - t0) / (a60 - a0), "line_through_probe_points"
+    else:
+        c, how = t0 * P.TARGET / a0, "proportional_from_probe_turn"
+    c = min(max(c, TURN_MIN + PROBE_STEP), PROBE_MAX - PROBE_STEP)
+    return [round(c - PROBE_STEP, 2), round(c, 2), round(c + PROBE_STEP, 2)], how
+
+
+def probe(cid, t_cal):
+    """Owner (09:2x): sweep-before-draw-1, CH12 on. Two renders at the live seed, the calibration turn (42.18) and 60.
+    Yaw at 60 (in the turn's direction) under 30: bistable, the pose-control route, no ladder draw. Otherwise a full sweep
+    (three turns) at the other seed, the draw-2 seed; the bracket there is preferred, the probe seed's is the fallback;
+    neither: bistable. The summary (stage "probe") carries the probe's reads; the ladder aims draw 2 at its turn and
+    skips draw 1."""
+    c, L, place, sign = setup(cid); live = L["seed"]; other = live + P.REDRAW_SEED_STEP
+    t0 = round(abs(t_cal), 2)
+    pr = renders(cid, [t0, PROBE_MAX], [live], "probe")
+    at = {round(abs(r["turn"]), 2): r for r in pr}
+    a = [None if at[t]["yaw"] is None else round(along(at[t]["turn"], at[t]["yaw"]), 1) for t in (t0, PROBE_MAX)]
+    info = {"seed": live, "turns": [t0, PROBE_MAX], "along": a, "gate": [at[t]["gate"] for t in (t0, PROBE_MAX)]}
+    base = {"kind": "summary", "stage": "probe", "character": f"CH{cid}", "anchor": SHOT, "probe": info}
+    if a[1] is not None and a[1] < PROBE_MIN_YAW:
+        return write_summary({**base, "seeds": [live], "per_seed": {str(live): {"points": [[r["turn"], r["yaw"]] for r in pr
+                                                                                       if r["yaw"] is not None]}},
+                              "bistable": True, "chosen_seed": None, "turn": None, "sweep_turns": None,
+                              "how": "probe_yaw_at_60_under_30", "route": "pose control (three-quarter reference), no more turns"})
+    if a[1] is None:
+        info["note"] = "yaw at 60 unread (gate 0 or no face): not typed on no read; full sweep"
+    turns, how = sweep_turns(t0, a[0], a[1])
+    sw = renders(cid, turns, [other], "sweep")
+    summ = summarize(cid, pr + sw, other, sign, ("both_seeds_bracket_draw2_seed_used", "bracket_at_draw2_seed_only",
+                                                 "bracket_at_probe_seed_only"))
+    return write_summary({**summ, **base, "sweep_turns": turns, "sweep_centre": how})
 
 
 def run(*specs):

@@ -1516,3 +1516,28 @@ Deploy (10a3bcb: ladder.py 90577a90, repose_check.py 1b33786a, turnsweep.py cc1c
 - Gate 0: 5 renders, none failed, nothing deleted. About 5 GPU minutes (59 s each).
 - Locks: 68 unchanged. Stray: none. CH09's two rows: 1ba4743f.
 - Data: ladder-run4.jsonl, rows-after-run4.jsonl, timing-after-run4.jsonl, ladder-run4.log.
+
+## After run 4: record notes and the probe (2026-12-12, 09:2x to 09:4x)
+
+- **CH03's bar stays 0.558.** The rule takes gain from the used draw's read yaw, not the aim: |−30.5| − |2.3| = 28.2, so the bar is 0.648 − 0.0032 × 28.2 = 0.558 (repose_check.py recomputes it and passes). The 0.550 figure takes gain to the 33 aim (30.7, so 0.548, and the floor binds). Either way she is kept: by 0.003 on the rule, 0.011 on the aim. The row is unchanged.
+- **CH03's coverage: 0.745** (draw 2), on the row as covered 0.745 and coverage_ok true. Kept needs at least 0.45.
+- **The 8010 bracket fell 2.5 short.** It interpolated 30 → 29.8 and 36 → 34.3 at 34.27 for 33. The draw read 30.5, so the bracket is not linear either; the yaw dips between the swept points. The proportional re-aim assumes a line through the origin, and the bracket assumes a line between two points. Neither holds exactly, and the one-step correction bounded the error inside the band, which is guard 3's job. No change to the rule.
+- **CH11** is typed bistable on one unswept draw: 6.8 at 42.2, under CH04's 14.3, the same more-turn-less-yaw shape. Defensible but single-point. She stays held. The probe would have settled it.
+
+The probe (owner's order; adopted from CH12):
+- Two renders at the live seed, at the calibration turn (42.18) and 60. If the yaw at 60, read in the turn's direction, is under 30, she is bistable: pose-control route, no ladder draw and no control. The row is held, hold:bistable, bistable_probe_under_30_at_60, no_draw.
+- If she turns, a full sweep of three turns runs at the other seed (live + 1000, the draw-2 seed), and draw 2 is aimed at the bracket there. Draw 1 is skipped. Cost: 2 renders to save a draw and a wrong type.
+- **Branches taken (logged):**
+  - The full sweep is three turns 6° apart, centred on the probe's estimate of the turn for 33. Under 33 at 42.18, the estimate is the line through the two probe points; at or over 33, it is proportional from 42.18. It is kept within 20 to 60.
+  - The draw-2 seed's bracket is preferred. The probe seed's is the fallback; if neither brackets, she is bistable (bistable_no_bracket) with no draw.
+  - If the probe at 60 is turned down by gate 0 or reads no yaw, she is not typed on no read; the full sweep runs.
+  - If draw 2 is turned down by gate 0 or unread, a reseed runs at the same turn (seed + 2000).
+  - The mean-of-three anchors (CH22, CH33) draw three at the bracket turn, so the mean stands.
+  - The hold stop moves from 8 to 10, so the run reports before the 11th hold (the rebuild trigger).
+  - The tripwire window is three anchors (CH12, CH13, CH14).
+  - ROTN_LADDER_UNTIL gives a planned stop (exit 8) before any anchor that would start at or after the given pod-clock time.
+- A no-draw bistable row passes repose_check.py on its own branch: hold:bistable, the probe's reads, the route, and no bar.
+- Self-test: the ladder's 8 old modes pass unchanged (probe off, window of 5, stop at 8). The new modes also pass:
+  - probe: 21 anchors probed; CH12 and CH16 bistable with no draw; CH13, CH14, CH15 and CH17 kept; CH22 and CH33 three at the bracket.
+  - resume12: the real cast file after run 4, starting at CH12; two probe holds give 10 held and exit 9.
+  The 10 sweep modes and the deadline stop also pass.

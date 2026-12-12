@@ -14,6 +14,13 @@ Per anchor, through anchors.py in lab mode (work/NN/lab/ladder), with the shot's
              at 60, floored at 20. When draw 1 is in band but under the predicted bar (the live anchor standing in for the control),
              or gate 0 kept nothing, or the seed test: a plain reseed at the same turn. Draw 2 still outside the band: held
              on the turn, no second correction. (Before 07:50: always a reseed at the same turn; the first three anchors.)
+  probe      (owner, 09:2x; CH12 on, PROBE_FROM) replaces draw 1: turnsweep.probe renders the live seed at the calibration
+             turn (42.18) and 60. Yaw at 60, in the turn's direction, under 30: bistable, pose-control route, no draw and no
+             control (the row says no_draw). Otherwise a full sweep (three turns, centred on the probe's estimate) at the
+             live seed + 1000; draw 2 is aimed at the bracket there (the probe seed's as fallback; neither: bistable, no draw).
+             Draw 1 is skipped. Draw 2 turned down by gate 0 or unread: a reseed at the same turn, seed + 2000. The
+             mean-of-three anchors draw three at the bracket turn (seeds + 0, 1000, 2000). Draw 2 out of band: held on the
+             turn, no second correction.
   used draw  the best in-band draw (higher ArcFace); with none in band, the draw nearest the band. All draws recorded,
              with their turn and how it was aimed, and the selection effect.
   control    skeleton frontal at the used draw's seed, framed to it (two tries, the second rescaled), then the low-yaw
@@ -46,7 +53,7 @@ run; kept in code for the record. At 8 held in the cast file (of the 10 allowed)
 Outputs: /workspace/rotn/ladder (ladder.jsonl, timing.jsonl, seed_test.json); rows into the cast file given.
   python ladder.py run <rows.jsonl>      ROTN_LADDER_LIMIT=N renders at most N anchors (a planned stop, exit 8)
 """
-import json, os, pathlib, sys
+import datetime, json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pairs as P   # noqa: E402  render, live, placement, calibration, framing and size checks: the pairs' own code
 import turnsweep as TS   # noqa: E402  the turn sweep: guard 3's bracket
@@ -62,18 +69,22 @@ THIRD = {"07", "08", "22", "33"}   # owner: under 0.04 of room; judged on the me
 PREDICTED_HOLD = {"07": "predicted hold: 0.004 of room against the 0.55 floor, under the 0.038 seed swing"}
 THIRD_SEED_STEP = 2000
 UNSTABLE = 0.05            # a third draw this far from the mean of the first two: draw-unstable, held
-HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
+HOLD_REPORT = 10           # held rows in the cast file at which the ladder stops to report (exit 9). 8 until run 4; the
+                           # owner (09:2x) resumed at 8 with two holds of room before the 11th: the stop moves to 10
+PROBE_FROM = 12            # owner (09:2x): sweep-before-draw-1 from CH12 on (turnsweep.probe); draw 1 skipped
 REAIM_MIN_YAW, REAIM_MAX, REAIM_MIN = 15.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60); the +10 bump is gone (08:4x)
 POSE_ROUTE = "pose control (three-quarter reference), no more turns"
 REENTER = ["03"]   # owner (09:0x): swept with a bracket, re-entered first; her new row replaces her old one in the count
 RETYPE = ["04", "10"]   # owner (09:0x): swept bistable; out of the ladder, not re-rendered: a row retypes the old hold
                         # hold:bistable on the pose-control route (it replaces the old row; the count does not change)
 # the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
-TRIP_N, TRIP_FRONTAL = 5, 3   # 3 hold:frontal in those five: report and wait (exit 11), before the 8-stop
+# on the 09:2x resume the window's last three slots: CH12, CH13, CH14 (CH03 and CH11 rendered in run 4)
+TRIP_N, TRIP_FRONTAL = 3, 3   # 3 hold:frontal in those: report and wait (exit 11), before the hold stop
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
 OUT = P.ROOT / "ladder"; OUT.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "ladder.jsonl"
 LIMIT = int(os.environ.get("ROTN_LADDER_LIMIT", "0") or 0)
+UNTIL = os.environ.get("ROTN_LADDER_UNTIL")   # "HH:MM" UTC: no anchor starts at or after it (a planned stop, exit 8)
 
 
 def control_for(c, shot, sign, place, rp, seed):
@@ -221,8 +232,34 @@ def anchor(cid, forced):
                       "predicted_bar": pred})
         return r, inb, pred
 
-    r1, in1, pred1 = draw(1, L["seed"], t, "calibration")
-    if forced or third or not in1 or r1["arc"] < pred1:
+    probe_on = int(cid) >= PROBE_FROM
+    if probe_on:   # owner (09:2x): the probe, then the full sweep; draw 2 aimed from the bracket, draw 1 skipped
+        sweep_used = TS.probe(cid, t); retry = "probe"
+        rec["sweep"] = {k: sweep_used.get(k) for k in ("chosen_seed", "seed_choice", "turn", "turn_interpolated", "how",
+                                                       "bistable", "probe", "sweep_turns", "sweep_centre")}
+        if sweep_used["bistable"]:   # no ladder draw, no control: the type and the route are the row
+            why = ("bistable_probe_under_30_at_60" if sweep_used["how"] == "probe_yaw_at_60_under_30"
+                   else "bistable_no_bracket")
+            rec.update({"draws": [], "retry": "probe_bistable", "bistable": why, "controls": [],
+                        "yaw_diag": yaw_diag(cid, t, [])})
+            return rec, {"character": f"CH{cid}", "anchor": shot, "rule": rule, "arc_live": L["arc"], "yaw_live": L["yaw"],
+                         "source": "ladder", "lab": f"work/{cid}-{c['name'].lower()}/lab/ladder/{shot}",
+                         "state": "held", "hold_reason": why, "hold_type": "hold:bistable", "route": POSE_ROUTE,
+                         "no_draw": True, "probe": sweep_used["probe"], "sweep": rec["sweep"], "draws_n": 0,
+                         "installed": False}
+        tb = sweep_used["turn"]
+        aim = f"reaim_sweep_{sweep_used['how']}_seed_{sweep_used['chosen_seed']}_{sweep_used['seed_choice']}_probe"
+        if third:   # the mean-of-three anchors keep three draws, all at the bracket's turn (draw 1 aimed, not calibrated)
+            for k, step in ((1, 0), (2, P.REDRAW_SEED_STEP), (3, THIRD_SEED_STEP)):
+                draw(k, L["seed"] + step, tb, aim)
+        else:
+            r2, _, _ = draw(2, L["seed"] + P.REDRAW_SEED_STEP, tb, aim)
+            if r2 is None or r2.get("yaw") is None:   # gate 0 kept nothing, or no yaw read: a reseed at the same turn
+                draw(3, L["seed"] + THIRD_SEED_STEP, tb, "same_turn_reseed_" + ("gate0" if r2 is None else "yaw_unreadable"))
+                retry = "probe_redraw_" + ("gate0" if r2 is None else "unreadable")
+    else:
+        r1, in1, pred1 = draw(1, L["seed"], t, "calibration")
+    if not probe_on and (forced or third or not in1 or r1["arc"] < pred1):
         if r1 is not None and r1.get("yaw") is not None and not in1:   # owner: re-aim only from a draw outside the band
             t2, aim, sweep_used = aim_next(cid, t, r1["yaw"]); retry = "reaim"
             if t2 is None:
@@ -234,7 +271,7 @@ def anchor(cid, forced):
             retry = "seed_test" if forced else "third_draw" if third else "redraw_" + ("gate0" if r1 is None else "bar")
         if bistable is None:
             draw(2, L["seed"] + P.REDRAW_SEED_STEP, t2, aim)
-    if third and bistable is None:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
+    if third and bistable is None and not probe_on:   # owner: the third draw re-aims from whichever draw landed nearest the band, same guards
         seen = [d for d in draws if d["row"] and d["row"].get("yaw") is not None]
         if not seen:
             t3, aim = t, "same_turn_no_yaw"
@@ -254,7 +291,7 @@ def anchor(cid, forced):
     sel = (max(inb, key=lambda i: draws[i]["row"]["arc"]) if inb
            else min(seen, key=lambda i: band_dist(draws[i]["row"]["yaw"])) if seen else len(draws) - 1)
     a0 = (draws[0]["row"] or {}).get("arc"); a1 = (draws[sel]["row"] or {}).get("arc")
-    if sweep_used is not None:
+    if sweep_used is not None and not probe_on:
         rec["sweep"] = {k: sweep_used.get(k) for k in ("chosen_seed", "seed_choice", "turn", "turn_interpolated", "how", "bistable")}
     if bistable:
         rec["bistable"] = bistable
@@ -273,7 +310,7 @@ def anchor(cid, forced):
         rec["draw_unstable"] = rec["third_swing"] is not None and rec["third_swing"] > UNSTABLE
     rp = draws[sel]["row"]
     base = {"character": f"CH{cid}", "anchor": shot, "rule": rule, "arc_live": L["arc"], "yaw_live": L["yaw"],
-            "source": "ladder", "lab": f"work/{cid}-{c['name'].lower()}/lab/ladder/{shot}/draw-{sel + 1}", "seed": draws[sel]["seed"],
+            "source": "ladder", "lab": f"work/{cid}-{c['name'].lower()}/lab/ladder/{shot}/draw-{draws[sel]['draw']}", "seed": draws[sel]["seed"],
             "turn": draws[sel]["turn"], "aim": draws[sel]["aim"], "selected": sel, "selection_effect": rec["selection_effect"],
             "draws_n": len(draws),
             "yaw_diag": rec["yaw_diag"]}
@@ -329,7 +366,9 @@ def anchor(cid, forced):
     row["draw_turns"] = [d["turn"] for d in draws]; row["draw_aims"] = [d["aim"] for d in draws]
     re_t = [d["turn"] for d in draws if d["aim"].startswith("reaim")]
     row["reaim_turn"] = re_t[0] if re_t else None   # owner: the rate can be back-computed from the pair later
-    row["turn_draw1"] = draws[0]["turn"]
+    row["turn_draw1"] = draws[0]["turn"] if draws[0]["draw"] == 1 and not probe_on else None
+    if probe_on:
+        row["probe"] = sweep_used["probe"]; row["draw1"] = "skipped (probe; owner 09:2x)" if not third else "aimed at the bracket"
     if state == "held":
         row["hold_type"] = hold_type(row)
     return rec, row
@@ -399,6 +438,9 @@ def run(rows_path):
         k = (f"CH{cid}", SHOT); reentry = cid in REENTER and count.get(k) == 1
         if k in count and not reentry:
             print(f"SKIP CH{cid} {SHOT}: its row is already in the cast file", flush=True); continue
+        if UNTIL and datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M") >= UNTIL:
+            print(f"PLANNED STOP: {UNTIL} pod clock reached before CH{cid} (ROTN_LADDER_UNTIL); rerun to resume",
+                  flush=True); sys.exit(8)
         if LIMIT and n >= LIMIT:
             print(f"PLANNED STOP after {n} anchors (ROTN_LADDER_LIMIT); rerun to resume", flush=True); sys.exit(8)
         forced = tested < SEED_TEST_N
