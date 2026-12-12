@@ -18,6 +18,8 @@ States:
                   for rebuild; no render, so no yaw or arc; needs a reason
   frontal         yaw under 30 after two tries: logged, not held
 held and held_skipped both count toward the stop: the 11th stops the run (exit 3).
+Re-entry (owner, 08:4x): a later row for the same character and anchor must name the row it replaces ("replaces": its
+line number); only the latest row counts, and each replacement is logged. A repeat without "replaces" fails loudly.
 A missing or unknown rule, state or field, a bar that does not match its rule, or a state that does not
 match the numbers fails loudly (exit 2). Nothing defaults.
 Usage: repose_check.py <rows.jsonl>"""
@@ -32,16 +34,25 @@ def fail(msg):
 def need(r, k, who):
     if k not in r or r[k] is None: fail(f"{who}: no {k} (got {r.get(k, 'missing')!r})")
     return r[k]
-held = []
+held, seen = {}, {}   # held: (character, anchor) -> description, latest row only; seen: key -> (line, state)
 for n, line in enumerate(open(sys.argv[1]), 1):
     if not line.strip(): continue
     r = json.loads(line); who = f"row {n} {r.get('character')} {r.get('anchor')}"
+    key = (r.get("character"), r.get("anchor"))
+    if key in seen:
+        if r.get("replaces") != seen[key][0]:
+            fail(f"{who}: a second row for {key} must name the row it replaces ({seen[key][0]}), got {r.get('replaces')!r}")
+        print(f"{who}: REPLACES row {seen[key][0]} ({seen[key][1]}; {seen[key][2]}): only this row counts now")
+        held.pop(key, None)
+    elif r.get("replaces") is not None:
+        fail(f"{who}: replaces row {r['replaces']}, but no earlier row for {key}")
+    seen[key] = (n, r.get("state"), r.get("hold_type"))
     rule, state = need(r, "rule", who), need(r, "state", who)
     if rule not in RULES: fail(f"{who}: unknown rule {rule!r}")
     if state not in STATES: fail(f"{who}: unknown state {state!r}")
     live = need(r, "arc_live", who)
     if state == "held_skipped":
-        need(r, "reason", who); held.append(f"{who} (skipped for cause: {r['reason']}; open, queued for rebuild)")
+        need(r, "reason", who); held[key] = f"{who} (skipped for cause: {r['reason']}; open, queued for rebuild)"
         print(f"{who}: held_skipped | rule {rule} | {r['reason']}")
     else:
         yaw, arc, ylive, bar = need(r, "yaw", who), need(r, "arc", who), need(r, "yaw_live", who), need(r, "bar", who)
@@ -64,12 +75,12 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         if r.get("hold_reason") not in (None, "draw_unstable", "mean_of_three_under_bar", "over_cap_after_reaim", "under_band_after_reaim", "bistable_no_bracket", "bistable_under_15_no_sweep"): fail(f"{who}: hold_reason {r.get('hold_reason')!r}")
         if state == "held" and cleared and turned and r.get("hold_reason") != "draw_unstable": fail(f"{who}: held but it clears its bar")
         if state == "frontal" and (turned or abs(yaw) > band[1]): fail(f"{who}: frontal but yaw {yaw} is not under {band[0]:g}")
-        if state == "held": held.append(f"{who} (arc {arc} under bar {bar:.3f}, rule {rule})")
+        if state == "held": held[key] = f"{who} (arc {arc} under bar {bar:.3f}, rule {rule})"
         print(f"{who}: {state} | rule {rule}" + (f" rate {rate}/deg" if rule != "flat" else "")
               + f" | yaw {yaw} ({'control' if rule in CONTROL_RULES else 'live'} {yref}, gain {gain:.1f})"
               + f" | arc {arc} vs bar {bar:.3f} (live {live}" + (f", control {ref}" if rule in CONTROL_RULES else "") + ")")
     if len(held) >= STOP_AT:
         print(f"STOP: {len(held)} anchors held (limit 10 of 63); the rule is over-tight, report before continuing")
-        for h in held: print("  held:", h)
+        for h in held.values(): print("  held:", h)
         sys.exit(3)
 print(f"held so far: {len(held)} of the 10 allowed")

@@ -17,9 +17,13 @@ python ladder_selftest.py normal|heldstop|resume
             only; CH33 (0.6, tight; draw 2 six under) re-aims draw 3 from draw 2, clamped at 60
             guard 7: CH14 (1.9) reads far past the band, the re-aim falls under 20 and is floored there (kept);
             guard 8: CH15's first draw has no yaw read, a reseed at the same turn, no re-aim (kept)
-  tripwire  CH04, CH05 and CH06 (0.45 x turn) stay under 30 after the correction (clamped at 60): three hold:frontal in the first five
-            anchors from CH04, exit 11 after CH06
+  tripwire  CH03, CH04 and CH05 (0.45 x turn) stay under 30 after the correction (clamped at 60): three hold:frontal in the
+            first five anchors this process renders, exit 11 after CH05
   diagstop  new-scale pairs for CH00 and CH01 read 6 deg above the ladder at its turn: exit 10 after CH01
+  reenter   (owner, 08:4x) pass 1: CH03, CH04 and CH10 read 0.3 x turn, held bistable (no sweep); a planned stop at CH11.
+            Pass 2: they re-enter first (CH03, CH04, CH10, then CH11 on), land in band and are kept; each new row names the
+            row it replaces, repose_check logs the replacement, and the count drops from 6 held to 3 (CH09's 2, CH07). Nothing
+            from CH00 to CH08 renders again
   resume    ROTN_LADDER_LIMIT=2: a planned stop after two anchors (exit 8); the rerun renders neither again
 In every mode the cast file keeps CH09's two rows byte for byte, and every row it holds passes repose_check.py."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
@@ -57,12 +61,14 @@ def fake_anchors(c, shot, lab, env):
     tag = lab.split("/")[-1]; seed = int(env["ROTN_ANCHOR_SEED"]); posed = "ROTN_ANCHOR_POSE" in env
     calls.append((c["id"], tag, seed))
     t = fake_anchors.turn; cid = c["id"]; redraw = seed >= 8000
+    if MODE == "reenter" and not getattr(fake_anchors, "pass2", False) and cid in ("03", "04", "10") and tag.startswith("draw"):
+        return {"arc": 0.75, "yaw": round(0.3 * t, 1), "box": [645, 450, 930, 780], "covered": 0.6, "age_est": 33}, (1536, 1920)
     if tag == "draw-1" and cid == "05": return None, (1536, 1920)          # gate 0 kept nothing
     if tag.startswith("draw") and cid == "07": return None, (1536, 1920)   # neither draw
     yaw = (0.8 * abs(t) + 2.0) * (1 if t >= 0 else -1)
     if cid == "06" and tag.startswith("draw"): yaw = 1.03 * t   # overshoots past the 38 cap; the re-aim lands it at 33
     K = {"10": 0.3, "11": 0.6, "12": 0.5, "13": 1.05, "14": 1.9, "22": 0.6, "33": 0.6}
-    if MODE == "tripwire" and cid in ("04", "05", "06") and tag.startswith("draw"):
+    if MODE == "tripwire" and cid in ("03", "04", "05") and tag.startswith("draw"):
         yaw = 0.45 * t
     if MODE == "reaim" and cid == "15" and tag == "draw-1":
         return {"arc": 0.7, "yaw": None, "box": None, "covered": 0.6, "age_est": 33}, (1536, 1920)
@@ -91,6 +97,7 @@ if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladd
                                 "reposed": [{"turn": round(t - 5, 1), "row": {"yaw": round(0.8 * (t - 5) + 8.0, 1)}},
                                             {"turn": round(t + 5, 1), "row": {"yaw": round(0.8 * (t + 5) + 8.0, 1)}}]}) + "\n")   # CH00's face calibration, at the method scale
 code = None
+if MODE == "reenter": LD.LIMIT = 9
 try:
     LD.run(str(cast))
 except SystemExit as e:
@@ -102,9 +109,24 @@ if MODE == "resume":
     except SystemExit as e:
         code = e.code
     assert code == 8 and not ({k[0] for k in calls[n_cal + len(first):]} & done), "an anchor rendered twice"
+if MODE == "reenter":
+    assert code == 8, code; n_p1 = len(calls); rows1 = [json.loads(l) for l in open(cast)]
+    assert [r["character"] for r in rows1[2:]] == ["CH00", "CH01", "CH03", "CH04", "CH05", "CH06", "CH07", "CH08", "CH10"], rows1
+    assert all(r["hold_type"] == "hold:bistable" for r in rows1 if r["character"] in ("CH03", "CH04", "CH10")), rows1
+    assert sum(r["state"] in ("held", "held_skipped") for r in rows1) == 6, rows1   # CH09 x2, CH07 (stub: no draw), 03, 04, 10
+    LD.LIMIT = 0; fake_anchors.pass2 = True; code = None
+    import subprocess as sp
+    try:
+        LD.run(str(cast))
+    except SystemExit as e:
+        code = e.code
+    p2 = [c[0] for c in calls[n_p1:] if c[1] == "draw-1"]
+    assert p2[:4] == ["03", "04", "10", "11"] and not set(p2) & {"00", "01", "05", "06", "07", "08", "09"}, p2
+    chk = sp.run([sys.executable, str(HERE.parent / "repose_check.py"), str(cast)], capture_output=True, text=True)
+    assert chk.returncode == 0 and chk.stdout.count("REPLACES") == 3 and "held so far: 3 of" in chk.stdout, chk.stdout[-600:]
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
-assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows), "a row written twice"
+assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows) - sum(1 for r in rows if r.get("replaces")), "a row written twice"
 for r in rows[2:]:   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
     if r["state"] in ("held", "held_skipped"):
         assert r.get("hold_type") in ("hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped",
@@ -158,8 +180,8 @@ if MODE == "heldstop":
     assert all(r["hold_type"] == "hold:identity" for r in rows[2:]), [r.get("hold_type") for r in rows[2:]]
     assert LD.hold_breakdown(rows).get("hold:identity") and sum(map(len, LD.hold_breakdown(rows).values())) == 8
 if MODE == "tripwire":
-    assert code == 11 and list(by) == ["CH00", "CH01", "CH03", "CH04", "CH05", "CH06"], (code, list(by))
-    assert all(by[c]["hold_type"] == "hold:frontal" for c in ("CH04", "CH05", "CH06")), [by[c] for c in ("CH04", "CH05")]
+    assert code == 11 and list(by) == ["CH00", "CH01", "CH03", "CH04", "CH05"], (code, list(by))
+    assert all(by[c]["hold_type"] == "hold:frontal" for c in ("CH03", "CH04", "CH05")), [by[c] for c in ("CH03", "CH04")]
 if MODE == "third":
     held = [r for r in rows if r["state"] in ("held", "held_skipped")]
     assert code == 9 and len(held) == 8, (code, len(held))
@@ -189,6 +211,15 @@ if MODE == "reaim":
     assert by["CH14"]["state"] == "kept", by["CH14"]
     d = rb["CH15"]["draws"]; assert d[1]["aim"] == "same_turn_reseed_yaw_unreadable" and d[1]["turn"] == d[0]["turn"], d
     assert rb["CH15"]["retry"] == "redraw_unreadable" and by["CH15"]["state"] == "kept", by["CH15"]
+if MODE == "reenter":
+    assert code is None and len(rows) == 2 + 9 + 3 + 22, (code, len(rows))
+    rp = [(i, r) for i, r in enumerate(rows, 1) if r.get("replaces")]
+    assert [r["character"] for _, r in rp] == ["CH03", "CH04", "CH10"], rp
+    for i, r in rp:
+        old = rows[r["replaces"] - 1]
+        assert old["character"] == r["character"] and r["replaces"] < i and old["hold_type"] == "hold:bistable", (old, r)
+        assert r["replaced"]["state"] == "held" and r["replaced"]["hold_type"] == "hold:bistable" and r["state"] == "kept", r
+    lat = LD.latest_rows(cast); assert sum(r["state"] in ("held", "held_skipped") for r in lat) == 3, lat
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
     for c in ("CH00", "CH01"):

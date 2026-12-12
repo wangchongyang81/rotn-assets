@@ -65,7 +65,8 @@ UNSTABLE = 0.05            # a third draw this far from the mean of the first tw
 HOLD_REPORT = 8            # held rows in the cast file at which the ladder stops to report (exit 9)
 REAIM_MIN_YAW, REAIM_MAX, REAIM_MIN = 15.0, 60.0, 20.0   # owner: re-aim guards (turn in 20..60); the +10 bump is gone (08:4x)
 POSE_ROUTE = "pose control (three-quarter reference), no more turns"
-RESTART_FROM = "04"        # owner (07:50): the re-aim restart; the frontal tripwire reads its first five anchors
+REENTER = ["03", "04", "10"]   # owner (08:4x): swept, re-entered first; each new row replaces its old one in the count
+# the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
 TRIP_N, TRIP_FRONTAL = 5, 3   # 3 hold:frontal in those five: report and wait (exit 11), before the 8-stop
 DIAG_DEG, DIAG_N, DIAG_STOP = 3.0, 3, 2   # ladder yaw under the pair's by over 3 deg on 2 of the first 3: exit 10
 OUT = P.ROOT / "ladder"; OUT.mkdir(parents=True, exist_ok=True)
@@ -351,19 +352,41 @@ def seed_test(recs):
     (OUT / "seed_test.json").write_text(json.dumps(out, indent=1)); print("SEED TEST", json.dumps(out), flush=True)
 
 
+def latest_rows(rows_path):
+    """The cast file's rows, the latest per character and anchor (owner, 08:4x: a re-entered anchor's row replaces its
+    old one in the hold count; repose_check.py counts the same way)."""
+    out = {}
+    for r in map(json.loads, rows_path.open()):
+        out[(r["character"], r["anchor"])] = r
+    return list(out.values())
+
+
 def run(rows_path):
     P.LAB_ROOT = "lab/ladder"; P.TIMING = OUT / "timing.jsonl"
     rows_path = pathlib.Path(rows_path); P.check_rows(rows_path)
-    have = {(r["character"], r["anchor"]) for r in map(json.loads, rows_path.open())} if rows_path.exists() else set()
+    lines = [json.loads(l) for l in rows_path.open()] if rows_path.exists() else []
+    count = {}; line_of = {}
+    for i, r in enumerate(lines, 1):
+        k = (r["character"], r["anchor"]); count[k] = count.get(k, 0) + 1; line_of[k] = (i, r)
     recs = [json.loads(l) for l in LOG.open()] if LOG.exists() else []
     tested = sum(1 for r in recs if r.get("seed_test")); n = 0; diag_under = 0
-    for cid in ANCHORS:
-        if (f"CH{cid}", SHOT) in have:
+    back = [a for a in REENTER if count.get((f"CH{a}", SHOT)) == 1]   # re-entries first, only when they hold an old row
+    order = back + [a for a in ANCHORS if a not in back]; rendered = []
+    for cid in order:
+        k = (f"CH{cid}", SHOT); reentry = cid in REENTER and count.get(k) == 1
+        if k in count and not reentry:
             print(f"SKIP CH{cid} {SHOT}: its row is already in the cast file", flush=True); continue
         if LIMIT and n >= LIMIT:
             print(f"PLANNED STOP after {n} anchors (ROTN_LADDER_LIMIT); rerun to resume", flush=True); sys.exit(8)
         forced = tested < SEED_TEST_N
-        rec, row = anchor(cid, forced); n += 1
+        rec, row = anchor(cid, forced); n += 1; rendered.append(cid)
+        if reentry:   # owner (08:4x): the new row replaces the old one in the hold count; logged per anchor
+            i, old = line_of[k]
+            row["replaces"] = i; row["replaced"] = {"state": old["state"], "hold_type": old.get("hold_type"),
+                                                    "hold_reason": old.get("hold_reason"), "yaw": old.get("yaw")}
+            rec["replaces"] = row["replaces"]
+            print(f"REPLACE CH{cid} {SHOT}: row {i} ({old['state']}, {old.get('hold_type')}) is replaced in the count by "
+                  f"this row ({row['state']}, {row.get('hold_type')})", flush=True)
         with LOG.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         with rows_path.open("a") as f:   # the commit point: a rerun skips an anchor once its row is written
@@ -383,12 +406,12 @@ def run(rows_path):
             if diag_under >= DIAG_STOP:
                 print(f"STOP: the ladder reads more than {DIAG_DEG:g} deg under the pair on {diag_under} of the first "
                       f"{n} anchors this run; the rate is re-derived before more anchors run", flush=True); sys.exit(10)
-        allrows = [json.loads(l) for l in rows_path.open()]
+        allrows = latest_rows(rows_path)
         held = sum(1 for r in allrows if r["state"] in ("held", "held_skipped"))
-        trip = ANCHORS[ANCHORS.index(RESTART_FROM):ANCHORS.index(RESTART_FROM) + TRIP_N]
+        trip = rendered[:TRIP_N]
         frontal = [r["character"] for r in allrows if r["character"][2:] in trip and hold_type(r) == "hold:frontal"]
         if len(frontal) >= TRIP_FRONTAL:
-            print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors after the re-aim restart ({frontal}); "
+            print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors after the restart ({frontal}); "
                   f"the re-aim is under-correcting; report and wait (owner). By type: "
                   + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)
         if held >= HOLD_REPORT:
