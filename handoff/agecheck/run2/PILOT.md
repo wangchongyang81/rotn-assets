@@ -111,3 +111,40 @@ The order is verdict.py fix, then re-pose, then re-gate. This is the state of th
   - 40 onnxruntime "failed to load library" lines at 01:19 and 02:29: the CUDA execution provider library does not load, so insightface runs on CPU. The throwaway run hit the same lines and scored cleanly. Pre-existing, not new.
   - The tokenizer's "> 77 tokens" warning.
   - Kohya's "mean ar error" info line.
+
+## ArcFace runs on CPU in every scored run: uniform (checked 02:50 UTC)
+
+Question: insightface's GPU provider fails to load. If any scored run ever loaded it, its ArcFace came from different kernels, including the live medians (0.657 / 0.649) and CH16's live verify numbers.
+
+**Finding: the CPU fallback is uniform. No bar needs re-deriving.**
+- **One onnxruntime build has ever been installed:** `onnxruntime_gpu` 1.32.0, on the volume's venv since 2026-12-08 04:08 UTC. Its GPU provider needs `libcublasLt.so.13` (CUDA 13).
+  - The venv carries no nvidia cuBLAS wheels, and this pod's image has CUDA 12.8 only (`libcublasLt.so.12`).
+  - Fails since install: `setup.log` (Dec 8 04:08) already has the failure.
+- **Every scored run postdates that install:**
+  - all 34 `anchors.json` (source of the 0.657 / 0.649 medians): Dec 9 04:57 to Dec 11 20:36;
+  - all 34 live `verify/report.json` (including CH16's 0.694 / 0.524 / 0.414, written Dec 10 06:20): Dec 8 14:12 to Dec 10 11:38.
+- **Every log that captures stderr from those windows shows the failure:**
+  - Dec 8: `side*.log`, `redo32.log`;
+  - Dec 9: `run.log`, `audit-anchors.log`, `regate-*.log`;
+  - Dec 10: `lane-*.log`, `lane2r-*.log`, `lane2p-*.log`, `exprsets-*.log`. CH16's live verify and anchors ran inside the `lane-a*/b*` window, whose logs carry 70 to 625 failures each.
+  - Dec 11: `lane2-*.log`, `lab-*-expr2.log`;
+  - Dec 12: `pilot.log`.
+- **No log on the volume shows the GPU provider loading.**
+- **The per-character `NN.log` files show 0 failures because they capture stdout only.** Proof: in the throwaway run, `pilot.log` records the failure at 01:19, while `16.log`, written by the same run, records none.
+- **Limit of the evidence:** the earlier pods (dfpazt41i5nags, dlj7vy2m71fv3i) are gone, so their images cannot be inspected. Their evidence is their own stderr logs on the volume, read per time window, not per anchor file.
+
+## CH09 proof frame: staged, not run
+
+- **Staged copy:** `/workspace/rotn/proof3q/src` is a `git archive` of branch commit 3bea537 (`pipeline/` only).
+  - The pilot's checkout is untouched: HEAD 74ff149, clean working tree; only its remote ref was fetched.
+  - `ROTN_REPO` points `verdict.py` and `common.py` at the staged copy. A CPU import check confirms REPO = proof3q/src and CH09's both_neg subject and negative.
+- **`proof3q/run.sh`:**
+  - Refuses to start while `pilot.sh` or `c16.sh` is running (exit 3), or if `fix3q` output already exists (exit 4).
+  - Renders CH09 on her live lock with the fixed wording (TAG `fix3q`, both_neg, seeds 1020 and 1520, front and 3q).
+  - Reads the result with `proof3q.py`.
+  - Then runs the single-shot anchor suppression proof (`ROTN_ANCHOR_OUT=lab/yawproof2/anchors anchors.py 09 face-34`).
+- **`proof3q.py` (commit 3bea537) reads yaw and ArcFace from the same row.** Bar: |yaw| 30–45 and arc ≥ 0.55, reported against the 0.657 target and the front frame's arc at the same seed.
+  - A missing or null yaw or arc, a row without the fixed wording (the pilot's old copy writes neither field), or no 3q rows: **fails loudly, exit 2**. Nothing defaults.
+  - Exit 0 = every 3q frame passes; exit 1 = hold, with the reason (turns but loses the face; yaw outside 30–45; gate 0 turned it down).
+  - Tested locally on six cases: pass 0, loses-face 1, no-turn 1, null yaw 2, missing arc 2, frozen wording 2; plus no 3q rows 2.
+- **When it runs:** after `c16.sh` finishes (about 04:09). The GPU is busy with the pilot until then.
