@@ -364,21 +364,32 @@ def write_fit(done):
                     "drop_in_noise": abs(r["drop"]) < NOISE_DROP,
                     "drop_from_live": round(L["arc"] - rp["arc"], 3)})
     if per:
-        # Owner (after run 7): the fit does not converge (24x spread), so no single cast rate is reported. Per-pair rates and
-        # their range are the result; if a cast number is needed it is the largest per-pair rate, recorded as conservative.
-        # The pooled through-origin figure is kept for the record only, under a name that says it is not the rate.
-        num = sum(x["gain"] * x["drop"] for x in per); den = sum(x["gain"] ** 2 for x in per)
+        # Owner (after run 7): the fit does not converge, so per-pair rates and their range are the result.
+        # Owner (after run 8's CH00 face): the rate is scale-dependent (CH00 face 0.022 at scale 1.0, 0.032 at 1/1.2), so
+        # carried old-scale pairs are biased low. They stay for the spread; the pooled figure is new-scale only, and the one
+        # with them is labelled a floor. No cast rate is set here: the owner sets it from the new-scale pairs.
+        def pooled(xs):
+            num = sum(x["gain"] * x["drop"] for x in xs); den = sum(x["gain"] ** 2 for x in xs)
+            return round(10 * num / den, 4) if den else None
+        new = [x for x in per if not x["carried"]]
         rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
+        nrates = [x["rate_per_10"] for x in new if x["rate_per_10"] is not None]
         out["respec"] = {"rate_range_per_10": [min(rates), max(rates)],
-                         "cast_rate_conservative_per_10": max(rates),
-                         "pooled_per_10_not_a_rate": round(10 * num / den, 4) if den else None,
+                         "rate_range_new_scale_per_10": [min(nrates), max(nrates)] if nrates else None,
+                         "new_scale_pairs_in_fit": len(new), "carried_pairs_in_fit": len(per) - len(new),
+                         "cast_rate_per_10": None,
+                         "cast_rate_note": "set by the owner from the new-scale pairs; not computed here",
+                         "pooled_new_scale_per_10_not_a_rate": pooled(new),
+                         "pooled_with_carried_per_10_floor": pooled(per),
                          "rate_min": min(rates), "rate_max": max(rates),
                          "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
                          "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3),
                          "offset_mean_valid": (round(sum(x["offset"] for x in per if not x["offset_provisional"])
                                                      / sum(not x["offset_provisional"] for x in per), 3)
                                                if any(not x["offset_provisional"] for x in per) else None),
-                         "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate", "pairs": per,
+                         "note_rate": "control and re-posed share the skeleton's scale, so size cancels within a pair; "
+                                      "the rate itself depends on the scale, and carried (scale 1.0) rates are biased low",
+                         "pairs": per,
                          "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
     out["labels"] = [{**{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
                                                 "non_monotonic", "retry")}, "carried": r.get("carried", False)} for r in pool]

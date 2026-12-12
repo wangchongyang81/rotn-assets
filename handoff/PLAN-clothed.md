@@ -328,6 +328,15 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - CH02 is closed: three seeds, the same shape. A method test (her age reads 41–42). No fourth seed.
   - Age reads are noisy at deep turns (31 and 29 at turns 55 and 60, where run 5 read 27). A single deep-turn age read is not reliable.
   - The fit's body contribution is thin (CH00 body dead, CH03 body prompt-confounded). Face carries the rate, so the carried old-scale pairs matter more.
+- **After CH00 face-34's re-run at the new scale (owner, 2026-12-12):**
+  - **The scale fix is validated.** CH00 face-34's offset is +0.001: at true size the skeleton costs nothing at 0°. This is the validation the fix was for.
+  - **The rate depends on the scale.** Same character, same shot: 0.022 per 10° at scale 1.0, 0.032 at 1/1.2. The old rate was understated by about 45% from scale alone, so carried pairs are biased low for the rate, not only provisional in offset.
+  - **The fix still helps on net.** At 37.5° the old figures predict live − 0.1325 and the new ones live − 0.121. Against the 0.55 floor for her live 0.646, that is a fail by 0.037 (old) and 0.025 (new). She read 0.538 (drop 0.108), better than predicted and still 0.012 under the floor.
+  - **The rate is now binding and rests on one pair.** No cast rate is set on it; wait for CH01 face. `fit.json` carries `cast_rate_per_10: null` until the owner sets it.
+  - **Carried pairs are for the spread, not the pooled rate.** They are the only data for CH01 face and CH00 body at all. The pooled figure is new-scale only (`pooled_new_scale_per_10_not_a_rate`); the one with carried pairs is labelled a floor (`pooled_with_carried_per_10_floor`).
+  - **Re-pose target 30°, not mid-band.** At the new rate the cost is 0.096 at 30° against 0.12 at 37.5°; for CH00 face-34 that is a coin flip on the floor rather than a 0.012 fail. 30 is in band. Applies to step 5. The measurement pairs keep 37.5 so their rates stay comparable.
+    - Flag: a 30° aim sits on the band's edge, so yaw scatter puts about half the first tries under 30°, and those go to the retry.
+  - The 65/70 probe no longer gates anything: CH00 body is likely dead regardless, and the per-character rule covers the others. It runs once as ordered.
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;
@@ -363,6 +372,8 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 **Pod.** It is deleted when the pilot closes, as ordered. A pod is created again for the re-pose, at the same rate.
 
 ### Step 5: anchor re-pose, target 30–45°
+
+- **Target 30° (owner, 2026-12-12, after CH00 face-34's re-run):** the aim is the band's floor, not mid-band; see the rulings above.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;

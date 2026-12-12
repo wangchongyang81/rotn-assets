@@ -23,7 +23,7 @@ replaced render() whole, conversion included, and so passed a bug that the first
   chars03   ROTN_PAIRS_CHARS=03: only CH03's two pairs run
   carried   a normal run; then CH00 face-34's record moves to carried.jsonl as an old-scale pair (scale 1.0, its drop
             doubled): the rerun renders CH00 face-34 again, and the fit holds both, the carried one with a provisional
-            offset, its own rate the conservative one, never in pair_rows or the held count
+            offset, in the spread but not the new-scale pool, never in pair_rows or the held count
   bodyrule  CH01 and CH03 have no calibration of their own and CH00's body probes at 55 and 60 read 1.9 and 0.3: the
             three body pairs are skipped (listed in fit.json, never rendered); CH02's own passes and her body pair runs
   probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
@@ -235,8 +235,9 @@ if MODE == "stopafter": assert len(recs) == 6 and recs[-1]["character"] == "CH02
 assert code == want_code, (code, want_code)
 if fit and fit.get("respec"):
     rs = fit["respec"]; assert all(abs(x["drop_from_live"] - (-x["offset"] + x["drop"])) < 0.0015 for x in rs["pairs"]), rs
-    assert "rate_per_10" not in rs and rs["cast_rate_conservative_per_10"] == rs["rate_max"] and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
-    print("respec conservative rate", rs["cast_rate_conservative_per_10"], "spread", rs["rate_min"], rs["rate_max"], "offset mean", rs["offset_mean"])
+    assert "rate_per_10" not in rs and rs["cast_rate_per_10"] is None and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
+    assert rs["new_scale_pairs_in_fit"] + rs["carried_pairs_in_fit"] == len(rs["pairs"])
+    print("respec spread", rs["rate_min"], rs["rate_max"], "pooled new scale", rs["pooled_new_scale_per_10_not_a_rate"], "offset mean", rs["offset_mean"])
 if MODE == "heldstop": assert fit and fit["pairs_held"] == 8 and fit["held_stop"] and fit["in_fit"] == 7
 if MODE == "bodyrule":   # body pairs only where her own calibration passes; no escalation
     assert [(r["character"], r["anchor"]) for r in recs] == [("CH00", "face-34"), ("CH01", "face-34"), ("CH02", "face-34"),
@@ -260,10 +261,11 @@ if MODE == "carried":   # owner (after run 7): old-scale pairs stay in the rate 
     fit2 = json.loads((P.OUT / "fit.json").read_text()); rs = fit2["respec"]
     assert fit2["carried"] == 1 and fit2["pairs"] == 8 and fit2["in_fit"] == fit["in_fit"] + 1, fit2
     c = [x for x in rs["pairs"] if x["carried"]]; assert len(c) == 1 and c[0]["offset_provisional"] and c[0]["skeleton_scale"] == 1.0, c
-    assert rs["cast_rate_conservative_per_10"] == c[0]["rate_per_10"], rs   # the doubled drop is the highest rate
+    assert rs["rate_max"] == c[0]["rate_per_10"] and rs["rate_range_new_scale_per_10"][1] < c[0]["rate_per_10"], rs   # spread only
+    assert rs["pooled_new_scale_per_10_not_a_rate"] < rs["pooled_with_carried_per_10_floor"], rs   # pooled is new-scale only
     assert len(open(P.OUT / "pair_rows.jsonl").readlines()) == 8 and sum(l["carried"] for l in fit2["labels"]) == 1
     assert cast.read_bytes() == before
     n = len(calls); before_fit = (P.OUT / "fit.json").read_text(); P.fit(str(cast))   # the render-free fit command
     assert len(calls) == n and (P.OUT / "fit.json").read_text() == before_fit, "fit rendered or disagreed with run"
-    print("carried: rerendered", sorted(again), "| conservative rate from the carried pair", c[0]["rate_per_10"])
+    print("carried: rerendered", sorted(again), "| carried rate in the spread, not the pool", c[0]["rate_per_10"])
 print("OK", MODE, "| boxes in canvas pixels | pair rows apart from the cast file, which is unchanged")
