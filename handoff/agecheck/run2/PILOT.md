@@ -238,3 +238,23 @@ Preview line: 0.093 per 10° (one pair, not the rate). Her re-posed anchors are 
 - The order's 30–31° is applied to both anchors as given.
 
 **6. Escape hatch, named, not decided:** an older-base rebuild, as listed for CH11 (R4), would raise her whole identity line and give margin at 30°+.
+
+## CH09: exception granted, rebuild trigger, caveats (recorded 03:15 UTC)
+
+**Bar precision (owner correction).** Without the exception, her face-34 bar under the flat rule is **0.569**: her own live counterpart, the per-anchor rule, higher bar wins. She misses it by 0.066 (preview 0.503 at 30°).
+- The 0.55 floor would bind only if the fit adopted a cast allowance steeper than 0.027 per 10°. With the exception granted, that is moot.
+
+**Decision: CH09 joins the exception list (granted, owner, 2026-12-12).**
+- Same grounds as CH14 and CH27: known-marginal before the re-pose, with numbers.
+- From the start, the 0.50 stop plus an allowance replaces the 0.55 floor and the flat per-anchor rule, for both her re-posed anchors.
+- Bar: `max(0.50, live − fitted rate × yaw gain)`. face-34 live 0.569, body-34 live 0.627. Recorded in `PLAN-clothed.md`.
+
+**Rebuild trigger, pre-committed.**
+- The exception clears her face-34 at 30° only at a fitted rate of **0.097 per 10° or steeper**; her own preview is 0.093.
+- The trigger reads the eight-pair least-squares slope, adopted cast-wide or not.
+- **Under 0.097:** she goes to the older-base rebuild (as CH11 R4), and her two re-pose tries are **skipped for cause**. They are not logged held and do not count toward the 11-of-63 stop.
+- **At or above it:** the tries run.
+
+**Caveats.**
+- **The tries are for the data point; a pass is not expected.** Her clear window is 30.0–30.3°, narrower than pose control (about one degree).
+- **A 30° pass is only a pass under the allowance.** Every re-posed anchor's log names the rule it was scored under (flat; cast allowance at rate r; exception, 0.50 stop plus allowance at rate r; or the 0.55 floor) and the bar that rule produced. Added to `PLAN-clothed.md` for the whole cast. A number without its rule is not read.

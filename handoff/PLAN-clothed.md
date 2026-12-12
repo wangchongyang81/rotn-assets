@@ -255,6 +255,11 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - Neither is in the first eight, so the rate exists before they render.
   - If either is held on the flat rule before the allowance is set, it is re-run under the allowance, not logged held.
   - **Lower stop 0.50, adopted (owner, 2026-12-12).** It is `verify.py`'s existing HERO bar. Where the stop and the allowance disagree, **the higher bar wins**. With a 15° allowance: CH27 0.523 − 0.030 = 0.493, so the stop binds at 0.50; CH14 0.539 − 0.030 = 0.509, so the allowance gives 0.509.
+- **CH09, both re-posed anchors (granted by the owner, 2026-12-12).** Same grounds as CH14 and CH27: known-marginal before the re-pose, with numbers (live hero 0.513; face-34 0.569 at 22.9°; preview 0.503 at 30°).
+  - From the start, the 0.50 stop plus an allowance replaces both the 0.55 floor and the flat per-anchor rule. Her bar is `max(0.50, live − fitted rate × yaw gain)`: face-34 live 0.569, body-34 live 0.627.
+  - **Rebuild trigger, pre-committed.** The exception only clears her face-34 at a fitted rate of 0.097 per 10° or steeper; her own preview is 0.093. The trigger reads the eight-pair least-squares slope, whether or not the cast adopts an allowance.
+    - Under 0.097 per 10°: she goes to the older-base rebuild (as CH11 R4), and her two re-pose tries are **skipped for cause**, not held.
+    - At or above it: the tries run at 30–31°, for the data point. A pass is not expected: her clear window is 30.0–30.3°, narrower than pose control (about a degree).
 - Close to the floor, kept and not excepted: CH07 face-34 0.554, CH33 body-34 0.555, CH29 body-34 0.557.
 
 **The yaw/ArcFace conflict: resolved by measurement, not by relaxing (owner, 2026-12-12).** ArcFace is trained mostly on frontal faces, and every live counterpart is near-frontal (that is the defect), so rule 3 may penalise the turn itself.
@@ -270,6 +275,8 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - The target (rule 2) is not adjusted by this test.
 - **During the first eight**, rule 3 is flat. If an allowance is then adopted, any of the eight held on the flat rule is re-scored against its allowance bar (same frames, no re-render).
 - **The eight pairs are reported before the ninth anchor renders.** Step 5's batch stop of 8 enforces this. The decision is then applied without waiting, per the owner's self-correction order.
+
+**Every re-posed anchor's log names the rule it was scored under (owner, 2026-12-12)**: flat per-anchor; cast allowance at rate r; exception (0.50 stop plus allowance at rate r); or the 0.55 floor. It also logs the bar value that rule produced. A number without its rule is not read.
 
 **Held-count threshold: 10 of 63.** An anchor counts as held when it fails rules 1–3 after two tries under the bar in force. Anchors logged frontal (yaw under 30° after two) and gate failures do not count.
 - If the 11th anchor is held, the rule is over-tight, not the anchors. **Work stops** and the count is reported before anything continues.
