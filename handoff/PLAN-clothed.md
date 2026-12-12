@@ -428,6 +428,22 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - A re-aim that overshoots past the cap: held on the turn, with the overshoot and the turn used logged (over_cap_after_reaim).
   - Draw 2 outside the band on a tight anchor: the third draw re-aims from the nearest draw.
   - Restarted from CH04 at 07:54 on a9bfada. CH04's lost draw is redone.
+- **Hold types, the frontal tripwire, guards 7 and 8 (owner, 2026-12-12, about 08:00):**
+  - Under 30 after the re-aim is held, typed. CH01 stays free: she predates the re-aim.
+  - Every hold row carries a type, and all count toward the 8. The report at 8 breaks them down by type, because a rebuild needs to know which.
+    - hold:cap: over 38.
+    - hold:frontal: under 30 after the re-aim.
+    - hold:identity: in band and under the bar, including a mean of three under it, and coverage under 0.45.
+    - hold:draw-unstable: an in-band third draw more than 0.05 from the mean.
+    - held_skipped rows (no row to score: CH09's two, gate 0 losing every draw, or no framed control) keep the type hold:skipped.
+  - Rows written before the typing are typed from their yaw: CH03 is hold:cap and CH04 is hold:frontal.
+  - **An in-band re-aimed draw under the bar is hold:identity: the re-aim worked and identity didn't.** That is the result the ladder is for, not a re-aim failure.
+  - **Frontal tripwire.** Three hold:frontal in the first five anchors from the restart (CH04, CH05, CH06, CH07, CH08) means the re-aim is under-correcting, not that the cast is bad. The run stops before the 8-stop (exit 11), reports and waits.
+  - **Guard 7.** A re-aimed turn under 20 is floored at 20, and the floor is logged. Without it, a draw 1 far past the band on a high-rate character would send the turn below 20.
+  - **Guard 8.** If draw 1's yaw is unreadable, draw 2 is a reseed at the same turn, logged unreadable, with no re-aim (the formula has nothing to divide by).
+  - **Logged on the row:** every draw's turn and aim, the re-aimed turn and draw 1's turn, so the rate can be back-computed later.
+  - **Control: frontal, confirmed.** A frontal head, framed to the re-posed frame; the row records the used draw's turn. A turned control is not a control.
+  - Supersession of the reseed ruling: confirmed complete.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;
