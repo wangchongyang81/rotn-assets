@@ -238,6 +238,17 @@ if MODE == "probe3":
     assert (g["CH19"]["type"], g["CH19"]["turn"], g["CH19"]["turn_how"]) == ("cap", 44.69, "second_lower_line_through_probe_points"), g["CH19"]
     assert (g["CH20"]["type"], g["CH20"]["turn"], g["CH20"]["turn_how"]) == ("ladder", 45.4, "line_through_probe_points"), g["CH20"]
     assert g["CH21"]["type"] == "ladder" and got["CH16"]["turn"] == 31.64 and got["CH17"]["turn"] == 32.91, (g, got)
+    # owner (10:5x): the bracket width on every estimate; the age-climb class; cap rows read age at the re-aimed turn, and
+    # those re-entering past the calibration turn (age unmeasured there) go to the age pass first
+    ag = {"CH16": ([44.0, 64.0, 54.9], [30, 32, 39]), "CH17": ([42.3, 57.5, 8.4], [29, 29, 31]),
+          "CH19": ([40.1, -10.3, -22.2], [30, 32, 33]), "CH22": ([44.8, 18.3, 21.8], [30, 43, 35])}
+    w = {c: TS.type_at_report(a, age=y) for c, (a, y) in ag.items()}
+    assert [w[c]["bracket_width"] for c in ag] == [42.18, 42.18, 17.82, 17.82], w
+    assert [w[c]["age_climb"] for c in ag] == [9, 2, 3, 13] and [w[c]["age_climb_class"] for c in ag] == [True, False, False, True], w
+    assert all(w[c]["type"] == "cap" and w[c]["age_read_required"] for c in ag), w
+    assert [w[c]["age_pass_first"] for c in ag] == [False, False, True, True] and w["CH22"]["turn"] == 50.11, w
+    assert "age_pass_first" not in g["CH18"] and g["CH18"]["bracket_width"] is None and g["CH20"]["bracket_width"] == 17.82, g
+    assert TS.turn_for_33([(42.18, -3.3), (44.7, 43.8)])[2] == [[42.18, -3.3], [44.7, 43.8]]   # CH10's window: 2.52 wide
     # turn_for_33, both branches and the fallback. CH10: the run-3 draw (-3.3 along: +3.3 the wrong way at -42.2) and the
     # live-seed sweep (44.7 43.8, 47.2 42.4, 49.7 41.5): a narrow window, between 42.18 and 44.7, not 42.18 x 33 / 3.3
     t10 = TS.turn_for_33([(42.18, -3.3), (44.7, 43.8), (47.2, 42.4), (49.7, 41.5)])

@@ -180,19 +180,34 @@ def turn_for_33(points):
     return None, "no_bracket", None
 
 
-def type_at_report(a, info=None, t0=CAL_TURN_POD):
+AGE_CLIMB_CLASS = 9     # years: CH12 +14, CH16 +9, CH22 +13 over the probe's points, all at large turns
+
+
+def type_at_report(a, info=None, t0=CAL_TURN_POD, age=None):
     """Owner (10:2x, revised 10:3x): typing at report on data already taken (no render), first point first.
     a: along-yaw at (t0, 60, 78). First point in band (30..38): ladder at the calibration turn (CH18, CH21). Over 38: cap,
     over-turner, ladder re-entry at the turn_for_33 estimate (CH16, CH17 lower; CH19 inverted, higher). Under 30 with a read
     pair straddling 33: ladder, re-aim up to the estimate (CH20). Otherwise classify(): turns; frontal when under 30 at every
-    read (CH14, CH15); else bistable. Returns {"type", "hold_type", "why", "route", "turn", "turn_how"}."""
+    read (CH14, CH15); else bistable. Returns {"type", "hold_type", "why", "route", "turn", "turn_how"} and, owner (10:5x):
+    "bracket_width" (degrees between the bracketing turns; 42.18 for the origin bracket, which assumes linearity from zero:
+    the draw's own yaw gives a true bracket if it lands out of band), "age_climb" (the probe's largest age minus its age at
+    the first point, with "age_climb_class" at 9 or more), and for cap "age_read_required" (the age read at the re-aimed
+    turn) and "age_pass_first" (re-entry past the calibration turn, where the age is unmeasured: CH19, CH10, CH22; CH16 and
+    CH17 re-enter inside it and are exempt)."""
     info = info if info is not None else classify([t0, PROBE_MAX, PROBE_FAR], a)
-    turn, how, _ = turn_for_33(list(zip([t0, PROBE_MAX, PROBE_FAR], a)))
-    out = lambda ty, ht, why, route, t=turn, h=how: {"type": ty, "hold_type": ht, "why": why, "route": route,
-                                                     "turn": t, "turn_how": h}
+    turn, how, pair = turn_for_33(list(zip([t0, PROBE_MAX, PROBE_FAR], a)))
+    ages = [x for x in (age or []) if x is not None]
+    climb = (max(ages) - age[0]) if ages and age[0] is not None else None
+    def out(ty, ht, why, route, t=turn, h=how, pr=pair):
+        r = {"type": ty, "hold_type": ht, "why": why, "route": route, "turn": t, "turn_how": h,
+             "bracket_width": round(pr[1][0] - pr[0][0], 2) if pr else None, "age_climb": climb,
+             "age_climb_class": climb is not None and climb >= AGE_CLIMB_CLASS}
+        if ty == "cap":
+            r.update({"age_read_required": True, "age_pass_first": t is not None and t > t0})
+        return r
     a0 = a[0]
     if a0 is not None and BAND_LO <= a0 <= CAP_YAW:
-        return out("ladder", None, f"probe_in_band_first_point_{a0:g}", "ladder at the calibration turn", t0, "first_point_in_band")
+        return out("ladder", None, f"probe_in_band_first_point_{a0:g}", "ladder at the calibration turn", t0, "first_point_in_band", None)
     if a0 is not None and a0 > CAP_YAW:
         return out("cap", "hold:cap", f"probe_over_cap_first_point_{a0:g}", "ladder re-entry at the estimated turn")
     if a0 is not None and turn is not None and how != "proportional_from_probe_turn":
@@ -216,16 +231,16 @@ def retype(*paths):
         for ln in open(p, encoding="utf-8", errors="replace"):
             ln = ln.strip()
             if ln.startswith("PROBE {"):
-                r = json.loads(ln[6:]); last[r["character"]] = (r["along"], r, CAL_TURN_POD)
+                r = json.loads(ln[6:]); last[r["character"]] = (r["along"], r, CAL_TURN_POD, r.get("age"))
             elif ln.startswith("{"):
                 r = json.loads(ln)
                 if r.get("kind") == "summary" and r.get("stage") == "probe3":
-                    last[r["character"]] = (r["probe"]["along"], r, abs(r["probe"]["turns"][0]))
-    for ch, (a, r, t0) in last.items():
-        t = type_at_report(a, t0=t0)
+                    last[r["character"]] = (r["probe"]["along"], r, abs(r["probe"]["turns"][0]), r["probe"].get("age"))
+    for ch, (a, r, t0, age) in last.items():
+        t = type_at_report(a, t0=t0, age=age)
         print(json.dumps({"character": ch, "along": a, "typed_by_probe": "bistable" if r.get("bistable") else
                           "turns" if r.get("bistable") is False else None, "sub_shape": r.get("sub_shape"),
-                          **{k: t[k] for k in ("type", "hold_type", "why", "route", "turn", "turn_how")}}), flush=True)
+                          "age": age, **t}), flush=True)
 
 
 def sweep_turns(t0, a0, a60):
@@ -289,7 +304,7 @@ def probe_only(cid):
     return write_summary({"kind": "summary", "stage": "probe3", "character": f"CH{cid}", "anchor": SHOT, "probe": info,
                           "bistable": info["bistable"], "sub_shape": info["sub_shape"], "how": info["why"],
                           "route": "pose control (three-quarter reference)" if info["bistable"] else None,
-                          "at_report": type_at_report(a, info, abs(turns[0])), "installed": False})
+                          "at_report": type_at_report(a, info, abs(turns[0]), info.get("age")), "installed": False})
 
 
 def probe_run(*cids):
