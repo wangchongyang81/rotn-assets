@@ -189,6 +189,12 @@ for i, (name, desc) in enumerate(shots.items()):
 # clean image used to be skipped while the file was written all the same, so a set could ship
 # without its portrait. Exit 3 is a result, not a crash: the lane parks the character.
 absent = [n for n in shots if n not in rows]
+if absent and LAB_OUT and only:
+    # A lab trial of one shot (a proof or a re-pose trial) never has the full set; that is expected, not
+    # a failure. Its row is in anchors-partial.json and the run exits 0. The suppression is logged.
+    part.write_text(json.dumps(rows, indent=1))
+    log(c, f"anchors (lab {LAB_OUT}, shot {only}): single-shot trial; incomplete-set exit suppressed as expected")
+    sys.exit(0)
 if absent:
     part.write_text(json.dumps(rows, indent=1))
     log(c, f"anchors: incomplete, no clean image for {', '.join(absent)}; render them with redo_anchors.sh {c['id']} <shot>")

@@ -70,6 +70,11 @@ Secondary 15° band, other 32: face-34 has 19 frontal (<10°), 4 partial and 9 a
 
 **Delta from the first run:** none in the measurements. It is the same single pass, rebanded, so no number changed. What changed is the reading. The first run's "turned" (15°+, e.g. CH09 at 23–25° and CH10/17/19 "both turned") is **not three-quarter** under the 30° band. CH17's face-34 at −29.4° falls just short.
 
+**Controlled confirmation (2026-12-12).** The same finding, now with a render behind it.
+- CH09's face-34 was re-rendered through `anchors.py`, whose wording already leads with "three-quarter view" and has no camera clause. Same live lock; the current code includes the prompt fix.
+- It read **22.2°**, against her live face-34's 22.9°.
+- **Wording does not turn the anchors; the skeleton does.** This sits with the 29-of-34 inventory above as one finding (`agecheck/run2/yawproof/`).
+
 ### Self-correction branch taken
 
 **The 30°+ both count is 0, so the anchor set has no true three-quarter view anywhere.**

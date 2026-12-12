@@ -236,6 +236,19 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **Proven on one anchor:** CH09 face-34, live lock, seed 7010. Passes gate 0; face model 30; **yaw 22.2°**; ArcFace 0.586 (`agecheck/run2/yawproof/`).
 - The proof anchor is still short of 30°, the same as her live face-34 (22.9°). Wording through `anchors.py` does not reach three-quarter, which is why the re-pose uses a skeleton.
 
+**Identity bar (ArcFace to her approved hero crop): 0.55.**
+- This is `anchors.py`'s own bar: a try at or above it ends the search ("first good match wins").
+- On the live hub every face-34 clears it (34 of 34; min 0.554, median 0.657). Body-34 clears it for 32 of 34 (min 0.523, median 0.649); `anchors.py` kept the two under it as best-of-tries fallbacks.
+- **For the re-pose it is a hard bar.** A re-posed anchor is accepted only with yaw 30–45°, gate 0 passed, **and** ArcFace ≥ 0.55. Below the bar it is re-posed again, not kept as a fallback.
+- `verdict.py` now records ArcFace (`arc`) on every frame next to `yaw`.
+
+**Proof-frame bar (fixed `verdict.py` wording, CH09 3q): two parts, both judged.**
+- **Yaw 30–45° and ArcFace ≥ 0.55.** Her front frame's ArcFace is reported beside it for context.
+- If it turns but falls under 0.55, the wording buys angle at the cost of the face. It is not used alone, both numbers are reported, and the work holds for the skeleton.
+- Outside 30–45°: the yaw is reported, and the work holds.
+
+**Single-shot lab trials.** `anchors.py` with `ROTN_ANCHOR_OUT` and one shot no longer exits 3 ("incomplete set"). It writes the row to `anchors-partial.json`, logs that the incomplete-set exit was suppressed as expected, and exits 0. Live runs (no `ROTN_ANCHOR_OUT`) keep exit 3, so a real set cannot ship without a shot.
+
 **Which tool renders what.** The anchors themselves render through `anchors.py`, not `verdict.py`.
 - `anchors.py` already leads with "three-quarter view" and has no camera clause, yet 29 of 34 characters still drew frontal three-quarter anchors. That is why step 5 holds the pose with a skeleton.
 - `verdict.py` is the lens the re-posed characters are **scored** through, so its fix still comes first.

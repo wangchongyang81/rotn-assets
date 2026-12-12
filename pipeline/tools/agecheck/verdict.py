@@ -40,6 +40,7 @@ for cid in IDS:
     neg = f"{negative(c, live=True)}, {SCENE_NEG}, {LOOK_NEG}, {HAIR_NEG}, {HERO_NEG}" + (f", {fam[1]}" if fam[1] else "") \
           + (f", {os.environ['EXTRA_NEG']}" if os.environ.get("EXTRA_NEG") else "")
     lora = pathlib.Path(os.environ["LORA"]) if os.environ.get("LORA") else d0 / "lora" / f"{c['trigger']}.safetensors"
+    hero_emb = face.embed(hero_face(c, face))[0]      # identity: ArcFace to her approved hero
     pipe = load_sdxl(lora, 0.85)
     d = OUT / f"CH{cid}"; d.mkdir(parents=True, exist_ok=True)
     rec = {"character": f"CH{cid}", "family": FAM, "subject": fam[0], "extra_negative": fam[1], "hero_seed": hs, "lock": str(lora), "negative": neg,
@@ -55,8 +56,9 @@ for cid in IDS:
                        guidance_scale=5.0, generator=torch.Generator("cuda").manual_seed(s)).images[0]
             ok, g = gate.check(img)
             fs = face.all(img); yaw = round(float(fs[0].pose[1]), 1) if len(fs) == 1 else None
+            arc = round(float(cos(hero_emb, fs[0].normed_embedding)), 3) if len(fs) == 1 else None
             row = {"view": view, "seed": s, "prompt": prompt, "negative": vneg, "wording": "frozen" if FROZEN else "fixed",
-                   "yaw": yaw, "gate_ok": ok, **g}
+                   "yaw": yaw, "arc": arc, "gate_ok": ok, **g}
             if ok:
                 name = f"CH{cid}-{view}-{s}.png"; img.save(d / name); row["file"] = name
             else:
