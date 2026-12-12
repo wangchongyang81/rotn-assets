@@ -881,7 +881,7 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 
 **Skeleton fix for body shots (247abe1): head and neck only, body free.**
 - Body-34 draws nose, neck, eyes and ears, and nothing below the neck.
-- **Found while making it:** the old body placement shrank the skeleton so its ankles fitted the frame. On CH00 that drew the head at 177 px against her 302 px face (0.59 of it). The skeleton was asking for a smaller head, a wider shot, than the anchor's own. That is a likely cause of both the body offset and the calibration step.
+- **Found while making it:** the old body placement shrank the skeleton so its ankles fitted the frame. On CH00 that drew the head at 177 px against her 302 px face (0.59 of it). The skeleton was asking for a smaller head, a wider shot, than the anchor's own. That is a likely cause of both the body offset and the calibration step. **(Superseded by the owner's ruling after run 4: the 59% head is untested as a cause of anything; see the run 5 section.)**
 - The clamp is gone: with no ankles, the head is placed at the face's own scale. Close-ups are unchanged.
 - **Next on the pod:**
   - re-calibrate (the body mapping changes with the skeleton; face-34 re-calibrated as a determinism check);
@@ -906,7 +906,7 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 
 **Run 2's body calibration is void.**
 - Its full skeleton fitted the ankles in the frame by shrinking the head to 177 px against CH00's 302 px face: 59% scale.
-- Recorded, as ordered, as the cause of the −4.4 step and the body cost. **But run 4 undercuts the first half; see below.**
+- Recorded, as ordered, as the cause of the −4.4 step and the body cost. **But run 4 undercuts the first half; see below. Withdrawn by the owner after run 4: neither the step nor the offset is put down to the 59% head.**
 - Kept as `pairs/calibration-run2-void.json`.
 
 **Run 4: re-calibration on 247abe1 (body draws head and neck only, at the face's own scale).**
@@ -935,3 +935,38 @@ The cast file still reads CH09's two rows ("held so far: 2 of the 10 allowed"). 
 - CH02 body-34 also came out frontal (partial, old skeleton): **two pairs with no data. A character-level fix is due before CH03**, as ordered. What that fix is, is open.
 
 **Data in the repo:** `pairs/pairs-run3.jsonl` (the five pair records), `pairs/pair_rows-run3.jsonl`, `pairs/timing.jsonl` (34 renders, 34.1 GPU minutes), `pairs/logs-filtered.txt`. The cast file on the pod is byte-identical to `repose_rows.jsonl`.
+
+## Owner rulings after run 4 (2026-12-12, 05:30), and the run 5 set-up
+
+**The mechanism, recorded (owner).**
+- On body shots the torso carries the turn. At turn 40 the torso is drawn at 28° and the head follows it.
+- Head and neck alone removed the cue, and the turn with it. **The head-and-neck run (run 4, 247abe1) is a recorded negative.**
+- The −4.4° at turn 25 in run 2 was the torso not yet turned enough (17.5° drawn), not the small head.
+
+**The 59% head is untested.** Removing the ankle clamp also removed the turn, so nothing yet separates the head's scale from the torso. It is not recorded as the cause of the body offset or of the step. The two earlier lines that said so are marked superseded above.
+
+**The face determinism pass is the reproducibility baseline:** face-34 at CH00's seed 7010, turns 25/40/55, read 19.2°, 32.0° and 39.5° in run 2 (4d74262) and again in run 4 (247abe1), exactly. Any later face calibration on the same skeleton that differs is a reproducibility failure, not a finding.
+
+**Body skeleton (owner): full, no ankle clamp, legs dropped, arms kept.** Both shots now draw the same skeleton: head, neck, shoulders, arms and hips, legs dropped, at the face's own scale. Only the calibration can say whether this turns the head on body shots.
+
+**Calibration check tightened (owner).**
+- Every turn must read a yaw.
+- **Turn 25 must read at least 10°**, and the readings must rise strictly: **25 < 40 < 55**.
+- Flat or non-monotonic stops before any pair (FAIL LOUD, no calibration file).
+- The old check (slope at least 0.2) let a flat 2.0° through as "positive"; run 4's body was stopped only by its slope.
+- Self-test modes `calflat` (2.0, 1.8, 2.2) and `calnonmono` (15, 30, 25) prove both stops.
+
+**CH02: a character fix, not a drop (owner).**
+- Her skeleton is drawn as if her anchor were re-cropped to a face box of **0.22 of the frame height**, scaled about the face box's own centre. Only the size changes; the head stays where her face is.
+- Face-34: live 0.305, so the drawn head is scaled by 0.721.
+- **Body-34: live 0.214 is within 5% of 0.22, so it is left as it is.** Her body pair re-runs on the new body skeleton and her own calibration, with no change of size.
+- **She gets her own calibration** (calibration-CH02.json, her seeds, her placement, the same tightened check). Her pairs refuse to run without it. If her calibration is flat, that is the answer for her, and it is reported before CH03.
+- Why her: her crops are the tightest (0.305 against 0.236 and 0.153 on face-34), and she is the only non-monotonic character. Size alone does not explain it (CH01 is the smallest and turned), but the crop is the one measured difference.
+- "Re-crop" here means the skeleton's placement, not her anchor: a crop can only enlarge a face, and the live anchors are never written. The re-posed, control and no-skeleton renders are all new renders at her seed; only the skeleton tells them where and how large the head is.
+
+**CH03 flags, before she runs (owner).**
+- **Negative-yaw path checked, and it had a fault.** Her live yaw is −20.2°, so her target is −37.5°. The calibration is fitted on positive turns. Extending that line through zero would have asked a turn of −60.1° on face-34 (and −13.1° would have been −22.4° for the low-yaw control), beyond the calibrated 25–55. Fixed: a negative target now takes the mirrored turn, −50.7°, because the skeleton for −t is the exact mirror of the skeleton for t (now checked point by point in the skeleton self-test). The retry correction and the cap were already sign-safe.
+- The self-test gives CH03 a live yaw of −20.2 on a mirror-symmetric fake: her first re-posed render lands at −37.5°.
+- **Her body-34 face is 0.084 of the frame, the smallest in the batch.** Pre-registered reading: if her body control reads far under her live arc, that is scale (ArcFace on a small face), not turn. Every live record now carries `face_share` and `centre_share`.
+
+**Run order after calibration (owner):** CH00 and CH01, both shots, re-run; then CH02, re-cropped; then CH03. Offsets (control − live) must move toward zero. **An offset near −0.05 at the first re-run body pair (CH00 body-34) means the skeleton is still wrong for body shots**; the run stops there (planned stop) to check it. Each record now carries its offset.

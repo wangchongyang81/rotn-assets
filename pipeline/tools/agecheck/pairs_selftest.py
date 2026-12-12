@@ -9,21 +9,31 @@ replaced render() whole, conversion included, and so passed a bug that the first
   badframe  no control frames; two pairs in, the run stops (exit 4)
   heldstop  every re-posed anchor misses its identity bar: 8 of 8 held, the fit is still written, then exit 7
   resume    the first run is killed mid-pair; the rerun keeps the finished pairs and renders none of them again
-  noturn    CH02's head ignores the skeleton (yaw 5 whatever the turn): the correction retry would pass 1.5x the base
+  noturn    CH02's head ignores the skeleton in her pairs (yaw 5 whatever the turn; her calibration had turned): the correction retry would pass 1.5x the base
             turn, so no retry ("cap"); both CH02 pairs are skeleton-confounded and out of the fit
-  stopafter ROTN_PAIRS_STOP_AFTER="CH02 body-34": exit 8 after that pair, six records
+  stopafter ROTN_PAIRS_STOP_AFTER="CH00 body-34,CH02 body-34": exit 8 after two records; the rerun resumes and stops again
+            after six
+  calflat   CH00's body-34 head barely turns (2.0, 1.8, 2.2): the calibration stops before any pair, no calibration file
+  calnonmono CH00's body-34 reads 15, 30, 25: the calibration stops (non-monotonic)
+  nocal02   CH02's own calibration is missing: the run stops at her first pair, four records
+Every mode (but the calibration stops) also checks: CH02's face-34 skeleton is placed for a 0.22 face share (live 0.305;
+her body-34 0.214 is within 5% and left), her pairs use her own calibration (the fake turns her head 0.6 deg a degree,
+the others 0.8); CH03 (live yaw -20.2) takes the mirrored turn and lands at -37.5. The fake generator is mirror-symmetric.
 In every mode the cast held-count file (CH09's two rows) must come out byte for byte unchanged."""
 import sys, types, json, pathlib, importlib, importlib.util, os
 MODE = sys.argv[1]
-if MODE == "stopafter": os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH02 body-34"
+if MODE == "stopafter": os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH00 body-34,CH02 body-34"
 import tempfile; HERE = pathlib.Path(__file__).resolve(); root = pathlib.Path(tempfile.mkdtemp()); os.chdir(root)
 fake = types.ModuleType("common")
 fake.ROOT = root
+LIVEBOX = {("02", "face"): [600, 400, 1000, 985.6], ("02", "body"): [600, 300, 950, 793.1]}   # CH02: shares 0.305 and 0.214
 class FaceStub:
-    def all(self, img): return [types.SimpleNamespace(pose=[0, 8.0], bbox=[645, 450, 900, 780])]   # master pixels
+    def all(self, img):   # master pixels; CH03 looks left (live yaw -20.2)
+        cid, shot = img.path.split("/work/")[1][:2], ("face" if "face" in img.path.rsplit("/", 1)[1] else "body")
+        return [types.SimpleNamespace(pose=[0, -20.2 if cid == "03" else 8.0], bbox=LIVEBOX.get((cid, shot), [645, 450, 900, 780]))]
 fake.Face = FaceStub
 def _open(p):
-    m = types.SimpleNamespace(size=(1536, 1920 if "face" in str(p) else 2304)); m.convert = lambda mode: m; return m
+    m = types.SimpleNamespace(size=(1536, 1920 if "face" in str(p) else 2304), path=str(p)); m.convert = lambda mode: m; return m
 fake.Image = types.SimpleNamespace(open=_open)
 names = {"00": "player", "01": "a", "02": "b", "03": "c"}
 fake.character = lambda i: {"id": i, "name": names[i]}
@@ -54,8 +64,11 @@ def fake_row(c, shot, tag, posed):
     if not posed:   # no-skeleton control: drawn at the live angle; CH02 face-34's prompt moves identity by 0.08
         return {"arc": 0.62 + (0.08 if (c["id"], shot) == ("02", "face-34") else 0.01), "yaw": 9.0, "box": [430, 300, 600, 520]}
     t = fake_anchors.turn
-    yaw = 0.8 * t + 2.0
-    if MODE == "noturn" and c["id"] == "02": yaw = 5.0
+    yaw = ((0.6 if c["id"] == "02" else 0.8) * abs(t) + 2.0) * (1 if t >= 0 else -1)   # mirror-symmetric
+    if MODE == "noturn" and c["id"] == "02" and not tag.startswith("cal-"): yaw = 5.0   # her calibration turned; her pairs do not
+    if c["id"] == "00" and shot == "body-34" and tag.startswith("cal-"):
+        if MODE == "calflat": yaw = {"cal-25": 2.0, "cal-40": 1.8, "cal-55": 2.2}[tag]
+        if MODE == "calnonmono": yaw = {"cal-25": 15.0, "cal-40": 30.0, "cal-55": 25.0}[tag]
     framing_off = 1.12 if (MODE == "badframe" or (MODE == "fallback" and tag.startswith("frontal"))) else 1.0
     h = 220 * (framing_off if not tag.startswith("reposed") else 1.0)
     if MODE == "badframe" and not tag.startswith("reposed") and tag.endswith("-2"): h = 220 * 1.12  # rescale never fixes it
@@ -72,7 +85,17 @@ assert L["master_box"] == [645.0, 450.0, 900.0, 780.0], L
 cast = pathlib.Path("rows.jsonl"); cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/repose_rows.jsonl").read_bytes())
 before = cast.read_bytes()
 fake_anchors.cal_calls = 0
+if MODE in ("calflat", "calnonmono"):
+    try:
+        P.calibrate(str(cast)); raise AssertionError("the calibration passed")
+    except SystemExit as e:
+        print("EXIT", e.code); assert "FAIL LOUD: calibration CH00 body-34: " + ("flat" if MODE == "calflat" else "non-monotonic") in str(e.code)
+    assert not P.CAL.exists() and not P.LOG.exists() and cast.read_bytes() == before
+    print("OK", MODE, "| the calibration stops before any pair; no calibration file"); sys.exit(0)
 P.calibrate(str(cast)); cal = json.loads(P.CAL.read_text()); print("CAL", cal["face-34"]["a"], cal["face-34"]["b"], cal["face-34"]["turn_for_target"])
+if MODE != "nocal02":
+    P.calibrate(str(cast), "02"); cal02 = json.loads(P.cal_path("02").read_text())
+    print("CAL CH02", cal02["face-34"]["a"], cal02["face-34"]["turn_for_target"], cal02["face-34"]["recrop"])
 fake_anchors.cal_calls = len(calls)
 code = None
 try:
@@ -89,6 +112,14 @@ except Killed:
     print("resume: pairs finished before the kill rendered again:", len(rendered_twice))
 except SystemExit as e:
     code = e.code
+if MODE == "stopafter":
+    assert code == 8 and len(open(P.LOG).readlines()) == 2, code
+    print("first planned stop after", len(open(P.LOG).readlines()), "records; rerunning"); first = len(calls)
+    try:
+        P.run(str(cast))
+    except SystemExit as e:
+        code = e.code
+    assert not [k for k in calls[first:] if k[0] == "00"], "a pair finished before the stop was rendered again"
 print("EXIT", code)
 print("renders", len(calls))
 recs = [json.loads(l) for l in open(P.LOG)]
@@ -98,16 +129,32 @@ for r in recs:   # every box pairs.py used is in canvas pixels; the master box i
     for x in r["reposed"] + r["controls"]:
         row = x["row"]
         if row: assert row["box"] == [round(v / 1.5, 1) for v in row["master_box"]], row
-    for x in r["controls"]:   # low-yaw targets: 12 deg face, 30 deg body, through the calibration
+    cc = cal02 if r["character"] == "CH02" else cal
+    for x in r["controls"]:   # low-yaw targets: 12 deg face, 30 deg body, through the character's calibration, signed
         if x["kind"] == "lowyaw":
-            want = P.turn_for(cal, r["anchor"], {"face-34": 12.0, "body-34": 30.0}[r["anchor"]])
+            want = P.turn_for(cc, r["anchor"], r["sign"] * {"face-34": 12.0, "body-34": 30.0}[r["anchor"]])
             assert abs(x["turn"] - want) < 1e-6, (r["anchor"], x["turn"], want)
 prows = [json.loads(l) for l in open(P.OUT / "pair_rows.jsonl")]
 assert len(prows) == len(recs) and all(r["rule"] == "pair" and r["counts_toward_held_stop"] is False for r in prows)
 assert cast.read_bytes() == before, "the cast held-count file changed"
 fit = json.loads((P.OUT / "fit.json").read_text()) if (P.OUT / "fit.json").exists() else None
 print("pair states", [r["state"] for r in prows], "| fit", fit and {k: fit.get(k) for k in ("in_fit", "pairs_held", "held_stop")})
-want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8}[MODE]
+for r in recs:
+    if r["character"] == "CH02":   # her own calibration and, on face-34, the re-crop
+        assert r["calibration"] == "calibration-CH02.json" and abs(r["reposed"][0]["turn"] - cal02[r["anchor"]]["turn_for_target"]) < 0.06, r["reposed"][0]
+        rc = r["recrop"]
+        if r["anchor"] == "face-34": assert rc["applied"] and rc["share_live"] == 0.305 and abs(rc["scale"] - 0.22 / 0.305) < 0.002, rc
+        else: assert not rc["applied"] and rc["share_live"] == 0.214, rc
+    else:
+        assert r["calibration"] == "calibration.json" and r["recrop"] is None
+    if r["character"] == "CH03":   # negative yaw: the mirrored turn, landing on -37.5
+        assert r["sign"] == -1 and r["live"]["yaw"] == -20.2 and abs(r["reposed"][0]["turn"] + cal[r["anchor"]]["turn_for_target"]) < 0.06, r["reposed"][0]
+        assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2 and r["gain"] > 0, r
+    assert "face_share" in r["live"] and "centre_share" in r["live"]
+    if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
+want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x"}[MODE]
+if MODE == "nocal02":
+    assert len(recs) == 4 and "calibration-CH02.json" in str(code) and code.startswith("FAIL LOUD"), (len(recs), code); code = "x"
 if MODE == "noturn":
     for r in recs:
         if r["character"] == "CH02":

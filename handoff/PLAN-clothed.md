@@ -307,6 +307,12 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - **One control render per ladder anchor:** about 63 minutes across the 63 anchors.
   - `repose_check.py` takes this rule when the ladder is next run; it is not changed yet.
 - **Retry cap (owner, 2026-12-12):** a retry's turn may not exceed 1.5× the base turn. At the cap there is no retry, recorded "no retry, cap", as at the band edge ("no retry, band edge"). Every pair records why it had or lacked a retry (`pairs.py`, 4757480).
+- **Skeleton and calibration (owner, 2026-12-12, after run 4):**
+  - Both shots draw the full skeleton with no ankle clamp, legs dropped, arms kept, at the face's own scale. On body shots the torso carries the turn; head and neck alone did not turn the head (run 4, a recorded negative).
+  - A calibration passes only if every turn reads, turn 25 reads at least 10°, and 25 < 40 < 55 strictly. Flat or non-monotonic stops before any pair.
+  - Face-34 at CH00's seed reading 19.2/32.0/39.5 is the reproducibility baseline.
+  - A character whose crop is far from the batch's (CH02, face share 0.305) gets her skeleton placed for a 0.22 face share and her own calibration before her pairs.
+  - A negative target takes the mirrored turn of the positive one.
 - **The validator fails loudly (exit 2), as `proof3q.py` does, when:**
   - the rule, state or any required field is missing, or the rule or state is unknown;
   - the bar does not match its rule's recomputation;

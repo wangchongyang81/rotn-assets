@@ -19,9 +19,20 @@ Stops: two consecutive pairs failing the framing match (exit 4); six or more of 
 Each pair's re-posed anchor is scored under the flat rule into pair_rows.jsonl, for the record only: the pairs do not
 count toward the 11-held stop (owner 04:58) and the cast held-count file is only read. Pre-registered stop: six or more
 of the eight held (or held_skipped) -> exit 7 after the fit, before anchor 9. A rerun resumes from pairs.jsonl.
+Calibration check (owner 2026-12-12, after a flat 2.0/1.8/-0.6 passed as "positive"): every turn must read a yaw, turn 25
+must read at least 10 deg, and 25 < 40 < 55 strictly; flat or non-monotonic stops before any pair (FAIL LOUD).
+CH02 character fix (owner 2026-12-12): her skeleton is drawn as if her anchor were re-cropped to a face box of 0.22 of the
+frame height (scaled about the face box's own centre), when her live share is more than 5% off 0.22; she has her own
+calibration (calibration-CH02.json, at her seeds and her placement) and her pairs need it. Every live record carries its
+face share and centre share of the frame.
+Negative yaw (CH03, live -20.2): the turn for a negative target mirrors the positive one, turn(-y) = -turn(y), since the
+skeleton for -t is the mirror of the skeleton for t; the fitted line extended through zero would have asked -60.1 for
+-37.5 on face-34, past the calibrated 25-55.
 
-  calibrate  python pairs.py calibrate <rows.jsonl>
-  run        python pairs.py run <rows.jsonl>   (needs the calibration file)
+  calibrate  python pairs.py calibrate <rows.jsonl> [character id, default 00]
+  run        python pairs.py run <rows.jsonl>   (needs the calibration file; CH02 needs hers)
+ROTN_PAIRS_STOP_AFTER takes a comma-separated list of pairs ("CH00 body-34,CH01 body-34"): a planned stop (exit 8) after
+each; a rerun resumes past it.
 Run from pipeline/scripts on the pod (ROTN_REPO pointing at the staged checkout). Writes under
 work/NN/lab/pairs and /workspace/rotn/pairs; never a live anchor.
 """
@@ -39,7 +50,10 @@ BAND, TARGET = (30.0, 45.0), 37.5
 # turn 33, inside the step between turn 25 (-4.4) and turn 40 (30.5) where the small head ignores the skeleton
 LOW = {"face-34": 12.0, "body-34": 30.0}
 RETRY_CAP = 1.5   # owner 2026-12-12: a retry's turn may not exceed 1.5x the base turn; at the cap, no retry ("cap")
-STOP_AFTER = os.environ.get("ROTN_PAIRS_STOP_AFTER", "")   # e.g. "CH02 body-34": a planned stop after that pair (exit 8)
+STOP_AFTER = {x.strip() for x in os.environ.get("ROTN_PAIRS_STOP_AFTER", "").split(",") if x.strip()}   # planned stops (exit 8)
+RECROP = {"02": 0.22}   # owner 2026-12-12: CH02's skeleton drawn as for a face box of 0.22 of the frame height (live 0.305 face-34)
+RECROP_TOL = 0.05       # a live share within 5% of the target is left as it is
+CAL_MIN_25 = 10.0       # calibration: turn 25 must read at least this many degrees
 HELD_STOP = 6   # pre-registered (owner 04:58): six or more of the eight pairs held -> the fit fails as a whole; stop before anchor 9
 FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
 PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34")]
@@ -55,9 +69,35 @@ def live(c, shot):
     im = Image.open(d / f"{shot}.png").convert("RGB"); fs = face.all(im)
     if len(fs) != 1:
         sys.exit(f"FAIL LOUD: CH{c['id']} live {shot}: {len(fs)} faces; no placement")
-    f = fs[0]
+    f = fs[0]; box = to_canvas([float(v) for v in f.bbox], im.size, shot); H = SIZE[shot][1]
     return {"seed": row["seed"], "arc": row["arc"], "yaw": round(float(f.pose[1]), 1),
-            "box": to_canvas([float(v) for v in f.bbox], im.size, shot), "master_box": [round(float(v), 1) for v in f.bbox]}
+            "box": box, "master_box": [round(float(v), 1) for v in f.bbox],
+            "face_share": round((box[3] - box[1]) / H, 3), "centre_share": round((box[1] + box[3]) / 2 / H, 3)}
+
+
+def place_for(cid, L, shot):
+    """Skeleton placement from the live face box; for a re-cropped character (RECROP) the box is first scaled about its own
+    centre to the target share of the frame height. Returns (placement, recrop record or None)."""
+    W, H = SIZE[shot]; b = L["box"]; h = b[3] - b[1]; share = h / H; tgt = RECROP.get(cid)
+    if tgt is None or abs(share / tgt - 1) <= RECROP_TOL:
+        return S.placement(b, shot, (W, H)), (None if tgt is None else {"share_live": round(share, 3), "target": tgt,
+                                                                         "applied": False, "why": "within 5% of the target"})
+    k = tgt * H / h; cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; hw, hh = (b[2] - b[0]) / 2 * k, h / 2 * k
+    nb = [round(v, 1) for v in (cx - hw, cy - hh, cx + hw, cy + hh)]
+    return S.placement(nb, shot, (W, H)), {"share_live": round(share, 3), "target": tgt, "applied": True, "scale": round(k, 3),
+                                           "box_drawn": nb}
+
+
+def cal_path(cid):
+    return CAL if cid == "00" else OUT / f"calibration-CH{cid}.json"
+
+
+def cal_for(cid):
+    """CH00's calibration for every character, except one re-cropped (RECROP), who must have her own."""
+    p = cal_path(cid) if cid in RECROP else CAL
+    if not p.exists():
+        sys.exit(f"FAIL LOUD: CH{cid} needs {p.name} (python pairs.py calibrate <rows> {cid}) before her pairs")
+    return json.loads(p.read_text())
 
 
 def to_canvas(box, master_size, shot):
@@ -107,30 +147,43 @@ def framed(a, b, H):
     return abs(ratio - 1) <= FRAME_H and dy <= FRAME_Y, round(ratio, 3), round(dy, 3)
 
 
-def calibrate(rows_path):
-    """Skeleton build: CH00 at her live seeds, skeleton turns 25/40/55 deg, per shot; measured yaw against turn."""
-    c = character("00"); cal = {}
+def calibrate(rows_path, cid="00"):
+    """Skeleton build: one character (CH00 by default) at her live seeds and her placement, skeleton turns 25/40/55 deg,
+    per shot; measured yaw against turn. Checked before it is written: see cal_check."""
+    c = character(cid); cal = {}
     for shot in ("face-34", "body-34"):
-        L = live(c, shot); place = S.placement(L["box"], shot, SIZE[shot]); pts = []
+        L = live(c, shot); place, rc = place_for(cid, L, shot); pts = []
         for t in (25.0, 40.0, 55.0):
             r = render(c, shot, f"cal-{int(t)}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
             y = None if r is None or r.get("yaw") is None else r["yaw"]
             pts.append([t, y]); print(json.dumps({"calibrate": shot, "turn": t, "yaw": y}), flush=True)
+        cal_check(f"CH{cid} {shot}", pts)
         good = [(t, y) for t, y in pts if y is not None]
-        if len(good) < 2:
-            sys.exit(f"FAIL LOUD: calibration {shot}: under two readable yaws {pts}")
         n = len(good); mx = sum(t for t, _ in good) / n; my = sum(y for _, y in good) / n
         a = sum((t - mx) * (y - my) for t, y in good) / sum((t - mx) ** 2 for t, _ in good); b = my - a * mx
         if abs(a) < 0.2:
             sys.exit(f"FAIL LOUD: calibration {shot}: the skeleton barely turns the head (slope {a:.2f}); {pts}")
         cal[shot] = {"points": pts, "a": round(a, 4), "b": round(b, 3),
-                     "turn_for_target": round((TARGET * (1 if a > 0 else -1) - b) / a, 1)}
-    CAL.write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
+                     "turn_for_target": round((TARGET - b) / a, 1), "live": L, "recrop": rc}
+    cal_path(cid).write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
+
+
+def cal_check(what, pts):
+    """Owner 2026-12-12: all three turns read; turn 25 reads at least 10 deg; 25 < 40 < 55. Flat or non-monotonic stops."""
+    ys = [y for _, y in pts]
+    if any(y is None for y in ys):
+        sys.exit(f"FAIL LOUD: calibration {what}: a turn read no yaw {pts}")
+    if ys[0] < CAL_MIN_25:
+        sys.exit(f"FAIL LOUD: calibration {what}: flat, turn 25 reads {ys[0]} (needs at least {CAL_MIN_25}); {pts}")
+    if not ys[0] < ys[1] < ys[2]:
+        sys.exit(f"FAIL LOUD: calibration {what}: non-monotonic {pts}")
 
 
 def turn_for(cal, shot, want):
-    """Skeleton turn for a measured yaw of `want` (signed)."""
-    return (want - cal[shot]["b"]) / cal[shot]["a"]
+    """Skeleton turn for a measured yaw of `want` (signed). Calibrated on positive turns; a negative target takes the
+    mirrored turn, -turn(|want|), since the skeleton for -t is the mirror image of the skeleton for t."""
+    s = 1.0 if want >= 0 else -1.0
+    return s * (abs(want) - cal[shot]["b"]) / cal[shot]["a"]
 
 
 def check_rows(rows_path):
@@ -171,7 +224,7 @@ def pair_row(rec):
 
 def run(rows_path):
     """rows_path is the cast held-count file: checked read-only at the start and the end, never written."""
-    cal = json.loads(CAL.read_text()); done = []; fails_in_a_row = 0
+    cal_for("00"); done = []; fails_in_a_row = 0
     PROWS = OUT / "pair_rows.jsonl"; cast_before = pathlib.Path(rows_path).read_bytes(); check_rows(rows_path)
     # resume: a pair whose record is already in pairs.jsonl is not rendered again
     have = {(r["character"], r["anchor"]): r for r in map(json.loads, LOG.open())} if LOG.exists() else {}
@@ -187,9 +240,10 @@ def run(rows_path):
             if fails_in_a_row >= 2:
                 print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
             continue
-        c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place = S.placement(L["box"], shot, (W, H))
+        cal = cal_for(cid); c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place, rc = place_for(cid, L, shot)
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
-        rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign}
+        rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
+               "calibration": cal_path(cid).name if cid in RECROP else CAL.name}
         # re-posed, one retry with the turn corrected
         t0 = t = turn_for(cal, shot, sign * TARGET); tries = []; retry = "not_needed"
         for k in (1, 2):
@@ -238,6 +292,8 @@ def run(rows_path):
         if matched and rp is not None and rp.get("yaw") is not None and matched["row"].get("yaw") is not None:
             rec["drop"] = round(matched["row"]["arc"] - rp["arc"], 3)
             rec["gain"] = round(abs(rp["yaw"]) - abs(matched["row"]["yaw"]), 1)
+        if matched and matched["row"].get("arc") is not None:
+            rec["offset"] = round(matched["row"]["arc"] - L["arc"], 3)   # the skeleton's own cost at the control's angle
         label(rec)
         rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and not rec["skeleton_confounded"]
                              and nk is not None)
@@ -246,12 +302,12 @@ def run(rows_path):
         row = pair_row(rec)
         with PROWS.open("a") as f:
             f.write(json.dumps(row) + "\n")
-        print(json.dumps({**{k: rec.get(k) for k in ("character", "anchor", "framing_matched", "drop", "gain", "prompt_shift",
+        print(json.dumps({**{k: rec.get(k) for k in ("character", "anchor", "framing_matched", "offset", "drop", "gain", "prompt_shift",
                                                      "prompt_confounded", "skeleton_confounded", "retry", "in_fit")},
                           "pair_state": row["state"]}), flush=True)
         done.append(rec)
-        if STOP_AFTER == f"CH{cid} {shot}":
-            print(f"PLANNED STOP after CH{cid} {shot} (owner: check CH02 before CH03); rerun to resume", flush=True); sys.exit(8)
+        if f"CH{cid} {shot}" in STOP_AFTER:
+            print(f"PLANNED STOP after CH{cid} {shot}; rerun to resume", flush=True); sys.exit(8)
         fails_in_a_row = 0 if matched else fails_in_a_row + 1
         if fails_in_a_row >= 2:
             print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
@@ -303,4 +359,4 @@ def run(rows_path):
 
 
 if __name__ == "__main__":
-    {"calibrate": calibrate, "run": run}[sys.argv[1]](sys.argv[2])
+    {"calibrate": calibrate, "run": run}[sys.argv[1]](*sys.argv[2:])
