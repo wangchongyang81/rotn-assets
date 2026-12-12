@@ -10,7 +10,8 @@ replaced render() whole, conversion included, and so passed a bug that the first
   heldstop  every re-posed anchor misses its identity bar: 8 of 8 held, the fit is still written, then exit 7
   resume    the first run is killed mid-pair; the rerun keeps the finished pairs and renders none of them again
   noturn    CH02's head ignores the skeleton in her pairs (yaw 5 whatever the turn; her calibration had turned): the correction retry would pass 1.5x the base
-            turn, so no retry ("cap"); both CH02 pairs are skeleton-confounded and out of the fit
+            turn): the retry re-draws at the same turn with a new seed and turns no more; both CH02 pairs are
+            skeleton-confounded and out of the fit
   stopafter ROTN_PAIRS_STOP_AFTER="CH00 body-34,CH02 body-34": exit 8 after two records; the rerun resumes and stops again
             after six
   calflat   CH00's body-34 head barely turns (2.0, 1.8, 2.2 at turns 25, 40, 50): the calibration stops before any pair, no calibration file
@@ -26,10 +27,13 @@ replaced render() whole, conversion included, and so passed a bug that the first
             offset, in the spread but not the new-scale pool, never in pair_rows or the held count
   bodyrule  CH01 and CH03 have no calibration of their own and CH00's body probes at 55 and 60 read 1.9 and 0.3: the
             three body pairs are skipped (listed in fit.json, never rendered); CH02's own passes and her body pair runs
-  probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
+  probe     body-34 probe at turns 50 and 60: 50 passes yaw and coverage (lives), 60 passes yaw and fails coverage (does not);
+            a later probe at 55 merges into the same file
 Every mode (but the calibration stops) also checks: CH02's face-34 skeleton is placed for a 0.22 face share (live 0.305;
 her body-34 0.214 is within 5% and left), her pairs use her own calibration (the fake turns her head 0.6 deg a degree,
-the others 0.8); CH03 (live yaw -20.2) takes the mirrored turn and lands at -37.5. The fake generator is mirror-symmetric.
+the others 0.8); CH03 (live yaw -20.2) takes the mirrored turn and lands at -33 (the target).
+Re-draw retry (owner, after run 8): band 30-38, target 33; a retry keeps the turn and takes the live seed + 1000; both draws
+are recorded, the pair uses the best in-band one and records the selection effect (heldstop: every pair re-draws). The fake generator is mirror-symmetric.
 In every mode the cast held-count file (CH09's two rows) must come out byte for byte unchanged."""
 import sys, types, json, pathlib, importlib, importlib.util, os
 MODE = sys.argv[1]
@@ -71,13 +75,15 @@ KILL_AT = [17] if MODE == "resume" else []   # the 17th render of the run (mid C
 def fake_anchors(c, shot, lab, env):
     tag = lab.split("/")[-1]; calls.append((c["id"], shot, tag))
     if KILL_AT and len(calls) - fake_anchors.cal_calls == KILL_AT[0]: KILL_AT.pop(); raise Killed()
-    r = fake_row(c, shot, tag, "ROTN_ANCHOR_POSE" in env)
+    r = fake_row(c, shot, tag, "ROTN_ANCHOR_POSE" in env, int(env["ROTN_ANCHOR_SEED"]))
     r["box"] = M(r["box"]); return r, MASTER[shot]
-def fake_row(c, shot, tag, posed):
+def fake_row(c, shot, tag, posed, seed=0):
     if not posed:   # no-skeleton control: drawn at the live angle; CH02 face-34's prompt moves identity by 0.08
         return {"arc": 0.62 + (0.08 if (c["id"], shot) == ("02", "face-34") else 0.01), "yaw": 9.0, "box": [430, 300, 600, 520]}
     t = fake_anchors.turn
-    yaw = ((0.6 if c["id"] == "02" else 0.8) * abs(t) + 2.0) * (1 if t >= 0 else -1)   # mirror-symmetric
+    slope = 0.6 if (c["id"] == "02" or shot == "body-34") else 0.8   # body at turn 50 lands at 32, inside the 30-38 band
+    redraw = seed >= 8000 and tag.startswith("reposed")   # a re-draw (live seed + 1000) lands 1 deg further
+    yaw = (slope * abs(t) + 2.0 + (1.0 if redraw else 0.0)) * (1 if t >= 0 else -1)   # mirror-symmetric
     if MODE == "noturn" and c["id"] == "02" and not tag.startswith("cal-"): yaw = 5.0   # her calibration turned; her pairs do not
     if c["id"] == "00" and shot == "body-34" and tag.startswith("cal-"):
         if MODE == "calflat": yaw = {"cal-25": 2.0, "cal-40": 1.8, "cal-50": 2.2}[tag]
@@ -86,7 +92,8 @@ def fake_row(c, shot, tag, posed):
     h = 220 * (framing_off if not tag.startswith("reposed") else 1.0)
     if MODE == "badframe" and not tag.startswith("reposed") and tag.endswith("-2"): h = 220 * 1.12  # rescale never fixes it
     arc = (0.72 - 0.005 * abs(yaw) if MODE == "heldstop" else 0.80 - 0.004 * abs(yaw)) - (0.02 if c["id"] == "03" else 0)
-    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h], "covered": round(0.73 - 0.006 * abs(t), 3) if MODE == "probe" else 0.6,
+    if redraw and MODE == "heldstop": arc += 0.01   # the re-draw reads a little higher: the selection effect
+    return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [430, 300, 600, 300 + h], "covered": round(0.76 - 0.006 * abs(t), 3) if MODE == "probe" else 0.6,
             "age_est": 33}
 orig_skel = P.S.skeleton
 def spy(t, place, shot, size):
@@ -100,13 +107,13 @@ cast = pathlib.Path("rows.jsonl"); cast.write_bytes((HERE.parents[3] / "handoff/
 before = cast.read_bytes()
 fake_anchors.cal_calls = 10 ** 9   # no kill while calibrating; set to the count once the calibrations are done
 if MODE == "probe":
-    P.probe(str(cast), "00", "body-34", "45", "50"); pr = json.loads(next(P.OUT.glob("probe-CH00-body-34-s7030-x0.833.json")).read_text())
+    P.probe(str(cast), "00", "body-34", "50", "60"); pr = json.loads(next(P.OUT.glob("probe-CH00-body-34-s7030-x0.833.json")).read_text())
     a, b = pr["probes"]; print("PROBE", a, b)
-    assert a["yaw_ok"] and a["coverage_ok"] and a["lives"] and a["gap"] == 13.5, a
-    assert b["yaw_ok"] and not b["coverage_ok"] and not b["lives"] and b["gap"] == 15.0, b
-    assert pr["living_turns"] == [45.0] and not P.CAL.exists() and cast.read_bytes() == before
+    assert a["yaw_ok"] and a["coverage_ok"] and a["lives"] and a["gap"] == 15.0, a
+    assert b["yaw_ok"] and not b["coverage_ok"] and not b["lives"] and b["gap"] == 18.0, b
+    assert pr["living_turns"] == [50.0] and not P.CAL.exists() and cast.read_bytes() == before
     P.probe(str(cast), "00", "body-34", "55"); pr = json.loads(P.probe_path("00", "body-34", 7030).read_text())
-    assert [x["turn"] for x in pr["probes"]] == [45.0, 50.0, 55.0], pr   # a later probe merges by turn, never overwrites
+    assert [x["turn"] for x in pr["probes"]] == [50.0, 55.0, 60.0], pr   # a later probe merges by turn, never overwrites
     print("OK probe | a turn that passes yaw and fails coverage does not live; no calibration written"); sys.exit(0)
 if MODE in ("calflat", "calnonmono"):
     try:
@@ -198,7 +205,7 @@ for r in recs:
         want = 50.0 if r["anchor"] == "body-34" else cal[r["anchor"]]["turn_for_target"]
         assert r["sign"] == -1 and r["live"]["yaw"] == -20.2 and abs(r["reposed"][0]["turn"] + want) < 0.06, r["reposed"][0]
         assert r["reposed"][0]["row"]["yaw"] < -30 and r["gain"] > 0, r
-        if r["anchor"] == "face-34": assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2, r
+        if r["anchor"] == "face-34": assert abs(r["reposed"][0]["row"]["yaw"] + P.TARGET) < 0.2, r
     assert "face_share" in r["live"] and "centre_share" in r["live"]
     if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
 want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8, "chars03": None, "carried": None, "bodyrule": None}[MODE]
@@ -207,10 +214,10 @@ if MODE == "nocal02":
 if MODE == "noturn":
     for r in recs:
         if r["character"] == "CH02":
-            assert r["retry"] == "cap" and len(r["reposed"]) == 1 and r["skeleton_confounded"] and not r["in_fit"], r
-            assert abs(r["retry_turn_wanted"]) > 1.5 * abs(r["reposed"][0]["turn"])
+            assert r["retry"] == "redraw" and len(r["reposed"]) == 2 and r["skeleton_confounded"] and not r["in_fit"], r
+            assert r["reposed"][0]["turn"] == r["reposed"][1]["turn"]   # a re-draw never changes the turn
         else:
-            assert r["retry"] == "not_needed" and not r["skeleton_confounded"] and r["in_fit"] == (r["prompt_shift"] <= 0.06)
+            assert r["retry"] == "not_needed" and not r["skeleton_confounded"] and r["in_fit"] == (r["prompt_shift"] <= 0.06), r
     assert [l["skeleton_confounded"] for l in fit["labels"]].count(True) == 2
 for r in recs:   # body pairs start at turn 50 (signed) and never go past it; face pairs from the calibration
     if r["anchor"] == "body-34":
@@ -230,15 +237,30 @@ for r in recs:   # size validation: control box height against the height the sk
     if MODE == "normal" and (r["character"], r["anchor"]) == ("CH02", "body-34"): assert r["size_ratio"] == round(220 / 328.7, 3), r
 if MODE == "normal":   # an in-band anchor over its bar but under the 0.45 coverage bar is held, not kept
     import copy; k = next(r for r in recs if P.pair_row(r)["state"] == "kept"); low = copy.deepcopy(k)
-    low["reposed"][-1]["row"]["covered"] = 0.40; assert P.pair_row(low)["state"] == "held" and not P.pair_row(low)["coverage_ok"]
+    P.chosen(low)["row"]["covered"] = 0.40; assert P.pair_row(low)["state"] == "held" and not P.pair_row(low)["coverage_ok"]
 if MODE == "stopafter": assert len(recs) == 6 and recs[-1]["character"] == "CH02" and recs[-1]["anchor"] == "body-34"
 assert code == want_code, (code, want_code)
 if fit and fit.get("respec"):
     rs = fit["respec"]; assert all(abs(x["drop_from_live"] - (-x["offset"] + x["drop"])) < 0.0015 for x in rs["pairs"]), rs
-    assert "rate_per_10" not in rs and rs["cast_rate_per_10"] is None and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
+    assert "rate_per_10" not in rs and rs["cast_rate_per_10"] == P.CAST_RATE_PER_10 == 0.032 and rs["rate_range_per_10"] == [rs["rate_min"], rs["rate_max"]]
     assert rs["new_scale_pairs_in_fit"] + rs["carried_pairs_in_fit"] == len(rs["pairs"])
     print("respec spread", rs["rate_min"], rs["rate_max"], "pooled new scale", rs["pooled_new_scale_per_10_not_a_rate"], "offset mean", rs["offset_mean"])
 if MODE == "heldstop": assert fit and fit["pairs_held"] == 8 and fit["held_stop"] and fit["in_fit"] == 7
+for r in recs:   # the re-draw: same turn, the live seed + 1000, both draws kept, the best in-band one used
+    tr = r["reposed"]; assert tr[0]["seed"] == r["live"]["seed"] and r.get("selected") is not None, r
+    if len(tr) == 2:
+        assert r["retry"] == "redraw" and tr[1]["turn"] == tr[0]["turn"] and tr[1]["seed"] == r["live"]["seed"] + 1000, tr
+        inb = [x for x in tr if x["in_band"]]
+        if inb: assert P.chosen(r)["row"]["arc"] == max(x["row"]["arc"] for x in inb), r
+        assert r["selection_effect"] == round(P.chosen(r)["row"]["arc"] - tr[0]["row"]["arc"], 3)
+    else:
+        assert r["retry"] == "not_needed" and r["selected"] == 0 and r["selection_effect"] == 0.0, r
+if MODE == "heldstop":   # every pair re-draws; the re-draw reads higher here, so it is the one used: a positive selection effect
+    assert all(len(r["reposed"]) == 2 for r in recs) and all(r["selected"] == 1 and r["selection_effect"] > 0 for r in recs
+                                                            if r["character"] != "CH02"), [(r["selected"], r["selection_effect"]) for r in recs]
+for r in recs:   # the offset bound: a control larger than asked bounds the cost from above
+    if r.get("size_ratio") is not None:
+        assert r["offset_bound"] == (None if r["size_ok"] else "upper" if r["size_ratio"] > 1 else "lower"), r
 if MODE == "bodyrule":   # body pairs only where her own calibration passes; no escalation
     assert [(r["character"], r["anchor"]) for r in recs] == [("CH00", "face-34"), ("CH01", "face-34"), ("CH02", "face-34"),
                                                              ("CH02", "body-34"), ("CH03", "face-34")], recs

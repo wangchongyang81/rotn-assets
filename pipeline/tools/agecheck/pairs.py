@@ -1,9 +1,10 @@
 """The eight re-pose pairs (handoff/PLAN-clothed.md step 5): skeleton build, then CH00-CH03, face-34 and body-34.
 
 Per pair, all at the live anchor's seed, with the shot's own prompt and lock, through anchors.py in lab mode:
-  re-posed   skeleton turned to the target (37.5 deg); one retry: if yaw misses 30-45 the turn is corrected
-             by the calibration; if yaw is in band but the arc is under its bar, the turn is eased 3 deg
-             toward the band's low end (a retry at the same seed and turn would draw the same image)
+  re-posed   skeleton turned to the target (33 deg; runs 1-8: 37.5); one retry if yaw misses 30-38 (runs 1-8: 30-45) or
+             the arc is under its bar: a re-draw at the same turn with a new seed (live seed + 1000). Both draws are
+             recorded; the pair uses the best in-band draw and records the selection effect. Runs 3-8 corrected or eased
+             the turn instead. Controls are rendered at the used draw's seed.
   frontal    skeleton at 0 deg with the re-posed skeleton's placement (framed to the re-posed frame);
              two tries, the second rescaled to the re-posed face box; then the fallback, a low-yaw
              skeleton (12 deg face, 30 deg body), two tries the same way
@@ -52,11 +53,20 @@ PY = sys.executable; HERE = pathlib.Path(__file__).resolve(); SCRIPTS = HERE.par
 OUT = ROOT / "pairs"; OUT.mkdir(parents=True, exist_ok=True)
 CAL = OUT / "calibration.json"; LOG = OUT / "pairs.jsonl"
 SIZE = {"face-34": (1024, 1280), "body-34": (1024, 1536)}
-BAND, TARGET = (30.0, 45.0), 37.5
+# owner (after run 8): yaw capped at 38 (past it CH00 read 0.538, CH01 0.484) and the target is 33, not mid-band (at 30
+# half the tries miss low and the retry overshoots onto the shelf). Was (30, 45) and 37.5 for runs 1-8.
+BAND, TARGET = (30.0, 38.0), 33.0
+# owner (after run 8): the cast rate is 0.032 per 10 deg, set from two new-scale face pairs (0.025, 0.032; 1.3x apart),
+# chosen because it is permissive: it over-predicts the drop below the target (CH01 lost 0.001 at 29.3 deg against a predicted
+# 0.094), and over-prediction lowers the control-based bar, so its errors are false keeps, not false holds that burn the
+# 11-stop. The model is linear and calibrated only at the target; the data is a shelf, then a cliff. It derives entirely
+# from pairs that were held.
+CAST_RATE_PER_10 = 0.032
+REDRAW_SEED_STEP = 1000   # the retry is a re-draw at the same turn with the live seed + this (owner, after run 8)
 # low-yaw fallback target per shot (owner 04:58): face 12 deg; body 30 deg, because on body-34 a 12 deg target maps to
 # turn 33, inside the step between turn 25 (-4.4) and turn 40 (30.5) where the small head ignores the skeleton
 LOW = {"face-34": 12.0, "body-34": 30.0}
-RETRY_CAP = 1.5   # owner 2026-12-12: a retry's turn may not exceed 1.5x the base turn; at the cap, no retry ("cap")
+RETRY_CAP = 1.5   # runs 3-8 only: a turn-correcting retry was capped at 1.5x the base turn ("cap"); the re-draw keeps the turn
 CARRIED = OUT / "carried.jsonl"   # pairs from an earlier skeleton scale: in the rate fit only (offsets provisional)
 STOP_AFTER = {x.strip() for x in os.environ.get("ROTN_PAIRS_STOP_AFTER", "").split(",") if x.strip()}   # planned stops (exit 8)
 RECROP = {"02": 0.22}   # owner 2026-12-12: CH02's skeleton drawn as for a face box of 0.22 of the frame height (live 0.305 face-34)
@@ -81,7 +91,7 @@ NOISE_DROP = 0.006   # owner (after run 7): a drop under this is inside the nois
 # is their base turn, and no retry may go past it.
 CAL_TURNS = {"face-34": (25.0, 40.0, 55.0), "body-34": (25.0, 40.0, 50.0)}
 BASE_TURN = {"body-34": 50.0}
-MAX_TURN = {"body-34": 50.0}
+MAX_TURN = {"body-34": 50.0}   # runs 6-8 only (a retry past it was refused); the re-draw never changes the turn
 COVERED = 0.45   # common.Outfit.COVERED, the outfit coverage bar a kept anchor must reach (loose read, as anchors.py)
 face = Face()
 
@@ -289,11 +299,29 @@ def check_rows(rows_path):
         print(r.stdout + r.stderr, flush=True); sys.exit(r.returncode)
 
 
+def offset_bound(rec):
+    """Owner (after run 8): a control that came out larger than asked reads high, so its offset is an upper bound on the
+    skeleton's cost (the true offset is at or below it); one that came out smaller gives a lower bound. None when the size
+    test passed (the offset is a value) or was not made."""
+    r = rec.get("size_ratio")
+    if r is None or rec.get("size_ok"):
+        return None
+    return "upper" if r > 1 else "lower"
+
+
+def chosen(rec):
+    """The re-posed draw the pair uses: the selected one (owner, after run 8: best in-band draw of two), else the last try
+    (records before the re-draw had no selection)."""
+    tr = rec["reposed"]
+    return tr[rec["selected"]] if rec.get("selected") is not None and tr else (tr[-1] if tr else None)
+
+
 def label(rec):
     """Skeleton-confounded: the re-posed render never turned (final |yaw| under the band), so the pair has no gain to
     measure, whatever its prompt shift. Non-monotonic: the retry asked for more turn and got less (or the other side)."""
     ys = [x["row"]["yaw"] for x in rec["reposed"] if x["row"] and x["row"].get("yaw") is not None]
-    rec["skeleton_confounded"] = bool(ys) and abs(ys[-1]) < BAND[0]
+    ch = chosen(rec); y = ch["row"]["yaw"] if ch and ch["row"] and ch["row"].get("yaw") is not None else None
+    rec["skeleton_confounded"] = bool(ys) and y is not None and abs(y) < BAND[0]
     tr = rec["reposed"]
     rec["non_monotonic"] = (len(tr) == 2 and len(ys) == 2 and abs(tr[1]["turn"]) > abs(tr[0]["turn"])
                             and (abs(ys[1]) < abs(ys[0]) or ys[1] * ys[0] < 0))
@@ -305,7 +333,7 @@ def pair_row(rec):
     """The pair's own re-posed anchor, scored under the flat rule for the record. It does NOT count toward the
     11-held stop (owner 04:58): a held pair still yields yaw and ArcFace and still enters the fit unless
     prompt-confounded, so it is a measurement, not a cast anchor. Written to pair_rows.jsonl, never the cast file."""
-    L = rec["live"]; rp = rec["reposed"][-1]["row"] if rec["reposed"] else None
+    L = rec["live"]; ch = chosen(rec); rp = ch["row"] if ch else None
     bar = round(max(FLOOR, L["arc"]), 3)
     base = {"character": rec["character"], "anchor": rec["anchor"], "rule": "pair", "counts_toward_held_stop": False,
             "in_fit": rec["in_fit"], "arc_live": L["arc"]}
@@ -355,9 +383,10 @@ def write_fit(done):
     for r in pool:
         if not r["in_fit"]:
             continue
-        ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
+        ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = chosen(r)["row"]; L = r["live"]
         per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
                     "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
+                    "offset_bound": None if r.get("carried") else offset_bound(r),
                     "skeleton_scale": r.get("skeleton_scale", 1.0), "carried": r.get("carried", False),
                     "size_floor_applied": r.get("size_floor_applied"),
                     "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
@@ -377,8 +406,10 @@ def write_fit(done):
         out["respec"] = {"rate_range_per_10": [min(rates), max(rates)],
                          "rate_range_new_scale_per_10": [min(nrates), max(nrates)] if nrates else None,
                          "new_scale_pairs_in_fit": len(new), "carried_pairs_in_fit": len(per) - len(new),
-                         "cast_rate_per_10": None,
-                         "cast_rate_note": "set by the owner from the new-scale pairs; not computed here",
+                         "cast_rate_per_10": CAST_RATE_PER_10,
+                         "cast_rate_note": "set by the owner (after run 8), not computed here: the largest new-scale face "
+                                           "rate, permissive; linear, calibrated only at the target and over-predicting "
+                                           "below it; derived entirely from held pairs",
                          "pooled_new_scale_per_10_not_a_rate": pooled(new),
                          "pooled_with_carried_per_10_floor": pooled(per),
                          "rate_min": min(rates), "rate_max": max(rates),
@@ -436,38 +467,31 @@ def run(rows_path):
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
                "calibration": cal_path(cid).name if (cid in RECROP or shot == "body-34") else CAL.name,
                "skeleton_scale": round(S.SCALE, 4)}
-        # re-posed, one retry with the turn corrected
-        t0 = t = sign * BASE_TURN[shot] if shot in BASE_TURN else turn_for(cal, shot, sign * TARGET)
+        # re-posed (owner, after run 8): the retry is a re-draw at the same turn with a new seed; a reseed, not a yaw effect.
+        # Both draws are recorded; the pair uses the best in-band draw (higher ArcFace), and the selection effect (its ArcFace
+        # minus the first draw's) is recorded beside it. Records before run 9 corrected or eased the turn instead.
+        t = sign * BASE_TURN[shot] if shot in BASE_TURN else turn_for(cal, shot, sign * TARGET)
         tries = []; retry = "not_needed"
-        for k in (1, 2):
-            r = render(c, shot, f"reposed-{k}", L["seed"], S.skeleton(t, place, shot, (W, H)))
-            tries.append({"turn": round(t, 1), "row": r})
-            if k == 2:
+        for k, sd in ((1, L["seed"]), (2, L["seed"] + REDRAW_SEED_STEP)):
+            r = render(c, shot, f"reposed-{k}", sd, S.skeleton(t, place, shot, (W, H)))
+            ok_yaw = r is not None and r.get("yaw") is not None and BAND[0] <= abs(r["yaw"]) <= BAND[1]
+            tries.append({"turn": round(t, 1), "seed": sd, "row": r, "in_band": ok_yaw})
+            if k == 1 and ok_yaw and r["arc"] >= max(FLOOR, L["arc"]):
                 break
-            if r is None or r.get("yaw") is None:
-                retry = "taken"; continue
-            if BAND[0] <= abs(r["yaw"]) <= BAND[1]:
-                if r["arc"] >= max(FLOOR, L["arc"]):
-                    break
-                if abs(r["yaw"]) - 3 < BAND[0]:
-                    retry = "band_edge"; break       # easing 3 deg would leave the band: one identity draw
-                t_new = t + (sign * (abs(r["yaw"]) - 3) - r["yaw"]) / cal[shot]["a"]
-            else:
-                t_new = t + (sign * TARGET - r["yaw"]) / cal[shot]["a"]
-            if abs(t_new) > RETRY_CAP * abs(t0):
-                retry = "cap"; rec["retry_turn_wanted"] = round(t_new, 1); break
-            if shot in MAX_TURN and abs(t_new) > MAX_TURN[shot]:
-                retry = "max_turn"; rec["retry_turn_wanted"] = round(t_new, 1); break   # past it the head snapped back
-            t = t_new; retry = "taken"
-        rec["retry"] = retry
-        rec["reposed"] = tries; rp = tries[-1]["row"]; rp_place = place
+            retry = "redraw" if k == 1 else retry
+        inb = [i for i, x in enumerate(tries) if x["in_band"]]
+        sel = max(inb, key=lambda i: tries[i]["row"]["arc"]) if inb else len(tries) - 1
+        rec["retry"] = retry; rec["reposed"] = tries; rec["selected"] = sel
+        a0, a1 = (tries[0]["row"] or {}).get("arc"), (tries[sel]["row"] or {}).get("arc")
+        rec["selection_effect"] = round(a1 - a0, 3) if a0 is not None and a1 is not None else None
+        rp = tries[sel]["row"]; rp_place = place; rp_seed = tries[sel]["seed"]
         # frontal control framed to the re-posed frame, then the low-yaw fallback
         ctl, matched = [], None
         if rp is not None and rp.get("box"):
             for kind, ang in (("frontal", 0.0), ("lowyaw", turn_for(cal, shot, sign * LOW[shot]))):
                 pl = rp_place
                 for k in (1, 2):
-                    r = render(c, shot, f"{kind}-{k}", L["seed"], S.skeleton(ang, pl, shot, (W, H)))
+                    r = render(c, shot, f"{kind}-{k}", rp_seed, S.skeleton(ang, pl, shot, (W, H)))   # the used draw's seed
                     ok, ratio, dy = (framed(rp["box"], r["box"], H) if r is not None and r.get("box") else (False, None, None))
                     ctl.append({"kind": kind, "turn": ang, "place": [round(v, 1) for v in pl], "row": r,
                                 "framed": ok, "height_ratio": ratio, "dy": dy})
@@ -499,6 +523,7 @@ def run(rows_path):
             rec["size_floor_applied"] = rec["size_ok"] and not rec["size_ratio_ok"]
         # the offset cannot separate the skeleton's cost from a size gain: it is valid only when the control landed at size
         rec["offset_provisional"] = not rec.get("size_ok", False)
+        rec["offset_bound"] = offset_bound(rec)
         label(rec)
         rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and not rec["skeleton_confounded"]
                              and nk is not None)
@@ -508,7 +533,8 @@ def run(rows_path):
         with PROWS.open("a") as f:
             f.write(json.dumps(row) + "\n")
         print(json.dumps({**{k: rec.get(k) for k in ("character", "anchor", "framing_matched", "offset", "drop", "gain", "prompt_shift",
-                                                     "prompt_confounded", "skeleton_confounded", "retry", "in_fit")},
+                                                     "prompt_confounded", "skeleton_confounded", "retry", "selected",
+                                                     "selection_effect", "in_fit")},
                           "pair_state": row["state"]}), flush=True)
         done.append(rec)
         if f"CH{cid} {shot}" in STOP_AFTER:
