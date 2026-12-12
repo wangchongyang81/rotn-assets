@@ -17,7 +17,9 @@ are set per character, seed and |turn| (in the turn's own direction). Usage: pyt
                 CH17 low peak, turn-back (CH13's shape); CH18 peaks past 60 and turns back under 30 at 78 (the hole the
                 third point closes); CH19 turns back from above the band; CH20 slow, under 30 at 60; CH21 unread at 60 and
                 78 (gate 0), not typed; CH22 over the cap at the calibration turn, turns; CH23 drops 0.5 at 78, inside the
-                tolerance, turns. A planned stop (ROTN_PROBE_UNTIL) before the first character exits 8 with nothing rendered
+                tolerance, turns. A planned stop (ROTN_PROBE_UNTIL) before the first character exits 8 with nothing rendered.
+                The first-point read at report (owner, 10:2x): CH22 cap; CH15-17 frontal (under 30 throughout); the
+                live CH16 and CH17 records cap, CH14 and CH15 frontal; retype reads PROBE log lines and summaries
 Every mode: no live anchor touched, CH09's two rows unchanged in any cast file used."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
 MODE = sys.argv[1]
@@ -210,6 +212,29 @@ if MODE == "probe3":
     assert sm["CH21"]["probe"]["gate"] == ["pass", "fail", "fail"] and ("21", 7021, 60.0) in deleted, sm["CH21"]
     assert "over_cap_at_calibration_turn" in sm["CH22"]["probe"]["flags"] and sm["CH23"]["probe"]["turn_back"] == [], sm["CH23"]
     assert all(r["installed"] is False for r in sm.values())
+    # owner (10:2x): the first-point read at report. Over 38 at the calibration turn: cap; bistable under 30 throughout: frontal
+    rep = {c: sm[c]["at_report"]["type"] for c in ids}
+    assert rep == {"CH14": "turns", "CH15": "frontal", "CH16": "frontal", "CH17": "frontal", "CH18": "bistable",
+                   "CH19": "bistable", "CH20": "bistable", "CH21": None, "CH22": "cap", "CH23": "turns"}, rep
+    assert sm["CH22"]["at_report"]["route"] == "ladder re-entry at a smaller turn", sm["CH22"]["at_report"]
+    # the live records (10:1x): CH16 and CH17 over the cap at the calibration turn; CH14 and CH15 under 30 throughout
+    live = {"CH14": [19.7, 19.6, 18.9], "CH15": [27.5, 23.8, 21.2], "CH16": [44.0, 64.0, 54.9], "CH17": [42.3, 57.5, 8.4]}
+    got = {c: TS.type_at_report(a) for c, a in live.items()}
+    assert {c: g["type"] for c, g in got.items()} == {"CH14": "frontal", "CH15": "frontal", "CH16": "cap", "CH17": "cap"}, got
+    assert got["CH16"]["why"] == "probe_over_cap_first_point_44" and got["CH17"]["hold_type"] == "hold:cap", got
+    assert TS.type_at_report([38.0, 40.0, 40.5])["type"] == "turns"       # 38 is in band: the bistable rule runs
+    assert TS.type_at_report([38.0, 31.0, 30.5])["type"] == "bistable"    # in band, then turns back: bistable
+    log = root / "probe-run.log"
+    log.write_text("".join(f'PROBE {json.dumps({"character": c, "bistable": True, "sub_shape": "x", "along": a})}\n'
+                           for c, a in live.items()) + "noise line\n")
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        TS.retype(str(TS.LOG), str(log))
+    rt = {r["character"]: r for r in map(json.loads, buf.getvalue().splitlines())}
+    assert rt["CH16"]["type"] == "cap" and rt["CH17"]["type"] == "cap" and rt["CH22"]["type"] == "cap", rt
+    assert rt["CH16"]["typed_by_probe"] == "bistable" and len(rt) == 10, rt   # CH14-17 from the log (read last) win
+    assert rt["CH14"]["type"] == "frontal" and rt["CH23"]["type"] == "turns", rt
     assert cast.read_bytes() == ch09, "the probe wrote to the cast file"
 if MODE == "summary":
     sweep("04", S); sweep("10", [44.7, 47.2, 49.7])

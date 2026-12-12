@@ -156,6 +156,52 @@ def classify(turns, a):
     return {**out, "bistable": True, "sub_shape": shape, "why": how}
 
 
+CAP_YAW = 38.0          # the band's top: a first point past it is an over-turner
+
+
+def type_at_report(a, info=None):
+    """Owner (10:2x): the first-point read, applied at report on data already taken (no render). The probe only goes up
+    from the calibration turn, so an over-turner is invisible to classify(): read the first point before it.
+    First point over 38: cap (over-turner, ladder re-entry at a smaller turn, not pose control). Otherwise classify()
+    decides; of its bistable results, those under 30 at every read point are frontal by yaw (the tripwire's read), the rest
+    bistable. Returns {"type": cap|frontal|bistable|turns|None, "hold_type", "why", "route"}."""
+    info = info if info is not None else classify([None, PROBE_MAX, PROBE_FAR], a)
+    if a[0] is not None and a[0] > CAP_YAW:
+        return {"type": "cap", "hold_type": "hold:cap", "why": f"probe_over_cap_first_point_{a[0]:g}",
+                "route": "ladder re-entry at a smaller turn"}
+    if info["bistable"] is None:
+        return {"type": None, "hold_type": None, "why": info["why"], "route": None}
+    if not info["bistable"]:
+        return {"type": "turns", "hold_type": None, "why": info["why"], "route": "ladder"}
+    rd = [x for x in a if x is not None]
+    if rd and max(rd) < PROBE_MIN_YAW:
+        return {"type": "frontal", "hold_type": "hold:frontal", "why": f"probe_frontal_peak_{max(rd):g}",
+                "route": "pose control (three-quarter reference)"}
+    return {"type": "bistable", "hold_type": "hold:bistable", "why": info["why"],
+            "route": "pose control (three-quarter reference)"}
+
+
+def retype(*paths):
+    """python turnsweep.py retype FILE...: type_at_report() over records already taken. FILE lines are either probe3
+    summaries (sweep.jsonl) or the run log's 'PROBE {json}' lines; the last record per character wins. Prints one JSON
+    line per character; writes nothing."""
+    last = {}
+    for p in paths:
+        for ln in open(p, encoding="utf-8", errors="replace"):
+            ln = ln.strip()
+            if ln.startswith("PROBE {"):
+                r = json.loads(ln[6:]); last[r["character"]] = (r["along"], r)
+            elif ln.startswith("{"):
+                r = json.loads(ln)
+                if r.get("kind") == "summary" and r.get("stage") == "probe3":
+                    last[r["character"]] = (r["probe"]["along"], r)
+    for ch, (a, r) in last.items():
+        t = type_at_report(a)
+        print(json.dumps({"character": ch, "along": a, "typed_by_probe": "bistable" if r.get("bistable") else
+                          "turns" if r.get("bistable") is False else None, "sub_shape": r.get("sub_shape"),
+                          **{k: t[k] for k in ("type", "hold_type", "why", "route")}}), flush=True)
+
+
 def sweep_turns(t0, a0, a60):
     """The full sweep's three turns at the draw-2 seed, centred on the probe's estimate of the turn at 33: between the probe's
     two points when 33 lies past the first (a straight line through both), else proportional through the origin from the
@@ -215,7 +261,7 @@ def probe_only(cid):
     return write_summary({"kind": "summary", "stage": "probe3", "character": f"CH{cid}", "anchor": SHOT, "probe": info,
                           "bistable": info["bistable"], "sub_shape": info["sub_shape"], "how": info["why"],
                           "route": "pose control (three-quarter reference)" if info["bistable"] else None,
-                          "installed": False})
+                          "at_report": type_at_report(a, info), "installed": False})
 
 
 def probe_run(*cids):
@@ -243,4 +289,4 @@ def run(*specs):
 
 
 if __name__ == "__main__":
-    {"run": run, "probe": probe_run}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "probe": probe_run, "retype": retype}[sys.argv[1]](*sys.argv[2:])
