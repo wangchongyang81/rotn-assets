@@ -25,11 +25,15 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - **idcheck.py:** accepted True (body, expression, neck and age all ok). Neck 0.556 against the 0.68 cap.
 - Resume check: the rerun printed "16 checkpointed (d04e5b3e…); skipped". PASS.
 
-**Keep decision: HELD, not installed.**
-- Three conditions: gate 0 on all four A frames (pass); face model ≥ 28; verify locked and idcheck accepted (pass).
-- Face model: the mean is 30.0, but frame 3q-1013 reads 27.
-- Read as a mean, all three pass. Read per frame, the face-model condition fails.
-- The order says "only if", and step 6 reads per frame. The live CH16 lock (`work/16-bhavani/lora/rotn16.safetensors`) is untouched. The lab lock stays on the volume with its sha in the manifest, pending the owner's reading.
+**Keep decision: not installed yet; it needs a both_neg baseline (owner, 2026-12-12).**
+- The 27 is a 3q frame. 3q frames are frontal and unreliable until the re-pose, so it is the weakest frame to hold on, and it does not decide.
+- The gap: A (lock + both_neg) 30.0 against D (lock + live slot) 27.5 shows the **prompt** adds 2.5. It does not show the **lock** adds anything.
+- **The test, the same rule as the pilot:** score CH16's live lock under both_neg (column C), same four frames and seeds.
+  - Live + both_neg ≥ 30.0: the lock is prompt-sufficient. The throwaway stays discarded and that is logged.
+  - Live + both_neg < 30.0: the throwaway lock is installed and the margin is logged.
+- Queued on the pod as `logs/retrain/c16.sh` (TAG `live16-C`). It runs when the pilot finishes and frees the GPU: CH09 is training now, and a concurrent render risks it.
+- **Identity on the throwaway is marginal either way:** hero ArcFace 0.53 against the 0.50 bar, min 0.523. Recorded beside the decision.
+- The live CH16 lock (`work/16-bhavani/lora/rotn16.safetensors`, dated Dec 10) is untouched until then.
 
 ## Measured durations (file mtimes)
 
@@ -44,3 +48,4 @@ Highest ViT under-20 read on A: frame 0.0556, face crop 0.0459. nsfw ≤ 0.0046,
 - **verify + idcheck: 23.4 minutes measured.** This replaces the 35-minute guess.
 - Scoring one lock (verify, idcheck and the frames) takes 25.4 minutes.
 - The whole throwaway took 67 minutes, about $0.81 at $0.72/h.
+- **Checks for the pilot's two locks: about 47 minutes** (2 × 23.4).

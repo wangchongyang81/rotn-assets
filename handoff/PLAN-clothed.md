@@ -254,7 +254,7 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
   - Their bar is `live value − rate × yaw gain`. The rate is the measured slope if the measurement adopts an allowance, otherwise 0.002 per degree (the 0.02-per-10° threshold).
   - Neither is in the first eight, so the rate exists before they render.
   - If either is held on the flat rule before the allowance is set, it is re-run under the allowance, not logged held.
-  - **Proposed lower stop, pending owner:** neither bar goes below 0.50, `verify.py`'s HERO bar. Without a stop, a large yaw gain could carry the bar well under any identity check in the repo.
+  - **Lower stop 0.50, adopted (owner, 2026-12-12).** It is `verify.py`'s existing HERO bar. Where the stop and the allowance disagree, **the higher bar wins**. With a 15° allowance: CH27 0.523 − 0.030 = 0.493, so the stop binds at 0.50; CH14 0.539 − 0.030 = 0.509, so the allowance gives 0.509.
 - Close to the floor, kept and not excepted: CH07 face-34 0.554, CH33 body-34 0.555, CH29 body-34 0.557.
 
 **The yaw/ArcFace conflict: resolved by measurement, not by relaxing (owner, 2026-12-12).** ArcFace is trained mostly on frontal faces, and every live counterpart is near-frontal (that is the defect), so rule 3 may penalise the turn itself.
@@ -262,8 +262,9 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 - **The first eight re-posed anchors:** CH00, CH01, CH02 and CH03, both three-quarter anchors each (cast order among the 29 two-anchor characters; CH14 and CH27 are not among them).
 - **Each pair:** the re-posed anchor against its live counterpart, same character, same seed (the live anchor's seed), same lock. Recorded per pair: live yaw, re-posed yaw, yaw gain; live ArcFace, re-posed ArcFace, ArcFace drop.
   - The re-pose also carries the both_neg prompt, so one render per pair at the same seed, same prompt and no skeleton is added as a control. It splits the prompt's effect on ArcFace from the pose's. Reported beside the pair; the decision uses the pair, as ordered.
+  - **Prompt-confounded pairs are excluded (owner, 2026-12-12).** If the control's ArcFace differs from the live counterpart's by more than 0.02, the prompt alone has moved identity. That pair is reported as prompt-confounded and left out of the fit. If that leaves fewer than eight in the fit, the count is reported with the result.
 - **The test:** a least-squares fit of drop on yaw gain over the eight.
-  - **Tracks:** slope above 0.002 per degree (0.02 per 10°) **and** Pearson r ≥ 0.62 (one-sided p < 0.05 at n = 8). Then rule 3 gets a **yaw allowance**: the anchor's bar is `live ArcFace − slope × yaw gain`. The 0.55 floor stays absolute, and the measured rate is logged.
+  - **Tracks:** slope above 0.002 per degree (0.02 per 10°) **and** Pearson r ≥ 0.62 (one-sided p < 0.05 at n = 8). Then rule 3 gets a **yaw allowance**: the anchor's bar is `live ArcFace − slope × yaw gain`. The 0.55 floor stays absolute (the higher bar wins), and the measured rate is logged.
   - **Uncorrelated** (r < 0.62): rule 3 stands as written, and a drop is a real identity regression. Logged.
   - **Correlated but at or under 0.002 per degree:** rule 3 stands; the rate is logged as within tolerance.
   - The target (rule 2) is not adjusted by this test.
