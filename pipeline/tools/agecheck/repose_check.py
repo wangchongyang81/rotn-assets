@@ -22,7 +22,9 @@ States:
 held and held_skipped both count toward the stop: the 11th stops the run (exit 3).
 Phase count (owner, after the probe): a row with a "phase" field is a planned draw and is set aside from the 11-held
 count. Each phase stops on its own at its 3rd hold:identity row (exit 3): the bar check the guard exists for. Cap and
-frontal holds after a planned draw are expected, log a next aim, and do not stop it.
+frontal holds after a planned draw are expected, log a next aim, and do not stop it. hold:likeness (owner, after phase 7:
+in band, coverage under 0.45) is held and counts as held, but not toward the 3-identity stop. A likeness row out of band
+or at coverage 0.45 or more fails loudly (exit 2).
 Re-entry (owner, 08:4x): a later row for the same character and anchor must name the row it replaces ("replaces": its
 line number); only the latest row counts, and each replacement is logged. A repeat without "replaces" fails loudly.
 A missing or unknown rule, state or field, a bar that does not match its rule, or a state that does not
@@ -83,8 +85,10 @@ for n, line in enumerate(open(sys.argv[1]), 1):
         turned, cleared = band[0] <= abs(yaw) <= band[1], arc >= bar and r.get("gate_ok") is True and cov_ok
         if state == "kept" and not (turned and cleared): fail(f"{who}: kept but yaw {yaw} / arc {arc} vs bar {bar:.3f}"
                                                             + ("" if cov_ok else f" / coverage under {COVERED}"))
-        if r.get("hold_type") not in (None, "hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped", "hold:bistable"):
+        if r.get("hold_type") not in (None, "hold:cap", "hold:frontal", "hold:identity", "hold:likeness", "hold:draw-unstable", "hold:skipped", "hold:bistable"):
             fail(f"{who}: hold_type {r.get('hold_type')!r}")
+        if r.get("hold_type") == "hold:likeness" and not (state == "held" and turned and r.get("covered", 1.0) < COVERED):
+            fail(f"{who}: hold:likeness needs a held row in band with coverage under {COVERED} (yaw {yaw}, coverage {r.get('covered')})")
         if r.get("hold_reason") not in (None, "draw_unstable", "mean_of_three_under_bar", "over_cap_after_reaim", "under_band_after_reaim", "bistable_no_bracket", "bistable_under_15_no_sweep"): fail(f"{who}: hold_reason {r.get('hold_reason')!r}")
         if state == "held" and cleared and turned and r.get("hold_reason") != "draw_unstable": fail(f"{who}: held but it clears its bar")
         if state == "frontal" and (turned or abs(yaw) > band[1]): fail(f"{who}: frontal but yaw {yaw} is not under {band[0]:g}")
@@ -110,5 +114,6 @@ for n, line in enumerate(open(sys.argv[1]), 1):
 print(f"held so far: {len(held)} of the 10 allowed")
 for ph in sorted({v[0] for v in phase_held.values()}):
     rows = [v for v in phase_held.values() if v[0] == ph]
-    ident = sum(1 for v in rows if v[1] == "hold:identity")
-    print(f"phase {ph}: {len(rows)} held, {ident} hold:identity of the {PHASE_IDENTITY_STOP} that stop it")
+    ident = sum(1 for v in rows if v[1] == "hold:identity"); like = sum(1 for v in rows if v[1] == "hold:likeness")
+    print(f"phase {ph}: {len(rows)} held, {ident} hold:identity of the {PHASE_IDENTITY_STOP} that stop it"
+          + (f", {like} hold:likeness (not counted)" if like else ""))

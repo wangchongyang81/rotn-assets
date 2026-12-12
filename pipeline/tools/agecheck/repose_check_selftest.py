@@ -42,4 +42,31 @@ held = [row(character=f"CH{n:02d}", arc=0.50, state="held") for n in range(4, 15
 code, out = check(held); assert code == 3 and "STOP: 11 anchors held" in out, out
 legacy = json.loads((HERE.parents[2] / "handoff/agecheck/run2/repose_rows.jsonl").read_text().splitlines()[0])
 assert check([legacy, k])[0] == 0
-print("OK repose_check control rules | floor binds under control 0.656 | cap 38 | coverage | stop at 11")
+# hold:likeness (owner, after phase 7): in band, coverage under 0.45; held, but not toward a phase's 3-identity stop
+like = [row(character=f"CH{n:02d}", arc=0.57, covered=0.40, state="held", hold_type="hold:likeness", phase="ladder7")
+        for n in (16, 19, 31)]
+code, out = check(like); assert code == 0 and "phase ladder7: 3 held, 0 hold:identity of the 3 that stop it, 3 hold:likeness (not counted)" in out, out
+ident = [row(character=f"CH{n:02d}", arc=0.50, state="held", hold_type="hold:identity", phase="ladder7") for n in (16, 19, 31)]
+code, out = check(ident); assert code == 3 and "phase ladder7: 3 hold:identity" in out, out
+code, out = check(ident[:2] + like[2:]); assert code == 0 and "2 hold:identity of the 3 that stop it, 1 hold:likeness" in out, out
+code, out = check([row(arc=0.50, covered=0.40, state="held", hold_type="hold:likeness")]); assert code == 0, out   # arc under too
+code, out = check([row(arc=0.57, covered=0.50, state="held", hold_type="hold:likeness")]); assert code == 2 and "hold:likeness needs" in out, out
+code, out = check([row(arc=0.57, covered=0.40, yaw=40.0, state="held", hold_type="hold:likeness")]); assert code == 2 and "hold:likeness needs" in out, out
+# the retype of the real cast file after phase 7: CH26 and CH21 to hold:likeness, CH09's lines untouched, re-run a no-op
+import hashlib, shutil
+RT = HERE / "retype_likeness.py"; src = HERE.parents[2] / "handoff/agecheck/run2/ladder/rows-after-phase7.jsonl"
+p = pathlib.Path(tempfile.mkdtemp()) / "rows.jsonl"; shutil.copy(src, p); before = p.read_bytes()
+r = subprocess.run([sys.executable, str(RT), str(p), "CH26", "CH21"], capture_output=True, text=True); assert r.returncode == 0, r.stderr
+assert "CH26: row 27 hold:identity -> hold:likeness" in r.stdout and "arc under the bar as well" in r.stdout and "CH21: row 40" in r.stdout, r.stdout
+after = p.read_bytes(); assert after.split(b"\n")[:2] == before.split(b"\n")[:2]
+assert hashlib.sha256(b"\n".join(after.split(b"\n")[:2]) + b"\n").hexdigest()[:8] == "1ba4743f"
+diff = [i + 1 for i, (x, y) in enumerate(zip(before.split(b"\n"), after.split(b"\n"))) if x != y]; assert diff == [27, 40], diff
+out = subprocess.run([sys.executable, str(RC), str(p)], capture_output=True, text=True).stdout
+assert "phase ladder6: 2 held, 1 hold:identity of the 3 that stop it, 1 hold:likeness (not counted)" in out, out[-400:]
+assert "phase ladder7: 3 held, 0 hold:identity of the 3 that stop it, 1 hold:likeness (not counted)" in out, out[-400:]
+r = subprocess.run([sys.executable, str(RT), str(p), "CH26", "CH21"], capture_output=True, text=True)
+assert r.returncode == 0 and p.read_bytes() == after and r.stdout.count("already hold:likeness") == 2, r.stdout
+r = subprocess.run([sys.executable, str(RT), str(p), "CH10"], capture_output=True, text=True)
+assert r.returncode != 0 and "FAIL LOUD: CH10" in r.stderr and p.read_bytes() == after, r.stderr   # a cap hold is not likeness
+print("OK repose_check control rules | floor binds under control 0.656 | cap 38 | coverage | stop at 11"
+      " | likeness held, not toward the identity stop | retype CH26, CH21")

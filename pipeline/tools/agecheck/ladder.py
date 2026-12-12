@@ -44,8 +44,9 @@ pair exists (pairs/pairs.jsonl), read at the ladder's own turn (the pair's draws
 turns; one turn only counts within 0.5 deg). If two of the first three anchors this process renders read more than 3 deg
 under the pair: stop, exit 10 (the ladder under-turns; the rate is re-derived before more anchors run). The miss from
 the 33 target is logged for every anchor. Hold types (owner, 07:57), on every hold row: hold:cap (over 38),
-hold:frontal (under 30 after the correction), hold:identity (in band, under the bar, or the mean of three under it, or
-coverage), hold:draw-unstable, and hold:skipped (held_skipped). All count toward the 8; the stop at 8 breaks down by
+hold:frontal (under 30 after the correction), hold:likeness (in band, coverage under 0.45; owner, after phase 7),
+hold:identity (in band, under the bar, or the mean of three under it), hold:draw-unstable, and hold:skipped
+(held_skipped). hold:likeness is not hold:identity: it does not count toward a phase's 3-identity stop. All count toward the 8; the stop at 8 breaks down by
 type. Tripwire: 3 hold:frontal in the first five anchors from CH04 (the re-aim restart): stop, exit 11, report and wait.
 Guard 7: a re-aimed turn under 20 is floored at 20. Guard 8: draw 1's yaw unreadable: a reseed at the same turn,
 logged unreadable, no re-aim. Rows log every draw's turn and aim, and the re-aimed turn. Inert from 07:50 (owner): no new-scale pair remains for any anchor still to
@@ -79,7 +80,7 @@ RETYPE = ["04", "10"]   # owner (09:0x): swept bistable; out of the ladder, not 
                         # hold:bistable on the pose-control route (it replaces the old row; the count does not change)
 # the frontal tripwire reads the first five anchors this process renders (on the 08:4x restart: CH03, CH04, CH10, CH11, CH12)
 # on the 09:2x resume the window's last three slots: CH12, CH13, CH14 (CH03 and CH11 rendered in run 4)
-PHASE_IDENTITY_STOP = 3     # owner (phase count): a phase stops at its 3rd hold:identity row
+PHASE_IDENTITY_STOP = 3     # owner (phase count): a phase stops at its 3rd hold:identity row (hold:likeness excluded)
 TRIP_N, TRIP_FRONTAL = 3, 3   # 3 hold:frontal in those: report and wait (exit 11), before the hold stop
 # Owner (11:3x), ladder phase 6: no rebuild; the ladder takes the 15 the probe typed ladder or cap, in this order, at the
 # turns of probe-retype-final.jsonl (turn_for_33). Draw 1 skipped; draw 2 at the live seed + 1000 at the planned turn (a
@@ -206,7 +207,11 @@ def hold_type(row):
         return "hold:cap"
     if y < P.BAND[0]:
         return "hold:frontal"
-    return "hold:draw-unstable" if row.get("hold_reason") == "draw_unstable" else "hold:identity"
+    if row.get("hold_reason") == "draw_unstable":
+        return "hold:draw-unstable"
+    if row.get("covered") is not None and row["covered"] < P.COVERED:   # owner (after phase 7): in band, coverage under
+        return "hold:likeness"                                         # 0.45; not counted toward the 3-identity stop
+    return "hold:identity"
 
 
 def hold_breakdown(rows):

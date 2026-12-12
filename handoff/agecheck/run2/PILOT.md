@@ -1690,3 +1690,20 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
     there is no turn to re-aim. Retyped hold:likeness in the next commit.
   - CH22, hold:cap, row 41: next aim 42.76 (mean of three 41.9 at 44.27).
 - Not run in phase 7: CH01 (exhausted, three draws all at 52.0) and CH26 (parked). Neither has a route.
+
+### hold:likeness (owner, after phase 7)
+
+- New hold type: a held row in band (30-38) with coverage under 0.45. It counts as held (the 63-anchor count is
+  unchanged) but not toward a phase's 3-identity stop. In ladder.py (hold_type, typed when the row is written) and
+  repose_check.py (accepted; a likeness row out of band or at coverage 0.45 or more fails loudly; the phase line
+  shows likeness apart).
+- Retyped by retype_likeness.py (only the latest row changes; CH09's lines byte-identical; re-run a no-op):
+  - CH21, row 40: yaw 34.3, arc 0.647 over 0.55, coverage 0.371.
+  - CH26, row 27: yaw -32.4, coverage 0.382, and arc 0.537 under its 0.55 bar; the row carries arc_under_bar true,
+    so the arc miss stays on the record.
+- Counts after the retype: ladder6 2 held, 1 hold:identity (CH01), 1 likeness (CH26). ladder7 3 held, 0
+  hold:identity, 1 likeness (CH21). Cast file 14 held of 63.
+- Git copy: ladder/rows-after-retype.jsonl. The volume's cast file is not retyped yet (no pod): the first step at the
+  next pod-up is retype_likeness.py on /workspace/rotn/pairs/rows.jsonl CH26 CH21, then the CH09 hash.
+- Tests: all 18 ladder modes (new: phase7like, three likeness holds and no stop), all 12 turnsweep modes,
+  repose_check_selftest (likeness held and not counted; identity still stops at 3; the retype on the real file).
