@@ -44,6 +44,9 @@ python ladder_selftest.py normal|heldstop|resume
             CH20 on in PHASE6 order, then the re-aims CH18 36.53, CH30 60 (clamped from 64.74, logged), CH21 34.71 last,
             each at live seed + 1000 and replacing its phase-6 row; CH27 (kept) not re-aimed; all land at 33, all kept
   phase6btrip the rerun, CH20, CH23 and CH01 read frontal: 3 hold:frontal in the first 5 the rerun renders (exit 11)
+  phase7    (owner, 14:1x) six re-aims from the real cast file after phase 6b (35 lines): CH16, 31, 19, 10, 21, 22 in
+            order, each replacing its held row; CH22 three draws, the rest one at the phase-6 seed; CH01 and CH26 not run
+  phase7trip phase 7, CH16, CH31 and CH19 read frontal: 3 hold:frontal in the first 5 (exit 11)
   phase6ident the same, CH18, CH21 and CH27 fall far under their controls: the 3rd hold:identity of the phase stops it
             (repose_check exit 3) after CH27; the 10 earlier held rows do not count toward it
   Old modes run with the probe off (PROBE_FROM 99), the five-anchor tripwire window and the stop at 8, as written.
@@ -78,7 +81,7 @@ spec = importlib.util.spec_from_file_location("pairs", str(HERE.parent / "pairs.
 P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P); sys.modules["pairs"] = P
 spec = importlib.util.spec_from_file_location("ladder", str(HERE.parent / "ladder.py"))
 LD = importlib.util.module_from_spec(spec); spec.loader.exec_module(LD)
-if MODE not in ("probe", "resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip"): LD.PROBE_FROM, LD.TRIP_N, LD.HOLD_REPORT = 99, 5, 8   # the old modes, as written
+if MODE not in ("probe", "resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip"): LD.PROBE_FROM, LD.TRIP_N, LD.HOLD_REPORT = 99, 5, 8   # the old modes, as written
 calls = []
 def fake_anchors(c, shot, lab, env):
     tag = lab.split("/")[-1]; seed = int(env["ROTN_ANCHOR_SEED"]); posed = "ROTN_ANCHOR_POSE" in env
@@ -100,11 +103,12 @@ def fake_anchors(c, shot, lab, env):
     if MODE == "reaim" and cid in K and tag.startswith("draw"):
         yaw = K[cid] * t + (8.0 if cid == "13" and tag == "draw-2" else -6.0 if cid == "33" and tag == "draw-2" else 0.0) * (1 if t >= 0 else -1)
     if MODE == "resume12" and cid in ("12", "13"): yaw = 0.3 * t
-    if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip") and tag.startswith("draw"):   # every planned turn lands at 33
+    if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip") and tag.startswith("draw"):   # every planned turn lands at 33
         yaw = 33.0 * (1 if t >= 0 else -1)
         if MODE == "phase6hold" and cid == "16": yaw = 41.0 * (1 if t >= 0 else -1)   # the origin bracket overshoots
         if cid == "23" and tag == "draw-2": return None, (1536, 1920)                   # gate 0: a reseed at + 2000
         if MODE == "phase6btrip" and cid in ("20", "23", "01"): yaw = 20.0 * (1 if t >= 0 else -1)   # frontal
+        if MODE == "phase7trip" and cid in ("16", "31", "19"): yaw = 20.0 * (1 if t >= 0 else -1)   # frontal
     if MODE == "probe":
         if cid == "15" and tag.startswith("probe") and abs(t) == 60: return None, (1536, 1920)   # gate 0 turns it down
         if cid == "17" and tag == "draw-2": return None, (1536, 1920)
@@ -128,9 +132,10 @@ P.calibrate(str(cast)); n_cal = len(calls)
 if MODE == "resume12":
     cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/ladder/rows-after-run4.jsonl").read_bytes())
     assert cast.read_bytes().startswith(ch09)
-if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip"):   # the real cast file after run 5: 17 lines, 10 held
+if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip"):   # the real cast file after run 5: 17 lines, 10 held
     cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/ladder"
-                      / ("rows-after-phase6.jsonl" if MODE.startswith("phase6b") else "rows-after-run5.jsonl")).read_bytes())
+                      / ("rows-after-phase6b.jsonl" if MODE.startswith("phase7") else "rows-after-phase6.jsonl" if MODE.startswith("phase6b")
+                         else "rows-after-run5.jsonl")).read_bytes())
     assert cast.read_bytes().startswith(ch09)
 if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladder's at its turn
     t = P.turn_for(P.cal_for("00"), "face-34", P.TARGET)
@@ -142,7 +147,7 @@ if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladd
 code = None
 if MODE == "reenter": LD.LIMIT = 9
 try:
-    LD.run_phase(str(cast)) if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip") else LD.run(str(cast))
+    LD.run_phase7(str(cast)) if MODE.startswith("phase7") else LD.run_phase(str(cast)) if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip") else LD.run(str(cast))
 except SystemExit as e:
     code = e.code
 if MODE == "resume":
@@ -176,7 +181,7 @@ if MODE == "reenter":
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
 assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows) - sum(1 for r in rows if r.get("replaces")), "a row written twice"
-for r in (rows[2:] if MODE not in ("resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip") else []):   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
+for r in (rows[2:] if MODE not in ("resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip") else []):   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
     if r["state"] in ("held", "held_skipped"):
         assert r.get("hold_type") in ("hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped",
                                       "hold:bistable"), r
@@ -380,6 +385,40 @@ if MODE.startswith("phase6b"):   # the rerun (owner, 12:5x)
             and "phase ladder6:" not in chk.stdout, chk.stdout[-500:]   # CH01, CH10 and the three re-aims; no phase hold left
     else:
         assert code == 11 and order == ["20", "23", "01"], (code, order)
+        assert all(r["hold_type"] == "hold:frontal" for r in new), new
+if MODE.startswith("phase7"):   # phase 7 (owner, 14:1x)
+    import subprocess as sp
+    chk = sp.run([sys.executable, str(HERE.parent / "repose_check.py"), str(cast)], capture_output=True, text=True)
+    order = list(dict.fromkeys(c for c, t, _ in calls[n_cal:] if t.startswith("draw")))
+    new = [json.loads(l) for l in open(cast)][35:]   # the rows this run wrote
+    if MODE == "phase7":
+        want = ["16", "31", "19", "10", "21", "22"]
+        assert code is None and order == want and [r["character"][2:] for r in new] == want, (code, order)
+        assert all(r["state"] == "kept" and r["reaim7"] and r["phase"] == "ladder7" and r["replaces"] for r in new), new
+        old = {r["character"]: r for r in LD.latest_rows(HERE.parents[3] / "handoff/agecheck/run2/ladder/rows-after-phase6b.jsonl")}
+        for r in new:
+            cid = r["character"][2:]; plan = LD.PHASE7[want.index(cid)]
+            d = [x for x in calls[n_cal:] if x[0] == cid and x[1].startswith("draw")]
+            if cid == "22":
+                assert [x[1:] for x in d] == [("draw-1", 7022), ("draw-2", 8022), ("draw-3", 9022)] and r["judged_on"] == "mean_of_3", d
+            else:
+                assert [x[1:] for x in d] == [("draw-2", 8000 + int(cid))], d          # the phase-6 draw's seed, live + 1000
+            assert abs(abs(r["turn"]) - plan[1]) < 0.06 and r["plan"]["note"] == LD.REAIM7_NOTE[cid], r
+            assert (r["turn"] < 0) == (old[r["character"]]["draw_turns"][0] < 0), (cid, r["turn"])   # each keeps its side
+            assert r.get("age_pass_first", False) == (cid in LD.AGE_FIRST), r
+            ctl = [x for x in calls[n_cal:] if x[0] == cid and x[1].startswith(("frontal", "lowyaw"))]
+            assert ctl and ctl[0][1] == "frontal-1" and all(x[2] == r["seed"] for x in ctl), ctl
+        assert not {c for c, t, _ in calls[n_cal:]} & {"01", "26"}, "CH01 or CH26 ran"
+        n0 = sp.run([sys.executable, str(HERE.parent / "repose_check.py"), str(HERE.parents[3] / "handoff/agecheck/run2/ladder/rows-after-phase6b.jsonl")],
+                    capture_output=True, text=True).stdout.count("REPLACES")
+        assert chk.returncode == 0 and chk.stdout.count("REPLACES") == n0 + 6 and "held so far: 9 of" in chk.stdout \
+            and "phase ladder6: 2 held, 2 hold:identity" in chk.stdout and "phase ladder7:" not in chk.stdout, chk.stdout[-500:]
+        try:   # a rerun resumes: nothing left to draw
+            n1 = len(calls); LD.run_phase7(str(cast)); assert len(calls) == n1, "a rerun drew again"
+        except SystemExit as e:
+            raise AssertionError(f"rerun exit {e.code}")
+    else:
+        assert code == 11 and order == ["16", "31", "19"], (code, order)
         assert all(r["hold_type"] == "hold:frontal" for r in new), new
 if MODE == "diagstop":
     assert code == 10 and set(by) == {"CH00", "CH01"}, (code, set(by))
