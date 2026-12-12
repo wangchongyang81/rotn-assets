@@ -625,3 +625,34 @@ Laughter is held by every one of the six. The prerequisite in "Expression bar de
 - **Caveat, CH08.** Most of her live renders read under 0.50 against her own references. **Identity blocks her independently of the expression bar**, so her expression count of 1 says as much about identity as about expressions.
 - **CH33** stays an open owner decision. It does not block the pairs: she is not among CH00 to CH03.
 - **New pod:** the skeleton build, then the eight pairs. Its hourly price is stated before it is created.
+
+## Skeleton build and pair runner (bc3e1ef), ready for the new pod
+
+**Code:**
+- **`pipeline/scripts/skeleton.py`**: synthetic OpenPose skeletons. A 3D keypoint template, in adult head-unit proportions, is turned about the vertical axis: the head by the yaw, the body by 0.7 of it. Turned-away ear and eye points are dropped, and it is drawn as `posed.py` draws.
+  - Placement comes from the live anchor's face box. Two skeletons with the same placement are framed alike by construction; that is how the frontal control is framed to the re-posed frame.
+- **`anchors.py`**: two switches for **lab single-shot trials only**, `ROTN_ANCHOR_POSE` (an OpenPose ControlNet first pass) and `ROTN_ANCHOR_SEED` (one try at a given seed).
+  - It refuses to run with either switch unless a lab folder and a single shot are named.
+  - Everything else is the shot's own: prompt (both_neg via `subject`), negative, lock weight, refine pass, gate 0, and the yaw and arc readout.
+  - Lab rows also record the face box.
+- **`pipeline/tools/agecheck/pairs.py`**:
+  - `calibrate` is the skeleton build: CH00 face-34 and body-34 at her live seeds, skeleton turns of 25, 40 and 55°, fitted to measured yaw. It fails loudly if the skeleton barely turns the head (slope under 0.2).
+  - `run` does the eight pairs. Every render goes through `anchors.py`. Each re-posed anchor's row goes into the held-count file, and `repose_check.py` runs after every pair.
+- **Self-tests without a GPU** (`skeleton_selftest.py`, and `pairs_selftest.py` with a fake renderer and the real `repose_check.py`):
+  - normal: 8 pairs, 38 renders; the simulated prompt shift on CH02 face-34 is excluded;
+  - fallback: the 12° low-yaw control frames after two frontal misses;
+  - badframe: stops with exit 4 after two consecutive framing failures.
+
+**Amendments made in the build, flagged for the owner:**
+1. **Framing match, horizontal part dropped.** It is face-box height within 5% and face-box vertical centre within 5%. A face box's horizontal centre moves with the yaw itself (about 120 px at 37° on a close-up), so it measures the turn, not the framing. The horizontal placement is fixed by construction.
+2. **The identity retry eases the turn by 3°** toward the band's low end, at the same seed. A retry at the same seed and turn would draw the same image.
+3. **Low-yaw fallback angle:** the skeleton turn that the calibration maps to a measured 12°, not 12° of skeleton.
+
+**OPEN, OWNER DECISION: how the eight pair anchors count toward the 11-held stop.**
+- `pairs.py` writes each re-posed anchor's row under the **flat** rule, because no rate exists before the fit.
+- The four characters' live anchors are near-frontal, so on the flat rule most re-posed anchors are likely to be **held**. With CH09's two `held_skipped`, **eight held makes 10 of 10**, and the first held anchor after them (anchor 9 or later) would stop the run at once.
+- The plan re-scores CH14 and CH27 under the allowance rather than logging them held. It says nothing for the first eight.
+- **Options:**
+  - count the first eight as scored (the code as written);
+  - or log them pending, and re-score them under the fitted rule (cast_allowance if the fit adopts one) before they count.
+- This does not block the pairs themselves; at most 10 can be held in this run.
