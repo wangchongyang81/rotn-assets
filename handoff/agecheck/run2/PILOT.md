@@ -1441,3 +1441,5 @@ Cost: the ladder ran 10.7 minutes, 9 renders at about 59 s each (8.9 GPU minutes
   - Locks unchanged (68 files: inode, links, size, mtime, sha). Stray writes: none.
   - The cast file's first two rows still hash 1ba4743f.
   - Data: ladder/ladder-run3.jsonl, rows-after-run3.jsonl, timing-run3.jsonl (all three runs, 30 renders, 29.3 GPU minutes), ladder-run3.log.
+- **Owner's cause split of the 8** (08:30): pose-side 3 (CH03 cap, CH04 frontal, CH10 cap); lock-side 2 (CH07, CH08); gate-side 2 (CH09 twice, skipped); likeness-genuine 1 (CH06, 35.8 at 0.521).
+  - One number against it: CH08's control read 0.606, 0.056 above the floor, not at or under it. Only CH07's (0.514) is under. CH08 lost 0.15 to the pose; that she is lock-side rests on her record (most of her renders under 0.50), not on the control.
