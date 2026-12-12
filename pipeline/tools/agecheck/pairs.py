@@ -6,7 +6,7 @@ Per pair, all at the live anchor's seed, with the shot's own prompt and lock, th
              toward the band's low end (a retry at the same seed and turn would draw the same image)
   frontal    skeleton at 0 deg with the re-posed skeleton's placement (framed to the re-posed frame);
              two tries, the second rescaled to the re-posed face box; then the fallback, a low-yaw
-             skeleton at 12 deg, two tries the same way
+             skeleton (12 deg face, 30 deg body), two tries the same way
   noskel     no skeleton: the prompt control
 Face boxes are read on the 1.5x masters and converted to the skeleton canvas (to_canvas) before any use.
 Framing match (frontal against re-posed): face-box height within 5% and face-box vertical centre within 5% of
@@ -15,8 +15,10 @@ with yaw itself, so it is not used.
 Measures: drop = frontal arc - re-posed arc; gain = |re-posed yaw| - |frontal yaw|.
 Prompt-confounded (left out of the fit): |noskel arc - live arc| > 0.06.
 Fit: least squares of drop on gain over the pairs left in; "tracks" = slope > 0.002 per degree and r >= 0.62.
-Stops: two consecutive pairs failing the framing match (exit 4); repose_check.py exit 2 or 3 (passed on).
-Every re-posed anchor's row is appended to the held-count file and checked by repose_check.py at once.
+Stops: two consecutive pairs failing the framing match (exit 4); six or more of the eight held (exit 7, after the fit).
+Each pair's re-posed anchor is scored under the flat rule into pair_rows.jsonl, for the record only: the pairs do not
+count toward the 11-held stop (owner 04:58) and the cast held-count file is only read. Pre-registered stop: six or more
+of the eight held (or held_skipped) -> exit 7 after the fit, before anchor 9. A rerun resumes from pairs.jsonl.
 
   calibrate  python pairs.py calibrate <rows.jsonl>
   run        python pairs.py run <rows.jsonl>   (needs the calibration file)
@@ -32,7 +34,11 @@ PY = sys.executable; HERE = pathlib.Path(__file__).resolve(); SCRIPTS = HERE.par
 OUT = ROOT / "pairs"; OUT.mkdir(parents=True, exist_ok=True)
 CAL = OUT / "calibration.json"; LOG = OUT / "pairs.jsonl"
 SIZE = {"face-34": (1024, 1280), "body-34": (1024, 1536)}
-BAND, TARGET, LOW = (30.0, 45.0), 37.5, 12.0
+BAND, TARGET = (30.0, 45.0), 37.5
+# low-yaw fallback target per shot (owner 04:58): face 12 deg; body 30 deg, because on body-34 a 12 deg target maps to
+# turn 33, inside the step between turn 25 (-4.4) and turn 40 (30.5) where the small head ignores the skeleton
+LOW = {"face-34": 12.0, "body-34": 30.0}
+HELD_STOP = 6   # pre-registered (owner 04:58): six or more of the eight pairs held -> the fit fails as a whole; stop before anchor 9
 FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
 PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34")]
 face = Face()
@@ -69,6 +75,9 @@ def render(c, shot, tag, seed, pose=None):
     env.pop("ROTN_ANCHOR_POSE", None)
     if pose is not None:
         p = cdir(c, *lab.split("/")) / "pose.png"; pose.save(p); env["ROTN_ANCHOR_POSE"] = str(p)
+    stale = cdir(c, *lab.split("/")) / "anchors-partial.json"
+    if stale.exists():   # an earlier run's row must never stand in for a render gate 0 emptied
+        stale.unlink()
     t0 = time.time()
     row, master_size = _anchors(c, shot, lab, env)
     with (OUT / "timing.jsonl").open("a") as f:
@@ -123,15 +132,47 @@ def turn_for(cal, shot, want):
 
 
 def check_rows(rows_path):
+    """repose_check.py on the cast held-count file, read only (the pairs never write to it)."""
     r = subprocess.run([PY, str(HERE.parent / "repose_check.py"), str(rows_path)], capture_output=True, text=True)
-    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "", flush=True)
+    print("cast held-count file:", r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "", flush=True)
     if r.returncode:
         print(r.stdout + r.stderr, flush=True); sys.exit(r.returncode)
 
 
+def pair_row(rec):
+    """The pair's own re-posed anchor, scored under the flat rule for the record. It does NOT count toward the
+    11-held stop (owner 04:58): a held pair still yields yaw and ArcFace and still enters the fit unless
+    prompt-confounded, so it is a measurement, not a cast anchor. Written to pair_rows.jsonl, never the cast file."""
+    L = rec["live"]; rp = rec["reposed"][-1]["row"] if rec["reposed"] else None
+    bar = round(max(FLOOR, L["arc"]), 3)
+    base = {"character": rec["character"], "anchor": rec["anchor"], "rule": "pair", "counts_toward_held_stop": False,
+            "in_fit": rec["in_fit"], "arc_live": L["arc"]}
+    if rp is None or rp.get("yaw") is None:
+        return {**base, "state": "held_skipped",
+                "reason": "gate 0 kept no re-posed render" if rp is None else "no single face read on the re-posed render"}
+    yaw = rp["yaw"]; turned = BAND[0] <= abs(yaw) <= BAND[1]
+    state = "kept" if turned and rp["arc"] >= bar else "held" if turned or abs(yaw) > BAND[1] else "frontal"
+    return {**base, "state": state, "yaw": yaw, "yaw_live": L["yaw"], "arc": rp["arc"], "bar": bar, "gate_ok": True}
+
+
 def run(rows_path):
+    """rows_path is the cast held-count file: checked read-only at the start and the end, never written."""
     cal = json.loads(CAL.read_text()); done = []; fails_in_a_row = 0
+    PROWS = OUT / "pair_rows.jsonl"; cast_before = pathlib.Path(rows_path).read_bytes(); check_rows(rows_path)
+    # resume: a pair whose record is already in pairs.jsonl is not rendered again
+    have = {(r["character"], r["anchor"]): r for r in map(json.loads, LOG.open())} if LOG.exists() else {}
+    have_rows = {(r["character"], r["anchor"]) for r in map(json.loads, PROWS.open())} if PROWS.exists() else set()
     for cid, shot in PAIRS:
+        if (f"CH{cid}", shot) in have:
+            rec = have[(f"CH{cid}", shot)]
+            if (rec["character"], shot) not in have_rows:
+                with PROWS.open("a") as f:
+                    f.write(json.dumps(pair_row(rec)) + "\n")
+            print(f"RESUMED CH{cid} {shot} from pairs.jsonl (not rendered again)", flush=True)
+            done.append(rec); fails_in_a_row = 0 if rec["framing_matched"] else fails_in_a_row + 1
+            if fails_in_a_row >= 2:
+                print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
+            continue
         c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place = S.placement(L["box"], shot, (W, H))
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign}
@@ -152,7 +193,7 @@ def run(rows_path):
         # frontal control framed to the re-posed frame, then the low-yaw fallback
         ctl, matched = [], None
         if rp is not None and rp.get("box"):
-            for kind, ang in (("frontal", 0.0), ("lowyaw", turn_for(cal, shot, sign * LOW))):
+            for kind, ang in (("frontal", 0.0), ("lowyaw", turn_for(cal, shot, sign * LOW[shot]))):
                 pl = rp_place
                 for k in (1, 2):
                     r = render(c, shot, f"{kind}-{k}", L["seed"], S.skeleton(ang, pl, shot, (W, H)))
@@ -178,21 +219,11 @@ def run(rows_path):
         rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and nk is not None)
         with LOG.open("a") as f:
             f.write(json.dumps(rec) + "\n")
-        # the anchor's own row, flat rule (the rate does not exist before the fit)
-        bar = round(max(FLOOR, L["arc"]), 3)
-        if rp is None or rp.get("yaw") is None:
-            row = {"character": f"CH{cid}", "anchor": shot, "rule": "flat", "state": "held_skipped", "arc_live": L["arc"],
-                   "reason": "gate 0 kept no re-posed render" if rp is None else "no single face read on the re-posed render"}
-        else:
-            yaw = rp["yaw"]; turned = BAND[0] <= abs(yaw) <= BAND[1]
-            state = "kept" if turned and rp["arc"] >= bar else "held" if turned or abs(yaw) > BAND[1] else "frontal"
-            row = {"character": f"CH{cid}", "anchor": shot, "rule": "flat", "state": state, "arc_live": L["arc"],
-                   "yaw": yaw, "yaw_live": L["yaw"], "arc": rp["arc"], "bar": bar, "gate_ok": True}
-        with open(rows_path, "a") as f:
+        row = pair_row(rec)
+        with PROWS.open("a") as f:
             f.write(json.dumps(row) + "\n")
-        print(json.dumps({k: rec.get(k) for k in ("character", "anchor", "framing_matched", "drop", "gain", "prompt_shift",
-                                                   "prompt_confounded", "in_fit")}), flush=True)
-        check_rows(rows_path)
+        print(json.dumps({**{k: rec.get(k) for k in ("character", "anchor", "framing_matched", "drop", "gain", "prompt_shift",
+                                                     "prompt_confounded", "in_fit")}, "pair_state": row["state"]}), flush=True)
         done.append(rec)
         fails_in_a_row = 0 if matched else fails_in_a_row + 1
         if fails_in_a_row >= 2:
@@ -211,7 +242,17 @@ def run(rows_path):
             out["why_no_fit"] = "the gains (or the drops) do not vary across the pairs in the fit"
     else:
         out["why_no_fit"] = f"{len(fit)} pair(s) in the fit; two or more are needed"
+    states = [json.loads(l)["state"] for l in PROWS.open()]
+    held = sum(st in ("held", "held_skipped") for st in states)
+    out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held
+    out["held_stop"] = held >= HELD_STOP
     (OUT / "fit.json").write_text(json.dumps(out, indent=1)); print("FIT", json.dumps(out), flush=True)
+    if pathlib.Path(rows_path).read_bytes() != cast_before:
+        sys.exit("FAIL LOUD: the cast held-count file changed during the pairs")
+    check_rows(rows_path)
+    if held >= HELD_STOP:
+        print(f"STOP: {held} of {len(states)} pairs held (pre-registered stop at {HELD_STOP}): the fit fails as a whole; "
+              "report before anchor 9", flush=True); sys.exit(7)
 
 
 if __name__ == "__main__":

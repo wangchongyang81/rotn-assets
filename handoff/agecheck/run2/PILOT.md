@@ -699,3 +699,38 @@ CH00 at her live seeds (7010 face, 7040 body). Measured yaw by skeleton turn:
 - `pairs/calibration.json` is in the repo.
 
 The eight pairs started 04:48:55, with `rows.jsonl` holding CH09's two `held_skipped` rows.
+
+## Owner orders 04:58, and what the code did
+
+**HELD STOP: the eight pairs do not count.** Correction to the premise that the code already worked this way: at 4d74262 it did not.
+- Each pair's re-posed anchor went into the **cast** held-count file under the flat rule. CH00 face-34 went in as held: "held so far: 3 of the 10 allowed".
+- The 11-held stop **could not fire within the eight**: CH09's 2 plus 8 is at most 10, and the stop is the 11th. But every held pair would have counted against anchor 9 onward.
+- What was true then and is still true: a held pair still yields yaw and ArcFace, and `in_fit` never looks at the held state. It needs only a framed control, no prompt confound, and a no-skeleton render.
+- **Changed:** pair rows now go to `pairs/pair_rows.jsonl` with `rule: pair` and `counts_toward_held_stop: false`. The cast file is only read: by repose_check at the start and the end, and checked byte for byte unchanged.
+- **Reason:** a pair is a measurement of what the turn costs. It is not a cast anchor up for deployment. Its re-posed render exists to be compared against its own control. Counting it held would let the instrument that sets the rate also spend the stop that the rate is meant to govern.
+- CH00 face-34's row was taken back out of the pod's cast file, which is again CH09's two rows, byte-identical to `repose_rows.jsonl`.
+
+**Separate stop, pre-registered:** six or more of the eight pairs held (`held` or `held_skipped`) means the fit fails as a whole.
+- It is checked after the fit is written, so the fit is never cut short.
+- Exit 7: stop before anchor 9 and report.
+
+**Body-34 fallback raised to a 30° target** (turn about 40, above the step, already in band). The face fallback stays at 12° (turn about 13); face-34 has no step.
+
+**First face-34 pair (CH00), the top-of-curve check:**
+- The re-posed try at turn 50.7 read **39.0°**, which is not under 30. The mapping holds at the top, so no re-calibration.
+- Its arc was 0.577, under its bar of 0.646 (her live arc). The identity retry eased the turn to 46.3: yaw 35.2, arc 0.577 again.
+- Frontal control at turn 0: framed on the first try (height ratio 0.992, offset 0.006), yaw 1.7, arc **0.650**, which reproduces her live 0.646.
+- No-skeleton render: arc 0.628, a prompt shift of minus 0.018 (inside 0.06).
+- **Drop 0.073 over a gain of 33.5°**, in the fit. As a pair row it is **held** (turned, identity under the bar), and it does not count.
+
+**Order of events:**
+- The run was stopped at 04:54:38, inside CH00 body-34's re-posed renders and before any of its controls, so the new body fallback applies to every body pair.
+- Locks unchanged at the stop.
+- The run resumes from `pairs.jsonl`: CH00 face-34 is kept and not rendered again. The two body-34 re-posed renders from the stopped run are set aside.
+- `render()` now deletes any old `anchors-partial.json` before each call, so no earlier row can stand in for a render that gate 0 emptied.
+
+**Self-test lesson:** fakes belong at the process boundary, never inside the code under test.
+- The first `pairs_selftest.py` replaced `render()` whole, and so replaced the master-to-canvas box conversion along with the anchors.py subprocess. It passed a bug that the first pod run found in three renders.
+- The fake now replaces only `_anchors`, the anchors.py subprocess, and returns what anchors.py writes (master-pixel boxes, master size). Everything pairs.py does after that runs for real.
+- Five modes: normal, fallback (low-yaw turns asserted per shot), badframe (exit 4), heldstop (8 of 8 held, fit written, exit 7), and resume (killed mid-pair, rerun, no finished pair rendered again).
+- Every mode asserts that the cast file is unchanged and that the pair rows do not count.
