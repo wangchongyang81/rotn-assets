@@ -38,8 +38,9 @@ way beside it. The first locks hold a smile and a laugh: their sets were nine te
 STAGE-AWARE (owner, 2026-12-12 03:55, see stage.py): HELD applies where the live lock is a stage-2 lock.
 Where the live lock is still the first (v1) lock, the new lock must hold no fewer than the live lock,
 with no tolerance and no floor of HELD. HELD is not lowered for stage 2.
-ROTN_IDCHECK_LIVE=1 measures only the live lock's expressions (the same renders and reads as the
-check) into idset/expr-live.json and exits: the measured live count the v1 rule needs.
+ROTN_IDCHECK_LIVE=<file.json> measures only the live lock's expressions (the same renders and reads
+as the check), writes that file and nothing else (no folder is made under work/, no line goes to her
+log), and exits: the measured live count the v1 rule needs. It installs nothing.
 
 The neck check asks: does the lock draw her neck in proportion? Eight figures standing to the camera
 with their arms down are rendered with the first lock and with the new one, same seeds, and each
@@ -100,12 +101,15 @@ HELD = stage.HELD  # stage 2 only; v1 lives get the no-regression rule (stage.py
 AGE_MORE = 0.25   # see the age check below
 STILL_HER = 0.50  # the lock test's bar against the hero, for all 34 (the owner, 2026-12-10 21:40 UTC)
 c = character(sys.argv[1]); t0 = time.time()
+LIVE_OUT = os.environ.get("ROTN_IDCHECK_LIVE"); LIVE_ONLY = bool(LIVE_OUT)
+def wpath(*parts):
+    """cdir without making folders in live-only mode: that mode writes nothing under work/."""
+    return ROOT / "work" / f"{c['id']}-{c['name'].lower()}" / pathlib.Path(*parts) if LIVE_ONLY else cdir(c, *parts)
 CLOSE = set_bars(c)[0]      # the close-up bar her face set was built to
-live = cdir(c, "lora") / f"{c['trigger']}.safetensors"; new = cdir(c, "lora2") / f"{c['trigger']}.safetensors"
+live = wpath("lora") / f"{c['trigger']}.safetensors"; new = wpath("lora2") / f"{c['trigger']}.safetensors"
 # The first lock, for comparison: where a retrained lock was accepted before (the pilot's 18), it is the -v1 file.
-v1 = cdir(c, "lora") / f"{c['trigger']}-v1.safetensors"; first = v1 if v1.exists() else live
+v1 = wpath("lora") / f"{c['trigger']}-v1.safetensors"; first = v1 if v1.exists() else live
 V1_LIVE = stage.live_is_v1(live, v1)   # decided before any install below creates a -v1 file
-LIVE_ONLY = bool(os.environ.get("ROTN_IDCHECK_LIVE"))
 DRY = os.environ.get("ROTN_IDCHECK_DRY"); LAB = os.environ.get("ROTN_LAB")
 if LAB and not DRY:
     DRY = str(cdir(c, "lab", LAB, "lora") / f"{c['trigger']}.safetensors")
@@ -113,13 +117,13 @@ if DRY:
     new = pathlib.Path(DRY)
 if not LIVE_ONLY and not new.exists():
     sys.exit("no retrained lock; run verify.py with ROTN_STAGE=2 first")
-where = cdir(c, "lab", LAB) if LAB else cdir(c, "idset"); tag = f"lab-{LAB}-" if LAB else ""
-proof = cdir(c, "lab", LAB, "proof") if LAB else cdir(c, "idset", "proof")
+where = wpath("lab", LAB) if LAB else wpath("idset"); tag = f"lab-{LAB}-" if LAB else ""
+proof = wpath("lab", LAB, "proof") if LAB else wpath("idset", "proof")
 pipe = load_sdxl(); refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 gate, face, shape, reader = Gate(), Face(wide=True), Shape(), Reader()
 hero_emb = face.embed(hero_face(c, face))[0]
 refs = {}       # her kept images of each expression, as further references for "still her"
-for q in sorted(cdir(c, "idset", "expr").glob("*-expr-*.png")):
+for q in sorted(wpath("idset", "expr").glob("*-expr-*.png")):
     e = face.embed(Image.open(q))
     if e is not None:
         refs.setdefault(q.stem.split("-expr-")[1].rsplit("-", 1)[0], []).append(e[0])
@@ -209,8 +213,8 @@ if LIVE_ONLY:
            "rule": stage.expr_rule(V1_LIVE), "lock": str(live),
            "lock_sha256": hashlib.sha256(live.read_bytes()).hexdigest(), "expressions": x_live,
            "minutes": round((time.time() - t0) / 60, 1)}
-    (cdir(c, "idset") / "expr-live.json").write_text(json.dumps(out, indent=1))
-    log(c, f"idcheck live-only: {out['stage']} live lock holds {len(h_live)} of {len(EXPR)} ({', '.join(h_live) or 'none'})")
+    pathlib.Path(LIVE_OUT).write_text(json.dumps(out, indent=1))
+    print(f"idcheck live-only {c['id']}: {out['stage']} live lock holds {len(h_live)} of {len(EXPR)} ({', '.join(h_live) or 'none'})")
     sys.exit(0)
 for stale in proof.glob("*"):
     stale.unlink()

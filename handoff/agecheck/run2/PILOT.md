@@ -450,3 +450,44 @@ Not decided here. Until the owner decides, the bar stands as coded.
 - Her anchors stay `held_skipped`, 2 of the 10 allowed. Their reason now reads "older-base rebuild, an age job only".
 
 **CH18.** Refused on expressions (4 to 2) under the v1 rule, and blocked on age anyway (`age_ok` false, `idset/check.json`). The refusal changes nothing for her, but the rule governs.
+
+## Pilot done (03:56 UTC): nothing deploys, the pilot closes, the 31 are not run
+
+**CH33** (stage-2 live lock). Each result is a four-frame mean: front and 3q at seeds 1038 and 1538, run by the old `verdict.py`.
+- **The bar, C (live lock with both_neg): 24.5.** Frames 25 / 27 / 23 / 23; front spread 2, 3q spread 0.
+- **pilot-A (pilot lock with both_neg): 23.25.** Frames 23 / 24 / 24 / 22; front spread 1, 3q spread 2. Does not clear 24.5.
+- **pilot-Ashape: 23.0.** Frames 24 / 23 / 22 / 23; front spread 1, 3q spread 1. Does not clear 24.5.
+- **The shape-word rule is not triggered:** neither column clears. Ashape against A is −0.25, inside the spread.
+- **pilot-D (pilot lock with the live slot):** 25, 21, 22, 22.
+  - Front 1538 read **21 and failed gate 0**. It was never written to disk: the folder holds three frames and `scores.json`. Nothing to delete.
+  - That makes CH33 the only character this run with a frame under the gate.
+- **Age verdict:** the lock does not beat C. It loses about 1.3 years against her own both_neg baseline. **Retrain adds nothing.**
+- **Second failure, on a second gate: identity.** `verify.py` is **not locked**: hero 0.499 against the 0.50 HERO bar (best epoch 6, mean 0.768, min 0.641, 10 faces).
+  - Her live stage-2 lock: hero 0.509, mean 0.792, min 0.688 (`verify2`).
+  - So `idcheck.py` never ran, and **her expressions were not measured**. Her expression bar is still 5 (stage 2), but it was never reached.
+- **Flag: the prompt fix is NOT sufficient for CH33.** Her both_neg baseline is 24.5, under the task's 28. "Prompt fix sufficient" holds for CH09 (31.75), not for her. She needs another route (an older-base rebuild, as CH09 and CH11) or an owner decision. Her 24.5 is below the 28–31 band that a documented residual covers, so a residual cannot close her.
+- The scoring frames used the final epoch (`lora-33.safetensors`): verify did not lock, so no best epoch was chosen.
+
+**CH16: live lock with both_neg, L = 32.0.**
+- Frames: front 1013 30, front 1513 35, 3q 1013 27, 3q 1513 36. **Front spread 5, 3q spread 9**, the widest spread in this run.
+- Every frame passed gate 0; highest under-20 read 0.027 (frame) / 0.091 (face crop).
+- The decision line:
+
+  "CH16 live + both_neg 32.0 (frames 30/35/27/36) vs throwaway 30.0: live at or above → DISCARDED, prompt-sufficient; expressions 3 → 6 (throwaway accepted) — FLAG: the age rule discarded a lock that fixes a separate failure (live fails the 5-expression bar)"
+
+- Note: under the v1 rule decided at 03:55, her live 3 is no longer a failing count. The throwaway's 6 would be a gain, not a repair.
+- The live lock clears by 2.0, but one 3q frame reads 27.
+
+**Installs: none.** CH09 is discarded (age), CH33 does not deploy (age and identity), and CH16 is discarded (age). The rule "no install before the proof frame" holds trivially. The live locks are untouched.
+
+**Close.** "Retrain adds nothing" (as pre-registered). The pilot is closed, and **the 31-lock run is not started**.
+- Cost avoided, from CH16's measured throwaway (67 min, about 0.81 dollars a lock): 31 locks would take about 35 GPU-hours, about 25 dollars at 0.72 dollars an hour.
+
+**CH33 cost, measured:**
+- training 02:32 to 03:13 (41 min; four saves 10 minutes apart);
+- verify 03:46 to 03:52 (6.5 min);
+- idcheck none;
+- frames 03:52 to 03:56 (4 min).
+- Total about 52 min, **about 0.62 dollars**.
+
+**Whole pilot:** throwaway 16, pilot 09 and pilot 33, from the first training to PILOT DONE at 03:56:26.
