@@ -157,28 +157,54 @@ def classify(turns, a):
 
 
 CAP_YAW = 38.0          # the band's top: a first point past it is an over-turner
+BAND_LO = 30.0          # the band's floor
+CAL_TURN_POD = 42.18    # the calibration turn on the pod (every probe3 tag so far reads t42.18): retype's default
 
 
-def type_at_report(a, info=None):
-    """Owner (10:2x): the first-point read, applied at report on data already taken (no render). The probe only goes up
-    from the calibration turn, so an over-turner is invisible to classify(): read the first point before it.
-    First point over 38: cap (over-turner, ladder re-entry at a smaller turn, not pose control). Otherwise classify()
-    decides; of its bistable results, those under 30 at every read point are frontal by yaw (the tripwire's read), the rest
-    bistable. Returns {"type": cap|frontal|bistable|turns|None, "hold_type", "why", "route"}."""
-    info = info if info is not None else classify([None, PROBE_MAX, PROBE_FAR], a)
-    if a[0] is not None and a[0] > CAP_YAW:
-        return {"type": "cap", "hold_type": "hold:cap", "why": f"probe_over_cap_first_point_{a[0]:g}",
-                "route": "ladder re-entry at a smaller turn"}
+def turn_for_33(points):
+    """Owner (10:3x), guard 3: aim between the bracketing turns; the proportional form is a fallback, not the rule.
+    points: [(|turn|, along)] at one seed, unread points left out. The origin (0, 0) is the first point, so interpolating
+    from it to the first read is the proportional form, used only when that pair is the bracket. Order: (1) the second read
+    lower than the first and the pair straddles 33: between those two (an inverted curve, CH19); (2) the first adjacent
+    pair by turn that straddles 33: between those two; (3) none: None. Returns (turn, how, pair)."""
+    rd = sorted((abs(t), a) for t, a in points if t is not None and a is not None)
+    st = lambda p, q: (p[1] - P.TARGET) * (q[1] - P.TARGET) <= 0 and p[1] != q[1]
+    at = lambda p, q: round(p[0] + (P.TARGET - p[1]) * (q[0] - p[0]) / (q[1] - p[1]), 2)
+    if len(rd) >= 2 and rd[1][1] < rd[0][1] and st(rd[0], rd[1]):
+        return at(rd[0], rd[1]), "second_lower_line_through_probe_points", [list(rd[0]), list(rd[1])]
+    pts = [(0.0, 0.0)] + rd
+    for p, q in zip(pts, pts[1:]):
+        if st(p, q):
+            how = "proportional_from_probe_turn" if p == (0.0, 0.0) else "line_through_probe_points"
+            return at(p, q), how, [list(p), list(q)]
+    return None, "no_bracket", None
+
+
+def type_at_report(a, info=None, t0=CAL_TURN_POD):
+    """Owner (10:2x, revised 10:3x): typing at report on data already taken (no render), first point first.
+    a: along-yaw at (t0, 60, 78). First point in band (30..38): ladder at the calibration turn (CH18, CH21). Over 38: cap,
+    over-turner, ladder re-entry at the turn_for_33 estimate (CH16, CH17 lower; CH19 inverted, higher). Under 30 with a read
+    pair straddling 33: ladder, re-aim up to the estimate (CH20). Otherwise classify(): turns; frontal when under 30 at every
+    read (CH14, CH15); else bistable. Returns {"type", "hold_type", "why", "route", "turn", "turn_how"}."""
+    info = info if info is not None else classify([t0, PROBE_MAX, PROBE_FAR], a)
+    turn, how, _ = turn_for_33(list(zip([t0, PROBE_MAX, PROBE_FAR], a)))
+    out = lambda ty, ht, why, route, t=turn, h=how: {"type": ty, "hold_type": ht, "why": why, "route": route,
+                                                     "turn": t, "turn_how": h}
+    a0 = a[0]
+    if a0 is not None and BAND_LO <= a0 <= CAP_YAW:
+        return out("ladder", None, f"probe_in_band_first_point_{a0:g}", "ladder at the calibration turn", t0, "first_point_in_band")
+    if a0 is not None and a0 > CAP_YAW:
+        return out("cap", "hold:cap", f"probe_over_cap_first_point_{a0:g}", "ladder re-entry at the estimated turn")
+    if a0 is not None and turn is not None and how != "proportional_from_probe_turn":
+        return out("ladder", None, f"probe_reaim_up_from_{a0:g}", "ladder, re-aim up to the estimated turn")
     if info["bistable"] is None:
-        return {"type": None, "hold_type": None, "why": info["why"], "route": None}
+        return out(None, None, info["why"], None)
     if not info["bistable"]:
-        return {"type": "turns", "hold_type": None, "why": info["why"], "route": "ladder"}
+        return out("turns", None, info["why"], "ladder")
     rd = [x for x in a if x is not None]
-    if rd and max(rd) < PROBE_MIN_YAW:
-        return {"type": "frontal", "hold_type": "hold:frontal", "why": f"probe_frontal_peak_{max(rd):g}",
-                "route": "pose control (three-quarter reference)"}
-    return {"type": "bistable", "hold_type": "hold:bistable", "why": info["why"],
-            "route": "pose control (three-quarter reference)"}
+    if rd and max(rd) < BAND_LO:
+        return out("frontal", "hold:frontal", f"probe_frontal_peak_{max(rd):g}", "pose control (three-quarter reference)")
+    return out("bistable", "hold:bistable", info["why"], "pose control (three-quarter reference)")
 
 
 def retype(*paths):
@@ -190,28 +216,30 @@ def retype(*paths):
         for ln in open(p, encoding="utf-8", errors="replace"):
             ln = ln.strip()
             if ln.startswith("PROBE {"):
-                r = json.loads(ln[6:]); last[r["character"]] = (r["along"], r)
+                r = json.loads(ln[6:]); last[r["character"]] = (r["along"], r, CAL_TURN_POD)
             elif ln.startswith("{"):
                 r = json.loads(ln)
                 if r.get("kind") == "summary" and r.get("stage") == "probe3":
-                    last[r["character"]] = (r["probe"]["along"], r)
-    for ch, (a, r) in last.items():
-        t = type_at_report(a)
+                    last[r["character"]] = (r["probe"]["along"], r, abs(r["probe"]["turns"][0]))
+    for ch, (a, r, t0) in last.items():
+        t = type_at_report(a, t0=t0)
         print(json.dumps({"character": ch, "along": a, "typed_by_probe": "bistable" if r.get("bistable") else
                           "turns" if r.get("bistable") is False else None, "sub_shape": r.get("sub_shape"),
-                          **{k: t[k] for k in ("type", "hold_type", "why", "route")}}), flush=True)
+                          **{k: t[k] for k in ("type", "hold_type", "why", "route", "turn", "turn_how")}}), flush=True)
 
 
 def sweep_turns(t0, a0, a60):
-    """The full sweep's three turns at the draw-2 seed, centred on the probe's estimate of the turn at 33: between the probe's
-    two points when 33 lies past the first (a straight line through both), else proportional through the origin from the
-    first; 6 deg either side, kept in 20..60. A probe point with no read: 30, the probe's turn and 60."""
-    if a0 is None or a0 <= 0:
+    """The full sweep's three turns at the draw-2 seed, centred on the probe's estimate of the turn at 33 (turn_for_33:
+    between the bracketing points, the origin included; the second point lower than the first and straddling 33: between
+    those two). No bracket: proportional from the first point, as the fallback. 6 deg either side, kept in 20..60. The
+    first point unread, or no bracket with the first point at or under 0: 30, the probe's turn and 60."""
+    if a0 is None:
         return [30.0, t0, PROBE_MAX], "probe_turn_unread_fixed_30_t_60"
-    if a0 < P.TARGET and a60 is not None and a60 > a0:
-        c, how = t0 + (P.TARGET - a0) * (PROBE_MAX - t0) / (a60 - a0), "line_through_probe_points"
-    else:
-        c, how = t0 * P.TARGET / a0, "proportional_from_probe_turn"
+    c, how, _ = turn_for_33([(t0, a0), (PROBE_MAX, a60)])
+    if c is None:
+        if a0 <= 0:
+            return [30.0, t0, PROBE_MAX], "probe_turn_unread_fixed_30_t_60"
+        c, how = t0 * P.TARGET / a0, "proportional_fallback_no_bracket"
     c = min(max(c, TURN_MIN + PROBE_STEP), PROBE_MAX - PROBE_STEP)
     return [round(c - PROBE_STEP, 2), round(c, 2), round(c + PROBE_STEP, 2)], how
 
@@ -261,7 +289,7 @@ def probe_only(cid):
     return write_summary({"kind": "summary", "stage": "probe3", "character": f"CH{cid}", "anchor": SHOT, "probe": info,
                           "bistable": info["bistable"], "sub_shape": info["sub_shape"], "how": info["why"],
                           "route": "pose control (three-quarter reference)" if info["bistable"] else None,
-                          "at_report": type_at_report(a, info), "installed": False})
+                          "at_report": type_at_report(a, info, abs(turns[0])), "installed": False})
 
 
 def probe_run(*cids):

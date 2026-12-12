@@ -18,8 +18,11 @@ are set per character, seed and |turn| (in the turn's own direction). Usage: pyt
                 third point closes); CH19 turns back from above the band; CH20 slow, under 30 at 60; CH21 unread at 60 and
                 78 (gate 0), not typed; CH22 over the cap at the calibration turn, turns; CH23 drops 0.5 at 78, inside the
                 tolerance, turns. A planned stop (ROTN_PROBE_UNTIL) before the first character exits 8 with nothing rendered.
-                The first-point read at report (owner, 10:2x): CH22 cap; CH15-17 frontal (under 30 throughout); the
-                live CH16 and CH17 records cap, CH14 and CH15 frontal; retype reads PROBE log lines and summaries
+                The first-point read at report (owner, 10:2x, revised 10:3x): in band at the first point, ladder; over
+                38, cap; under 30 with a pair straddling 33, ladder re-aim up; frontal under 30 throughout. The live
+                records: CH16, CH17, CH19 cap; CH14, CH15 frontal; CH18, CH20, CH21 ladder. turn_for_33: the second
+                point lower (CH19, 44.69), a bracket past the first (CH10, 44.12), the origin pair (CH16 31.64), none.
+                retype's file order pinned both ways
 Every mode: no live anchor touched, CH09's two rows unchanged in any cast file used."""
 import sys, types, json, pathlib, importlib.util, os, tempfile
 MODE = sys.argv[1]
@@ -214,27 +217,60 @@ if MODE == "probe3":
     assert all(r["installed"] is False for r in sm.values())
     # owner (10:2x): the first-point read at report. Over 38 at the calibration turn: cap; bistable under 30 throughout: frontal
     rep = {c: sm[c]["at_report"]["type"] for c in ids}
-    assert rep == {"CH14": "turns", "CH15": "frontal", "CH16": "frontal", "CH17": "frontal", "CH18": "bistable",
-                   "CH19": "bistable", "CH20": "bistable", "CH21": None, "CH22": "cap", "CH23": "turns"}, rep
-    assert sm["CH22"]["at_report"]["route"] == "ladder re-entry at a smaller turn", sm["CH22"]["at_report"]
+    # revised 10:3x: in band at the first point is ladder (CH14, CH19, CH21, CH23); under 30 with a pair straddling 33 is
+    # ladder, re-aim up (CH18: 25 then 36); CH20 (peak 31.2, no straddle) stays bistable
+    assert rep == {"CH14": "ladder", "CH15": "frontal", "CH16": "frontal", "CH17": "frontal", "CH18": "ladder",
+                   "CH19": "ladder", "CH20": "bistable", "CH21": "ladder", "CH22": "cap", "CH23": "ladder"}, rep
+    assert sm["CH22"]["at_report"]["route"] == "ladder re-entry at the estimated turn", sm["CH22"]["at_report"]
+    assert sm["CH22"]["at_report"]["turn_how"] == "proportional_from_probe_turn" and sm["CH22"]["at_report"]["turn"] < 38.75
+    assert sm["CH18"]["at_report"]["turn_how"] == "line_through_probe_points" and 38.75 < sm["CH18"]["at_report"]["turn"] < 60
     # the live records (10:1x): CH16 and CH17 over the cap at the calibration turn; CH14 and CH15 under 30 throughout
     live = {"CH14": [19.7, 19.6, 18.9], "CH15": [27.5, 23.8, 21.2], "CH16": [44.0, 64.0, 54.9], "CH17": [42.3, 57.5, 8.4]}
     got = {c: TS.type_at_report(a) for c, a in live.items()}
     assert {c: g["type"] for c, g in got.items()} == {"CH14": "frontal", "CH15": "frontal", "CH16": "cap", "CH17": "cap"}, got
     assert got["CH16"]["why"] == "probe_over_cap_first_point_44" and got["CH17"]["hold_type"] == "hold:cap", got
-    assert TS.type_at_report([38.0, 40.0, 40.5])["type"] == "turns"       # 38 is in band: the bistable rule runs
-    assert TS.type_at_report([38.0, 31.0, 30.5])["type"] == "bistable"    # in band, then turns back: bistable
-    log = root / "probe-run.log"
+    assert TS.type_at_report([38.0, 40.0, 40.5])["type"] == "ladder"      # 38 is in band: ladder at the calibration turn
+    assert TS.type_at_report([38.0, 31.0, 30.5])["turn"] == 42.18         # in band, then turns back: still the first point
+    # the owner's re-types (10:3x) on the live records, the calibration turn 42.18
+    lv = {"CH18": [37.0, 5.7, 11.7], "CH19": [40.1, -10.3, -22.2], "CH20": [29.2, 50.2, 12.5], "CH21": [37.3, 44.2, 45.8]}
+    g = {c: TS.type_at_report(a) for c, a in lv.items()}
+    assert (g["CH18"]["type"], g["CH18"]["turn"]) == ("ladder", 42.18), g["CH18"]                       # in band at 37.0
+    assert (g["CH19"]["type"], g["CH19"]["turn"], g["CH19"]["turn_how"]) == ("cap", 44.69, "second_lower_line_through_probe_points"), g["CH19"]
+    assert (g["CH20"]["type"], g["CH20"]["turn"], g["CH20"]["turn_how"]) == ("ladder", 45.4, "line_through_probe_points"), g["CH20"]
+    assert g["CH21"]["type"] == "ladder" and got["CH16"]["turn"] == 31.64 and got["CH17"]["turn"] == 32.91, (g, got)
+    # turn_for_33, both branches and the fallback. CH10: the run-3 draw (-3.3 along: +3.3 the wrong way at -42.2) and the
+    # live-seed sweep (44.7 43.8, 47.2 42.4, 49.7 41.5): a narrow window, between 42.18 and 44.7, not 42.18 x 33 / 3.3
+    t10 = TS.turn_for_33([(42.18, -3.3), (44.7, 43.8), (47.2, 42.4), (49.7, 41.5)])
+    assert t10[:2] == (44.12, "line_through_probe_points") and t10[2] == [[42.18, -3.3], [44.7, 43.8]], t10
+    assert TS.turn_for_33([(42.18, 3.3), (44.7, 43.8)])[0] == 44.03                    # read as +3.3, the owner's 44.0
+    assert TS.turn_for_33([(42.18, 40.1), (60.0, -10.3)])[1] == "second_lower_line_through_probe_points"   # not 34.7
+    assert TS.turn_for_33([(42.18, 44.0), (60.0, 64.0)])[:2] == (31.64, "proportional_from_probe_turn")   # the bracket is 0..42.18
+    assert TS.turn_for_33([(42.18, 19.7), (60.0, 19.6), (78.0, 18.9)]) == (None, "no_bracket", None)
+    # sweep_turns: a bracket is aimed between its turns; the proportional form only without one
+    assert TS.sweep_turns(42.18, 40.1, -10.3) == ([38.69, 44.69, 50.69], "second_lower_line_through_probe_points")
+    assert TS.sweep_turns(42.18, 3.3, 43.8)[1] == "line_through_probe_points"          # proportional would be 421.8: outside
+    assert TS.sweep_turns(42.18, 20.0, 25.0)[1] == "proportional_fallback_no_bracket"
+    assert TS.sweep_turns(42.18, -2.4, -6.4)[1] == "probe_turn_unread_fixed_30_t_60"
+    log = root / "probe-run.log"   # the live PROBE lines for CH14-CH17; TS.LOG holds the stub's CH14-CH23 summaries
     log.write_text("".join(f'PROBE {json.dumps({"character": c, "bistable": True, "sub_shape": "x", "along": a})}\n'
                            for c, a in live.items()) + "noise line\n")
     import io, contextlib
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        TS.retype(str(TS.LOG), str(log))
-    rt = {r["character"]: r for r in map(json.loads, buf.getvalue().splitlines())}
-    assert rt["CH16"]["type"] == "cap" and rt["CH17"]["type"] == "cap" and rt["CH22"]["type"] == "cap", rt
-    assert rt["CH16"]["typed_by_probe"] == "bistable" and len(rt) == 10, rt   # CH14-17 from the log (read last) win
-    assert rt["CH14"]["type"] == "frontal" and rt["CH23"]["type"] == "turns", rt
+    def rt_of(*files):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            TS.retype(*map(str, files))
+        return {r["character"]: r for r in map(json.loads, buf.getvalue().splitlines())}
+    # stub order pinned (10:3x): the file read last wins per character. Summaries then log: the live records win for
+    # CH14-CH17; log then summaries: the stub's. Both orders are asserted so a change to either regresses loudly.
+    rt = rt_of(TS.LOG, log)
+    assert {c: rt[c]["type"] for c in ("CH14", "CH15", "CH16", "CH17")} == \
+        {"CH14": "frontal", "CH15": "frontal", "CH16": "cap", "CH17": "cap"}, rt
+    assert rt["CH16"]["typed_by_probe"] == "bistable" and len(rt) == 10 and rt["CH22"]["type"] == "cap", rt
+    assert rt["CH23"]["type"] == "ladder" and rt["CH16"]["along"] == [44.0, 64.0, 54.9], rt
+    rs = rt_of(log, TS.LOG)
+    assert {c: rs[c]["type"] for c in ("CH14", "CH15", "CH16", "CH17")} == \
+        {"CH14": "ladder", "CH15": "frontal", "CH16": "frontal", "CH17": "frontal"}, rs
+    assert rs["CH16"]["along"] == [-2.4, 6.4, 10.0] and len(rs) == 10, rs
     assert cast.read_bytes() == ch09, "the probe wrote to the cast file"
 if MODE == "summary":
     sweep("04", S); sweep("10", [44.7, 47.2, 49.7])
