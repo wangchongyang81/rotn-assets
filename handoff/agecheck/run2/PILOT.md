@@ -181,3 +181,24 @@ Question: insightface's GPU provider fails to load. If any scored run ever loade
   - A 30–45° turn is expected to take her under 0.55.
 - **So the proof frame's 0.55 identity bar sits above her own live hero.** A hold on identity alone, with the yaw in band and the front control reproduced, is the predicted outcome. It reads as "the wording turns her; her identity was marginal before the turn". It does not read as the wording fix failing. It is still a hold and is reported with both numbers, as ordered.
 - **Pilot lock identity, per-anchor rule:** a deployed CH09 pilot lock must beat her live hero of 0.513. 0.50 is the absolute stop. If it deploys, it is logged identity-marginal in the same form as CH16: "verify locked, hero H against 0.50, margin H − 0.50, identity-marginal", with her live 0.513 beside it.
+
+## CH09 proof frame: the hold split, the re-pose target, and a preview rate (03:05 UTC)
+
+**Two hold lines: same action, different severity.** A three-quarter frame that turns (yaw 30–45) but misses identity is held for the skeleton either way. The log says which:
+- **Floor miss:** arc at or above 0.50 but under 0.55.
+- **Below the absolute stop:** arc under 0.50. Logged as that, never as a near miss.
+- `proof3q.py` now prints the two lines separately (commit after 6df13a2; restaged on the pod). Both exit 1.
+
+**Re-pose target if she lands under 0.50 (owner, recorded before the frame runs):** her re-pose targets **30–32°, not 45°**. The top of the band costs her identity she does not have.
+
+**Preview rate: one data point, not the rate.**
+- **Owner's arithmetic** (front anchor taken as 0°): 0.677 → 0.569 is a drop of 0.108 over 23°, so 0.047 per 10°. That gives 0.536 at 30° and 0.466 at 45°.
+- **Correction from the yaw inventory:** her face-front anchor is not at 0°. Measured 11.3°, the same side as her face-34 at 22.9° (`yaw_inventory.jsonl`, signed `pose[1]`).
+  - So the 0.108 drop is over **11.6°**: 0.093 per 10°, about twice the owner's figure.
+  - On the line through her face-34 point (22.9°, 0.569): **0.503 at 30°, 0.484 at 32°, 0.363 at 45°.**
+- **What this does to the 30–32° target:** on this arithmetic, 30° sits at the stop and 32° is under it. The target is recorded as ordered; the flag is that only the bottom edge of the band is near reach.
+- **Both figures are linear arithmetic from a single pair, not measurement.**
+  - The two anchors differ in seed (7000 vs 7010) and shot (face-front vs face-34 prompt), not only in yaw.
+  - There is no correlation with one pair.
+  - It is above the 0.02-per-10° tracking threshold, but it does not set or preview the allowance; the eight-pair fit does that.
+- **A better preview arrives with the proof frame itself.** Its two front/3q pairs share seed, lock, run and all wording except the turn, so each gives a cleaner drop per degree for CH09. They are logged as preview points too, still not the rate.
