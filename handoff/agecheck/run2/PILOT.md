@@ -1312,3 +1312,40 @@ Data: `pairs/pairs-run8.jsonl`, `pair_rows-run8.jsonl`, `fit-run8.json` (combine
 - **Gate 0 is unchanged.** Every render still passes its clearly-adult check, and an image that fails gate 0 is deleted, never sent. No age bar is lowered.
 
 **Next: the face ladder** (target 33, cap 38, re-draw retry, both draws recorded, one control render per anchor). **Expect an early stop:** all four true-scale pairs were held, and if the ladder holds at that rate it stops at 11, which is the stop working.
+
+## The face ladder: rulings, build and age calibration (2026-12-12, from about 07:25)
+
+**Owner rulings:**
+- **Kept anchors go to the lab, not live.** The bar is measured against live, so installing mid-run would move the reference. Age is ungated, so nothing goes live with an unchecked read. **Install as a set after approval and after the age calibration;** the kept set needs an age pass before install (kept anchors can read 25 and still be kept).
+- **CH09 keeps 30–31; the conditional stands.** The re-draw removes the overshoot that made 30 a trap; she is marginal and the shelf is her danger. In this ladder she is skipped: her face-34 row is already in the cast file (held_skipped for her rebuild).
+- **The 0.036 correction is accepted.** At the same seed and scale renders reproduce exactly, so the CH00 gap is scale plus draw; the genuine draw variance is the body yaw effect.
+  - The re-draw assumes that a new seed varies identity, which is untested. The first three anchors test it (both draws always rendered). **A re-draw recovering under 0.005 means one draw, recorded** (`seed_test.json`).
+- **The age gate reading is confirmed.** Gate 0 runs on every render; only the 28 read is recorded, not gated.
+- **Scope is 32, not 29.** The pairs were measurement at 37.5 with held rows, not kept anchors at 33, so CH00, CH01 and CH03 still need ladder anchors. Only CH02 is out (CH28's face-34 already reads 37.8 and was never in scope).
+- **The floor binds, not the rate.** The bar is max(0.55, control − 0.0032 × gain). At gain 33 the control term beats the floor only above control 0.656, and with offsets near zero the control is about live. **Anyone under 0.656 live is floor-bound, and the rate is irrelevant to them.**
+- The age calibration is render-free, from the records, built alongside the runner (below).
+
+**Built (all self-tests green):**
+- `repose_check.py` (cec067d): rules `control` and `control_exception`. The bar is max(0.55 or 0.50, control − rate × gain), with gain from the control's yaw; the band is 30–38; kept needs coverage 0.45. `repose_check_selftest.py` checks the floor binding under control 0.656, the cap, coverage and the stop at 11.
+- `ladder.py` with `ladder-run.sh` (85cc4c6). It runs 32 face-34 anchors:
+  - target 33 (CH00's face calibration, signed with the live yaw);
+  - a re-draw at the same turn with the seed + 1000 when the first draw misses the band, reads under the predicted bar, or is emptied by gate 0;
+  - the best in-band draw is used, both draws are recorded, and the selection effect beside them;
+  - one control at the used draw's seed, framed to it (frontal, then low-yaw);
+  - each row goes to the cast held-count file, with `repose_check.py` after every anchor, stopping at 11;
+  - an anchor whose row is already in the cast file is skipped, so a rerun resumes;
+  - lab only (`work/NN/lab/ladder`); every row carries `installed: false` and its age read with `age_flag` under 28.
+  - The wrapper hashes every character's lock before and after and scans for stray writes.
+  - `ladder_selftest.py` covers three modes: normal, the held stop at 11, and resume.
+
+**Age calibration from the records** (`agecal.py`, `pairs/agecal.json`; 11 distinct pairs, runs 3–8; nothing gates):
+- The prompt alone (no-skeleton minus live): **+5.0 years** on average, range +1 to +12.
+- The skeleton at zero turn against the same prompt (control minus no-skeleton): **−2.0**, range −13 to +8.
+- Control minus live (the comparison in the ruling, which mixes the prompt with the skeleton): **+3.0**, range −1 to +11.
+- The turn (draw minus control, draws that turned): **−2.7 years** on average, range −13 to +8. Through the origin that is −0.85 years per 10° of gain.
+- The same pair's two draws differ by **4.4 years** on average, up to 14 (CH00 face-34 in run 3: 27 at 39.0°, 41 at 35.2°).
+- **Correction to the premise:**
+  - CH00 face-34's live anchor reads 34 (`anchor_scores.json`), not 31. Her same-prompt no-skeleton render reads 46 and her control 38 (run 8) or 33 (run 3). So against the same prompt the skeleton took 8 to 13 years *off* at zero turn. The "+7" is the prompt's +12 net of the skeleton's −8.
+  - The turn's −13 is hers (both run 8 draws). CH03 reads 1 to 3 years *older* turned (29 and 31 against a 28 control); CH01 moves 0 to −3.
+  - The data do not support "every anchor fails age on a skeleton render whatever its identity": CH03 face-34 reads 29 and 31 turned.
+  - What they do show is a draw noise of several years and a character-specific turn effect, so a single read cannot be corrected to better than a few years. The ruling (recorded, not gated) stands; this is the evidence for the age track.

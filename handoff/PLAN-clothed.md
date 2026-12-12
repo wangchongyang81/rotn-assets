@@ -393,6 +393,13 @@ Each column covers the same four frames: front and 3q, at the hero seed and the 
 ### Step 5: anchor re-pose, target 30–45°
 
 - **Target 33°, yaw capped at 38°, retry is a re-draw (owner, 2026-12-12, after run 8).** It supersedes the 30° target. The face ladder runs first; body is parked. See the rulings above.
+- **The face ladder (owner, 2026-12-12, about 07:25):**
+  - 32 face-34 anchors: every one under 30°, without CH02. CH09 is skipped while her row is held_skipped.
+  - Kept anchors stay in the lab. They are installed as a set after approval and after an age pass, never mid-run, because the bar is measured against live.
+  - The bar is max(0.55, control − 0.0032 × gain); CH09, CH14 and CH27 use 0.50. **The floor binds below control 0.656**, so for most of the cast the rate does not matter.
+  - CH09 keeps her 30–31 conditional.
+  - The first three anchors are the seed-identity test: a re-draw that recovers under 0.005 means the re-draw is one draw.
+  - Runner: `pipeline/tools/agecheck/ladder.py`, `handoff/agecheck/run2/ladder-run.sh`.
 
 - **63 anchors in all.** 29 characters re-pose both three-quarter anchors. Five re-pose one:
   - face-34 for CH10, CH17, CH21 and CH32;
