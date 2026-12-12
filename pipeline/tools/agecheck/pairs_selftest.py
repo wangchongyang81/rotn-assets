@@ -18,6 +18,8 @@ replaced render() whole, conversion included, and so passed a bug that the first
   nocal02   CH02's own calibration is missing: the run stops at her first pair, four records
   faceonly  ROTN_PAIRS_SHOTS=face-34: CH00 and CH02 calibrate face-34 only, the run renders face pairs only and stops
             (planned) after CH01 face-34; calibrating body-34 afterwards keeps the face entry
+  oldscale  a calibration made at skeleton scale 1.0 (runs 1-6) is refused at the method scale 1/1.2
+  chars03   ROTN_PAIRS_CHARS=03: only CH03's two pairs run
   probe     body-34 probe at turns 45 and 50: 45 passes yaw and coverage (lives), 50 passes yaw and fails coverage (does not)
 Every mode (but the calibration stops) also checks: CH02's face-34 skeleton is placed for a 0.22 face share (live 0.305;
 her body-34 0.214 is within 5% and left), her pairs use her own calibration (the fake turns her head 0.6 deg a degree,
@@ -26,6 +28,7 @@ In every mode the cast held-count file (CH09's two rows) must come out byte for 
 import sys, types, json, pathlib, importlib, importlib.util, os
 MODE = sys.argv[1]
 if MODE == "stopafter": os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH00 body-34,CH02 body-34"
+if MODE == "chars03": os.environ["ROTN_PAIRS_CHARS"] = "03"
 if MODE == "faceonly": os.environ["ROTN_PAIRS_SHOTS"] = "face-34"; os.environ["ROTN_PAIRS_STOP_AFTER"] = "CH01 face-34"
 import tempfile; HERE = pathlib.Path(__file__).resolve(); root = pathlib.Path(tempfile.mkdtemp()); os.chdir(root)
 fake = types.ModuleType("common")
@@ -91,7 +94,7 @@ cast = pathlib.Path("rows.jsonl"); cast.write_bytes((HERE.parents[3] / "handoff/
 before = cast.read_bytes()
 fake_anchors.cal_calls = 0
 if MODE == "probe":
-    P.probe(str(cast), "00", "body-34", "45", "50"); pr = json.loads((P.OUT / "probe-CH00-body-34.json").read_text())
+    P.probe(str(cast), "00", "body-34", "45", "50"); pr = json.loads(next(P.OUT.glob("probe-CH00-body-34-s7030-x0.833.json")).read_text())
     a, b = pr["probes"]; print("PROBE", a, b)
     assert a["yaw_ok"] and a["coverage_ok"] and a["lives"] and a["gap"] == 13.5, a
     assert b["yaw_ok"] and not b["coverage_ok"] and not b["lives"] and b["gap"] == 15.0, b
@@ -105,6 +108,13 @@ if MODE in ("calflat", "calnonmono"):
     assert not P.CAL.exists() and not P.LOG.exists() and cast.read_bytes() == before
     print("OK", MODE, "| the calibration stops before any pair; no calibration file"); sys.exit(0)
 P.calibrate(str(cast)); cal = json.loads(P.CAL.read_text()); print("CAL", cal["face-34"]["a"], cal["face-34"]["b"], cal["face-34"]["turn_for_target"])
+if MODE == "oldscale":
+    c0 = json.loads(P.CAL.read_text()); c0["face-34"]["skeleton_scale"] = 1.0; P.CAL.write_text(json.dumps(c0))
+    try:
+        P.run(str(cast)); raise AssertionError("ran on a calibration at the old scale")
+    except SystemExit as e:
+        assert "calibrated at skeleton scale 1.0" in str(e.code), e.code
+    assert not P.LOG.exists(); print("OK oldscale | a calibration at the old skeleton scale is refused"); sys.exit(0)
 if MODE != "nocal02":
     P.calibrate(str(cast), "02"); cal02 = json.loads(P.cal_path("02").read_text())
     print("CAL CH02", cal02["face-34"]["a"], cal02["face-34"]["turn_for_target"], cal02["face-34"]["recrop"])
@@ -173,7 +183,7 @@ for r in recs:
         if r["anchor"] == "face-34": assert abs(r["reposed"][0]["row"]["yaw"] + 37.5) < 0.2, r
     assert "face_share" in r["live"] and "centre_share" in r["live"]
     if r.get("drop") is not None: assert r["offset"] == round(next(x for x in r["controls"] if x["framed"])["row"]["arc"] - r["live"]["arc"], 3)
-want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8}[MODE]
+want_code = {"normal": None, "fallback": None, "badframe": 4, "heldstop": 7, "resume": None, "noturn": None, "stopafter": 8, "nocal02": "x", "faceonly": 8, "chars03": None}[MODE]
 if MODE == "nocal02":
     assert len(recs) == 4 and "calibration-CH02.json" in str(code) and code.startswith("FAIL LOUD"), (len(recs), code); code = "x"
 if MODE == "noturn":
@@ -188,6 +198,16 @@ for r in recs:   # body pairs start at turn 50 (signed) and never go past it; fa
     if r["anchor"] == "body-34":
         assert abs(r["reposed"][0]["turn"]) == 50.0 and all(abs(x["turn"]) <= 50.0 for x in r["reposed"]), r["reposed"]
 for pr in prows: assert "covered" in pr or pr["state"] == "held_skipped", pr
+if MODE == "chars03": assert {r["character"] for r in recs} == {"CH03"} and len(recs) == 2
+for r in recs:   # size validation: control box height against the height the skeleton asked for
+    if r.get("drop") is None: continue
+    cb = next(x for x in r["controls"] if x["framed"])["row"]["box"]
+    assert abs(r["size_ratio"] - round((cb[3] - cb[1]) / P.asked_h(r["live"], r["recrop"]), 3)) < 1e-9, r
+    assert r["size_ok"] == (abs(r["size_ratio"] - 1) <= 0.05) and r["offset_provisional"] == (not r["size_ok"]), r
+    assert r["skeleton_scale"] == round(1 / 1.2, 4)
+    if MODE == "normal" and r["character"] in ("CH00", "CH01", "CH03"): assert r["size_ratio"] == 1.0 and r["size_ok"], r
+    if MODE == "normal" and (r["character"], r["anchor"]) == ("CH02", "face-34"): assert r["size_ratio"] == round(220 / 281.6, 3), r
+    if MODE == "normal" and (r["character"], r["anchor"]) == ("CH02", "body-34"): assert r["size_ratio"] == round(220 / 328.7, 3), r
 if MODE == "normal":   # an in-band anchor over its bar but under the 0.45 coverage bar is held, not kept
     import copy; k = next(r for r in recs if P.pair_row(r)["state"] == "kept"); low = copy.deepcopy(k)
     low["reposed"][-1]["row"]["covered"] = 0.40; assert P.pair_row(low)["state"] == "held" and not P.pair_row(low)["coverage_ok"]

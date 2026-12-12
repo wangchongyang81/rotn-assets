@@ -61,7 +61,9 @@ FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
 # question is open. A calibration file keeps the shots it already holds and updates only the shots calibrated.
 SHOTS = tuple(x.strip() for x in os.environ.get("ROTN_PAIRS_SHOTS", "face-34,body-34").split(",") if x.strip())
 assert SHOTS and set(SHOTS) <= {"face-34", "body-34"}, SHOTS
-PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34") if shot in SHOTS]
+CHARS = tuple(x.strip() for x in os.environ.get("ROTN_PAIRS_CHARS", "00,01,02,03").split(",") if x.strip())   # e.g. "03"
+PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34") if shot in SHOTS and cid in CHARS]
+SIZE_TOL = 0.05   # owner 2026-12-12 (after run 6): the validation test is the face box, control height against asked height
 # Body turns narrowed to what the probe supports (owner 2026-12-12, after the probe): CH00 body-34 read 17.0, 28.1, 28.7,
 # 33.9 at turns 25, 40, 45, 50 and snapped back to 2.7 at 55. Body pairs live at turn 50 (yaw 33.9, coverage 0.567): it
 # is their base turn, and no retry may go past it.
@@ -85,6 +87,12 @@ def live(c, shot):
     return {"seed": row["seed"], "arc": row["arc"], "yaw": round(float(f.pose[1]), 1),
             "box": box, "master_box": [round(float(v), 1) for v in f.bbox],
             "face_share": round((box[3] - box[1]) / H, 3), "centre_share": round((box[1] + box[3]) / 2 / H, 3)}
+
+
+def asked_h(L, rc):
+    """The face-box height the skeleton asks for, in canvas pixels: the live box's, or the re-crop's drawn box."""
+    b = rc["box_drawn"] if rc and rc.get("applied") else L["box"]
+    return b[3] - b[1]
 
 
 def place_for(cid, L, shot):
@@ -178,7 +186,7 @@ def calibrate(rows_path, cid="00"):
             sys.exit(f"FAIL LOUD: calibration {shot}: the skeleton barely turns the head (slope {a:.2f}); {pts}")
         cal[shot] = {"points": pts, "a": round(a, 4), "b": round(b, 3),
                      "turn_for_target": round((TARGET - b) / a, 1), "live": L, "recrop": rc,
-                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "skeleton_scale": round(S.SCALE, 4)}
     cal_path(cid).write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
 
 
@@ -199,9 +207,11 @@ def probe(rows_path, cid, shot, *turns):
     A turn "lives" if gate 0 kept the render, its |yaw| is at least the band's 30 and its coverage at least 0.45: a turn that
     passes yaw and fails coverage does not live. Writes probe-CH<id>-<shot>.json; writes no calibration."""
     c = character(cid); L = live(c, shot); place, rc = place_for(cid, L, shot); out = []
+    seed = int(os.environ.get("ROTN_PROBE_SEED", L["seed"]))   # a second seed (owner: turn 55 again at another seed)
     for t in map(float, turns):
-        r = render(c, shot, f"probe-{t:g}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
-        rec = {"turn": t, "torso": round(0.7 * t, 1), "gap": round(0.3 * t, 1), "kept": r is not None}
+        r = render(c, shot, f"probe-{t:g}-s{seed}-x{S.SCALE:.3f}", seed, S.skeleton(t, place, shot, SIZE[shot]))
+        rec = {"turn": t, "torso": round(0.7 * t, 1), "gap": round(0.3 * t, 1), "seed": seed,
+               "skeleton_scale": round(S.SCALE, 4), "kept": r is not None}
         if r is not None:
             rec.update({k: r.get(k) for k in ("yaw", "covered", "age_est", "under20", "arc", "box")})
         rec["yaw_ok"] = bool(r is not None and r.get("yaw") is not None and abs(r["yaw"]) >= BAND[0])
@@ -209,7 +219,7 @@ def probe(rows_path, cid, shot, *turns):
         rec["lives"] = rec["yaw_ok"] and rec["coverage_ok"]; out.append(rec); print(json.dumps(rec), flush=True)
     res = {"character": f"CH{cid}", "anchor": shot, "live": L, "recrop": rc, "probes": out,
            "living_turns": [x["turn"] for x in out if x["lives"]]}
-    (OUT / f"probe-CH{cid}-{shot}.json").write_text(json.dumps(res, indent=1)); print("PROBE", json.dumps(res["living_turns"]), flush=True)
+    (OUT / f"probe-CH{cid}-{shot}-s{seed}-x{S.SCALE:.3f}.json").write_text(json.dumps(res, indent=1)); print("PROBE", json.dumps(res["living_turns"]), flush=True)
 
 
 def turn_for(cal, shot, want):
@@ -278,10 +288,13 @@ def run(rows_path):
         cal = cal_for(cid)
         if shot not in cal:
             sys.exit(f"FAIL LOUD: CH{cid} {shot}: the calibration file holds no {shot} calibration")
+        if abs(cal[shot].get("skeleton_scale", 1.0) - S.SCALE) > 1e-4:
+            sys.exit(f"FAIL LOUD: CH{cid} {shot}: calibrated at skeleton scale {cal[shot].get('skeleton_scale', 1.0)}, "
+                     f"running at {S.SCALE:.4f}; re-calibrate")
         c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place, rc = place_for(cid, L, shot)
         sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
         rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign, "recrop": rc,
-               "calibration": cal_path(cid).name if cid in RECROP else CAL.name}
+               "calibration": cal_path(cid).name if cid in RECROP else CAL.name, "skeleton_scale": round(S.SCALE, 4)}
         # re-posed, one retry with the turn corrected
         t0 = t = sign * BASE_TURN[shot] if shot in BASE_TURN else turn_for(cal, shot, sign * TARGET)
         tries = []; retry = "not_needed"
@@ -335,6 +348,11 @@ def run(rows_path):
             rec["gain"] = round(abs(rp["yaw"]) - abs(matched["row"]["yaw"]), 1)
         if matched and matched["row"].get("arc") is not None:
             rec["offset"] = round(matched["row"]["arc"] - L["arc"], 3)   # the skeleton's own cost at the control's angle
+        if matched and matched["row"].get("box"):   # validation: does the control land at the asked size (share of the frame)?
+            cb = matched["row"]["box"]; rec["size_ratio"] = round((cb[3] - cb[1]) / asked_h(L, rc), 3)
+            rec["size_ok"] = abs(rec["size_ratio"] - 1) <= SIZE_TOL
+        # the offset cannot separate the skeleton's cost from a size gain: it is valid only when the control landed at size
+        rec["offset_provisional"] = not rec.get("size_ok", False)
         label(rec)
         rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and not rec["skeleton_confounded"]
                              and nk is not None)
@@ -375,6 +393,8 @@ def run(rows_path):
             continue
         ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
         per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
+                    "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
+                    "skeleton_scale": r.get("skeleton_scale", 1.0),
                     "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
                     "drop_from_live": round(L["arc"] - rp["arc"], 3)})
     if per:
@@ -382,7 +402,11 @@ def run(rows_path):
         rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
         out["respec"] = {"rate_per_10": round(10 * num / den, 4) if den else None, "rate_min": min(rates), "rate_max": max(rates),
                          "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
-                         "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3), "pairs": per,
+                         "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3),
+                         "offset_mean_valid": (round(sum(x["offset"] for x in per if not x["offset_provisional"])
+                                                     / sum(not x["offset_provisional"] for x in per), 3)
+                                               if any(not x["offset_provisional"] for x in per) else None),
+                         "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate", "pairs": per,
                          "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
     out["labels"] = [{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
                                              "non_monotonic", "retry")} for r in done]

@@ -1115,3 +1115,43 @@ CH00 body-34, seed 7040, full skeleton, her own placement. Locks unchanged, no s
 **Run stopped before CH02 (planned stop after CH01 body-34).** CH02 has no calibration (failed, non-monotonic), so her pairs cannot run. CH03 waits behind her in the order.
 
 **Data:** `pairs/pairs-run6.jsonl` (four records), `pairs/pair_rows-run6.jsonl`, `pairs/calibration-run6.json` (CH00 face and body), `pairs/probe-CH00-body-34-run6.json`, `pairs/timing-run6.jsonl` (24 renders, 24.2 GPU minutes: probe 2, face calibration 3, face pairs 7, CH02 calibration 3, body calibration 3, body pairs 6). The cast file on the pod is byte-identical to `repose_rows.jsonl` (sha 1ba4743f…). Locks were unchanged and no stray writes were found after every phase.
+
+## Owner rulings after run 6 (2026-12-12, about 06:25)
+
+**Scale fix before any more pairs. Recorded as a method calibration, not a bug fix.**
+- Skeleton renders drew the face 1.16× to 1.23× the size the skeleton asked, so the skeleton is scaled by 1/1.2 (`skeleton.SCALE`).
+- The skeleton is drawn in head units, so scaling the head means scaling the unit: the whole figure shrinks about the head's placement, and proportions are unchanged.
+- Calibrations record their scale, and a calibration made at another scale is refused (FAIL LOUD).
+- `ROTN_SKELETON_SCALE` overrides the scale, for a test that must change one thing only.
+
+**The validation test becomes the face box.**
+- The control's face-box height is compared with the height the skeleton asked for (the live box, or the re-crop's drawn box), as shares of the same frame. It must be within 5% (`size_ratio`, `size_ok`).
+- The offset cannot separate the skeleton's cost from a size gain, so it is no longer the pass test. An offset counts only where the control landed at size; otherwise it is marked `offset_provisional`.
+
+**Offset provisional, rate not.** Control and turned render share the skeleton's scale, so size cancels in the rate. CH00 body's 0.006 per 10° stands; only the offsets of runs 3 to 6 are contaminated.
+
+**CH00 body-34 recorded as provisional:**
+- yaw 33.9, ArcFace 0.618 against live 0.593, coverage 0.567, age read 32;
+- offset +0.045, **provisional**; drop 0.020 at a gain of 33.6;
+- kept.
+
+**CH02's crop theory is untested, not weakened.** Her render landed at 0.27 because of the scale. After the fix, a 0.22 skeleton should land at 0.22 with no compensation. Her calibration runs after the fix; her body framing stays as built.
+
+**CH03 after the fix.** Her body face is the smallest in the batch (0.084 of the frame). If her control reads far under live, that is scale. Any deliberate scale-up is recorded as a parameter.
+
+**Second seed at turn 55, one render** (CH00 body-34, seed 7041, at the old scale 1.0, so that only the seed changes from run 5's draw):
+- if it fails again, the snap-back is a threshold and 50 is near the edge;
+- if it passes, run 5's turn 55 was a bad draw.
+- At the new scale, turn 50 itself is re-checked by the body calibration (yaw) and by every body pair (yaw and coverage).
+
+**CH01's low age read is hers.** Her lab renders read 24–26 on face and 24–30 on body, including the no-skeleton control, so the low read survives with no pose. Flagged for her age check.
+
+**Control coverage is not comparable to kept-render coverage.** Frontal controls read low coverage (0.39, 0.35) and are never kept.
+
+**The probe, recorded as ordered:**
+- turn 45: yaw 28.7, coverage 0.577, age read 30; fails on yaw;
+- turn 50: yaw 33.9, coverage 0.567, age read 32, ArcFace 0.618; lives;
+- curve 17.0, 28.1, 28.7, 33.9, 2.7 at turns 25, 40, 45, 50, 55;
+- coverage is not monotonic; turn 40 was a low draw.
+
+**The new scale needs a new reproducibility baseline:** face 19.2/32.0/39.5 was the baseline at scale 1.0. The first face calibration at 1/1.2 becomes the new one.

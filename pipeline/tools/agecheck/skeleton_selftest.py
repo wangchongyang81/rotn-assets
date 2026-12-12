@@ -17,7 +17,8 @@ for y in (12, 25, 37.5, 50.7):                                # negative yaw (CH
         assert (neg[k] is None) == (pos[j] is None), (y, k)
         if neg[k]: assert abs(neg[k][0] - (2 * P[0] - pos[j][0])) < 1e-6 and abs(neg[k][1] - pos[j][1]) < 1e-6, (y, k)
 PB = S.placement((403.5, 160.6, 574.7, 387.2), "body-34", (1024, 1536))   # CH00's live body-34 box, canvas pixels
-assert abs(PB[2] - (387.2 - 160.6) / 0.75) < 1e-6 and PB == S.placement((403.5, 160.6, 574.7, 387.2), "face-34", (1024, 1280))
+assert abs(S.SCALE - 1 / 1.2) < 1e-9 and abs(PB[2] - (387.2 - 160.6) / 0.75 / 1.2) < 1e-6   # method calibration 1/1.2
+assert abs(PB[1] - ((160.6 + 387.2) / 2 - 0.1 * PB[2])) < 1e-6 and PB == S.placement((403.5, 160.6, 574.7, 387.2), "face-34", (1024, 1280))
 for y in (0, 28, 40):                                          # body shot = the close-up's skeleton at the face's own scale
     a = np.asarray(S.skeleton(y, PB, "body-34", (1024, 1536))); pts = S.points(y, *PB, legs=False)
     assert all(pts[k] for k in (2, 3, 4, 5, 6, 7, 8, 11)) and not any(pts[k] for k in (9, 10, 12, 13))   # arms, hips; no legs

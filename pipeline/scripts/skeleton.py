@@ -18,7 +18,7 @@ Points the turn takes behind the head (an ear, an eye) are left out, as OpenPose
 see. Positive yaw moves the nose toward the image's right. The drawing matches posed.py: OpenPose's limb
 order and colours, limbs as ellipses at 0.6 of their colour, 4 px wide, joints as 4 px dots. numpy and PIL only.
 """
-import math
+import math, os
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -35,6 +35,11 @@ LIMBS = [(1, 2), (1, 5), (2, 3), (3, 4), (5, 6), (6, 7), (1, 8), (8, 9), (9, 10)
 COLOURS = [(255, 0, 0), (255, 85, 0), (255, 170, 0), (255, 255, 0), (170, 255, 0), (85, 255, 0), (0, 255, 0), (0, 255, 85),
            (0, 255, 170), (0, 255, 255), (0, 170, 255), (0, 85, 255), (0, 0, 255), (85, 0, 255), (170, 0, 255),
            (255, 0, 255), (255, 0, 170), (255, 0, 85)]
+# Method calibration (owner 2026-12-12, after run 6), not a bug fix: every skeleton render drew the face 1.16-1.23x the
+# size the skeleton asked (face-box height, controls and re-posed alike, both shots), so the whole skeleton (it is drawn
+# in head units) is scaled by 1/1.2 to land renders at the asked size. ROTN_SKELETON_SCALE overrides it (1.0 = the
+# scale of runs 1-6), for a test that must change one thing only.
+SCALE = float(os.environ.get("ROTN_SKELETON_SCALE", 1 / 1.2))
 HIDDEN = -0.15   # a head point whose turned depth falls below this (behind the head's centre plane) is not drawn
 
 
@@ -78,10 +83,11 @@ def draw(pts, size):
 def placement(face_box, shot, size):
     """(cx, cy, unit) from a face box (x0, y0, x1, y1) in pixels: one head height = the box's height / 0.75
     (a detector's box covers brow to chin, about three quarters of the head), and the head's centre a tenth
-    of a head above the box's centre (the box leaves out the crown). The same for both shots: a body shot draws
-    no ankles, so nothing shrinks the head away from the face it is placed on."""
+    of a head above the box's centre (the box leaves out the crown), then the unit times SCALE (the method
+    calibration above). The same for both shots: a body shot draws no ankles, so nothing shrinks the head away
+    from the face it is placed on."""
     x0, y0, x1, y1 = face_box
-    unit = (y1 - y0) / 0.75; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.1 * unit
+    unit = (y1 - y0) / 0.75 * SCALE; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.1 * unit
     return cx, cy, unit
 
 
