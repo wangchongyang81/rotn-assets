@@ -1564,3 +1564,19 @@ The probe (owner's order; adopted from CH12):
 - The pose_notes were added to rows 16 and 17 after the run stopped, with no writer running. Rows 1 to 15 are byte-identical, and repose_check.py passes at 10 held.
 - Cost: 4 renders, about 0.05 dollars.
 - Data: ladder-run5.jsonl, rows-after-run5.jsonl (with the notes), sweep-after-run5.jsonl, timing-after-run5.jsonl, ladder-run5.log (onnxruntime CUDA-provider noise filtered).
+
+## After run 5: sub-shapes, a probe limit, pod down (2026-12-12, 09:5x)
+
+- **Bistable sub-shapes** (the type is hold:bistable for all five; the mechanism differs):
+  - Flat: CH04 and CH11. Yaw stays low and falls slightly with more turn.
+  - Sign reversal: CH12. +2.4 (the wrong way) at −42.18, −6.4 at −60. Her age climbs (28 to 42).
+  - Low peak, then turn-back: CH13. 28.5 at 42.18, 21.1 at 60. The peak is at or just past 42.18 and under 33, so the hold is correct. Her age is flat (27 to 28).
+  - Over the cap: CH10. Everything from 44.7 on is past 38, and a step lies between 42.18 and 44.7.
+- **One-point rates do not survive.** The 48.8 estimate for CH13 (0.676° per degree from one point) failed at the second point. The yaw curve is not linear, and the probe caught it because 60 was past her peak.
+- **Probe limit:** it only sees a turn-back inside 42.18 to 60. A character whose peak lies past 60 reads as turning, and goes to a sweep that finds no bracket (bistable_no_bracket after 5 renders, not 2). This run it saved 4 renders.
+- **Owner's ruling: pod down.**
+  - The rebuild is forced by the breakdown, not by an 11th hold. Of the 10 held, 5 are bistable, 3 identity and 2 skipped. A rebuild fixes the 3 identity holds and none of the 5 bistable.
+  - CH14 cannot fire the tripwire: CH12 and CH13 are not frontal, so the 3-anchor window can hold at most 1 frontal.
+  - The next step needs a code change and a fresh deploy anyway.
+  - CH14 runs after the rebuild decision, on a fresh pod, if at all.
+- Pod nojaetf4iio3my: deleted at about 09:5x pod clock, after this push. /workspace is the network volume (39dhm3ia6u, the user's) and stays. Total about 3.80 dollars (04:31:55 to about 09:51 at 0.72 an hour).
