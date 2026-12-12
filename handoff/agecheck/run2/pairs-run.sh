@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # The skeleton build and the eight re-pose pairs (owner 2026-12-12 04:25). Staged copy only: src/ is a git archive of
-# the commit in src.commit, ROTN_REPO points at it. Usage: run.sh calibrate [character id] | run.sh probe <id> <shot> <turns> | run.sh run. Installs nothing: CH00-03 locks (work and hub,
+# the commit in src.commit, ROTN_REPO points at it. Usage: run.sh calibrate [character id] | run.sh probe <id> <shot> <turns> | run.sh run | run.sh fit (no render). Installs nothing: CH00-03 locks (work and hub,
 # one inode) are stat'ed and hashed before and after each phase (exit 5 on any change). Anything on the volume newer
 # than the phase's start, outside pairs/ and work/NN-*/lab/pairs/, is listed (exit 6).
 set -u
 R=/workspace/rotn; P=$R/pairs; PY=$R/venv/bin/python; ph=$1; shift; tag=$ph$(echo "$*" | tr -d ' ')
 export ROTN_REPO=$P/src
 cd $P
-if pgrep -f 'anchors.py|idcheck.py|verify.py|train_network|pairs.py (calibrate|run|probe)' >/dev/null; then echo "BUSY"; exit 3; fi
+if pgrep -f 'anchors.py|idcheck.py|verify.py|train_network|pairs.py (calibrate|run|probe|fit)' >/dev/null; then echo "BUSY"; exit 3; fi
 snap() { for n in 00 01 02 03; do d=$(cd $R/work && ls -d ${n}-*); for p in $R/work/$d/lora/rotn$n.safetensors $R/hub/characters/$d/lora/rotn$n.safetensors; do
   echo "$(stat -c '%i %h %s %Y' $p) $(sha256sum < $p | cut -c1-64)"; done; done; }
 snap > locks.$tag.before; touch marker.$tag; sleep 1

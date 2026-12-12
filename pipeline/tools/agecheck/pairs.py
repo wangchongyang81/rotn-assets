@@ -32,6 +32,7 @@ skeleton for -t is the mirror of the skeleton for t; the fitted line extended th
   calibrate  python pairs.py calibrate <rows.jsonl> [character id, default 00]
   probe      python pairs.py probe <rows.jsonl> <character id> <shot> <turn> [turn ...]
   run        python pairs.py run <rows.jsonl>   (needs the calibration file; CH02 needs hers)
+  fit        python pairs.py fit <rows.jsonl>   (rewrites fit.json from pairs.jsonl and carried.jsonl; renders nothing)
 carried.jsonl (beside pairs.jsonl) holds pairs from an earlier skeleton scale: they enter the rate fit with provisional
 offsets (size cancels in the rate) and are never resumed or counted as held.
 Size test: size_ratio is always recorded; size_floor_applied marks a control the 8 px floor passed and the 5% would not.
@@ -283,6 +284,71 @@ def pair_row(rec):
             "covered": cov, "coverage_ok": cov_ok, "age_est": rp.get("age_est")}
 
 
+def write_fit(done):
+    """The fit over the finished pairs and the carried ones; writes fit.json and returns (held, number of pair rows)."""
+    # owner (after run 7): pairs from an earlier skeleton scale stay in the fit for the rate (size cancels in the rate);
+    # their offsets are provisional. They sit in carried.jsonl: never resumed, never in pair_rows or the held count.
+    carried = []
+    if CARRIED.exists():
+        for c in map(json.loads, CARRIED.open()):
+            c = label(c); c["carried"] = True; c["offset_provisional"] = True; carried.append(c)
+    pool = done + carried
+    fit = [(r["gain"], r["drop"]) for r in pool if r["in_fit"]]
+    out = {"pairs": len(done), "carried": len(carried), "in_fit": len(fit)}
+    if len(fit) >= 2:
+        n = len(fit); mx = sum(g for g, _ in fit) / n; my = sum(d for _, d in fit) / n
+        sxx = sum((g - mx) ** 2 for g, _ in fit); syy = sum((d - my) ** 2 for _, d in fit)
+        sxy = sum((g - mx) * (d - my) for g, d in fit)
+        slope = sxy / sxx if sxx else None; r = sxy / (sxx * syy) ** 0.5 if sxx and syy else None
+        out.update({"slope_per_deg": None if slope is None else round(slope, 4), "per_10": None if slope is None else round(10 * slope, 3),
+                    "r": None if r is None else round(r, 3),
+                    "tracks": bool(slope is not None and r is not None and slope > 0.002 and r >= 0.62)})
+        if slope is None or r is None:
+            out["why_no_fit"] = "the gains (or the drops) do not vary across the pairs in the fit"
+    else:
+        out["why_no_fit"] = f"{len(fit)} pair(s) in the fit; two or more are needed"
+    # re-specified fit (owner 2026-12-12): drop from live = skeleton offset + rate x gain. The offset is measured per pair
+    # (control - live, the skeleton's own cost at 0 deg; it goes to 0 if the skeleton is fixed); the rate is fitted on the
+    # control drop through the origin (a control cannot drop against itself). Bar for the ladder: control - rate x gain.
+    per = []
+    for r in pool:
+        if not r["in_fit"]:
+            continue
+        ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
+        per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
+                    "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
+                    "skeleton_scale": r.get("skeleton_scale", 1.0), "carried": r.get("carried", False),
+                    "size_floor_applied": r.get("size_floor_applied"),
+                    "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
+                    "drop_in_noise": abs(r["drop"]) < NOISE_DROP,
+                    "drop_from_live": round(L["arc"] - rp["arc"], 3)})
+    if per:
+        # Owner (after run 7): the fit does not converge (24x spread), so no single cast rate is reported. Per-pair rates and
+        # their range are the result; if a cast number is needed it is the largest per-pair rate, recorded as conservative.
+        # The pooled through-origin figure is kept for the record only, under a name that says it is not the rate.
+        num = sum(x["gain"] * x["drop"] for x in per); den = sum(x["gain"] ** 2 for x in per)
+        rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
+        out["respec"] = {"rate_range_per_10": [min(rates), max(rates)],
+                         "cast_rate_conservative_per_10": max(rates),
+                         "pooled_per_10_not_a_rate": round(10 * num / den, 4) if den else None,
+                         "rate_min": min(rates), "rate_max": max(rates),
+                         "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
+                         "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3),
+                         "offset_mean_valid": (round(sum(x["offset"] for x in per if not x["offset_provisional"])
+                                                     / sum(not x["offset_provisional"] for x in per), 3)
+                                               if any(not x["offset_provisional"] for x in per) else None),
+                         "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate", "pairs": per,
+                         "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
+    out["labels"] = [{**{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
+                                                "non_monotonic", "retry")}, "carried": r.get("carried", False)} for r in pool]
+    prows = OUT / "pair_rows.jsonl"; states = [json.loads(l)["state"] for l in prows.open()] if prows.exists() else []
+    held = sum(st in ("held", "held_skipped") for st in states)
+    out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held
+    out["held_stop"] = held >= HELD_STOP
+    (OUT / "fit.json").write_text(json.dumps(out, indent=1)); print("FIT", json.dumps(out), flush=True)
+    return held, len(states)
+
+
 def run(rows_path):
     """rows_path is the cast held-count file: checked read-only at the start and the end, never written."""
     cal_for("00"); done = []; fails_in_a_row = 0
@@ -391,73 +457,22 @@ def run(rows_path):
         fails_in_a_row = 0 if matched else fails_in_a_row + 1
         if fails_in_a_row >= 2:
             print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
-    # owner (after run 7): pairs from an earlier skeleton scale stay in the fit for the rate (size cancels in the rate);
-    # their offsets are provisional. They sit in carried.jsonl: never resumed, never in pair_rows or the held count.
-    carried = []
-    if CARRIED.exists():
-        for c in map(json.loads, CARRIED.open()):
-            c = label(c); c["carried"] = True; c["offset_provisional"] = True; carried.append(c)
-    pool = done + carried
-    fit = [(r["gain"], r["drop"]) for r in pool if r["in_fit"]]
-    out = {"pairs": len(done), "carried": len(carried), "in_fit": len(fit)}
-    if len(fit) >= 2:
-        n = len(fit); mx = sum(g for g, _ in fit) / n; my = sum(d for _, d in fit) / n
-        sxx = sum((g - mx) ** 2 for g, _ in fit); syy = sum((d - my) ** 2 for _, d in fit)
-        sxy = sum((g - mx) * (d - my) for g, d in fit)
-        slope = sxy / sxx if sxx else None; r = sxy / (sxx * syy) ** 0.5 if sxx and syy else None
-        out.update({"slope_per_deg": None if slope is None else round(slope, 4), "per_10": None if slope is None else round(10 * slope, 3),
-                    "r": None if r is None else round(r, 3),
-                    "tracks": bool(slope is not None and r is not None and slope > 0.002 and r >= 0.62)})
-        if slope is None or r is None:
-            out["why_no_fit"] = "the gains (or the drops) do not vary across the pairs in the fit"
-    else:
-        out["why_no_fit"] = f"{len(fit)} pair(s) in the fit; two or more are needed"
-    # re-specified fit (owner 2026-12-12): drop from live = skeleton offset + rate x gain. The offset is measured per pair
-    # (control - live, the skeleton's own cost at 0 deg; it goes to 0 if the skeleton is fixed); the rate is fitted on the
-    # control drop through the origin (a control cannot drop against itself). Bar for the ladder: control - rate x gain.
-    per = []
-    for r in pool:
-        if not r["in_fit"]:
-            continue
-        ctl = next(x for x in r["controls"] if x["framed"])["row"]; rp = r["reposed"][-1]["row"]; L = r["live"]
-        per.append({"character": r["character"], "anchor": r["anchor"], "offset": round(ctl["arc"] - L["arc"], 3),
-                    "offset_provisional": r.get("offset_provisional", True), "size_ratio": r.get("size_ratio"),
-                    "skeleton_scale": r.get("skeleton_scale", 1.0), "carried": r.get("carried", False),
-                    "size_floor_applied": r.get("size_floor_applied"),
-                    "drop": r["drop"], "gain": r["gain"], "rate_per_10": round(10 * r["drop"] / r["gain"], 4) if r["gain"] else None,
-                    "drop_in_noise": abs(r["drop"]) < NOISE_DROP,
-                    "drop_from_live": round(L["arc"] - rp["arc"], 3)})
-    if per:
-        # Owner (after run 7): the fit does not converge (24x spread), so no single cast rate is reported. Per-pair rates and
-        # their range are the result; if a cast number is needed it is the largest per-pair rate, recorded as conservative.
-        # The pooled through-origin figure is kept for the record only, under a name that says it is not the rate.
-        num = sum(x["gain"] * x["drop"] for x in per); den = sum(x["gain"] ** 2 for x in per)
-        rates = [x["rate_per_10"] for x in per if x["rate_per_10"] is not None]
-        out["respec"] = {"rate_range_per_10": [min(rates), max(rates)],
-                         "cast_rate_conservative_per_10": max(rates),
-                         "pooled_per_10_not_a_rate": round(10 * num / den, 4) if den else None,
-                         "rate_min": min(rates), "rate_max": max(rates),
-                         "rate_spread_x": round(max(rates) / min(rates), 1) if min(rates) > 0 else None,
-                         "offset_mean": round(sum(x["offset"] for x in per) / len(per), 3),
-                         "offset_mean_valid": (round(sum(x["offset"] for x in per if not x["offset_provisional"])
-                                                     / sum(not x["offset_provisional"] for x in per), 3)
-                                               if any(not x["offset_provisional"] for x in per) else None),
-                         "note_rate": "control and re-posed share the skeleton's scale, so size cancels in the rate", "pairs": per,
-                         "note": "drop_from_live = -offset + rate x gain holds per pair by construction"}
-    out["labels"] = [{**{k: r.get(k) for k in ("character", "anchor", "in_fit", "prompt_confounded", "skeleton_confounded",
-                                                "non_monotonic", "retry")}, "carried": r.get("carried", False)} for r in pool]
-    states = [json.loads(l)["state"] for l in PROWS.open()]
-    held = sum(st in ("held", "held_skipped") for st in states)
-    out["pair_states"] = {st: states.count(st) for st in sorted(set(states))}; out["pairs_held"] = held
-    out["held_stop"] = held >= HELD_STOP
-    (OUT / "fit.json").write_text(json.dumps(out, indent=1)); print("FIT", json.dumps(out), flush=True)
+    held, nrows = write_fit(done)
     if pathlib.Path(rows_path).read_bytes() != cast_before:
         sys.exit("FAIL LOUD: the cast held-count file changed during the pairs")
     check_rows(rows_path)
     if held >= HELD_STOP:
-        print(f"STOP: {held} of {len(states)} pairs held (pre-registered stop at {HELD_STOP}): the fit fails as a whole; "
+        print(f"STOP: {held} of {nrows} pairs held (pre-registered stop at {HELD_STOP}): the fit fails as a whole; "
               "report before anchor 9", flush=True); sys.exit(7)
 
 
+def fit(rows_path=None):
+    """Rewrite fit.json from pairs.jsonl and carried.jsonl alone: no render, no pair row written (owner, after run 7:
+    the old-scale pairs stay in the rate fit). rows_path is accepted for run.sh's calling convention and not read."""
+    order = {(f"CH{cid}", shot): i for i, (cid, shot) in enumerate(PAIRS)}   # the run's order, so the two agree
+    recs = [label(r) for r in map(json.loads, LOG.open())] if LOG.exists() else []
+    write_fit(sorted(recs, key=lambda r: order.get((r["character"], r["anchor"]), len(order))))
+
+
 if __name__ == "__main__":
-    {"calibrate": calibrate, "run": run, "probe": probe}[sys.argv[1]](*sys.argv[2:])
+    {"calibrate": calibrate, "run": run, "probe": probe, "fit": fit}[sys.argv[1]](*sys.argv[2:])

@@ -244,5 +244,7 @@ if MODE == "carried":   # owner (after run 7): old-scale pairs stay in the rate 
     assert rs["cast_rate_conservative_per_10"] == c[0]["rate_per_10"], rs   # the doubled drop is the highest rate
     assert len(open(P.OUT / "pair_rows.jsonl").readlines()) == 8 and sum(l["carried"] for l in fit2["labels"]) == 1
     assert cast.read_bytes() == before
+    n = len(calls); before_fit = (P.OUT / "fit.json").read_text(); P.fit(str(cast))   # the render-free fit command
+    assert len(calls) == n and (P.OUT / "fit.json").read_text() == before_fit, "fit rendered or disagreed with run"
     print("carried: rerendered", sorted(again), "| conservative rate from the carried pair", c[0]["rate_per_10"])
 print("OK", MODE, "| boxes in canvas pixels | pair rows apart from the cast file, which is unchanged")
