@@ -1619,3 +1619,31 @@ unchanged, STRAY none, END marker ladder=8 down=8. Phase count: 3 held, 0 hold:i
   kept as CHAIN_REFUSED.selfmatch-1211 on the volume.
 Files: ladder/phase6.log (onnx load noise removed), rows6.jsonl, ladder6.jsonl, down30.jsonl, timing6.jsonl,
 END.phase61212, locks.phase61212.before/after.
+
+## Ladder phase 6b, rerun (pod xx1bb1es3cr5vf, 12:51:42 to delete, 0.72 dollars an hour)
+
+Tools 6582e2b (ladder.py: re-aims CH18 36.53, CH30 60, CH21 34.71 after the phase-6 list; tripwire on the first 5;
+down-probe retired, all 10 frontal go to pose control). Run 12:57:17 to 14:03:07, 40 renders in 65.2 min (first
+229 s, then about 93 s). Ladder exit 0, PHASE DONE. Locks 68 unchanged and the same as phase 6's after-snapshot,
+STRAY none, CH09 rows 1ba4743f before and after, first 21 cast lines unchanged. Tripwire window (CH20, CH23, CH01,
+CH16, CH17) closed with 0 frontal. Phase count at the end: 8 held, 2 hold:identity (CH01, CH26), no stop.
+
+- CH20 kept: yaw -35.9, arc 0.649, coverage 0.76.
+- CH23 kept: yaw 35.5, arc 0.655 over 0.561, coverage 0.533.
+- CH01 hold:identity: three draws at 52.0, mean yaw 31.5, arc 0.527 under 0.55. Replaces row 4 (frontal).
+- CH16 hold:cap: yaw 40.3 at 31.6, next aim 25.91.
+- CH17 kept: yaw -32.3, arc 0.634.
+- CH26 hold:identity: yaw -32.4, arc 0.537 under 0.55, coverage 0.382.
+- CH31 hold:frontal: yaw 29.5 at 34.0, arc 0.666, next aim 36.45.
+- CH32 kept: yaw 35.3, arc 0.645 over 0.595.
+- CH19 hold:frontal: yaw 1.0 at -44.7, next aim 42.61. Age pass first: 33 at the turn, control 31.
+- CH22 hold:cap: three draws at 50.1, yaw 38.2, arc 0.445. Next aim 44.27. Age pass first: 40 at the turn, control 39.
+- CH10 hold:cap: yaw -45.5 at -44.1, next aim 43.62. Replaces row 13 (bistable). Age pass first: 28, control 30.
+- CH18 re-aim 36.53 kept: yaw -35.4, arc 0.620 over 0.555, coverage 0.88. Replaces row 18 (cap).
+- CH30 re-aim kept at -60.0 (clamped from 64.74 = 42.18 x 33 / 21.5, logged as PLAN CH30): yaw -32.6, arc 0.720
+  over 0.619, coverage 0.478, age 28 (control 26). Replaces row 21 (frontal).
+- CH21 re-aim 34.71 hold:frontal: yaw 29.7, arc 0.546 under 0.55, coverage 0.397, age 30 (control 26). Next aim
+  37.08. Replaces row 19 (cap).
+Kept 7 of 14: CH20, CH23, CH17, CH32, CH18, CH30, and CH27 from phase 6 makes 8 this phase. Every age read clearly
+adult. Files: ladder/phase6b.log (onnx load noise removed), rows6b.jsonl, ladder6b.jsonl, timing6b.jsonl,
+rows-after-phase6b.jsonl (35 lines), END.phase6b1256, locks.phase6b1256.before/after.

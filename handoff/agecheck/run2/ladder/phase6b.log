@@ -1,0 +1,58 @@
+CH09: rows 1ba4743f
+PHASE phase6b1256 START 2026-12-12T12:57:17Z src=6582e2b (agecheck ladder.py; turnsweep.py, repose_check.py d46fb92; the rest 615a77a) locks=68 ladder_until=14:08
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+cast held-count file: phase ladder6: 3 held, 0 hold:identity of the 3 that stop it
+SKIP CH18 face-34: its phase-6 row is already in the cast file
+SKIP CH21 face-34: its phase-6 row is already in the cast file
+SKIP CH27 face-34: its phase-6 row is already in the cast file
+SKIP CH30 face-34: its phase-6 row is already in the cast file
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+{"character": "CH20", "state": "kept", "yaw": -35.9, "arc": 0.649, "bar": 0.55, "arc_control": 0.659, "yaw_control": -0.6, "covered": 0.76, "age_est": 30, "age_control": 34, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-45.4], "plan": {"kind": "reaim_up", "turn": 45.4, "bracket": [[42.18, 29.2], [60.0, 50.2]], "bracket_width": 17.82}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 3 held, 0 hold:identity of the 3 that stop it
+{"character": "CH23", "state": "kept", "yaw": 35.5, "arc": 0.655, "bar": 0.561, "arc_control": 0.665, "yaw_control": 2.9, "covered": 0.533, "age_est": 24, "age_control": 24, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [50.7], "plan": {"kind": "reaim_up", "turn": 50.68, "bracket": [[42.18, 29.9], [60.0, 36.4]], "bracket_width": 17.82}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 3 held, 0 hold:identity of the 3 that stop it
+REPLACE CH01 face-34: row 4 (frontal, None) is replaced in the count by this row (held, hold:identity)
+{"character": "CH01", "state": "held", "yaw": 31.5, "arc": 0.527, "bar": 0.55, "arc_control": 0.568, "yaw_control": 1.1, "covered": 0.877, "age_est": 26, "age_control": 27, "age_pass_first": null, "judged_on": "mean_of_3", "arc_draws": [0.557, 0.522, 0.503], "hold_reason": "mean_of_three_under_bar", "hold_type": "hold:identity", "draw_turns": [52.0, 52.0, 52.0], "plan": {"kind": "reaim_up", "turn": 51.96, "bracket": [[42.18, 27.4], [60.0, 37.6]], "bracket_width": 17.82}, "next_aim": null, "replaces": 4}
+cast held-count file: phase ladder6: 4 held, 1 hold:identity of the 3 that stop it
+{"character": "CH16", "state": "held", "yaw": 40.3, "arc": 0.644, "bar": 0.55, "arc_control": 0.647, "yaw_control": 1.3, "covered": 0.863, "age_est": 36, "age_control": 35, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [31.6], "plan": {"kind": "cap", "turn": 31.64, "bracket": [[0.0, 0.0], [42.18, 44.0]], "bracket_width": 42.18, "note": "origin bracket 42.18 wide (linear from zero); this draw is its first real test"}, "next_aim": {"turn": 25.91, "how": "proportional_from_probe_turn", "pair": [[0.0, 0.0], [31.64, 40.3]], "width": 31.64}, "replaces": null}
+cast held-count file: phase ladder6: 5 held, 1 hold:identity of the 3 that stop it
+{"character": "CH17", "state": "kept", "yaw": -32.3, "arc": 0.634, "bar": 0.55, "arc_control": 0.62, "yaw_control": 0.0, "covered": 0.988, "age_est": 29, "age_control": 35, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-32.9], "plan": {"kind": "cap", "turn": 32.91, "bracket": [[0.0, 0.0], [42.18, 42.3]], "bracket_width": 42.18, "note": "origin bracket 42.18 wide (linear from zero); this draw is its first real test"}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 5 held, 1 hold:identity of the 3 that stop it
+{"character": "CH26", "state": "held", "yaw": -32.4, "arc": 0.537, "bar": 0.55, "arc_control": 0.598, "yaw_control": 5.0, "covered": 0.382, "age_est": 29, "age_control": 28, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": "hold:identity", "draw_turns": [-36.5], "plan": {"kind": "cap", "turn": 36.53, "bracket": [[0.0, 0.0], [42.18, 38.1]], "bracket_width": 42.18, "note": "first point 38.1, 0.1 over the cap, inside the 4.1-8.1 seed noise; run as cap (owner 11:3x)"}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 6 held, 2 hold:identity of the 3 that stop it
+{"character": "CH31", "state": "held", "yaw": 29.5, "arc": 0.666, "bar": 0.55, "arc_control": 0.628, "yaw_control": 2.4, "covered": 0.953, "age_est": 29, "age_control": 28, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "under_band_after_reaim", "hold_type": "hold:frontal", "draw_turns": [34.0], "plan": {"kind": "cap", "turn": 33.95, "bracket": [[0.0, 0.0], [42.18, 41.0]], "bracket_width": 42.18}, "next_aim": {"turn": 36.45, "how": "line_through_probe_points", "pair": [[33.95, 29.5], [42.18, 41.0]], "width": 8.23}, "replaces": null}
+cast held-count file: phase ladder6: 7 held, 2 hold:identity of the 3 that stop it
+{"character": "CH32", "state": "kept", "yaw": 35.3, "arc": 0.645, "bar": 0.595, "arc_control": 0.698, "yaw_control": 3.2, "covered": 0.672, "age_est": 32, "age_control": 33, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [29.7], "plan": {"kind": "cap", "turn": 29.74, "bracket": [[0.0, 0.0], [42.18, 46.8]], "bracket_width": 42.18}, "next_aim": null, "replaces": null}
+cast held-count file: phase ladder6: 7 held, 2 hold:identity of the 3 that stop it
+{"character": "CH19", "state": "held", "yaw": 1.0, "arc": 0.661, "bar": 0.62, "arc_control": 0.62, "yaw_control": 4.2, "covered": 0.954, "age_est": 33, "age_control": 31, "age_pass_first": true, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "under_band_after_reaim", "hold_type": "hold:frontal", "draw_turns": [-44.7], "plan": {"kind": "cap", "turn": 44.69, "bracket": [[42.18, 40.1], [60.0, -10.3]], "bracket_width": 17.82}, "next_aim": {"turn": 42.61, "how": "second_lower_line_through_probe_points", "pair": [[42.18, 40.1], [44.69, -1.0]], "width": 2.51}, "replaces": null}
+cast held-count file: phase ladder6: 8 held, 2 hold:identity of the 3 that stop it
+{"character": "CH22", "state": "held", "yaw": 38.2, "arc": 0.445, "bar": 0.55, "arc_control": 0.623, "yaw_control": 7.8, "covered": 0.898, "age_est": 40, "age_control": 39, "age_pass_first": true, "judged_on": "mean_of_3", "arc_draws": [0.445, 0.707, 0.41], "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [50.1, 50.1, 50.1], "plan": {"kind": "cap", "turn": 50.11, "bracket": [[42.18, 44.8], [60.0, 18.3]], "bracket_width": 17.82}, "next_aim": {"turn": 44.27, "how": "second_lower_line_through_probe_points", "pair": [[42.18, 44.8], [50.11, 0.1]], "width": 7.93}, "replaces": null}
+cast held-count file: phase ladder6: 9 held, 2 hold:identity of the 3 that stop it
+REPLACE CH10 face-34: row 13 (held, hold:bistable) is replaced in the count by this row (held, hold:cap)
+{"character": "CH10", "state": "held", "yaw": -45.5, "arc": 0.572, "bar": 0.55, "arc_control": 0.594, "yaw_control": 2.5, "covered": 0.724, "age_est": 28, "age_control": 30, "age_pass_first": true, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "over_cap_after_reaim", "hold_type": "hold:cap", "draw_turns": [-44.1], "plan": {"kind": "cap", "turn": 44.12, "bracket": [[42.18, -3.3], [44.7, 43.8]], "bracket_width": 2.52, "note": "narrow window: -3.3 at 42.18 (+3.3 the wrong way) to 43.8 at 44.7"}, "next_aim": {"turn": 43.62, "how": "line_through_probe_points", "pair": [[42.18, -3.3], [44.12, 45.5]], "width": 1.94}, "replaces": 13}
+cast held-count file: phase ladder6: 10 held, 2 hold:identity of the 3 that stop it
+REPLACE CH18 face-34: row 18 (held, hold:cap) is replaced in the count by this row (kept, None)
+{"character": "CH18", "state": "kept", "yaw": -35.4, "arc": 0.62, "bar": 0.555, "arc_control": 0.666, "yaw_control": 0.7, "covered": 0.88, "age_est": 26, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-36.5], "plan": {"kind": "reaim_cap", "turn": 36.53, "bracket": [[0.0, 0.0], [42.18, 38.1]], "bracket_width": 42.18, "note": "phase-6 draw 38.1 at 42.18 (seed + 1000), 0.1 over the cap; next aim 36.53 off the origin bracket"}, "next_aim": null, "replaces": 18}
+cast held-count file: phase ladder6: 9 held, 2 hold:identity of the 3 that stop it
+PLAN CH30: phase-6 draw 21.5 at 42.18 (seed + 1000); proportional 42.18 x 33 / 21.5 = 64.74, clamped to 60 (owner 12:5x)
+REPLACE CH30 face-34: row 21 (held, hold:frontal) is replaced in the count by this row (kept, None)
+{"character": "CH30", "state": "kept", "yaw": -32.6, "arc": 0.72, "bar": 0.619, "arc_control": 0.686, "yaw_control": -11.8, "covered": 0.478, "age_est": 28, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": null, "hold_type": null, "draw_turns": [-60.0], "plan": {"kind": "reaim_frontal", "turn": 60.0, "bracket": [[42.18, 21.5]], "bracket_width": null, "note": "phase-6 draw 21.5 at 42.18 (seed + 1000); proportional 42.18 x 33 / 21.5 = 64.74, clamped to 60 (owner 12:5x)"}, "next_aim": null, "replaces": 21}
+cast held-count file: phase ladder6: 8 held, 2 hold:identity of the 3 that stop it
+REPLACE CH21 face-34: row 19 (held, hold:cap) is replaced in the count by this row (held, hold:frontal)
+{"character": "CH21", "state": "held", "yaw": 29.7, "arc": 0.546, "bar": 0.55, "arc_control": 0.528, "yaw_control": 3.8, "covered": 0.397, "age_est": 30, "age_control": 26, "age_pass_first": null, "judged_on": "one_draw", "arc_draws": null, "hold_reason": "under_band_after_reaim", "hold_type": "hold:frontal", "draw_turns": [34.7], "plan": {"kind": "reaim_cap", "turn": 34.71, "bracket": [[0.0, 0.0], [42.18, 40.1]], "bracket_width": 42.18, "note": "phase-6 draw 40.1 at 42.18 (seed + 1000); next aim 34.71 off the origin bracket"}, "next_aim": {"turn": 37.08, "how": "line_through_probe_points", "pair": [[34.71, 29.7], [42.18, 40.1]], "width": 7.47}, "replaces": 19}
+cast held-count file: phase ladder6: 8 held, 2 hold:identity of the 3 that stop it
+PHASE DONE
+LADDER END 2026-12-12T14:03:07Z exit=0
+PHASE phase6b1256 END 2026-12-12T14:03:33Z ladder=0
+LOCKS: 68 lock files, inode, links, size, mtime and sha unchanged
+STRAY: none
+CH09: rows 1ba4743f
+END ladder=0 locks=ok stray=none
