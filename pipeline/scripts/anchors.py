@@ -15,6 +15,21 @@ c = character(sys.argv[1]); lora = cdir(c, "lora") / f"{c['trigger']}.safetensor
 if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
 pipe = load_sdxl(lora, 0.85); gate, face, outfit = Gate(), Face(), Outfit(c)
+# Re-pose pairs (tools/agecheck/pairs.py, PLAN-clothed.md step 5), lab trials only:
+#   ROTN_ANCHOR_POSE=<skeleton png>  draws the shot's first pass through the OpenPose ControlNet (posed.py's model)
+#   ROTN_ANCHOR_SEED=<seed>          one try at that seed (the live anchor's) instead of the shot's seed range
+# The prompt, negative, lock weight, refine pass and gate are the shot's own, unchanged. Both need
+# ROTN_ANCHOR_OUT and a single shot, so a live anchor can never be drawn this way.
+POSE, ONE_SEED = os.environ.get("ROTN_ANCHOR_POSE"), os.environ.get("ROTN_ANCHOR_SEED")
+if (POSE or ONE_SEED) and not (os.environ.get("ROTN_ANCHOR_OUT") and len(sys.argv) > 2):
+    sys.exit("ROTN_ANCHOR_POSE and ROTN_ANCHOR_SEED are for single-shot lab trials: set ROTN_ANCHOR_OUT and name the shot")
+cpipe = pose_img = None
+if POSE:
+    from diffusers import StableDiffusionXLControlNetPipeline, ControlNetModel
+    cn = ControlNetModel.from_pretrained(MODELS / "controlnet" / "openpose-sdxl", torch_dtype=torch.float16).to("cuda")
+    cpipe = Long(StableDiffusionXLControlNetPipeline(**pipe.components, controlnet=cn)); cpipe.set_progress_bar_config(disable=True)
+    pose_img = Image.open(POSE).convert("RGB")
+POSE_SCALE = float(os.environ.get("ROTN_ANCHOR_POSE_SCALE", "0.8"))   # posed.py's conditioning scale
 shape = Shape()      # necks (body.py): a try whose neck reads over her cap ranks behind one that does not
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(hero_face(c, face))[0]
@@ -130,10 +145,17 @@ for i, (name, desc) in enumerate(shots.items()):
     # The hard angles get more seeds, and so does the evening shot: at the lighter lock weight a
     # retrained lock drew 10 Vidhi's high-necked gown as a plunging halter on all six tries (2026-12-10).
     tries = 10 if name in ("face-profile", "body-back") else 14 if name == "evening" else 6
-    for seed in range(7000 + 10 * i + SHIFT, 7000 + 10 * i + SHIFT + tries):
+    if POSE and pose_img.size != (W, H):
+        sys.exit(f"pose {POSE} is {pose_img.size}; the shot {name} draws at {(W, H)}")
+    seeds = [int(ONE_SEED)] if ONE_SEED else range(7000 + 10 * i + SHIFT, 7000 + 10 * i + SHIFT + tries)
+    for seed in seeds:
         g = torch.Generator("cuda").manual_seed(seed)
-        img = pipe(text, negative_prompt=neg, width=W, height=H,
-                   num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
+        if POSE:
+            img = cpipe(text, negative_prompt=neg, image=pose_img, controlnet_conditioning_scale=POSE_SCALE, width=W, height=H,
+                        num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
+        else:
+            img = pipe(text, negative_prompt=neg, width=W, height=H,
+                       num_inference_steps=32, guidance_scale=5.0, generator=g).images[0]
         img = refine(text, negative_prompt=neg, image=img.resize((W * 3 // 2, H * 3 // 2), Image.LANCZOS),
                      strength=0.35, num_inference_steps=30, guidance_scale=5.0, generator=g).images[0]
         ok, gr = gate.check(img)
@@ -144,6 +166,8 @@ for i, (name, desc) in enumerate(shots.items()):
         # (three-quarter anchors at 30-45 degrees, handoff/PLAN-clothed.md) reads it from anchors.json.
         gr["yaw"] = (round(float(f.pose[1]), 1) if f is not None and getattr(f, "pose", None) is not None
                      else None)
+        if LAB_OUT:   # the face box, for the pairs' framing match (lab rows only)
+            gr["box"] = None if f is None else [round(float(v), 1) for v in f.bbox]
         gr["covered"] = outfit.covered(img, None if f is None else f.bbox, strict=False)
         fine = not ranked or gr["covered"] >= Outfit.COVERED
         necked, gr["neck"] = neck_ok(c, shape, img, f)

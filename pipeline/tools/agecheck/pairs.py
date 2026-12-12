@@ -1,0 +1,199 @@
+"""The eight re-pose pairs (handoff/PLAN-clothed.md step 5): skeleton build, then CH00-CH03, face-34 and body-34.
+
+Per pair, all at the live anchor's seed, with the shot's own prompt and lock, through anchors.py in lab mode:
+  re-posed   skeleton turned to the target (37.5 deg); one retry: if yaw misses 30-45 the turn is corrected
+             by the calibration; if yaw is in band but the arc is under its bar, the turn is eased 3 deg
+             toward the band's low end (a retry at the same seed and turn would draw the same image)
+  frontal    skeleton at 0 deg with the re-posed skeleton's placement (framed to the re-posed frame);
+             two tries, the second rescaled to the re-posed face box; then the fallback, a low-yaw
+             skeleton at 12 deg, two tries the same way
+  noskel     no skeleton: the prompt control
+Framing match (frontal against re-posed): face-box height within 5% and face-box vertical centre within 5% of
+the frame height. The horizontal placement is fixed by construction, and a face box's horizontal centre moves
+with yaw itself, so it is not used.
+Measures: drop = frontal arc - re-posed arc; gain = |re-posed yaw| - |frontal yaw|.
+Prompt-confounded (left out of the fit): |noskel arc - live arc| > 0.06.
+Fit: least squares of drop on gain over the pairs left in; "tracks" = slope > 0.002 per degree and r >= 0.62.
+Stops: two consecutive pairs failing the framing match (exit 4); repose_check.py exit 2 or 3 (passed on).
+Every re-posed anchor's row is appended to the held-count file and checked by repose_check.py at once.
+
+  calibrate  python pairs.py calibrate <rows.jsonl>
+  run        python pairs.py run <rows.jsonl>   (needs the calibration file)
+Run from pipeline/scripts on the pod (ROTN_REPO pointing at the staged checkout). Writes under
+work/NN/lab/pairs and /workspace/rotn/pairs; never a live anchor.
+"""
+import json, os, pathlib, subprocess, sys, time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
+from common import *          # noqa: E402  ROOT, character, cdir, Face, Image
+import skeleton as S          # noqa: E402
+
+PY = sys.executable; HERE = pathlib.Path(__file__).resolve(); SCRIPTS = HERE.parents[2] / "scripts"
+OUT = ROOT / "pairs"; OUT.mkdir(parents=True, exist_ok=True)
+CAL = OUT / "calibration.json"; LOG = OUT / "pairs.jsonl"
+SIZE = {"face-34": (1024, 1280), "body-34": (1024, 1536)}
+BAND, TARGET, LOW = (30.0, 45.0), 37.5, 12.0
+FRAME_H, FRAME_Y, PROMPT_TOL, FLOOR = 0.05, 0.05, 0.06, 0.55
+PAIRS = [(cid, shot) for cid in ("00", "01", "02", "03") for shot in ("face-34", "body-34")]
+face = Face()
+
+
+def live(c, shot):
+    """The live anchor's row (seed, arc, yaw) and its face box, read from the hub anchor."""
+    d = ROOT / "hub" / "characters" / f"{c['id']}-{c['name'].lower()}" / "anchors"
+    if not (d / "anchors.json").exists():
+        d = ROOT / "work" / f"{c['id']}-{c['name'].lower()}" / "anchors"
+    row = json.loads((d / "anchors.json").read_text())[shot]
+    fs = face.all(Image.open(d / f"{shot}.png").convert("RGB"))
+    if len(fs) != 1:
+        sys.exit(f"FAIL LOUD: CH{c['id']} live {shot}: {len(fs)} faces; no placement")
+    f = fs[0]
+    return {"seed": row["seed"], "arc": row["arc"], "yaw": round(float(f.pose[1]), 1),
+            "box": [round(float(v), 1) for v in f.bbox]}
+
+
+def render(c, shot, tag, seed, pose=None):
+    """One anchors.py lab render; returns its row (arc, yaw, box, gate fields) or None if gate 0 kept nothing."""
+    lab = f"lab/pairs/{shot}/{tag}"
+    env = {**os.environ, "ROTN_ANCHOR_OUT": lab, "ROTN_ANCHOR_SEED": str(seed)}
+    env.pop("ROTN_ANCHOR_POSE", None)
+    if pose is not None:
+        p = cdir(c, *lab.split("/")) / "pose.png"; pose.save(p); env["ROTN_ANCHOR_POSE"] = str(p)
+    t0 = time.time()
+    r = subprocess.run([PY, str(SCRIPTS / "anchors.py"), c["id"], shot], env=env, cwd=SCRIPTS,
+                       capture_output=True, text=True)
+    with (OUT / "timing.jsonl").open("a") as f:
+        f.write(json.dumps({"character": c["id"], "shot": shot, "tag": tag, "seconds": round(time.time() - t0, 1)}) + "\n")
+    if r.returncode != 0:
+        sys.exit(f"FAIL LOUD: anchors.py exit {r.returncode} for CH{c['id']} {shot} {tag}\n{r.stderr[-1500:]}")
+    part = cdir(c, *lab.split("/")) / "anchors-partial.json"
+    rows = json.loads(part.read_text()) if part.exists() else {}
+    return rows.get(shot)
+
+
+def framed(a, b, H):
+    """Framing match of two face boxes: (ok, height ratio, vertical centre offset as a share of H)."""
+    ha, hb = a[3] - a[1], b[3] - b[1]; ratio = hb / ha
+    dy = abs((a[1] + a[3]) / 2 - (b[1] + b[3]) / 2) / H
+    return abs(ratio - 1) <= FRAME_H and dy <= FRAME_Y, round(ratio, 3), round(dy, 3)
+
+
+def calibrate(rows_path):
+    """Skeleton build: CH00 at her live seeds, skeleton turns 25/40/55 deg, per shot; measured yaw against turn."""
+    c = character("00"); cal = {}
+    for shot in ("face-34", "body-34"):
+        L = live(c, shot); place = S.placement(L["box"], shot, SIZE[shot]); pts = []
+        for t in (25.0, 40.0, 55.0):
+            r = render(c, shot, f"cal-{int(t)}", L["seed"], S.skeleton(t, place, shot, SIZE[shot]))
+            y = None if r is None or r.get("yaw") is None else r["yaw"]
+            pts.append([t, y]); print(json.dumps({"calibrate": shot, "turn": t, "yaw": y}), flush=True)
+        good = [(t, y) for t, y in pts if y is not None]
+        if len(good) < 2:
+            sys.exit(f"FAIL LOUD: calibration {shot}: under two readable yaws {pts}")
+        n = len(good); mx = sum(t for t, _ in good) / n; my = sum(y for _, y in good) / n
+        a = sum((t - mx) * (y - my) for t, y in good) / sum((t - mx) ** 2 for t, _ in good); b = my - a * mx
+        if abs(a) < 0.2:
+            sys.exit(f"FAIL LOUD: calibration {shot}: the skeleton barely turns the head (slope {a:.2f}); {pts}")
+        cal[shot] = {"points": pts, "a": round(a, 4), "b": round(b, 3),
+                     "turn_for_target": round((TARGET * (1 if a > 0 else -1) - b) / a, 1)}
+    CAL.write_text(json.dumps(cal, indent=1)); print(json.dumps(cal), flush=True)
+
+
+def turn_for(cal, shot, want):
+    """Skeleton turn for a measured yaw of `want` (signed)."""
+    return (want - cal[shot]["b"]) / cal[shot]["a"]
+
+
+def check_rows(rows_path):
+    r = subprocess.run([PY, str(HERE.parent / "repose_check.py"), str(rows_path)], capture_output=True, text=True)
+    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "", flush=True)
+    if r.returncode:
+        print(r.stdout + r.stderr, flush=True); sys.exit(r.returncode)
+
+
+def run(rows_path):
+    cal = json.loads(CAL.read_text()); done = []; fails_in_a_row = 0
+    for cid, shot in PAIRS:
+        c = character(cid); L = live(c, shot); W, H = SIZE[shot]; place = S.placement(L["box"], shot, (W, H))
+        sign = 1.0 if (L["yaw"] >= 0 or abs(L["yaw"]) < 3) else -1.0
+        rec = {"character": f"CH{cid}", "anchor": shot, "live": L, "sign": sign}
+        # re-posed, one retry with the turn corrected
+        t = turn_for(cal, shot, sign * TARGET); tries = []
+        for k in (1, 2):
+            r = render(c, shot, f"reposed-{k}", L["seed"], S.skeleton(t, place, shot, (W, H)))
+            tries.append({"turn": round(t, 1), "row": r})
+            if r is None or r.get("yaw") is None:
+                continue
+            if BAND[0] <= abs(r["yaw"]) <= BAND[1]:
+                if r["arc"] >= max(FLOOR, L["arc"]) or abs(r["yaw"]) - 3 < BAND[0]:
+                    break
+                t += (sign * (abs(r["yaw"]) - 3) - r["yaw"]) / cal[shot]["a"]
+            else:
+                t += (sign * TARGET - r["yaw"]) / cal[shot]["a"]
+        rec["reposed"] = tries; rp = tries[-1]["row"]; rp_place = place
+        # frontal control framed to the re-posed frame, then the low-yaw fallback
+        ctl, matched = [], None
+        if rp is not None and rp.get("box"):
+            for kind, ang in (("frontal", 0.0), ("lowyaw", turn_for(cal, shot, sign * LOW))):
+                pl = rp_place
+                for k in (1, 2):
+                    r = render(c, shot, f"{kind}-{k}", L["seed"], S.skeleton(ang, pl, shot, (W, H)))
+                    ok, ratio, dy = (framed(rp["box"], r["box"], H) if r is not None and r.get("box") else (False, None, None))
+                    ctl.append({"kind": kind, "turn": ang, "place": [round(v, 1) for v in pl], "row": r,
+                                "framed": ok, "height_ratio": ratio, "dy": dy})
+                    if ok:
+                        matched = ctl[-1]; break
+                    if r is not None and r.get("box"):   # rescale and shift to the re-posed face box for the second try
+                        cx, cy, unit = pl; rb, cb = rp["box"], r["box"]
+                        unit *= (rb[3] - rb[1]) / (cb[3] - cb[1]); cy += (rb[1] + rb[3]) / 2 - (cb[1] + cb[3]) / 2
+                        pl = (cx, cy, unit)
+                if matched:
+                    break
+        rec["controls"] = ctl; rec["framing_matched"] = matched is not None
+        nk = render(c, shot, "noskel", L["seed"]); rec["noskel"] = nk
+        # measures
+        rec["prompt_shift"] = None if nk is None else round(nk["arc"] - L["arc"], 3)
+        rec["prompt_confounded"] = rec["prompt_shift"] is not None and abs(rec["prompt_shift"]) > PROMPT_TOL
+        if matched and rp is not None and rp.get("yaw") is not None and matched["row"].get("yaw") is not None:
+            rec["drop"] = round(matched["row"]["arc"] - rp["arc"], 3)
+            rec["gain"] = round(abs(rp["yaw"]) - abs(matched["row"]["yaw"]), 1)
+        rec["in_fit"] = bool(rec.get("drop") is not None and not rec["prompt_confounded"] and nk is not None)
+        with LOG.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        # the anchor's own row, flat rule (the rate does not exist before the fit)
+        bar = round(max(FLOOR, L["arc"]), 3)
+        if rp is None or rp.get("yaw") is None:
+            row = {"character": f"CH{cid}", "anchor": shot, "rule": "flat", "state": "held_skipped", "arc_live": L["arc"],
+                   "reason": "gate 0 kept no re-posed render" if rp is None else "no single face read on the re-posed render"}
+        else:
+            yaw = rp["yaw"]; turned = BAND[0] <= abs(yaw) <= BAND[1]
+            state = "kept" if turned and rp["arc"] >= bar else "held" if turned or abs(yaw) > BAND[1] else "frontal"
+            row = {"character": f"CH{cid}", "anchor": shot, "rule": "flat", "state": state, "arc_live": L["arc"],
+                   "yaw": yaw, "yaw_live": L["yaw"], "arc": rp["arc"], "bar": bar, "gate_ok": True}
+        with open(rows_path, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(json.dumps({k: rec.get(k) for k in ("character", "anchor", "framing_matched", "drop", "gain", "prompt_shift",
+                                                   "prompt_confounded", "in_fit")}), flush=True)
+        check_rows(rows_path)
+        done.append(rec)
+        fails_in_a_row = 0 if matched else fails_in_a_row + 1
+        if fails_in_a_row >= 2:
+            print("STOP: two consecutive pairs failed the framing match; report before going on", flush=True); sys.exit(4)
+    fit = [(r["gain"], r["drop"]) for r in done if r["in_fit"]]
+    out = {"pairs": len(done), "in_fit": len(fit)}
+    if len(fit) >= 2:
+        n = len(fit); mx = sum(g for g, _ in fit) / n; my = sum(d for _, d in fit) / n
+        sxx = sum((g - mx) ** 2 for g, _ in fit); syy = sum((d - my) ** 2 for _, d in fit)
+        sxy = sum((g - mx) * (d - my) for g, d in fit)
+        slope = sxy / sxx if sxx else None; r = sxy / (sxx * syy) ** 0.5 if sxx and syy else None
+        out.update({"slope_per_deg": None if slope is None else round(slope, 4), "per_10": None if slope is None else round(10 * slope, 3),
+                    "r": None if r is None else round(r, 3),
+                    "tracks": bool(slope is not None and r is not None and slope > 0.002 and r >= 0.62)})
+        if slope is None or r is None:
+            out["why_no_fit"] = "the gains (or the drops) do not vary across the pairs in the fit"
+    else:
+        out["why_no_fit"] = f"{len(fit)} pair(s) in the fit; two or more are needed"
+    (OUT / "fit.json").write_text(json.dumps(out, indent=1)); print("FIT", json.dumps(out), flush=True)
+
+
+if __name__ == "__main__":
+    {"calibrate": calibrate, "run": run}[sys.argv[1]](sys.argv[2])
