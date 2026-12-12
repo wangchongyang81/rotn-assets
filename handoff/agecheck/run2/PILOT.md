@@ -1644,6 +1644,6 @@ CH16, CH17) closed with 0 frontal. Phase count at the end: 8 held, 2 hold:identi
   over 0.619, coverage 0.478, age 28 (control 26). Replaces row 21 (frontal).
 - CH21 re-aim 34.71 hold:frontal: yaw 29.7, arc 0.546 under 0.55, coverage 0.397, age 30 (control 26). Next aim
   37.08. Replaces row 19 (cap).
-Kept 7 of 14: CH20, CH23, CH17, CH32, CH18, CH30, and CH27 from phase 6 makes 8 this phase. Every age read clearly
+Kept 6 of 14: CH20, CH23, CH17, CH32, CH18, CH30; with CH27 from phase 6, 7 kept this phase. Every age read clearly
 adult. Files: ladder/phase6b.log (onnx load noise removed), rows6b.jsonl, ladder6b.jsonl, timing6b.jsonl,
 rows-after-phase6b.jsonl (35 lines), END.phase6b1256, locks.phase6b1256.before/after.
