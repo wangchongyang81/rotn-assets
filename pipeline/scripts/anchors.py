@@ -1,5 +1,7 @@
 """Step 7: the anchor set and portraits from the locked LoRA (art-bible 07, 13d).
-Companions: face x3, body x3, evening, portrait; delivered npc-NN-evening and npc-NN-lock (800x1200 webp).
+Companions: face x3, body x3, evening, portrait, bond; delivered npc-NN-evening, npc-NN-lock and npc-NN-bond
+(800x1200 webp). npc-NN-bond is the higher-bond portrait (owner 2026-12-13): an elegant sleeveless nightgown, a relaxed pose and
+a happy smile; it replaces the nude link for a companion on a full lock.
 Player: face x3, body x3, and class portraits player-<class>-lock (683x1024 webp).
 The -lock files are the clothed game slots (owner 2026-12-13): drawn from a full lock only, under new names, so the
 game reads them only once rotn-src points a slot at them; the earlier npc-NN / player-<class> files stay as they were.
@@ -41,6 +43,12 @@ if POSE:
     cpipe = Long(StableDiffusionXLControlNetPipeline(**pipe.components, controlnet=cn)); cpipe.set_progress_bar_config(disable=True)
     pose_img = Image.open(POSE).convert("RGB")
 POSE_SCALE = float(os.environ.get("ROTN_ANCHOR_POSE_SCALE", "0.8"))   # posed.py's conditioning scale
+# The bond portrait's nightwear (owner 2026-12-13: an elegant sleeveless nightgown). One wording for every companion:
+# opaque, floor-length, a modest neckline; only the arms are bare.
+NIGHT = ("an elegant sleeveless floor-length nightgown of soft opaque silk-satin with a modest high neckline "
+         "and wide shoulder straps, gently draped")
+NIGHT_NEG = ("lingerie, negligee, slip dress, spaghetti straps, sheer fabric, see-through, lace, cleavage, low neckline, "
+             "plunging neckline, off-shoulder, strapless, short nightgown, bare legs, slit, lying down, lying on a bed")
 shape = Shape()      # necks (body.py): a try whose neck reads over her cap ranks behind one that does not
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(hero_face(c, face))[0]
@@ -70,6 +78,11 @@ else:
     shots["portrait"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in {place}, "
                          f"wearing {base_ward}, {light}, warm composed expression, looking at the viewer")
     deliver["portrait"] = (f"portraits/npc-{int(c['id'])}-lock.webp", (800, 1200))
+    # The higher-bond portrait: at home at night, opaque and floor-length, happy. Last again, so no earlier shot's seeds move.
+    shots["bond"] = (f"environmental portrait, three-quarter body from head to mid-thigh, seated at ease on a cushioned "
+                     f"window seat in her lamplit chamber at night, wearing {NIGHT}, warm lamplight, a happy open smile, "
+                     f"relaxed, looking at the viewer")
+    deliver["bond"] = (f"portraits/npc-{int(c['id'])}-bond.webp", (800, 1200))
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
 # ROTN_ANCHOR_OUT=<path under work/NN> renders into a lab dir (a proof or a re-pose trial): the live
 # anchors and the delivered portraits are not touched.
@@ -121,13 +134,15 @@ for i, (name, desc) in enumerate(shots.items()):
         continue
     if not only and name in rows and (out / f"{name}.png").exists():
         continue                         # done before a crash
-    scene = name.startswith(("class-", "evening", "portrait"))
-    ward = (c["evening"] if name == "evening" else c["classes"][name[6:]]["wardrobe"] if name.startswith("class-")
-            else base_ward)
+    scene = name.startswith(("class-", "evening", "portrait", "bond"))
+    ward = (c["evening"] if name == "evening" else NIGHT if name == "bond"
+            else c["classes"][name[6:]]["wardrobe"] if name.startswith("class-") else base_ward)
     ranked = name != "body-back" and not BARE_CUT.search(ward)
     neg = negative(c) + (f", {SCENE_NEG_CLOSE}" if scene or name.startswith("body-") else "") + f", {LOOK_NEG}, {HAIR_NEG}"
     if name == "face-profile":
         neg += ", looking at camera, frontal view, three-quarter view"
+    if name == "bond":
+        neg += f", {NIGHT_NEG}"
     if neck_cap(c) == NECK_CAP:
         neg += f", {NECK_NEG}"
     if name == "body-back":
@@ -160,7 +175,7 @@ for i, (name, desc) in enumerate(shots.items()):
     best = None
     # The hard angles get more seeds, and so does the evening shot: at the lighter lock weight a
     # retrained lock drew 10 Vidhi's high-necked gown as a plunging halter on all six tries (2026-12-10).
-    tries = 10 if name in ("face-profile", "body-back", "portrait") else 14 if name == "evening" else 6
+    tries = 10 if name in ("face-profile", "body-back", "portrait") else 14 if name in ("evening", "bond") else 6
     if POSE and pose_img.size != (W, H):
         sys.exit(f"pose {POSE} is {pose_img.size}; the shot {name} draws at {(W, H)}")
     seeds = [int(ONE_SEED)] if ONE_SEED else range(7000 + 10 * i + SHIFT, 7000 + 10 * i + SHIFT + tries)
