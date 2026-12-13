@@ -124,3 +124,17 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   CH09's 31.75 is "prompt fix sufficient", PILOT line 468). CH09's comparator at 34.75 is 6.75 over that floor, so the
   bar is already met on her baseline, not missed. The follow-on's age read is comparative only: a lower read that
   stays at or over 28 does not fail the age task, and a read under 28 would.
+
+## CH09 follow-on purpose (lead, 06:31 UTC)
+
+- Lead ruling: her baseline already clears the age floor (34.75 vs 28), so the follow-on is judged on turn and
+  identity; age is a guard only (under 28 fails it; at or over 28 is not the measure). This names what the rebuild is
+  for; it does not reopen it.
+- Her turn numbers, from her rows: face-34 yaw_live 22.9 (arc 0.569), body-34 yaw_live 25.2 (arc 0.627), both under
+  the 30 floor; fix3q's 3q frames 15.2 and 17.7. (28.5 is CH13's peak, at 42.18, PILOT line 1573, not CH09's.)
+- The turn measure is the re-pose on the new lock, as her rows already say ("re-pose on the new base"): face-34 and
+  body-34 re-posed on the V4.0 lock, yaw against 22.9 and 25.2, arc against her bar, age at or over 28.
+- Against the record, for the owner: her two rows read "an age job only (owner 03:55)". The lead's ruling recasts
+  the purpose as a pose job. The rows' reason text is the owner's and is not edited; this entry stands beside it.
+  REBUILD-PLAN also records that "a lock does not move a head", so a turn gain on the re-pose would be a finding,
+  not an expectation.
