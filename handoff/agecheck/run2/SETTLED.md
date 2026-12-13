@@ -240,3 +240,19 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   on a new lock here.
 - Boundary (lead 07:51): the finding is about these locks, not locks in principle. It holds while a V4.0 lock scores at
   or below the live V5.0 lock on identity. Where a later lock scores higher, revisit it for that character.
+
+## After CH08 (lead, 08:17 UTC, with one correction)
+
+- CH08 epoch 8 (set mismatch, 36 against 40): clears mean 0.756, min 0.685 and hero 0.522 and fails only on faces,
+  7 against 9. Lead: the lead example for the face-count bar as a defect.
+  - Correction: of epoch 8's five unscored images, three are gate-0 rejects of the lock's own renders: t05 on the
+    under-20 floor (0.504), t06 on exposure (0.54), t10 on the face-age read (0.0, no age). Only t04 and t08 are
+    no-face cells. So it is two cells against three of the lock's own failures, one of them on the age floor. It is
+    not a clean case of the bar being the defect; the age-floor reject is a mark against the lock.
+- The broken cell is per-character: t04 on CH01, CH06 and CH07; t08 on CH08 (unscored at every epoch on both CH08
+  locks; t04 scored on every live CH08 epoch). Revised fix: audit all twelve lock-test images per character. The
+  owner's call, not this run.
+- Age inversion (age track, not this run): CH08 asks 25 and reads 31, 29, 31, 34 (mean 31.25), all over 28; CH06
+  (asks 25) and CH07 (asks 24) read under. The gap is not uniform and the prompt is not the only driver. Not typed as
+  a pass on the floor alone.
+- Base tally: exact sets CH01 match, CH06 short, CH07 short; set mismatch (lower weight) CH08 short. CH26 decides.
