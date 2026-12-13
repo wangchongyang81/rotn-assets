@@ -56,6 +56,19 @@ Source: ladder/rows-after-retype.jsonl (41 lines; CH09 lines 1ba4743f), PILOT.md
 - CH22: 42.18 reads 44.8, 44.27 reads 41.9 (mean of three), 50.11 reads 0.1. The logged aim 42.76 lies between the
   first two, both over the 38 cap, so it interpolates to about 44: over the cap again. Her age climbs 13 years
   across the probe's points. Route: pose control, age pass first.
+- What pose control accepts (settled before any pod): only in band. A pose-control draw is kept on the ladder's own
+  terms: yaw 30 to 38, arc over its bar, coverage 0.45 or more, gate 0 passed. Out of band is not accepted. A miss is
+  a held row: over 38 is hold:cap; under 30 is hold:frontal, or hold:likeness at coverage under 0.45. It counts as
+  held, and the in-band count cannot include it.
+- CH10 and CH22 have no pose-control result yet. 44.12 and 50.11 are the skeleton turns of their phase-6 draws (CH10
+  read 45.5 at 44.12; CH22's mean read 38.2 at 50.11), not pose-control landings. Pose control has not run on any
+  ladder anchor.
+- Routes, if pose control misses:
+  - CH10: one pose-control draw at seed 8010 plus a frontal control. If it misses, one more at seed 9010 (the
+    two-seed rule). If both miss, the row stays held, typed by its yaw, and goes back to the owner. No third try.
+  - CH22: the same two seeds, age pass first. Her age climbs 13 years across the probe's points, so the age read at
+    the turn is checked before the arc. A draw that fails gate 0 is deleted, never sent. If both miss, held, back to
+    the owner.
 - I can name 12 pose-control anchors, not the owner's 14. Those 12 are the 10 frontal from the probe typing, plus
   CH10 and CH22. CH16, CH31 and CH19, held pose-side after phase 6b, were kept in phase 7.
 
