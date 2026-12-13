@@ -36,7 +36,18 @@ Source: ladder/rows-after-retype.jsonl (41 lines; CH09 lines 1ba4743f), PILOT.md
 
 ## 3. Pose control (no rebuild, no more aims): 12 anchors
 
-- Bistable 4: CH04, CH11, CH12, CH13.
+- The 4 rows typed hold:bistable. The probe typing (PILOT, 10:5x) found no new bistable and counted these 4 as
+  frontal by yaw. They are 4 of the 10 frontal that went to pose control at 12:5x, so they are addressed by that
+  route. Each is under the 30 floor at every turn tried, which is why more skeleton turn is not the route:
+  - CH04, row 12 (replaces row 6): yaw -14.5 at -42.2. Seed 7011 read 14.3, 10.9, 9.1 at 42.2, 52.2, 60; seed 8011
+    read 14.7, 8.1, 10.4. Nothing reaches 30 at either seed. Route: pose control.
+  - CH11, row 15: yaw -6.8 at -42.2, under 15, so no sweep. Route: pose control.
+  - CH12, row 16: probe at seed 7010 read -2.4 at 42.18 and 6.4 at 60, with an age climb of 14 years. Route: pose
+    control, age pass first.
+  - CH13, row 17: probe read 28.5 at 42.18 and 21.1 at 60 (turns back); the down-probe read 19.7 at 30. Route: pose
+    control.
+  - The rows keep the type the tools wrote (hold:bistable). Each pose-control draw writes a new row that replaces
+    it, as every re-entry does.
 - Frontal with no row yet, 6: CH14, CH15, CH24, CH25, CH29, CH33 (peaks 19.7 to 29.6; CH29 3.3). Routed to pose
   control at 12:5x.
 - CH10: its seed 8010 reads -3.3 at 42.18 and -45.4 at 43.62. That is 42 degrees of yaw over 1.44 degrees of turn: a
