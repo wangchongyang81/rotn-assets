@@ -216,3 +216,23 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   comes down after CH08's pull and push.
 - CH08 is a set-mismatch comparison (36 against 40, lead 05:36), so its result is weaker base evidence than CH06's
   and CH07's.
+
+## CH26 pre-committed (lead, 07:48 UTC)
+
+- CH26 runs on V4.0 whatever CH08 shows: it is the fourth exact-set point, and the base question gates CH09's
+  follow-on (planned on V4.0). Projected about 3.10 dollars against the 3.60 cap.
+- Done as a continuation, not a relaunch: the stop-before-26 watcher was cancelled at 07:49, so the driver goes from
+  CH08 into CH26 with no gap. The stop before CH09 stays armed.
+- Expectation: CH26's row is arc 0.537 against 0.55 (0.013 short) plus coverage 0.382. The arc is identity, the part
+  a lock can move; coverage needs the outfit route; a lock does not move a head. A lab lock is not installed (no
+  install before the proof frame), so this run cannot address the row whatever the lock does. A lock result is not
+  read as a row route; CH26's rebuild is likely spent too.
+
+## Plan-level finding (lead, 07:48 UTC), against REBUILD-PLAN section 1
+
+- Three rebuilds, three lab locks, zero rows addressed. CH01 matched the live lock and changed nothing; CH06 and
+  CH07 did not lock.
+- The plan's premise was that a new lock would lift the identity holds (CH06 0.521, CH07 0.433, CH08 0.455, CH26
+  0.537 against 0.55). On this evidence the V4.0 locks score no higher identity than the live V5.0 locks (hero
+  equal on CH01, lower on CH06 and CH07), so they could not lift those arcs; the rows read as draw problems.
+- This bears on whether the remaining rebuild rows (CH08, CH26) and CH09's follow-on are worth their spend.

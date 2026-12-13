@@ -112,3 +112,9 @@ Source: ladder/rows-after-retype.jsonl (41 lines; CH09 lines 1ba4743f), PILOT.md
 - Scope: lock rebuild for CH01, CH06, CH07, CH08 and CH26, with CH09 on its own track. Not cast-wide.
 - Routes: CH21 gets an outfit redraw, with no rebuild. CH10 and CH22 go to pose control, with no more aims.
 - Whether CH01 goes to pose control after the rebuild (proposed) or gets one more skeleton draw.
+
+## Finding after three rebuilds (2026-12-13, lead 07:48; detail in SETTLED.md)
+
+- CH01, CH06, CH07 rebuilt on RealVisXL V4.0 with their live sets: one matched the live lock, two did not lock.
+  None addresses its held row. The section-1 premise (a new lock lifts the identity holds) is not borne out on this
+  evidence; it bears on CH08, CH26 and CH09's follow-on.
