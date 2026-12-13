@@ -93,3 +93,21 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
     are frontal and the three-quarter age read is missing.
   - CH09 does have live both_neg frames (verdict/clothed/CH09: ages 34, 31, 28, 34, mean 31.75; fix3q/CH09 with the
     fixed 3q wording: 34, 31, 35, 39), so the CH09 follow-on's age read can be comparative.
+
+## CH09 follow-on age comparator (lead, 06:21 UTC)
+
+- Comparator: render with the fixed 3q wording (verdict.py's default, WORDING unset; the wording CH01's frames
+  used in this run) and compare against verdict/fix3q/CH09: live lock, both_neg, seeds 1020 and 1520, ages front
+  34, 31 and 3q 35, 39, mean 34.75. Not against verdict/clothed/CH09 (the older 3q wording, mean 31.75).
+- The two sets differ only in the 3q frames: the front frames are byte-identical prompts and read 34 and 31 in
+  both; the 3q frames read 28, 34 on the older wording and 35, 39 on the fixed one (+6 on the 3q mean, +3 on the
+  four-frame mean). Comparing across wordings would read a false climb.
+- High baseline: her prompt slot asks age 27 ("late 20s"); her live baseline on the comparator already reads 34.75,
+  over the 28 bar of the age task. The follow-on's age read is against a high baseline, not a neutral one.
+  (24.5 is CH33's both_neg baseline, PILOT line 468, not CH09's age.)
+- The fixed wording turned her head to yaw 15.2 and 17.7 on fix3q, not to 30. A three-quarter read there is partial.
+
+## Open item: the 3q age wording does not turn heads (no action this run)
+
+- CH01 this run: 3q frames at yaw -3.6 and 5.6. CH09 fix3q: 15.2 and 17.7. So the age track has no three-quarter
+  evidence at an in-band turn (30 to 38) on any lock.
