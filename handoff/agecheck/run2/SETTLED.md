@@ -331,3 +331,21 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   close (path, inode, size, mtime, sha256). Cast file unchanged since the retype; CH09 1ba4743f.
 - Time and cost: CH01 47, CH06 50, CH07 39, CH08 31, CH26 47 minutes. Pod up about 3 hours 50 minutes at 0.72 dollars
   an hour: about 2.77 dollars against the 3.60 cap.
+
+## CH09 follow-on: what the plan must carry (lead, after close; two corrections from the record)
+
+- The go is two-stage: plan with the hourly price first, create only after a second go on that price.
+- Expression set: check /workspace/rotn/work/09-raudri/idset/expr on volume 39dhm3ia6u (14 images expected; parts
+  face, hero, expr). If it is absent, fall back to her live set (stage 1, 40 face + hero) on V4.0 and log the recipe
+  change. That fallback is the base-only change already tried on five locks.
+- Comparator correction: 34.75 is the four-frame mean of verdict/fix3q/CH09 (front 34, 31; 3q 35, 39). The 3q-only
+  comparator is 37.0, the front-only one 32.5. The front frames are byte-identical only between the live lock's two
+  runs (clothed and fix3q). On the V4.0 lock they are new renders at yaw near 0, the read with no turn confound. All
+  three are reported: four-frame against 34.75, 3q against 37.0 with yaw, front against 32.5.
+- Vehicle (06:36 record, not in the lead's list): face-34 and body-34 re-posed on the V4.0 lock, yaw against 22.9 and
+  25.2, arc against her bar. Kept in the plan unless the lead drops it in words.
+- Yaw beside age on every frame; a turn gain is a finding.
+- Gate 0 on every draw, rejects deleted, never sent. CH09 rows 1ba4743f and the 68-lock hash before and after, any
+  change halts. Lab only, no install. Cap and stop armed before start.
+- 28 is the floor: a read under 28 fails, 27 included. Applied per frame and to the mean (the stricter reading). A
+  read at or over 28 below the comparator is the close the job asks for, not a pass of a new bar.
