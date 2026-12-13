@@ -6,3 +6,5 @@
 {"variant": "gb:3:10:250:1e-4:8:1:0", "locked": false, "best": {"mean": 0.572, "min": 0.351, "hero_mean": 0.457, "faces": 10}, "full_lock": false}
 {"variant": "gc:6:8:200:7e-5:10:1:0", "locked": false, "best": {"mean": 0.6, "min": 0.334, "hero_mean": 0.474, "faces": 9}, "full_lock": false}
 {"round3": "21 r1:0:0:0:0:0:0:0 ha:3:5:200:1e-4:8:1:0 hb:2:6:200:7e-5:10:1:0 hc:3:4:300:1e-4:8:1:0", "why": "heavier expression repeats broke her face (hero 0.457-0.494); check her live first lock as it is, then moderate expression weight at hero 200-300"}
+{"variant": "r1:0:0:0:0:0:0:0", "locked": true, "best": {"mean": 0.643, "min": 0.409, "hero_mean": 0.503, "faces": 12}, "check": {"accepted": true, "body_ok": true}, "held_new": ["joy", "laughter"], "width": {"reference": 1.982, "first": 1.994, "new": 1.994, "new_told": 1.982}, "full_lock": false}
+{"variant": "ha:3:5:200:1e-4:8:1:0", "locked": false, "best": {"mean": 0.599, "min": 0.372, "hero_mean": 0.492, "faces": 10}, "full_lock": false, "note": "face bars missed (min under 0.40, hero under 0.50); no body or expression check"}
