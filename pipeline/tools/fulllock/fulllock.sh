@@ -2,7 +2,9 @@
 # Full-lock push for the 13 first-lock characters (owner 2026-12-13): try recipes in lab until one passes every check
 # the other 21 passed, then install it, draw the anchors again from it and export it to the hub.
 # Usage (pod): ROTN_POD=<tag> fulllock.sh <id> <variant> [<variant> ...]
-#   variant  name:body_repeats:expr_repeats:hero_repeats:lr:epochs:save_every:fit
+#   variant  name:body_repeats:expr_repeats:hero_repeats:lr:epochs:save_every:fit[:keep]
+#            keep = 1 reuses that variant's lab if its training finished (its final epoch file is there), and its
+#            lock test too where report.json is already written (restart after the 12-13 volume-quota stop);
 #            fit = 1 builds a fitted body set in the lab (idset.py body, ROTN_BODY_FIT), reused by later fit variants;
 #            name r0 = re-check her existing retrained lock (lora2/) on today's pipeline, no training
 # Per variant (all in work/NN/lab/fl-<name>/, nothing live is touched until install):
@@ -12,11 +14,22 @@
 # Integrity: every lock of the other 33 characters is hashed before and after each step against locks.ref; any
 # change halts (exit 7). Her own lock changes only at install, and the change is logged with both shas.
 # Results: logs/fulllock/<id>.jsonl, one line per variant and one for the install; logs/fulllock/<id>.END.
+# Disk (12-13, the volume hit its quota): a variant trains in the pod's own disk ($ROTN_FL_LOCAL, linked in as
+# lab/fl-<name>). A variant that fails leaves only its records on the volume (verify report and proofs, check-dry);
+# its epoch weights and training set go with the pod disk. An installed variant is copied to the volume in full but
+# for the epoch files it did not install.
 set -uo pipefail
 R=${ROTN_ROOT:-/workspace/rotn}; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/bin/python
 ID=$1; shift; DIR=$(ls -d $R/work/${ID}-*); TRIG=rotn$ID
 A=$R/logs/fulllock; mkdir -p $A; J=$A/$ID.jsonl; REF=$A/locks.ref
 export ROTN_POD=${ROTN_POD:-fl$ID}
+LOCAL=${ROTN_FL_LOCAL:-/root/fl}
+# settle <lab>: turn a pod-disk lab into a volume dir holding its records (and, with "lock", her installed lock).
+settle() { local L=$1 T; [ -L $L ] || return 0; T=$(readlink $L); rm $L; mkdir -p $L
+           for x in $T/*; do case $(basename $x) in lora|set|body) ;; *) cp -r $x $L/ ;; esac; done
+           [ -f $T/body.json ] && cp $T/body.json $L/
+           if [ "${2:-}" = lock ]; then mkdir -p $L/lora; cp $T/lora/$TRIG.safetensors $L/lora/; fi
+           [ "$FITSRC" = "$T" ] || rm -rf $T; }
 end() { echo "$1" > $A/$ID.END; echo "$ID END: $1"; exit $2; }
 snap() { ls $R/work/[0-3][0-9]-*/lora/rotn[0-3][0-9].safetensors $R/hub/characters/[0-3][0-9]-*/lora/rotn[0-3][0-9].safetensors \
          | sort | xargs sha256sum > $1; }
@@ -34,16 +47,19 @@ rec() { echo "$1" >> $J; }
 rm -f $A/$ID.END; guard start
 FITSRC=""
 for V in "$@"; do
-  IFS=: read -r NAME BR ER HR LR EP EV FIT <<< "$V"; LAB=fl-$NAME; L=$DIR/lab/$LAB; T0=$(date +%s)
-  rm -rf $L; mkdir -p $L
-  if [ "$NAME" = r0 ]; then           # her existing retrained lock, re-checked as it is
+  IFS=: read -r NAME BR ER HR LR EP EV FIT KEEP <<< "$V"; LAB=fl-$NAME; L=$DIR/lab/$LAB; T0=$(date +%s)
+  REUSE=""; [ "${KEEP:-0}" = 1 ] && [ -f $L/lora/lora-${ID}.safetensors ] && REUSE=1
+  if [ -z "$REUSE" ]; then rm -rf $L $LOCAL/$ID-$NAME; mkdir -p $LOCAL/$ID-$NAME $DIR/lab; ln -s $LOCAL/$ID-$NAME $L; fi
+  if [ -n "$REUSE" ]; then
+    rec "{\"variant\": \"$NAME\", \"reused\": \"trained lab kept from the run stopped by the volume quota\"}"
+  elif [ "$NAME" = r0 ]; then           # her existing retrained lock, re-checked as it is
     mkdir -p $L/lora; ls $DIR/lora2/lora-${ID}*.safetensors >/dev/null 2>&1 || { rec "{\"variant\": \"$NAME\", \"skipped\": \"no lora2 epoch files\"}"; continue; }
     cp $DIR/lora2/lora-${ID}*.safetensors $L/lora/
   else
     if [ "$FIT" = 1 ]; then
-      if [ -n "$FITSRC" ]; then cp -r $FITSRC/body $FITSRC/body.json $L/
+      if [ -n "$FITSRC" ] && [ -d $FITSRC/body ]; then cp -r $FITSRC/body $FITSRC/body.json $L/
       else (cd $S && ROTN_LAB=$LAB ROTN_BODY_FIT=1 $PY idset.py $ID body) || { rec "{\"variant\": \"$NAME\", \"failed\": \"idset body\"}"; continue; }
-           FITSRC=$L; fi
+           FITSRC=$(readlink -f $L); fi
     fi
     (cd $S && ROTN_LAB=$LAB ROTN_BODY_REPEATS=$BR ROTN_EXPR_REPEATS=$ER ROTN_HERO_REPEATS=$HR $PY set2.py $ID face,hero,body,expr) \
       || { rec "{\"variant\": \"$NAME\", \"failed\": \"set2\"}"; continue; }
@@ -51,7 +67,10 @@ for V in "$@"; do
     (cd $S && ROTN_LAB=$LAB ROTN_LR=$LR ROTN_EPOCHS=$EP ROTN_SAVE_EVERY=$EV bash train.sh $ID) || { rec "{\"variant\": \"$NAME\", \"failed\": \"train\"}"; continue; }
   fi
   guard train-$NAME
-  vrc=0; (cd $S && ROTN_LAB=$LAB $PY verify.py $ID) || vrc=$?
+  vrc=0
+  if [ -n "$REUSE" ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$L/verify/report.json')).get('locked') is not None else 1)" 2>/dev/null; then
+    python3 -c "import json,sys; sys.exit(0 if json.load(open('$L/verify/report.json')).get('locked') else 1)" || vrc=1
+  else (cd $S && ROTN_LAB=$LAB $PY verify.py $ID) || vrc=$?; fi
   guard verify-$NAME
   crc=-; if [ $vrc -eq 0 ]; then crc=0; (cd $S && ROTN_LAB=$LAB $PY idcheck.py $ID) || crc=$?; guard idcheck-$NAME; fi
   python3 - $L "$V" $vrc $crc $T0 >> $J <<'EOF'
@@ -70,6 +89,7 @@ EOF
   if tail -1 $J | grep -q '"full_lock": true'; then
     (cd $S && $PY install_lab.py $ID $LAB) >> $J || end "install refused for $LAB" 9
     INSTALLED=$(sha256sum $L/lora/$TRIG.safetensors | cut -c1-64)
+    settle $L lock; [ "$(sha256sum $L/lora/$TRIG.safetensors | cut -c1-64)" = "$INSTALLED" ] || end "settled lab lock is not the installed lock" 10
     (cd $S && $PY export.py $ID) || end "export failed after install ($LAB)" 10
     guard install
     arc=0; (cd $S && $PY anchors.py $ID) || arc=$?
@@ -81,5 +101,6 @@ EOF
     rec "{\"installed\": \"$LAB\", \"sha256\": \"$live\", \"anchors_rc\": $arc}"
     end "full lock: $LAB installed ($live); anchors rc $arc" 0
   fi
+  settle $L
 done
 end "no variant reached a full lock; her first lock stands" 3

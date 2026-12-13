@@ -52,7 +52,7 @@ shutil.copy(glob.glob(R + f"/work/{i}-*")[0] + f"/lora/rotn{i}.safetensors", glo
 open(R + "/calls", "a").write("export\n")
 EOF
 }
-run() { ROTN_ROOT=$W/R ROTN_POD=t bash -c "PY=python3; $(sed 's#PY=\$R/venv/bin/python#PY=python3#' $HERE/fulllock.sh)" fulllock.sh "$@" > $W/out 2>&1; echo $?; }
+run() { ROTN_ROOT=$W/R ROTN_FL_LOCAL=$W/R/local ROTN_POD=t bash -c "PY=python3; $(sed 's#PY=\$R/venv/bin/python#PY=python3#' $HERE/fulllock.sh)" fulllock.sh "$@" > $W/out 2>&1; echo $?; }
 
 # fa: not locked; fb: locked, not accepted; fc: locked, accepted, 5 held -> install
 build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0 fb:3:3:200:1e-4:8:2:0 fc:6:5:100:5e-5:12:2:0 fd:1:1:1:1e-4:8:2:0)
@@ -76,5 +76,19 @@ build; rc=$(TOUCH_OWN=fl-fa run 07 fa:3:3:100:1e-4:8:2:0)
 [ "$rc" = 7 ] && ok "her own lock changed before install: halt 7" || bad "own guard $rc"
 build; echo y >> $W/R/work/12-c12/lora/rotn12.safetensors; rc=$(run 07 fc:6:5:100:5e-5:12:2:0)
 [ "$rc" = 0 ] && ok "another of the 13 installing in parallel does not halt" || bad "parallel $rc"
+# pod disk: a failed variant leaves a volume dir of records only; the installed one keeps its lock; nothing dangles
+build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0 fc:6:5:100:5e-5:12:2:0)
+L=$W/R/work/07-c07/lab
+[ -d $L/fl-fa ] && [ ! -L $L/fl-fa ] && [ -f $L/fl-fa/verify/report.json ] && [ ! -e $L/fl-fa/lora ] && [ ! -e $W/R/local/07-fa ] \
+  && ok "failed variant: records on the volume, weights gone with the pod disk" || bad "settle fail"
+[ ! -L $L/fl-fc ] && [ "$(cat $L/fl-fc/lora/rotn07.safetensors)" = "best fl-fc" ] && [ -f $L/fl-fc/check-dry.json ] \
+  && ok "installed variant: settled on the volume with its lock" || bad "settle lock"
+# keep: a finished lab is reused, not retrained (restart after the quota stop); verify reruns when no report
+build; mkdir -p $W/R/work/07-c07/lab/fl-fc/lora; echo pre > $W/R/work/07-c07/lab/fl-fc/lora/lora-07.safetensors
+rc=$(run 07 fc:6:5:100:5e-5:12:2:0:1)
+[ "$rc" = 0 ] && ! grep -q "^train\|^set2" $W/R/calls && grep -q "install fl-fc" $W/R/calls && grep -q reused $W/R/logs/fulllock/07.jsonl \
+  && ok "keep reuses the trained lab without set2 or training" || { bad "keep $rc"; cat $W/out; }
+build; rc=$(run 07 fc:6:5:100:5e-5:12:2:0:1)
+grep -q "^train fl-fc" $W/R/calls && ok "keep with no finished lab trains as usual" || bad "keep fallback"
 bash -n $HERE/fulllock.sh && ok "syntax" || bad "syntax"
 [ $fail -eq 0 ] && echo "fulllock self-test: all passed" || { echo "fulllock self-test: FAILED"; exit 1; }

@@ -9,7 +9,7 @@ R=${ROTN_ROOT:-/workspace/rotn}; S=$R/rotn-assets/pipeline/scripts; PY=$R/venv/b
 FL13=" 07 08 09 12 15 16 18 21 22 23 25 29 32 "
 for ID in "$@"; do
   DIR=$(ls -d $R/work/${ID}-*); TRIG=rotn$ID
-  if [[ "$FL13" == *" $ID "* ]] && ! ls $DIR/lab/fl-*/installed.json >/dev/null 2>&1; then
+  if [[ "$FL13" == *" $ID "* ]] && ! compgen -G "$DIR/lab/fl-*/installed.json" >/dev/null; then
     echo "{\"id\": \"$ID\", \"refused\": \"first lock only; no full lock installed\"}" >> $A/portraits.jsonl; continue
   fi
   before=$(sha256sum $DIR/lora/$TRIG.safetensors | cut -c1-64)
