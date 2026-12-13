@@ -1786,3 +1786,14 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   test 8.2, age 1.2. The 68 live locks unchanged after.
 - CH08 set check: match False, 10_rotn08 40 live against 36 lab, tag diff 63 (the four gate-0 failures' captions),
   as ruled: a set-mismatch comparison.
+- CH08 (08:12, base V4.0, SET MISMATCH: 36 face images against the live lock's 40; the four removed failed gate 0).
+  Lock test NOT locked, bars unchanged. By epoch: 8: mean 0.756, min 0.685, hero 0.522, 7 faces; 6: 0.721/0.413/
+  0.478, 9; 4: 0.711/0.302/0.491, 10 (best); 2: 0.643/0.237/0.466, 10. The live stage-1 test (V5.0, 40 images):
+  2: hero 0.451, 10; 4: 0.499, 10; 6: 0.525, 11 (locked, best); 8: 0.525, 11. Epoch 8 here clears mean, min and hero
+  but scores 7 faces: gate 0 turned down t05 (under20 0.504), t06 (exposure 0.54) and t10 (face20 0.0, no age read);
+  t04 and t08 unscored. Earlier epochs: t04 turned down on face20 (0.61 to 0.91) at 6, 4 and 2, t01 on face20 0.52 at
+  6. t08 is unscored at every epoch here and on every live epoch; t04 scored on every live epoch.
+  Age frames: 4 of 4 pass gate 0; ages 31, 29, 31, 34 (mean 31.25), all over 28; prompt asks 25; yaw -15.3, -9.8,
+  -16.6, -18.5; arc 0.585, 0.523, 0.522, 0.569. Gate-0 only, no baseline. Minutes: set 0.1, train 20.4, test 8.2,
+  age 1.2. The 68 live locks unchanged after.
+- CH26 set check: match (35 face, hero 1, 18 body, 14 expression; tag diff 0). Training from 08:13.
