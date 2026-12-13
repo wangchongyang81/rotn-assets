@@ -364,3 +364,14 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   hashes the 14 at pod-up and halts before any training if the count or a file is off.
 - If the set were absent, the pod would buy a re-run of a known null (base-only change: two of five locked, three
   did not, better on none); the plan would say so and price it. On the 05:45 read that case does not apply.
+
+## CH09 follow-on: gate accepted, halt conditions (lead, after close)
+
+- The 05:45 read is accepted as the pre-create gate; no check pod. Its provenance goes in the plan: pod kzapvjb0pycif8,
+  05:45:00, idset/expr 14 png + 14 txt, expr.json kept 14 / 7 expressions / source livep, a count not a hash.
+- The pod-up hash of the 14 runs before the first render, not only before training.
+- On a count or file mismatch: kill every process in that turn, try a pod stop in the same turn (it ends GPU billing,
+  the volume is kept), then put the delete as that turn's last call for approval. Report and wait. The owner's order
+  that a delete waits for on-screen approval is not changed, so "stopped immediately" means no work and a stop, with
+  the delete for approval in that same turn.
+- No fallback runs without the lead's word; the fallback is a known null.
