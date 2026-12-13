@@ -51,13 +51,22 @@ code, out = check(ident); assert code == 3 and "phase ladder7: 3 hold:identity" 
 code, out = check(ident[:2] + like[2:]); assert code == 0 and "2 hold:identity of the 3 that stop it, 1 hold:likeness" in out, out
 code, out = check([row(arc=0.50, covered=0.40, state="held", hold_type="hold:likeness")]); assert code == 0, out   # arc under too
 code, out = check([row(arc=0.57, covered=0.50, state="held", hold_type="hold:likeness")]); assert code == 2 and "hold:likeness needs" in out, out
+code, out = check([row(arc=0.546, yaw=29.7, covered=0.397, state="held", hold_type="hold:likeness")]); assert code == 0, out   # under the floor
+code, out = check([row(arc=0.60, yaw=25.0, covered=0.60, state="held", hold_type="hold:likeness")]); assert code == 2 and "hold:likeness needs" in out, out
 code, out = check([row(arc=0.57, covered=0.40, yaw=40.0, state="held", hold_type="hold:likeness")]); assert code == 2 and "hold:likeness needs" in out, out
 # the retype of the real cast file after phase 7: CH26 and CH21 to hold:likeness, CH09's lines untouched, re-run a no-op
 import hashlib, shutil
 RT = HERE / "retype_likeness.py"; src = HERE.parents[2] / "handoff/agecheck/run2/ladder/rows-after-phase7.jsonl"
 p = pathlib.Path(tempfile.mkdtemp()) / "rows.jsonl"; shutil.copy(src, p); before = p.read_bytes()
 r = subprocess.run([sys.executable, str(RT), str(p), "CH26", "CH21"], capture_output=True, text=True); assert r.returncode == 0, r.stderr
-assert "CH26: row 27 hold:identity -> hold:likeness" in r.stdout and "arc under the bar as well" in r.stdout and "CH21: row 40" in r.stdout, r.stdout
+assert "CH26: row 27 hold:identity -> hold:likeness: arc under bar (0.537 vs 0.55)" in r.stdout, r.stdout
+assert "CH21: row 40 hold:identity -> hold:likeness: in band (yaw 34.3)" in r.stdout, r.stdout   # row 40 is phase 7's, at 34.3
+rows_after = [json.loads(l) for l in p.read_text().splitlines()]
+assert rows_after[26]["arc_under_bar"] is True and "arc_under_bar" not in rows_after[39], rows_after[39]
+assert rows_after[34]["yaw"] == 29.7 and rows_after[34]["hold_type"] == "hold:frontal"   # CH21's superseded 6b row stays
+fl = pathlib.Path(tempfile.mkdtemp()) / "rows.jsonl"; fl.write_bytes(b"\n".join(before.split(b"\n")[:35]) + b"\n")
+r = subprocess.run([sys.executable, str(RT), str(fl), "CH21"], capture_output=True, text=True)   # the under-floor case
+assert r.returncode == 0 and "CH21: row 35 hold:frontal -> hold:likeness: under floor (yaw 29.7)" in r.stdout, r.stdout + r.stderr
 after = p.read_bytes(); assert after.split(b"\n")[:2] == before.split(b"\n")[:2]
 assert hashlib.sha256(b"\n".join(after.split(b"\n")[:2]) + b"\n").hexdigest()[:8] == "1ba4743f"
 diff = [i + 1 for i, (x, y) in enumerate(zip(before.split(b"\n"), after.split(b"\n"))) if x != y]; assert diff == [27, 40], diff

@@ -44,9 +44,11 @@ pair exists (pairs/pairs.jsonl), read at the ladder's own turn (the pair's draws
 turns; one turn only counts within 0.5 deg). If two of the first three anchors this process renders read more than 3 deg
 under the pair: stop, exit 10 (the ladder under-turns; the rate is re-derived before more anchors run). The miss from
 the 33 target is logged for every anchor. Hold types (owner, 07:57), on every hold row: hold:cap (over 38),
-hold:frontal (under 30 after the correction), hold:likeness (in band, coverage under 0.45; owner, after phase 7),
-hold:identity (in band, under the bar, or the mean of three under it), hold:draw-unstable, and hold:skipped
-(held_skipped). hold:likeness is not hold:identity: it does not count toward a phase's 3-identity stop. All count toward the 8; the stop at 8 breaks down by
+hold:frontal (under 30 after the correction), hold:likeness (coverage under 0.45, in band or under the 30 floor; owner,
+after phase 7), hold:identity (in band, under the bar, or the mean of three under it), hold:draw-unstable, and
+hold:skipped (held_skipped). hold:likeness is not hold:identity: it does not count toward a phase's 3-identity stop. A
+likeness row under the floor still reads frontal to the tripwires (reads_frontal), so typing it likeness hides no
+under-turn. All count toward the 8; the stop at 8 breaks down by
 type. Tripwire: 3 hold:frontal in the first five anchors from CH04 (the re-aim restart): stop, exit 11, report and wait.
 Guard 7: a re-aimed turn under 20 is floored at 20. Guard 8: draw 1's yaw unreadable: a reseed at the same turn,
 logged unreadable, no re-aim. Rows log every draw's turn and aim, and the re-aimed turn. Inert from 07:50 (owner): no new-scale pair remains for any anchor still to
@@ -205,13 +207,20 @@ def hold_type(row):
         return "hold:bistable"
     if y > P.BAND[1]:
         return "hold:cap"
-    if y < P.BAND[0]:
-        return "hold:frontal"
+    low_cov = row.get("covered") is not None and row["covered"] < P.COVERED
+    if y < P.BAND[0]:   # owner (after phase 7): under the floor with coverage under 0.45 is likeness, as in band
+        return "hold:likeness" if low_cov else "hold:frontal"
     if row.get("hold_reason") == "draw_unstable":
         return "hold:draw-unstable"
-    if row.get("covered") is not None and row["covered"] < P.COVERED:   # owner (after phase 7): in band, coverage under
-        return "hold:likeness"                                         # 0.45; not counted toward the 3-identity stop
+    if low_cov:   # owner (after phase 7): in band, coverage under 0.45; not counted toward the 3-identity stop
+        return "hold:likeness"
     return "hold:identity"
+
+
+def reads_frontal(row):
+    """For the tripwires: a hold under the 30 floor, whether typed hold:frontal or hold:likeness (coverage under 0.45)."""
+    t = hold_type(row)
+    return t == "hold:frontal" or (t == "hold:likeness" and row.get("yaw") is not None and abs(row["yaw"]) < P.BAND[0])
 
 
 def hold_breakdown(rows):
@@ -559,7 +568,7 @@ def run(rows_path):
         allrows = latest_rows(rows_path)
         held = sum(1 for r in allrows if r["state"] in ("held", "held_skipped"))
         trip = rendered[:TRIP_N]
-        frontal = [r["character"] for r in allrows if r["character"][2:] in trip and hold_type(r) == "hold:frontal"]
+        frontal = [r["character"] for r in allrows if r["character"][2:] in trip and reads_frontal(r)]
         if len(frontal) >= TRIP_FRONTAL:
             print(f"STOP: {len(frontal)} hold:frontal in the first {TRIP_N} anchors after the restart ({frontal}); "
                   f"the re-aim is under-correcting; report and wait (owner). By type: "
@@ -590,7 +599,7 @@ def commit_row(rows_path, cid, k, line_of, rec, row, rendered, phase):
                                                  "next_aim", "replaces")}), flush=True)
     P.check_rows(rows_path)   # exit 3 at the phase's 3rd hold:identity (or an 11th held outside phases), 2 on a bad row
     allrows = latest_rows(rows_path)
-    frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:PHASE_TRIP_N] and hold_type(r) == "hold:frontal"]
+    frontal = [r["character"] for r in allrows if r["character"][2:] in rendered[:PHASE_TRIP_N] and reads_frontal(r)]
     if len(frontal) >= TRIP_FRONTAL:
         print(f"STOP: {len(frontal)} hold:frontal in the first {PHASE_TRIP_N} anchors of the phase ({frontal}); report and "
               f"wait (owner). By type: " + json.dumps(hold_breakdown(allrows)), flush=True); sys.exit(11)

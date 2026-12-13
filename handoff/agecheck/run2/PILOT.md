@@ -1707,3 +1707,20 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   next pod-up is retype_likeness.py on /workspace/rotn/pairs/rows.jsonl CH26 CH21, then the CH09 hash.
 - Tests: all 18 ladder modes (new: phase7like, three likeness holds and no stop), all 12 turnsweep modes,
   repose_check_selftest (likeness held and not counted; identity still stops at 3; the retype on the real file).
+
+### hold:likeness, the floor case (owner, after phase 7)
+
+- Rule now: coverage under 0.45 types hold:likeness in band or under the 30 floor; over the 38 cap it stays hold:cap.
+  ladder.py hold_type and repose_check.py (a likeness row over the cap, or at coverage 0.45 or more, fails loudly).
+- Both tripwires now read reads_frontal(): a hold under the floor, typed frontal or likeness. So the floor case
+  cannot hide an under-turn from the tripwire (self-test phase7triplike: three likeness holds at 20, exit 11).
+- Row reasons, read from the numbers by retype_likeness.py:
+  - CH26, row 27: "arc under bar (0.537 vs 0.55), coverage 0.382 under 0.45"; arc_under_bar true.
+  - CH21, row 40: "in band (yaw 34.3), arc 0.647 over bar 0.55, coverage 0.371 under 0.45". Yaw 29.7 is CH21's
+    phase-6b row 35, superseded by row 40 (phase 7, 34.3 at 37.08). Row 40 is the one that counts, and it is in band,
+    so its reason does not read "under floor". Row 35 stays as written (hold:frontal). The self-test shows the
+    tool would type it "under floor" if it were the latest row.
+- rows-after-retype.jsonl regenerated with these reasons; CH09 1ba4743f; counts unchanged (ladder6 1 identity,
+  1 likeness; ladder7 0 identity, 1 likeness; 14 held of 63).
+- Tests: all 19 ladder modes (new: phase7triplike), all 12 turnsweep modes, repose_check_selftest (floor case
+  accepted, frontal at coverage 0.60 typed likeness fails).

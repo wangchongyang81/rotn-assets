@@ -49,6 +49,8 @@ python ladder_selftest.py normal|heldstop|resume
   phase7trip phase 7, CH16, CH31 and CH19 read frontal: 3 hold:frontal in the first 5 (exit 11)
   phase7like phase 7, CH16, CH31 and CH19 land in band over the bar at coverage 0.40: three hold:likeness, which do not
             count toward the 3-identity stop; the phase runs all six (owner, after phase 7)
+  phase7triplike phase 7, CH16, CH31 and CH19 read 20 at coverage 0.40: typed hold:likeness (the floor case), and the
+            tripwire still reads them frontal (exit 11)
   phase6ident the same, CH18, CH21 and CH27 fall far under their controls: the 3rd hold:identity of the phase stops it
             (repose_check exit 3) after CH27; the 10 earlier held rows do not count toward it
   Old modes run with the probe off (PROBE_FROM 99), the five-anchor tripwire window and the stop at 8, as written.
@@ -83,7 +85,7 @@ spec = importlib.util.spec_from_file_location("pairs", str(HERE.parent / "pairs.
 P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P); sys.modules["pairs"] = P
 spec = importlib.util.spec_from_file_location("ladder", str(HERE.parent / "ladder.py"))
 LD = importlib.util.module_from_spec(spec); spec.loader.exec_module(LD)
-if MODE not in ("probe", "resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like"): LD.PROBE_FROM, LD.TRIP_N, LD.HOLD_REPORT = 99, 5, 8   # the old modes, as written
+if MODE not in ("probe", "resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like", "phase7triplike"): LD.PROBE_FROM, LD.TRIP_N, LD.HOLD_REPORT = 99, 5, 8   # the old modes, as written
 calls = []
 def fake_anchors(c, shot, lab, env):
     tag = lab.split("/")[-1]; seed = int(env["ROTN_ANCHOR_SEED"]); posed = "ROTN_ANCHOR_POSE" in env
@@ -105,12 +107,12 @@ def fake_anchors(c, shot, lab, env):
     if MODE == "reaim" and cid in K and tag.startswith("draw"):
         yaw = K[cid] * t + (8.0 if cid == "13" and tag == "draw-2" else -6.0 if cid == "33" and tag == "draw-2" else 0.0) * (1 if t >= 0 else -1)
     if MODE == "resume12" and cid in ("12", "13"): yaw = 0.3 * t
-    if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like") and tag.startswith("draw"):   # every planned turn lands at 33
+    if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like", "phase7triplike") and tag.startswith("draw"):   # every planned turn lands at 33
         yaw = 33.0 * (1 if t >= 0 else -1)
         if MODE == "phase6hold" and cid == "16": yaw = 41.0 * (1 if t >= 0 else -1)   # the origin bracket overshoots
         if cid == "23" and tag == "draw-2": return None, (1536, 1920)                   # gate 0: a reseed at + 2000
         if MODE == "phase6btrip" and cid in ("20", "23", "01"): yaw = 20.0 * (1 if t >= 0 else -1)   # frontal
-        if MODE == "phase7trip" and cid in ("16", "31", "19"): yaw = 20.0 * (1 if t >= 0 else -1)   # frontal
+        if MODE in ("phase7trip", "phase7triplike") and cid in ("16", "31", "19"): yaw = 20.0 * (1 if t >= 0 else -1)   # frontal
     if MODE == "probe":
         if cid == "15" and tag.startswith("probe") and abs(t) == 60: return None, (1536, 1920)   # gate 0 turns it down
         if cid == "17" and tag == "draw-2": return None, (1536, 1920)
@@ -123,7 +125,7 @@ def fake_anchors(c, shot, lab, env):
     if MODE == "third" and cid in ("10", "11", "12") and tag.startswith("draw"): arc -= 0.06   # CH33 is the 8th held
     age = 25 if cid == "08" and tag.startswith("draw") else 33
     box = [430, 300, 600, 520]
-    cov = 0.40 if MODE == "phase7like" and cid in ("16", "31", "19") and tag.startswith("draw") else 0.6   # in band, under 0.45
+    cov = 0.40 if MODE in ("phase7like", "phase7triplike") and cid in ("16", "31", "19") and tag.startswith("draw") else 0.6   # under 0.45
     return {"arc": round(arc, 3), "yaw": round(yaw, 1), "box": [v * 1.5 for v in box], "covered": cov, "age_est": age}, (1536, 1920)
 orig = P.S.skeleton
 def spy(t, place, shot, size):
@@ -135,7 +137,7 @@ P.calibrate(str(cast)); n_cal = len(calls)
 if MODE == "resume12":
     cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/ladder/rows-after-run4.jsonl").read_bytes())
     assert cast.read_bytes().startswith(ch09)
-if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like"):   # the real cast file after run 5: 17 lines, 10 held
+if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like", "phase7triplike"):   # the real cast file after run 5: 17 lines, 10 held
     cast.write_bytes((HERE.parents[3] / "handoff/agecheck/run2/ladder"
                       / ("rows-after-phase6b.jsonl" if MODE.startswith("phase7") else "rows-after-phase6.jsonl" if MODE.startswith("phase6b")
                          else "rows-after-run5.jsonl")).read_bytes())
@@ -150,7 +152,7 @@ if MODE == "diagstop":   # new-scale pairs whose draws read 6 deg above the ladd
 code = None
 if MODE == "reenter": LD.LIMIT = 9
 try:
-    LD.run_phase7(str(cast)) if MODE.startswith("phase7") else LD.run_phase(str(cast)) if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like") else LD.run(str(cast))
+    LD.run_phase7(str(cast)) if MODE.startswith("phase7") else LD.run_phase(str(cast)) if MODE in ("phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like", "phase7triplike") else LD.run(str(cast))
 except SystemExit as e:
     code = e.code
 if MODE == "resume":
@@ -184,7 +186,7 @@ if MODE == "reenter":
 rows = [json.loads(l) for l in open(cast)]; recs = [json.loads(l) for l in open(LD.LOG)]
 assert cast.read_bytes().startswith(ch09), "CH09's rows changed"
 assert len({(r["character"], r["anchor"]) for r in rows}) == len(rows) - sum(1 for r in rows if r.get("replaces")), "a row written twice"
-for r in (rows[2:] if MODE not in ("resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like") else []):   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
+for r in (rows[2:] if MODE not in ("resume12", "phase6", "phase6hold", "phase6ident", "phase6b", "phase6btrip", "phase7", "phase7trip", "phase7like", "phase7triplike") else []):   # owner (07:57): every hold row is typed; the re-aimed turn is on the row
     if r["state"] in ("held", "held_skipped"):
         assert r.get("hold_type") in ("hold:cap", "hold:frontal", "hold:identity", "hold:draw-unstable", "hold:skipped",
                                       "hold:bistable"), r
@@ -431,6 +433,12 @@ if MODE.startswith("phase7"):   # phase 7 (owner, 14:1x)
         assert LD.hold_type({"state": "held", "yaw": -32.4, "covered": 0.382}) == "hold:likeness"  # CH26's
         assert LD.hold_type({"state": "held", "yaw": 34.0, "covered": 0.6}) == "hold:identity"
         assert LD.hold_type({"state": "held", "yaw": 41.9, "covered": 0.40}) == "hold:cap"
+        assert LD.hold_type({"state": "held", "yaw": 29.7, "covered": 0.397}) == "hold:likeness"   # the floor case
+        assert LD.hold_type({"state": "held", "yaw": 25.0, "covered": 0.6}) == "hold:frontal"
+        assert LD.reads_frontal({"state": "held", "yaw": 29.7, "covered": 0.397}) and not LD.reads_frontal({"state": "held", "yaw": 34.3, "covered": 0.371})
+    elif MODE == "phase7triplike":   # typed likeness under the floor, still frontal to the tripwire
+        assert code == 11 and order == ["16", "31", "19"], (code, order)
+        assert all(r["hold_type"] == "hold:likeness" and abs(r["yaw"]) < 30 for r in new), new
     else:
         assert code == 11 and order == ["16", "31", "19"], (code, order)
         assert all(r["hold_type"] == "hold:frontal" for r in new), new
