@@ -2,7 +2,9 @@
 # Full-lock push for the 13 first-lock characters (owner 2026-12-13): try recipes in lab until one passes every check
 # the other 21 passed, then install it, draw the anchors again from it and export it to the hub.
 # Usage (pod): ROTN_POD=<tag> fulllock.sh <id> <variant> [<variant> ...]
-#   variant  name:body_repeats:expr_repeats:hero_repeats:lr:epochs:save_every:fit[:keep]
+#   variant  name:body_repeats:expr_repeats:hero_repeats:lr:epochs:save_every:fit[:keep[:expr_n]]
+#            expr_n > 0 trains on a larger expression set of her own (idset.py expr with ROTN_IDSET_N=expr_n, built
+#            once into lab/fl-xset<expr_n>/ and reused by later variants and rounds) in place of idset/expr (16);
 #            keep = 1 reuses that variant's lab if its training finished (its final epoch file is there), and its
 #            lock test too where report.json is already written (restart after the 12-13 volume-quota stop);
 #            fit = 1 builds a fitted body set in the lab (idset.py body, ROTN_BODY_FIT), reused by later fit variants;
@@ -48,7 +50,7 @@ rec() { echo "$1" >> $J; }
 rm -f $A/$ID.END; guard start
 FITSRC=""
 for V in "$@"; do
-  IFS=: read -r NAME BR ER HR LR EP EV FIT KEEP <<< "$V"; LAB=fl-$NAME; L=$DIR/lab/$LAB; T0=$(date +%s)
+  IFS=: read -r NAME BR ER HR LR EP EV FIT KEEP XN <<< "$V"; LAB=fl-$NAME; L=$DIR/lab/$LAB; T0=$(date +%s)
   REUSE=""; [ "${KEEP:-0}" = 1 ] && [ -f $L/lora/lora-${ID}.safetensors ] && REUSE=1
   if [ -z "$REUSE" ]; then rm -rf $L $LOCAL/$ID-$NAME; mkdir -p $LOCAL/$ID-$NAME $DIR/lab; ln -s $LOCAL/$ID-$NAME $L; fi
   if [ -n "$REUSE" ]; then
@@ -63,6 +65,13 @@ for V in "$@"; do
       if [ -n "$FITSRC" ] && [ -d $FITSRC/body ]; then cp -r $FITSRC/body $FITSRC/body.json $L/
       else (cd $S && ROTN_LAB=$LAB ROTN_BODY_FIT=1 $PY idset.py $ID body) || { rec "{\"variant\": \"$NAME\", \"failed\": \"idset body\"}"; continue; }
            FITSRC=$(readlink -f $L); fi
+    fi
+    if [ "${XN:-0}" -gt 0 ]; then         # the larger expression set, built once on the volume
+      XS=$DIR/lab/fl-xset$XN
+      if ! ls $XS/expr/*.png >/dev/null 2>&1; then
+        (cd $S && ROTN_LAB=fl-xset$XN ROTN_IDSET_N=$XN $PY idset.py $ID expr) || { rec "{\"variant\": \"$NAME\", \"failed\": \"idset expr $XN\"}"; continue; }
+      fi
+      rm -rf $L/expr; cp -r $XS/expr $L/; [ -f $XS/expr.json ] && cp $XS/expr.json $L/
     fi
     (cd $S && ROTN_LAB=$LAB ROTN_BODY_REPEATS=$BR ROTN_EXPR_REPEATS=$ER ROTN_HERO_REPEATS=$HR $PY set2.py $ID face,hero,body,expr) \
       || { rec "{\"variant\": \"$NAME\", \"failed\": \"set2\"}"; continue; }

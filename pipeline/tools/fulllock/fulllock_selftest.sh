@@ -42,6 +42,12 @@ R = os.environ["ROTN_ROOT"]; d = glob.glob(R + f"/work/{sys.argv[1]}-*")[0]
 shutil.copy(d + f"/lab/{sys.argv[2]}/lora/rotn{sys.argv[1]}.safetensors", d + f"/lora/rotn{sys.argv[1]}.safetensors")
 open(R + "/calls", "a").write(f"install {sys.argv[2]}\n"); print('{"installed": true}')
 EOF
+  cat > $S/idset.py <<'EOF'
+import glob, os, sys
+R = os.environ["ROTN_ROOT"]; d = glob.glob(R + f"/work/{sys.argv[1]}-*")[0] + f"/lab/{os.environ['ROTN_LAB']}/{sys.argv[2]}"
+os.makedirs(d, exist_ok=True); open(d + "/x.png", "w").write("x")
+open(R + "/calls", "a").write(f"idset {sys.argv[2]} {os.environ['ROTN_LAB']} {os.environ.get('ROTN_IDSET_N')}\n")
+EOF
   cat > $S/anchors.py <<'EOF'
 import os; open(os.environ["ROTN_ROOT"] + "/calls", "a").write("anchors\n")
 EOF
@@ -90,5 +96,11 @@ rc=$(run 07 fc:6:5:100:5e-5:12:2:0:1)
   && ok "keep reuses the trained lab without set2 or training" || { bad "keep $rc"; cat $W/out; }
 build; rc=$(run 07 fc:6:5:100:5e-5:12:2:0:1)
 grep -q "^train fl-fc" $W/R/calls && ok "keep with no finished lab trains as usual" || bad "keep fallback"
+# expr_n: the larger expression set is built once and copied into every variant that asks for it
+build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0:0:32 fb:3:3:200:1e-4:8:2:0:0:32 fc:6:5:100:5e-5:12:2:0:0:32)
+[ "$rc" = 0 ] && [ $(grep -c "^idset expr fl-xset32 32" $W/R/calls) -eq 1 ] && [ -f $W/R/work/07-c07/lab/fl-xset32/expr/x.png ] \
+  && [ -f $W/R/work/07-c07/lab/fl-fc/expr/x.png ] && ok "expr_n builds one larger expression set and reuses it" || { bad "expr_n $rc"; cat $W/out; }
+build; rc=$(run 07 fc:6:5:100:5e-5:12:2:0)
+! grep -q "^idset expr" $W/R/calls && ok "no expr_n: the live expression set, nothing built" || bad "expr_n default"
 bash -n $HERE/fulllock.sh && ok "syntax" || bad "syntax"
 [ $fail -eq 0 ] && echo "fulllock self-test: all passed" || { echo "fulllock self-test: FAILED"; exit 1; }
