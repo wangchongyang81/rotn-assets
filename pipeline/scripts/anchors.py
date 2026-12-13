@@ -1,6 +1,8 @@
 """Step 7: the anchor set and portraits from the locked LoRA (art-bible 07, 13d).
-Companions: face x3, body x3, evening, and portrait npc-NN-evening (800x1200 webp).
-Player: face x3, body x3, and class portraits player-<class> (683x1024 webp).
+Companions: face x3, body x3, evening, portrait; delivered npc-NN-evening and npc-NN-lock (800x1200 webp).
+Player: face x3, body x3, and class portraits player-<class>-lock (683x1024 webp).
+The -lock files are the clothed game slots (owner 2026-12-13): drawn from a full lock only, under new names, so the
+game reads them only once rotn-src points a slot at them; the earlier npc-NN / player-<class> files stay as they were.
 Masters are 1.5x hires-fixed PNGs. Usage: anchors.py <id>"""
 import json, pathlib, re, shutil, sys, torch
 from diffusers import StableDiffusionXLImg2ImgPipeline
@@ -58,11 +60,16 @@ if c["kind"] == "player":
     for k, cl in c["classes"].items():
         shots[f"class-{k}"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in "
                                f"{cl['setting']}, wearing {cl['wardrobe']}, holding {cl['props']}, eye level")
-        deliver[f"class-{k}"] = (f"portraits/player-{k}.webp", (683, 1024))
+        deliver[f"class-{k}"] = (f"portraits/player-{k}-lock.webp", (683, 1024))
 else:
     shots["evening"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in {place}, "
                         f"wearing {c['evening']}, elegant evening light, sultry half-lidded gaze")
     deliver["evening"] = (f"portraits/npc-{int(c['id'])}-evening.webp", (800, 1200))
+    # The clothed game portrait: the evening shot's framing (the slot is 800x1200) in her signature outfit and
+    # setting. Last in the list, so every earlier shot keeps its seeds.
+    shots["portrait"] = (f"environmental portrait, three-quarter body from head to mid-thigh, standing in {place}, "
+                         f"wearing {base_ward}, {light}, warm composed expression, looking at the viewer")
+    deliver["portrait"] = (f"portraits/npc-{int(c['id'])}-lock.webp", (800, 1200))
 only = sys.argv[2] if len(sys.argv) > 2 else None          # e.g. "class-" re-renders the class portraits only
 # ROTN_ANCHOR_OUT=<path under work/NN> renders into a lab dir (a proof or a re-pose trial): the live
 # anchors and the delivered portraits are not touched.
@@ -114,7 +121,7 @@ for i, (name, desc) in enumerate(shots.items()):
         continue
     if not only and name in rows and (out / f"{name}.png").exists():
         continue                         # done before a crash
-    scene = name.startswith(("class-", "evening"))
+    scene = name.startswith(("class-", "evening", "portrait"))
     ward = (c["evening"] if name == "evening" else c["classes"][name[6:]]["wardrobe"] if name.startswith("class-")
             else base_ward)
     ranked = name != "body-back" and not BARE_CUT.search(ward)
@@ -153,7 +160,7 @@ for i, (name, desc) in enumerate(shots.items()):
     best = None
     # The hard angles get more seeds, and so does the evening shot: at the lighter lock weight a
     # retrained lock drew 10 Vidhi's high-necked gown as a plunging halter on all six tries (2026-12-10).
-    tries = 10 if name in ("face-profile", "body-back") else 14 if name == "evening" else 6
+    tries = 10 if name in ("face-profile", "body-back", "portrait") else 14 if name == "evening" else 6
     if POSE and pose_img.size != (W, H):
         sys.exit(f"pose {POSE} is {pose_img.size}; the shot {name} draws at {(W, H)}")
     seeds = [int(ONE_SEED)] if ONE_SEED else range(7000 + 10 * i + SHIFT, 7000 + 10 * i + SHIFT + tries)
