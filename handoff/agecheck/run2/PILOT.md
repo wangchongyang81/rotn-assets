@@ -1748,3 +1748,10 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   with that metadata. CH01: match, 38/24/16, tag diff 0.
 - Driver rebuild_v4.sh v4base 01 06 07 08 26 09, started 05:25:11, deadline 10:05 for the last lock's finish,
   55 minutes allowed a lock. At 52 minutes a lock, five fit; CH09 runs if the first five come in faster.
+- CH01 (06:10, lab lock sha256 e8adc301...): set match (38/24/16, tag diff 0). Lock test locked: best the last
+  epoch, mean 0.765, min 0.662, hero 0.554, 10 faces (the live stage-2 test: epoch 4, 0.766, 0.620, 0.554, 11).
+  One test cell (t00) turned down by gate 0 on exposure (bare 0.47), grey tile, not kept. Age frames (both_neg,
+  seeds 1030 and 1530): 4 of 4 pass gate 0, ages 25, 27, 26, 34, mean 28.0; no live both_neg frames for CH01 on the
+  volume to compare. The two "3q" frames read yaw -3.6 and 5.6 (the wording does not turn her). Minutes: set 1.5,
+  train 33.1, test 8.7, age 1.3. The 68 live locks unchanged after (rebuild/locks.after-01 = locks.start, path and
+  sha identical to locks.phase71418.after). train.sh's echo says "stage 1" for every lab run; the set was stage 2.

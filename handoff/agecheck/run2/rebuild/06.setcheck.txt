@@ -1,0 +1,1 @@
+setcheck 06: match True; 100_rotn06 1/1 tagdiff 0; 10_rotn06 40/40 tagdiff 0; 5_expr 14/14 tagdiff 0; 6_body 24/24 tagdiff 0
