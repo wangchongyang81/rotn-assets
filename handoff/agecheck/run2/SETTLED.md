@@ -72,5 +72,11 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   - The live CH08 lock was trained on those four. Recorded on its lock card (handoff/identity_locks/CH08.json,
     live_lock_training_set; handoff.py keeps it on a regenerate). Not acted on: if the 36-image rebuild beats the
     live lock, that is the argument to replace it.
+- The deadline (settled 05:55): 10:05 is a finish deadline, applied at each lock's start. The driver starts a lock
+  only if start plus 55 minutes is at or before 10:05, so the latest start is 09:10. Projected (47 minutes a lock,
+  CH01 done about 06:13): CH06 done about 07:00, CH07 about 07:47, CH08 about 08:34, CH26 starts about 08:34 and is
+  done about 09:21 (allowance to 09:29), inside the deadline with 36 minutes to spare. CH09 would start about 09:21,
+  past 09:10, so the driver stops before it; CH09 is the named follow-on above. If the locks run slow enough that
+  CH26 would start after 09:10, the driver stops before CH26 and CH26 becomes a named follow-on on the same terms.
 - Accepted: 1.26 it/s, 32 minutes of training (41 on record), about 47 minutes a lock, five locks by about 09:20,
   about 2.82 dollars projected under the 3.60 cap. ONNX on CPU as in phases 6b and 7. The 55-minute guard stays.
