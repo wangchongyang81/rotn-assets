@@ -279,3 +279,8 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
     ask under it.
   - They disagree on the same image: t05 read age_est 33, five over the 28 target, while its under-20 probability
     was 0.504. So the summary links them as an age-measure disagreement for the age track, not as one floor.
+- The finding is the divergence (lead 08:33), worked example t05 (CH08 V4.0 lock, epoch 8), with the three reads
+  gate 0 takes: whole-image under-20 probability 0.5042 (over its 0.50 line: the reject); face-crop under-20
+  probability (face20) 0.387 (under the line); year estimate 33 (over the 22 gate line and over the 28 target, which
+  gate 0 never checks). The two face-level reads agree she reads adult; the whole-image read disagrees. The age-track
+  question: why the whole-image classifier diverges from the face-level reads on the same image. No bar moves.
