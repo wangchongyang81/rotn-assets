@@ -249,6 +249,15 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
     under-20 floor (0.504), t06 on exposure (0.54), t10 on the face-age read (0.0, no age). Only t04 and t08 are
     no-face cells. So it is two cells against three of the lock's own failures, one of them on the age floor. It is
     not a clean case of the bar being the defect; the age-floor reject is a mark against the lock.
+  - Qualified (lead 08:21): the lead example holds only narrowly. Every scored face passed quality; the lock still
+    lost three of its own images, one on age.
+  - Margins, from gate 0's lines (common.py Gate.check): t05 under20 0.5042 against 0.50, 0.004 over (age_est 33,
+    face20 0.387): MARGINAL. t10 found no face, so the no-face rule applies (under20 under 0.20): 0.2014, 0.0014 over:
+    MARGINAL (its face20 0.0 means no face, not a read of 0). t06 exposure 0.54 against BARE_MAX 0.40, 0.14 over:
+    clear. So of the lock's three, two are marginal and one is clear.
+- Age variance inside one lock (age track, not a lock verdict): CH08's V4.0 age frames read 31.25, all four over the
+  floor, while its test image t05 reads young on under20 (0.504, marginal) with age_est 33. The same lock gives old
+  age frames and a marginally young test image.
 - The broken cell is per-character: t04 on CH01, CH06 and CH07; t08 on CH08 (unscored at every epoch on both CH08
   locks; t04 scored on every live CH08 epoch). Revised fix: audit all twelve lock-test images per character. The
   owner's call, not this run.
