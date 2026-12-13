@@ -236,3 +236,7 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   0.537 against 0.55). On this evidence the V4.0 locks score no higher identity than the live V5.0 locks (hero
   equal on CH01, lower on CH06 and CH07), so they could not lift those arcs; the rows read as draw problems.
 - This bears on whether the remaining rebuild rows (CH08, CH26) and CH09's follow-on are worth their spend.
+- Mechanism in this run: install-gating. Rebuilt locks are not installed before the proof frame, so no row is redrawn
+  on a new lock here.
+- Boundary (lead 07:51): the finding is about these locks, not locks in principle. It holds while a V4.0 lock scores at
+  or below the live V5.0 lock on identity. Where a later lock scores higher, revisit it for that character.
