@@ -147,3 +147,24 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   arc against her bar, every frame with yaw beside age (turn confound, no sign).
 - A lock does not move a head (REBUILD-PLAN): a turn gain would be a finding. If she does not turn, the route after is
   pose control, as for CH10 and CH22.
+
+## After CH06 (lead, 07:05 UTC; one ruling not taken)
+
+- Not taken: "accept epoch 8 as locked". The lock test needs 9 scored faces; epoch 8 scored 8. Recording it as locked
+  would lower a lock bar, which the standing rule and this run's order forbid ("no bar is lowered"). CH06's rebuilt
+  lock stays NOT LOCKED on the record. It is a lab lock and is not installed either way, so nothing waits on it.
+- Facts for the owner's call on the test set:
+  - The 9-face bar is reachable on CH06: her live V5.0 stage-2 lock scored 10 faces at epochs 4 and 2 (locked at 2),
+    and this V4.0 lock scored 10 at epoch 4 (hero 0.494, under 0.50).
+  - t10 is cell-driven too, not this run's artifact: the live lock's test also left t10 unscored as a small turned
+    face at epochs 8, 6 and 4. With t09 and t11 (age-floor rejects on both bases), three of the twelve cells fail on
+    their prompts, and at the later epochs on both bases only 8 faces remain (live epochs 8 and 6 also scored 8).
+  - Open item (test-set defect): where cells are cell rejects, the 9-of-12 bar has less room. Recurs on any character
+    with cell-driven rejects. A change to the cells or the bar is the owner's.
+- CH06: rebuild spent, no route to its row (arc 0.521 at an in-band turn, a draw problem). Do not rebuild CH06 again.
+  Route is the lead's.
+- Age: CH06's prompt asks 25 ("mid 20s"). Her frames read 26, 25, 23: under the 28 floor by 2 to 5, and the prompt
+  itself asks 3 under it. Gate 0's own age floor (under20) passed on all three. No live baseline, so whether V4.0
+  reads younger than V5.0 is unknown. Four of the six prompts in this rebuild ask under 28: CH01 24, CH06 25, CH07 24,
+  CH08 25 (CH26 and CH09 ask 27). A cast-level question for the age track, not this run's.
+- First in-band age frame of the track: CH06 3q seed 1029, yaw 30.8, arc 0.564, age 25.
