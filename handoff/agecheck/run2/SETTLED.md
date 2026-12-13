@@ -271,3 +271,11 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   not unreproducible. A run on other seeds that scores 9 would not contradict it.
 - t10 on the audit list: a small turned face at most epochs on CH06 (both bases) and the low cell on CH07; on CH08 it
   found no face at epoch 8 only (it scored at epochs 6, 4 and 2). Audit list t04, t08, t10, per character.
+- Two age lines, not one (correction to the lead's 08:29 "one defect with two faces"):
+  - gate 0's age floor (common.py Gate.check): a classifier probability that the image is under 20, under 0.50 with a
+    face found (and the face crop's under 0.50, and the estimator's years at least 22), under 0.20 with no face.
+    t05 and t10 failed this one, at 0.5042 and 0.2014.
+  - the age task's 28: a target on the age estimator's years (age_est), not gated on renders. Four of six prompts here
+    ask under it.
+  - They disagree on the same image: t05 read age_est 33, five over the 28 target, while its under-20 probability
+    was 0.504. So the summary links them as an age-measure disagreement for the age track, not as one floor.
