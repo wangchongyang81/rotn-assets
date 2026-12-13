@@ -44,11 +44,11 @@ if POSE:
     pose_img = Image.open(POSE).convert("RGB")
 POSE_SCALE = float(os.environ.get("ROTN_ANCHOR_POSE_SCALE", "0.8"))   # posed.py's conditioning scale
 # The bond portrait's nightwear (owner 2026-12-13: an elegant sleeveless nightgown). One wording for every companion:
-# opaque, floor-length, a modest neckline; only the arms are bare.
-NIGHT = ("an elegant sleeveless floor-length nightgown of soft opaque silk-satin with a modest high neckline "
-         "and wide shoulder straps, gently draped")
+# opaque, floor-length, a closed crew neckline (a V or wrap drew too low for CH20); only the arms are bare.
+NIGHT = ("an elegant sleeveless floor-length nightgown of soft opaque silk-satin with a high closed crew neckline "
+         "at the collarbone and wide shoulder straps, gently draped")
 NIGHT_NEG = ("lingerie, negligee, slip dress, spaghetti straps, sheer fabric, see-through, lace, cleavage, low neckline, "
-             "plunging neckline, off-shoulder, strapless, short nightgown, bare legs, slit, lying down, lying on a bed")
+             "plunging neckline, v-neck, deep v neckline, wrap dress, crossover bodice, off-shoulder, strapless, short nightgown, bare legs, slit, lying down, lying on a bed")
 shape = Shape()      # necks (body.py): a try whose neck reads over her cap ranks behind one that does not
 refine = Long(StableDiffusionXLImg2ImgPipeline(**pipe.components))
 hero_emb = face.embed(hero_face(c, face))[0]
