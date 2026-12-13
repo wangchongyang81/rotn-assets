@@ -147,8 +147,11 @@ def figures(told):
     """The measuring-pose figures of the lock now loaded: the silhouette reads of those that can be read.
     Why the others could not be read is counted in `unread`."""
     reads = []; why = unread.setdefault("told" if told else "alone", {})
-    for i in range(TRIES_SHORT if told else TRIES):
-        if len(reads) >= READS or (i >= TRIES_TOLD and len(reads) >= NEED):
+    # Nothing named: TRIES as before, and past it only while fewer than NEED figures can be read, up to TRIES_SHORT
+    # (25 Bhagya, 12-13: arms stay down and extra figures come in, so neither her first lock nor a retrain gave NEED
+    # in 18). The first TRIES seeds are unchanged, so a lock read at NEED or more in TRIES reads exactly as before.
+    for i in range(TRIES_SHORT):
+        if len(reads) >= READS or (i >= (TRIES_TOLD if told else TRIES) and len(reads) >= NEED):
             break
         text = (f"{c['trigger']}, full body photograph of {subject(c)}, " + (f"{lead}, " if told and lead else "")
                 + f"{his_her(c, MEASURE)}")
