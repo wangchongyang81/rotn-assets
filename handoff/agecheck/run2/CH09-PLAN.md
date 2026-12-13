@@ -67,3 +67,23 @@ approval. Report and wait. No fallback runs without the lead's word (the fallbac
 ## Close
 - Results, every snapshot and the log go in handoff/agecheck/run2/ch09/. PILOT and SETTLED entries, push, one report.
 - The pod delete is the last call of the closing turn, for approval. Lab only: no install before the proof frame.
+
+## The lead's four fixes (second go, conditional; landed and self-tested before create)
+1. Age epoch (tools/agecheck/age_epoch.py). If locked, verify.py's best. If not, the highest hero among epochs with
+   10+ faces, tie to the higher mean. If no epoch has 10 faces, the highest hero outright, flagged in the report.
+   Note: the five rebuilds' unlocked age reads were taken on the last epoch. Under this rule CH06 would read epoch 4
+   (not 8) and CH08 epoch 4 (not 8); CH07 is unchanged (epoch 8). Those records stand as recorded; nothing is re-run.
+   verify.py's own best uses the 9-face bar; the age pick uses 10 as the lead ruled.
+2. Set mismatch is not a gate. rebuild_setcheck.py decides nothing and exits 0; its mismatch is recorded. The pod-up
+   gate halts only on: the 14+14 count, a png that does not open or lacks its caption, the 68 locks, the cast file,
+   CH09's lines, and the base sha. Self-tested: the face,hero,expr set against a stage-1 live lock exits 0, match False.
+3. Front yaw. Every frame records its yaw. A front frame over 5 degrees is reported as confounded, and the 3q pair
+   then carries the read (ch09_readout.py "primary"). The 32.5 comparator is the live V5.0 lock's fix3q front pair.
+   The V4.0 front frames do not exist yet; their yaw is read, not assumed.
+4. Vehicle arc. "Her bar" is the exception rule her rows already name (rows 1 and 2, rule "exception"):
+   bar = max(0.50, arc_live - rate x gain), gain = max(0, |yaw| - |yaw_live|), rate 0.0032 per degree (the cast rate
+   the ladder rows carry). With no turn gain the bar is her live arc: 0.569 face-34, 0.627 body-34.
+Code: anchors.py (lab-lock override, guarded), rebuild_v4.sh (ROTN_PARTS, age epoch), age_epoch.py, ch09_run.sh,
+ch09_readout.py, ch09_selftest.sh (21 checks pass, no GPU).
+Deploy at pod-up: anchors.py replaces the volume's copy only if that copy's sha256 is git's pre-change 3ebbe955af77...;
+otherwise it halts before any render.

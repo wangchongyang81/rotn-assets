@@ -12,6 +12,15 @@ from body import Shape, neck_ok, neck_cap, NECK_CAP, NECK_NEG
 SHIFT = int(os.environ.get("ROTN_ANCHOR_SEED_SHIFT", "0"))
 
 c = character(sys.argv[1]); lora = cdir(c, "lora") / f"{c['trigger']}.safetensors"
+# ROTN_ANCHOR_LORA=<lab lock>: draw with a lab lock instead of the live one (CH09 follow-on, 2026-12-13). Single-shot lab
+# trials only, and the file must sit under a lab/ folder, so a live anchor can never be drawn with another lock.
+LAB_LORA = os.environ.get("ROTN_ANCHOR_LORA")
+if LAB_LORA:
+    if not (os.environ.get("ROTN_ANCHOR_OUT") and len(sys.argv) > 2):
+        sys.exit("ROTN_ANCHOR_LORA is for single-shot lab trials: set ROTN_ANCHOR_OUT and name the shot")
+    if "/lab/" not in pathlib.Path(LAB_LORA).resolve().as_posix():
+        sys.exit(f"ROTN_ANCHOR_LORA must be a lab lock (a path under lab/): {LAB_LORA}")
+    lora = pathlib.Path(LAB_LORA)
 if not lora.exists():
     sys.exit("no locked LoRA; run verify first")
 pipe = load_sdxl(lora, 0.85); gate, face, outfit = Gate(), Face(), Outfit(c)

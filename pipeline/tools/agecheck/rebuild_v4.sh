@@ -48,6 +48,9 @@ hero = any(k.startswith("100_") for k in d)
 print(2 if s2 else 1, ",".join(["face"] + (["hero"] if hero else []) + (["body", "expr"] if s2 else [])))
 EOF
 )
+  # ROTN_PARTS overrides the live recipe (CH09 follow-on: face,hero,expr on a stage-1 live lock). The set check then
+  # reads a mismatch by design; it is recorded, never a halt (rebuild_setcheck.py decides nothing and exits 0).
+  if [ -n "${ROTN_PARTS:-}" ]; then STAGE=2; PARTS=$ROTN_PARTS; echo "$ID: recipe override, parts $PARTS (live recipe not used)"; fi
   if [ "$STAGE" = 2 ]; then
     (cd $S && ROTN_LAB=$RUN $PY set2.py $ID $PARTS)
   else
@@ -62,7 +65,9 @@ EOF
   vrc=0; (cd $S && ROTN_LAB=$RUN $PY verify.py $ID) || vrc=$?
   [ $vrc -eq 0 ] || [ $vrc -eq 3 ] || { echo "$ID: verify crashed ($vrc); halted"; exit 8; }
   T3=$(date +%s)
-  BEST=$LAB/lora/rotn${ID}.safetensors; [ -f $BEST ] || BEST=$L      # not locked: the age read is taken on the last epoch
+  # The age read's epoch (lead, CH09 follow-on): verify's best if locked; if not, the highest hero among 10-face epochs
+  # (age_epoch.py). Before 2026-12-13 an unlocked lock was read on its last epoch (CH06, CH07, CH08 as recorded).
+  BEST=$(python3 $TOOLS/age_epoch.py $LAB/verify/report.json $LAB/lora $A/$ID.age_epoch.json)
   (cd $R/logs/agecheck2 && TAG=$RUN-$ID LORA=$BEST ROTN_REPO=$R/rotn-assets $PY $R/pairs/src/pipeline/tools/agecheck/verdict.py both_neg $ID)
   T4=$(date +%s)
   snap $A/locks.after-$ID
@@ -76,7 +81,7 @@ v = json.load(open(f"{d}/lab/{RUN}/verify/report.json")); sc = json.load(open(f"
 fr = json.load(open(f"{R}/logs/agecheck2/verdict/{RUN}-{ID}/CH{ID}/scores.json"))["frames"]
 out = {"id": ID, "lab": RUN, "base": "realvisxl-v4.0", "set_match": sc["match"], "setcheck": sc["dirs"],
        "verify_locked": v["locked"], "best": v["best"], "epochs": [{k: e[k] for k in ("lora", "mean", "min", "hero_mean", "faces")} for e in v["epochs"]],
-       "age_lock": BEST, "frames": [{k: f.get(k) for k in f if k not in ("prompt", "negative")} for f in fr],
+       "age_lock": BEST, "age_epoch": json.load(open(f"{A}/{ID}.age_epoch.json")), "frames": [{k: f.get(k) for k in f if k not in ("prompt", "negative")} for f in fr],
        "gate0_rejects": sum(1 for f in fr if not f["gate_ok"]), "live_locks_unchanged": True,
        "minutes": {"set": round((t[1] - t[0]) / 60, 1), "train": round((t[2] - t[1]) / 60, 1), "verify": round((t[3] - t[2]) / 60, 1),
                    "age": round((t[4] - t[3]) / 60, 1)}}
