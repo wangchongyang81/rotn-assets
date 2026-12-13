@@ -55,9 +55,13 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
 
 - CH09 is a named follow-on, not in this pod: a short pod after this one, CH09 alone, its own cap. The driver stops
   before CH09 as built (55-minute allowance against the 10:05 finish).
-  - Its live lock's metadata reads stage 1: 40 face images plus the hero folder, no body or expression set. The
-    follow-on trains that set on V4.0 unless the owner names a different set (adding the expression set would be a
-    recipe change, not the same set).
+  - Recipe (lead, 05:45): the older base plus her expression set, not the 40-face set alone. A genuine rebuild, so
+    its lock test is a rebuild comparison and is not read against the other five (those are base swaps on an
+    unchanged set). Her live lock is stage 1 (40 face images plus the hero folder).
+  - The expression set exists: /workspace/rotn/work/09-raudri/idset/expr, 14 images with 14 captions, LivePortrait,
+    7 of 8 expressions (contempt short), 0 lost to gate 0, match to hero 0.614 to 0.851 (idset/expr.json). The set is
+    set2.py's lab set with parts face,hero,expr (no body set; idset/body, 24 images, also exists and is not used).
+    If the set is gone at that pod-up, fall back to the 40-face set and log the recipe change on the row.
   - Her two rows stay held_skipped until it lands.
 - CH08 trains on 36, not the live lock's 40. The 4-image delta goes on its result, and its lock test is read as a
   set-mismatch comparison, not a clean base comparison. A fail does not count against the rebuild.
@@ -65,5 +69,8 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
     (under20 0.249, 0.170, 0.386, 0.099; face20 0.700, 0.635, 0.503, 0.579). They exist nowhere on the volume
     under work/08-prabha and are not in git. Under the standing rule a gate-0 failure is deleted, never used, so they
     are not restored: 36 is the gate-0-clean set, and the "re-run when restored" path does not exist.
+  - The live CH08 lock was trained on those four. Recorded on its lock card (handoff/identity_locks/CH08.json,
+    live_lock_training_set; handoff.py keeps it on a regenerate). Not acted on: if the 36-image rebuild beats the
+    live lock, that is the argument to replace it.
 - Accepted: 1.26 it/s, 32 minutes of training (41 on record), about 47 minutes a lock, five locks by about 09:20,
   about 2.82 dollars projected under the 3.60 cap. ONNX on CPU as in phases 6b and 7. The 55-minute guard stays.

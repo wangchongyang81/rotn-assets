@@ -151,6 +151,8 @@ def explicit(cid, key):
 def write(rel, text):
     p = OUT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text if text.endswith("\n") else text + "\n")
 
+LIVE_LOCK_SET_NOTES = {"08": {"gate0_failures_in_training_set": ["08-002", "08-006", "08-007", "08-019"], "note": "The live lock (sha256 c78b8693...) was trained on 40 face images (kohya ss_dataset_dirs 10_rotn08: 40). A later gate-0 regate failed and removed these four from dataset/ (under20 0.249, 0.170, 0.386, 0.099; face20 0.700, 0.635, 0.503, 0.579); dataset/ now holds 36. Not acted on (lead, 2026-12-13 05:45): if the 36-image older-base rebuild beats the live lock, that is the argument to replace it.", "source": "handoff/agecheck/run2/SETTLED.md, lead decisions 05:36 and 05:45 UTC 2026-12-13"}}
+
 def dump(rel, obj):
     write(rel, json.dumps(obj, indent=1, ensure_ascii=False))
 
@@ -259,6 +261,9 @@ for c in CHARS:
         "explicit_fields_blocked": True,
         "explicit_fields_note": "Every explicit field is derived_pending_review or UNKNOWN until explicit_decision_list.md is filled by the owner. Nothing generates before then.",
         "lora": registry[-1]["lora"], "checkpoint_sha256": CK[CK_FILE]["sha256"]}
+    if cid in LIVE_LOCK_SET_NOTES:      # a fact about the live lock's training set that must survive a regenerate
+        lock = {**{k: v for k, v in lock.items() if k != "checkpoint_sha256"}, "live_lock_training_set": LIVE_LOCK_SET_NOTES[cid],
+                "checkpoint_sha256": lock["checkpoint_sha256"]}
     unknown += sum(1 for v in lock["fields"].values() if isinstance(v, dict) and v.get("state") == U)
     dump(f"identity_locks/CH{cid}.json", lock)
     for k in keys:

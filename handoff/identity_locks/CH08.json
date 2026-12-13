@@ -193,6 +193,16 @@
   "other_versions": {},
   "unused_retrain": {}
  },
+ "live_lock_training_set": {
+  "gate0_failures_in_training_set": [
+   "08-002",
+   "08-006",
+   "08-007",
+   "08-019"
+  ],
+  "note": "The live lock (sha256 c78b8693...) was trained on 40 face images (kohya ss_dataset_dirs 10_rotn08: 40). A later gate-0 regate failed and removed these four from dataset/ (under20 0.249, 0.170, 0.386, 0.099; face20 0.700, 0.635, 0.503, 0.579); dataset/ now holds 36. Not acted on (lead, 2026-12-13 05:45): if the 36-image older-base rebuild beats the live lock, that is the argument to replace it.",
+  "source": "handoff/agecheck/run2/SETTLED.md, lead decisions 05:36 and 05:45 UTC 2026-12-13"
+ },
  "checkpoint_sha256": "6a35a7855770ae9820a3c931d4964c3817b6d9e3c6f9c4dabb5b3a94e5643b80",
  "identity_field_states": "present | absent | silent (pipeline/tools/tristate.py); explicit fields keep locked | derived_pending_review | UNKNOWN"
 }
