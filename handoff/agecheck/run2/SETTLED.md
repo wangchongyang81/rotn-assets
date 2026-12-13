@@ -111,3 +111,16 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
 
 - CH01 this run: 3q frames at yaw -3.6 and 5.6. CH09 fix3q: 15.2 and 17.7. So the age track has no three-quarter
   evidence at an in-band turn (30 to 38) on any lock.
+
+## CH09 follow-on: how its age read is taken (lead, 06:26 UTC, with two corrections)
+
+- Turn confound: the comparator's 3q frames turned only to yaw 15.2 and 17.7. Any age change on the follow-on is
+  turn-confounded until its yaw is matched against those. Every frame reports its yaw beside its age.
+  - Direction, from the record: the cast calibration is -0.85 years per 10 degrees through the origin, but noisy
+    (range -13 to +8, PILOT line 1345), and CH22 climbed +7.9 per 10 degrees. CH09's own pairs climbed: front 34 to
+    3q 35 at seed 1020 (yaw 17.7), front 31 to 3q 39 at seed 1520 (yaw 15.2). So a turn can move her read either
+    way; the confound is recorded without a sign.
+- The age task's 28 is a floor (a read must be at least 28: CH33's 24.5 is "under the task's 28" and not sufficient;
+  CH09's 31.75 is "prompt fix sufficient", PILOT line 468). CH09's comparator at 34.75 is 6.75 over that floor, so the
+  bar is already met on her baseline, not missed. The follow-on's age read is comparative only: a lower read that
+  stays at or over 28 does not fail the age task, and a read under 28 would.
