@@ -74,11 +74,21 @@ Source: ladder/rows-after-retype.jsonl (41 lines; CH09 lines 1ba4743f), PILOT.md
 
 ## Projection
 
-- If the rebuild clears its 7 rows: 14 - 7 = 7 held. That is under the line, with 3 to spare.
-- If it clears 4 of the 7: 10 held, exactly at the limit. Clearing 3 or fewer leaves the breaker tripped.
-- CH21's coverage redraw is one more row, independent of the rebuild.
-- The pose-control anchors stay held until a pose-control draw keeps them. The 6 frontal have no rows yet, so each
-  one held when it runs adds to the count. Pose control has to keep about as many as it adds.
+- Start: 14 held of 63. Breaker at 11, with 10 allowed.
+- The 10 addressed rows, by route:
+  - lock rebuild, 7 rows: CH01, CH06, CH07, CH08, CH26, and CH09's two rows (on its own track)
+  - outfit redraw, 1: CH21
+  - pose control, 2: CH10, CH22
+- All 10 clear: 14 - 10 = 4 held. The 4 left are CH04, CH11, CH12 and CH13, the bistable rows on pose control.
+- 4 clear: 14 - 4 = 10 held, exactly at the limit. 3 clear: 11, and the breaker trips again.
+- Each of the 10 that clears takes one off; none can add.
+- Separate: the 4 bistable rows on pose control. Each kept takes one more off: all 10 plus all 4 gives 0.
+- Separate additions: the 6 frontal anchors with no rows yet (CH14, CH15, CH24, CH25, CH29, CH33). Each that runs and
+  is held adds one; each kept adds nothing. All 6 held adds 6:
+  - all 10 clear and all 6 frontal held: 4 + 6 = 10, at the limit
+  - 4 clear and all 6 held: 10 + 6 = 16
+  - nothing clears and all 6 held: 14 + 6 = 20
+- So the 6 frontal should run after the 10. Then the count they land on is known before they add to it.
 
 ## Cost (estimates)
 
@@ -94,7 +104,8 @@ Source: ladder/rows-after-retype.jsonl (41 lines; CH09 lines 1ba4743f), PILOT.md
 3. Lock rebuilds: CH06, CH07, CH08 first (already GO), then CH01 and CH26. CH09 on its own decided track.
    Hash every lock before and after; only the rebuilt character's lock may change.
 4. A draw at each rebuilt lock, with a frontal control: CH01 by pose control, the others at their landed turns.
-5. Pose control for the 12, tripwire armed on the first 5.
+5. Pose control: CH10 and CH22 with the 10 addressed rows, then CH04, CH11, CH12, CH13; the 6 frontal with no rows
+   last. Tripwire armed on the first 5.
 
 ## For approval
 
