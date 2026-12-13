@@ -159,8 +159,7 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   - t10 is cell-driven too, not this run's artifact: the live lock's test also left t10 unscored as a small turned
     face at epochs 8, 6 and 4. With t09 and t11 (age-floor rejects on both bases), three of the twelve cells fail on
     their prompts, and at the later epochs on both bases only 8 faces remain (live epochs 8 and 6 also scored 8).
-  - Open item (test-set defect): where cells are cell rejects, the 9-of-12 bar has less room. Recurs on any character
-    with cell-driven rejects. A change to the cells or the bar is the owner's.
+  - Open item (test-set defect): restated at 07:19 below, with t04 named as the root.
 - CH06: rebuild spent, no route to its row (arc 0.521 at an in-band turn, a draw problem). Do not rebuild CH06 again.
   Route is the lead's.
 - Age: CH06's prompt asks 25 ("mid 20s"). Her frames read 26, 25, 23: under the 28 floor by 2 to 5, and the prompt
@@ -188,3 +187,17 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
 - Age (cast-level, age track): the 28 floor sits above what most prompts ask (CH01 24, CH06 25, CH07 24, CH08 25).
   Either the floor or those prompts are wrong for them. Frames under 28 from those characters are not typed as
   failures on that alone.
+
+## The test-set defect, restated, and the base finding (lead, 07:19 UTC)
+
+- Root: cell t04 is unscorable at every epoch on both bases with no gate-0 reject logged; it never produced a
+  scorable face. Beside it, t10 is a small turned face at 3 of 4 epochs on both bases, so it is out at most epochs too.
+- Ceiling: 9 of 10 scorable at best (epoch 4 on both bases: t04 and t10 out). Any further reject makes it 9 of 8, out
+  of reach; t09 and t11 (age-floor rejects at some epochs) are those further rejects. Without t04 the ceiling would be
+  11, so one further reject would still leave the bar reachable.
+- Fix is in the cells, not the bar: replace t04 (and look at t10), or make the bar proportional to scorable images.
+  The owner's call, not this run.
+- Base finding: V4.0 matched the live lock on CH01 and is worse on CH06 (same set, same bars; it does not reach what
+  V5.0 reached). V4.0 is not uniformly equivalent to V5.0. A not-locked result on CH07, CH08 or CH26 is ambiguous
+  between the character and the base. The run is not changed; every result row carries its base (NN.json "base":
+  "realvisxl-v4.0") and each PILOT entry names it.
