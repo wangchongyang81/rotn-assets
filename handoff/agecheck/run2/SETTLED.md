@@ -201,3 +201,18 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   V5.0 reached). V4.0 is not uniformly equivalent to V5.0. A not-locked result on CH07, CH08 or CH26 is ambiguous
   between the character and the base. The run is not changed; every result row carries its base (NN.json "base":
   "realvisxl-v4.0") and each PILOT entry names it.
+
+## After CH07 (lead, 07:45 UTC)
+
+- CH07: not locked on hero alone (0.468, 0.454, 0.461, 0.441 by epoch; live V5.0 0.519), with an exact set match and
+  10 to 11 faces at every epoch. V4.0 is 0.051 worse on hero on CH07. Base tally on exact sets: CH01 match, CH06 short,
+  CH07 short.
+- CH07: rebuild spent, no route to its row (arc 0.433), as CH01 and CH06. Do not rebuild CH07 again.
+- t04 unscored at every epoch on CH01, CH06 and CH07, and on the live tests of CH06 and CH07: the cell defect is
+  confirmed on three characters. The fix stands: replace t04.
+- CH26 is the decision point: at CH08's result, before CH26's set is built, the lead decides whether CH26 runs on
+  V4.0 or the run stops and the base is re-planned. CH26 does not start on V4.0 by default: a watcher
+  (logs/rebuild/stop_before_26.sh) stops the driver the moment CH08 is checkpointed. If the run stops there, the pod
+  comes down after CH08's pull and push.
+- CH08 is a set-mismatch comparison (36 against 40, lead 05:36), so its result is weaker base evidence than CH06's
+  and CH07's.
