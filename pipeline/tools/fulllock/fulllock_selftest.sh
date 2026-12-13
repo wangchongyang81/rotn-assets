@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Self-test for fulllock.sh with stub pipeline scripts (no GPU): variant order, the full-lock rule (locked + accepted +
+# 5 held), install only then, the r0 path, and the guards (another lock changed, her own lock changed early).
+set -uo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf $W' EXIT; fail=0
+ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
+build() {
+  rm -rf $W/R; R=$W/R; mkdir -p $R/rotn-assets/pipeline/scripts $R/logs/fulllock
+  for i in $(seq -w 0 33); do for top in work hub/characters; do mkdir -p $R/$top/$i-c$i/lora; echo "lock $i" > $R/$top/$i-c$i/lora/rotn$i.safetensors; done; done
+  mkdir -p $R/work/07-c07/lora2; echo old > $R/work/07-c07/lora2/lora-07.safetensors
+  ls $R/work/[0-3][0-9]-*/lora/rotn[0-3][0-9].safetensors $R/hub/characters/[0-3][0-9]-*/lora/rotn[0-3][0-9].safetensors | sort | xargs sha256sum > $R/logs/fulllock/locks.ref
+  S=$R/rotn-assets/pipeline/scripts
+  # stubs: behaviour per variant name comes from the lab name (fl-<name>)
+  cat > $S/set2.py <<'EOF'
+import os, sys; open(os.environ["ROTN_ROOT"] + "/calls", "a").write(f"set2 {os.environ['ROTN_LAB']} {os.environ['ROTN_EXPR_REPEATS']}\n")
+EOF
+  cat > $S/train.sh <<'EOF'
+d=$(ls -d $ROTN_ROOT/work/$1-*)/lab/$ROTN_LAB/lora; mkdir -p $d; echo "trained $ROTN_LAB" > $d/lora-$1.safetensors
+echo "train $ROTN_LAB $ROTN_LR $ROTN_EPOCHS" >> $ROTN_ROOT/calls
+[ "${TOUCH_OTHER:-}" = "$ROTN_LAB" ] && echo x >> $ROTN_ROOT/work/05-c05/lora/rotn05.safetensors
+[ "${TOUCH_OWN:-}" = "$ROTN_LAB" ] && echo x >> $ROTN_ROOT/work/07-c07/lora/rotn07.safetensors; exit 0
+EOF
+  cat > $S/verify.py <<'EOF'
+import json, os, sys, glob
+lab = os.environ["ROTN_LAB"]; d = glob.glob(os.environ["ROTN_ROOT"] + f"/work/{sys.argv[1]}-*")[0] + f"/lab/{lab}"
+locked = lab != "fl-fa"; os.makedirs(d + "/verify", exist_ok=True)
+best = {"lora": "lora-x", "mean": 0.7, "min": 0.5, "hero_mean": 0.52, "faces": 10}
+json.dump({"locked": locked, "best": best, "epochs": [best]}, open(d + "/verify/report.json", "w"))
+if locked: open(d + f"/lora/rotn{sys.argv[1]}.safetensors", "w").write("best " + lab)
+sys.exit(0 if locked else 3)
+EOF
+  cat > $S/idcheck.py <<'EOF'
+import json, os, sys, glob
+lab = os.environ["ROTN_LAB"]; d = glob.glob(os.environ["ROTN_ROOT"] + f"/work/{sys.argv[1]}-*")[0] + f"/lab/{lab}"
+held = ["joy", "laughter", "anger", "fear"] + (["sorrow"] if lab in ("fl-fc", "fl-r0") else [])
+json.dump({"accepted": lab != "fl-fb", "body_ok": True, "neck_ok": True, "expr_ok": True, "age_ok": True, "held_new": held,
+           "held_first": ["joy"]}, open(d + "/check-dry.json", "w"))
+EOF
+  cat > $S/install_lab.py <<'EOF'
+import glob, os, shutil, sys
+R = os.environ["ROTN_ROOT"]; d = glob.glob(R + f"/work/{sys.argv[1]}-*")[0]
+shutil.copy(d + f"/lab/{sys.argv[2]}/lora/rotn{sys.argv[1]}.safetensors", d + f"/lora/rotn{sys.argv[1]}.safetensors")
+open(R + "/calls", "a").write(f"install {sys.argv[2]}\n"); print('{"installed": true}')
+EOF
+  cat > $S/anchors.py <<'EOF'
+import os; open(os.environ["ROTN_ROOT"] + "/calls", "a").write("anchors\n")
+EOF
+  cat > $S/export.py <<'EOF'
+import glob, os, shutil, sys
+R = os.environ["ROTN_ROOT"]; i = sys.argv[1]
+shutil.copy(glob.glob(R + f"/work/{i}-*")[0] + f"/lora/rotn{i}.safetensors", glob.glob(R + f"/hub/characters/{i}-*")[0] + f"/lora/rotn{i}.safetensors")
+open(R + "/calls", "a").write("export\n")
+EOF
+}
+run() { ROTN_ROOT=$W/R ROTN_POD=t bash -c "PY=python3; $(sed 's#PY=\$R/venv/bin/python#PY=python3#' $HERE/fulllock.sh)" fulllock.sh "$@" > $W/out 2>&1; echo $?; }
+
+# fa: not locked; fb: locked, not accepted; fc: locked, accepted, 5 held -> install
+build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0 fb:3:3:200:1e-4:8:2:0 fc:6:5:100:5e-5:12:2:0 fd:1:1:1:1e-4:8:2:0)
+[ "$rc" = 0 ] && ok "fc installs (exit 0)" || { bad "exit $rc"; cat $W/out; }
+grep -q "install fl-fc" $W/R/calls && ! grep -q "fl-fd" $W/R/calls && ok "install after the first full pass; no later variant run" || bad "order"
+! grep -q "install fl-fa\|install fl-fb" $W/R/calls && ok "no install on not-locked or not-accepted" || bad "early install"
+grep -q "train fl-fc 5e-5 12" $W/R/calls && ok "lab recipe knobs passed" || bad "knobs"
+[ "$(cat $W/R/hub/characters/07-c07/lora/rotn07.safetensors)" = "best fl-fc" ] && ok "hub carries the installed lock" || bad "hub"
+[ $(grep -c '"variant"' $W/R/logs/fulllock/07.jsonl) -eq 3 ] && ok "three variant records" || bad "records"
+grep -q '"full_lock": false' $W/R/logs/fulllock/07.jsonl && ok "4 held is not a full lock" || bad "held rule"
+# r0: her existing retrain, no training
+build; rc=$(run 07 r0:0:0:0:0:0:0:0)
+[ "$rc" = 0 ] && ! grep -q "^train" $W/R/calls && grep -q "install fl-r0" $W/R/calls && ok "r0 re-checks lora2 without training and installs" || { bad "r0 $rc"; cat $W/out; }
+# no pass at all
+build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0 fb:3:3:200:1e-4:8:2:0)
+[ "$rc" = 3 ] && ! grep -q install $W/R/calls && ok "no full lock: exit 3, nothing installed" || bad "no-pass $rc"
+# guards
+build; rc=$(TOUCH_OTHER=fl-fa run 07 fa:3:3:100:1e-4:8:2:0)
+[ "$rc" = 7 ] && ok "another character's lock changed: halt 7" || bad "other guard $rc"
+build; rc=$(TOUCH_OWN=fl-fa run 07 fa:3:3:100:1e-4:8:2:0)
+[ "$rc" = 7 ] && ok "her own lock changed before install: halt 7" || bad "own guard $rc"
+build; echo y >> $W/R/work/12-c12/lora/rotn12.safetensors; rc=$(run 07 fc:6:5:100:5e-5:12:2:0)
+[ "$rc" = 0 ] && ok "another of the 13 installing in parallel does not halt" || bad "parallel $rc"
+bash -n $HERE/fulllock.sh && ok "syntax" || bad "syntax"
+[ $fail -eq 0 ] && echo "fulllock self-test: all passed" || { echo "fulllock self-test: FAILED"; exit 1; }

@@ -40,14 +40,18 @@ if [ -n "${ROTN_BASE:-}" ]; then
   [ $# -eq 1 ] && [ -f "$1" ] || { echo "no single fp16 file in models/checkpoints/$ROTN_BASE"; exit 3; }
   BASE_FILE=$1
 fi
+# Lab-only recipe knobs (full-lock push, owner 2026-12-13): ROTN_LR, ROTN_EPOCHS, ROTN_SAVE_EVERY. Unset, the recipe
+# is unchanged; a live (non-lab) training refuses them, so the live recipe cannot drift.
+if [ -n "${ROTN_LR:-}${ROTN_EPOCHS:-}${ROTN_SAVE_EVERY:-}" ] && [ -z "$LAB" ]; then echo "ROTN_LR/EPOCHS/SAVE_EVERY are for lab runs only"; exit 3; fi
+LR=${ROTN_LR:-1e-4}; EPOCHS=${ROTN_EPOCHS:-8}; EVERY=${ROTN_SAVE_EVERY:-2}
 cd $R/sd-scripts
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
   --pretrained_model_name_or_path $BASE_FILE \
   --train_data_dir $SET --caption_extension .txt --max_token_length 225 --resolution 1024,1024 \
   --enable_bucket --min_bucket_reso 640 --max_bucket_reso 1536 --bucket_no_upscale \
   --network_module networks.lora --network_dim 32 --network_alpha 16 --network_train_unet_only \
-  --optimizer_type AdamW --learning_rate 1e-4 --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
-  --train_batch_size 2 --max_train_epochs 8 --save_every_n_epochs 2 \
+  --optimizer_type AdamW --learning_rate $LR --lr_scheduler cosine_with_restarts --lr_warmup_steps 100 \
+  --train_batch_size 2 --max_train_epochs $EPOCHS --save_every_n_epochs $EVERY \
   --mixed_precision bf16 --save_precision fp16 --gradient_checkpointing --sdpa --cache_latents \
   --noise_offset 0.03 --min_snr_gamma 5 --seed 42 \
   --output_dir $OUT --output_name $NAME --save_model_as safetensors --logging_dir $DIR/train-logs
