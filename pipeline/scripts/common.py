@@ -32,7 +32,9 @@ _tame_cpu()
 ROOT = pathlib.Path(os.environ.get("ROTN_ROOT", "/workspace/rotn"))
 MODELS = ROOT / "models"
 REPO = pathlib.Path(os.environ.get("ROTN_REPO", "/workspace/rotn/rotn-assets"))
-CHECKPOINT = MODELS / "checkpoints" / "realvisxl-v5.0"          # diffusers folder
+# diffusers folder. ROTN_BASE names another base under models/checkpoints for a lab rebuild (owner 2026-12-13:
+# realvisxl-v4.0, the older base); unset, the live base.
+CHECKPOINT = MODELS / "checkpoints" / os.environ.get("ROTN_BASE", "realvisxl-v5.0")
 HOUSE_POS = ("editorial beauty photograph, 85mm lens, soft flattering light, hyperrealistic, "
              "smooth clear skin with natural texture, fine fabric weave, sharp focus")
 HOUSE_NEG = ("South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, plunging neckline, low-cut neckline, "

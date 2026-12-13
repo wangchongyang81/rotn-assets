@@ -31,9 +31,18 @@ elif [ "$STAGE" = 2 ]; then
 else
   (cd $R/rotn-assets/pipeline/scripts && $R/venv/bin/python dataset.py $ID --topup && $R/venv/bin/python hero_set.py $ID)
 fi
+# ROTN_BASE (a folder under models/checkpoints) trains on another base for a lab rebuild; its one *_fp16.safetensors
+# is the single file kohya reads. Unset, the live base.
+BASE_FILE=$R/models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors
+if [ -n "${ROTN_BASE:-}" ]; then
+  [ -n "$LAB" ] || { echo "ROTN_BASE is for lab runs only"; exit 3; }
+  set -- $R/models/checkpoints/$ROTN_BASE/*_fp16.safetensors
+  [ $# -eq 1 ] && [ -f "$1" ] || { echo "no single fp16 file in models/checkpoints/$ROTN_BASE"; exit 3; }
+  BASE_FILE=$1
+fi
 cd $R/sd-scripts
 $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_precision bf16 sdxl_train_network.py \
-  --pretrained_model_name_or_path $R/models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors \
+  --pretrained_model_name_or_path $BASE_FILE \
   --train_data_dir $SET --caption_extension .txt --max_token_length 225 --resolution 1024,1024 \
   --enable_bucket --min_bucket_reso 640 --max_bucket_reso 1536 --bucket_no_upscale \
   --network_module networks.lora --network_dim 32 --network_alpha 16 --network_train_unet_only \
@@ -43,4 +52,4 @@ $R/venv-train/bin/accelerate launch --num_cpu_threads_per_process 4 --mixed_prec
   --noise_offset 0.03 --min_snr_gamma 5 --seed 42 \
   --output_dir $OUT --output_name $NAME --save_model_as safetensors --logging_dir $DIR/train-logs
 [ "$STAGE" = 2 ] && [ -z "$LAB" ] && rm -rf $SET
-echo "trained $NAME (stage $STAGE${LAB:+, lab $LAB})" | tee -a $R/logs/${ID}.log
+echo "trained $NAME (stage $STAGE${LAB:+, lab $LAB}, base $(basename $BASE_FILE))" | tee -a $R/logs/${ID}.log
