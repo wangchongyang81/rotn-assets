@@ -7,6 +7,7 @@
 #            lock test too where report.json is already written (restart after the 12-13 volume-quota stop);
 #            fit = 1 builds a fitted body set in the lab (idset.py body, ROTN_BODY_FIT), reused by later fit variants;
 #            name r0 = re-check her existing retrained lock (lora2/) on today's pipeline, no training
+#            name r1 = re-check her live first lock (lora/rotnNN) on today's pipeline, no training
 # Per variant (all in work/NN/lab/fl-<name>/, nothing live is touched until install):
 #   set2.py -> train.sh (live base V5.0) -> verify.py (same 12 cells and bars) -> idcheck.py dry (body, neck, expression,
 #   age; gate 0 on every image) -> accepted and at least 5 expressions held (the stage-2 bar) -> install_lab.py ->
@@ -55,6 +56,8 @@ for V in "$@"; do
   elif [ "$NAME" = r0 ]; then           # her existing retrained lock, re-checked as it is
     mkdir -p $L/lora; ls $DIR/lora2/lora-${ID}*.safetensors >/dev/null 2>&1 || { rec "{\"variant\": \"$NAME\", \"skipped\": \"no lora2 epoch files\"}"; continue; }
     cp $DIR/lora2/lora-${ID}*.safetensors $L/lora/
+  elif [ "$NAME" = r1 ]; then           # her live first lock, re-checked as it is (installing it changes nothing)
+    mkdir -p $L/lora; cp $DIR/lora/rotn${ID}.safetensors $L/lora/lora-${ID}.safetensors
   else
     if [ "$FIT" = 1 ]; then
       if [ -n "$FITSRC" ] && [ -d $FITSRC/body ]; then cp -r $FITSRC/body $FITSRC/body.json $L/

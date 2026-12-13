@@ -6,3 +6,4 @@
 {"variant": "gb:2:3:150:1e-4:8:1:0", "locked": false, "best": {"mean": 0.699, "min": 0.311, "hero_mean": 0.472, "faces": 11}, "full_lock": false}
 {"variant": "gc:1:2:100:7e-5:10:1:0", "locked": false, "best": {"mean": 0.701, "min": 0.258, "hero_mean": 0.482, "faces": 10}, "full_lock": false}
 {"round3": "07 r0:0:0:0:0:0:0:0", "why": "six retrains stop at hero 0.472-0.491; her face-only first lock reads hero 0.519, so run the body and expression checks on it as it stands"}
+{"round3b": "07 r1:0:0:0:0:0:0:0", "why": "r0 checked her stage-2 lock in lora2/ (hero 0.499), not the live face-only first lock (hero 0.519 on 12-09); r1 runs today's face, body and expression checks on the live lock as it is"}
