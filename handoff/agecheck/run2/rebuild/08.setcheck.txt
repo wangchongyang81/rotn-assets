@@ -1,0 +1,1 @@
+setcheck 08: match False; 10_rotn08 40/36 tagdiff 63

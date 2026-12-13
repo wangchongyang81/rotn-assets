@@ -1,2 +1,3 @@
 {"id": "01", "lock": "/workspace/rotn/work/01-mitali/lab/v4base/lora/lora-01.safetensors", "sha256": "e8adc3018d6dc4fa6efd87aee8cbbd38665b430a1322cb2a3d1577e79351a9a2", "at": "2026-12-13T06:10:12Z"}
 {"id": "06", "lock": "/workspace/rotn/work/06-jvala/lab/v4base/lora/lora-06.safetensors", "sha256": "bea1f4e53f496ec2fbc1293ae669caefde56918c525aeb37f424d0b7e5708bdf", "at": "2026-12-13T07:02:15Z"}
+{"id": "07", "lock": "/workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07.safetensors", "sha256": "cde66ad99f6572331441334363bfdbf6156cb54b11a2da99bb5cdea109e9012f", "at": "2026-12-13T07:40:05Z"}

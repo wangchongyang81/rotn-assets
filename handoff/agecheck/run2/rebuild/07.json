@@ -1,0 +1,145 @@
+{
+ "id": "07",
+ "lab": "v4base",
+ "base": "realvisxl-v4.0",
+ "set_match": true,
+ "setcheck": [
+  {
+   "dir": "100_rotn07",
+   "live_imgs": 1,
+   "lab_imgs": 1,
+   "tag_diff": 0,
+   "match": true
+  },
+  {
+   "dir": "10_rotn07",
+   "live_imgs": 40,
+   "lab_imgs": 40,
+   "tag_diff": 0,
+   "match": true
+  }
+ ],
+ "verify_locked": false,
+ "best": {
+  "lora": "lora-07.safetensors",
+  "arcs": [
+   0.761,
+   0.757,
+   0.718,
+   0.73,
+   null,
+   0.719,
+   0.758,
+   0.752,
+   0.817,
+   0.733,
+   0.406,
+   0.836
+  ],
+  "mean": 0.726,
+  "hero_mean": 0.468,
+  "min": 0.406,
+  "faces": 11,
+  "refined": [
+   10
+  ],
+  "turned": []
+ },
+ "epochs": [
+  {
+   "lora": "lora-07.safetensors",
+   "mean": 0.726,
+   "min": 0.406,
+   "hero_mean": 0.468,
+   "faces": 11
+  },
+  {
+   "lora": "lora-07-000006.safetensors",
+   "mean": 0.7,
+   "min": 0.236,
+   "hero_mean": 0.454,
+   "faces": 10
+  },
+  {
+   "lora": "lora-07-000004.safetensors",
+   "mean": 0.681,
+   "min": 0.081,
+   "hero_mean": 0.461,
+   "faces": 11
+  },
+  {
+   "lora": "lora-07-000002.safetensors",
+   "mean": 0.679,
+   "min": 0.497,
+   "hero_mean": 0.441,
+   "faces": 10
+  }
+ ],
+ "age_lock": "/workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07.safetensors",
+ "frames": [
+  {
+   "view": "front",
+   "seed": 1033,
+   "wording": "fixed",
+   "yaw": -10.6,
+   "arc": 0.495,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.1805,
+   "face20": 0.1345,
+   "age_est": 27,
+   "file": "CH07-front-1033.png"
+  },
+  {
+   "view": "front",
+   "seed": 1533,
+   "wording": "fixed",
+   "yaw": -10.2,
+   "arc": 0.419,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.1898,
+   "face20": 0.1139,
+   "age_est": 28,
+   "file": "CH07-front-1533.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1033,
+   "wording": "fixed",
+   "yaw": -15.3,
+   "arc": 0.585,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.1678,
+   "face20": 0.2721,
+   "age_est": 25,
+   "file": "CH07-3q-1033.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1533,
+   "wording": "fixed",
+   "yaw": -12.8,
+   "arc": 0.469,
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.1648,
+   "face20": 0.1604,
+   "age_est": 26,
+   "file": "CH07-3q-1533.png"
+  }
+ ],
+ "gate0_rejects": 0,
+ "live_locks_unchanged": true,
+ "minutes": {
+  "set": 0.1,
+  "train": 27.9,
+  "verify": 8.2,
+  "age": 1.2
+ }
+}

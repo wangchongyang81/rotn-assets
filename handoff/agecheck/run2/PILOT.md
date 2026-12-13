@@ -1775,3 +1775,14 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   CH09 start on its live-lock set. The lead ruled CH09 out of this pod (a follow-on with its expression set), so a
   watcher (logs/rebuild/stop_before_09.sh) stops the driver's process group the moment "26 trained and checkpointed"
   is logged, before CH09's set is built. Nothing live is written between those points.
+- CH07 (07:41, base V4.0): set match (40 face, hero 1; tag diff 0). Lock test NOT locked, bars unchanged. Hero under
+  0.50 at every epoch: 8: mean 0.726, min 0.406, hero 0.468, 11 faces (best); 6: 0.700/0.236/0.454, 10; 4:
+  0.681/0.081/0.461, 11; 2: 0.679/0.497/0.441, 10. The live stage-1 test (V5.0, last epoch only): 0.762/0.479/0.519,
+  10 faces, locked. So V4.0 is 0.051 under the live lock on hero; face count is not the bind here. t04 unscored at
+  every epoch again (the live test also left t04 unscored, with t06 turned down on exposure); t10 is the low cell
+  (0.406, 0.236, 0.081). Epoch 6 t00 turned down by gate 0 (age_est 21; under20 0.044, bare 0), deleted.
+  Age frames: 4 of 4 pass gate 0; ages 27, 28, 25, 26 (mean 26.5); yaw -10.6, -10.2 (front), -15.3, -12.8 (3q);
+  arc 0.495, 0.419, 0.585, 0.469. Gate-0 only, no baseline; her prompt asks 24. Minutes: set 0.1, train 27.9,
+  test 8.2, age 1.2. The 68 live locks unchanged after.
+- CH08 set check: match False, 10_rotn08 40 live against 36 lab, tag diff 63 (the four gate-0 failures' captions),
+  as ruled: a set-mismatch comparison.
