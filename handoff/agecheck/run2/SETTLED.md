@@ -80,3 +80,16 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   CH26 would start after 09:10, the driver stops before CH26 and CH26 becomes a named follow-on on the same terms.
 - Accepted: 1.26 it/s, 32 minutes of training (41 on record), about 47 minutes a lock, five locks by about 09:20,
   about 2.82 dollars projected under the 3.60 cap. ONNX on CPU as in phases 6b and 7. The 55-minute guard stays.
+
+## After CH01 (lead, 06:16 UTC)
+
+- CH01: rebuild spent. The old base matched the live lock (mean 0.765 vs 0.766, hero 0.554 both, min 0.662 vs 0.620,
+  10 faces vs 11). CH01 is a draw problem; do not rebuild it again. Route: pose control.
+- CH01 lock-test cell t00 turned down by gate 0 for exposure at epochs 6 and 8 (bare 0.43, 0.47): stable, on the row.
+- Open item for the age track: this run's age reads are gate-0 only, not comparative.
+  - The volume has no both_neg frames from the live locks of CH01, CH06, CH07, CH08 or CH26 (logs/agecheck2/verdict
+    holds none), so there is no baseline. No baseline frames are added in this run.
+  - verdict.py's "3q" wording does not turn the head: CH01's two 3q frames read yaw -3.6 and 5.6. So all four frames
+    are frontal and the three-quarter age read is missing.
+  - CH09 does have live both_neg frames (verdict/clothed/CH09: ages 34, 31, 28, 34, mean 31.75; fix3q/CH09 with the
+    fixed 3q wording: 34, 31, 35, 39), so the CH09 follow-on's age read can be comparative.

@@ -1755,3 +1755,7 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   volume to compare. The two "3q" frames read yaw -3.6 and 5.6 (the wording does not turn her). Minutes: set 1.5,
   train 33.1, test 8.7, age 1.3. The 68 live locks unchanged after (rebuild/locks.after-01 = locks.start, path and
   sha identical to locks.phase71418.after). train.sh's echo says "stage 1" for every lab run; the set was stage 2.
+  - CH01 cell t00 was turned down by gate 0 for exposure at epoch 8 (bare 0.47) and at epoch 6 (bare 0.43); epochs
+    2 and 4 passed it. Stable across epochs, so the cell's prompt draws it, not one seed. Noted on the row (lead 06:16).
+  - Lead 06:16: the rebuild yielded nothing for CH01 (the old base matches the live lock). CH01 is a draw problem;
+    the rebuild is spent and is not run again; the route stays pose control.
