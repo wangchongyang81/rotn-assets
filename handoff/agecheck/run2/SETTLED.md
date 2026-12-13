@@ -138,10 +138,11 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
 ## CH09 follow-on purpose, final (lead, 06:36 UTC): the owner's wording stands
 
 - Age job only (owner 03:55, as her rows read). The lead's 06:31 pose-job recast is withdrawn.
-- Why: her prompt asks 27; her comparator reads 34.75. Clearing the 28 floor is not meeting the prompt, so the job is
-  to close 34.75 toward 27.
-- Target the prompt's 27; floor guard at 28 (a read under 28 fails). The two meet: a read that reached 27 would fail
-  the floor, so the best passing read is 28, and the room to close is 34.75 down to 28 (6.75 years).
+- Why: her prompt asks 27; her comparator reads 34.75. Clearing the 28 floor is not meeting the ask, so the job is to
+  close 34.75 down toward the floor.
+- Target 28 (lead, 06:41). The 28 floor binds and is the pass criterion; she is cast, so she is not exempt. The
+  prompt's 27 is the ask, not the target, and it sits under the floor (a read of 27 fails). Room to close: 34.75 down
+  to 28, 6.75 years.
 - Turn is the vehicle, not the purpose: face-34 and body-34 re-posed on the V4.0 lock, yaw against 22.9 and 25.2,
   arc against her bar, every frame with yaw beside age (turn confound, no sign).
 - A lock does not move a head (REBUILD-PLAN): a turn gain would be a finding. If she does not turn, the route after is
