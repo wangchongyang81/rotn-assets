@@ -284,3 +284,14 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   probability (face20) 0.387 (under the line); year estimate 33 (over the 22 gate line and over the 28 target, which
   gate 0 never checks). The two face-level reads agree she reads adult; the whole-image read disagrees. The age-track
   question: why the whole-image classifier diverges from the face-level reads on the same image. No bar moves.
+- Pattern (lead 08:37): the rejecting measure in this run's age-floor rejects is gate 0's whole-image under-20 read.
+  - t05 (CH08): whole 0.5042, face crop 0.387, years 33 (marginal; both face-level reads say adult).
+  - t10 (CH08 epoch 8): whole 0.2014 against the no-face line 0.20. No face was found, so there is no face-level read
+    to agree or disagree; on t10 the whole-image read is the only age read gate 0 has.
+  - Not marginal, same pattern: CH06 t09 and t11 on the V4.0 lock: whole 0.673 and 0.840 (epoch 8), face crop 0.045
+    and 0.103, years 25 and 25. On the live V5.0 lock's first test, t09: whole 0.75 to 0.86, face crop 0.15 to 0.52,
+    years 24 to 29. So the whole-image read rejects where the face-level reads pass, by wide margins as well as narrow.
+- Fix direction (lead): the whole-image read not to reject alone where the face crop and the year read both pass
+  (raise its ceiling, or make it advisory in that case). This would loosen gate 0's age floor. The standing rule is
+  never to lower the age gate, so it is the owner's decision only; nothing changes in this run or without that word.
+  It cannot apply to a no-face image such as t10, where the whole-image read is the only read.
