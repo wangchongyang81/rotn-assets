@@ -125,16 +125,24 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   bar is already met on her baseline, not missed. The follow-on's age read is comparative only: a lower read that
   stays at or over 28 does not fail the age task, and a read under 28 would.
 
-## CH09 follow-on purpose (lead, 06:31 UTC)
+## CH09 follow-on purpose (lead, 06:31 UTC; purpose superseded 06:36, see below)
 
-- Lead ruling: her baseline already clears the age floor (34.75 vs 28), so the follow-on is judged on turn and
-  identity; age is a guard only (under 28 fails it; at or over 28 is not the measure). This names what the rebuild is
-  for; it does not reopen it.
+- SUPERSEDED 06:36: "judged on turn and identity; age is a guard only". The owner's wording stands: age job only.
 - Her turn numbers, from her rows: face-34 yaw_live 22.9 (arc 0.569), body-34 yaw_live 25.2 (arc 0.627), both under
   the 30 floor; fix3q's 3q frames 15.2 and 17.7. (28.5 is CH13's peak, at 42.18, PILOT line 1573, not CH09's.)
 - The turn measure is the re-pose on the new lock, as her rows already say ("re-pose on the new base"): face-34 and
   body-34 re-posed on the V4.0 lock, yaw against 22.9 and 25.2, arc against her bar, age at or over 28.
-- Against the record, for the owner: her two rows read "an age job only (owner 03:55)". The lead's ruling recasts
-  the purpose as a pose job. The rows' reason text is the owner's and is not edited; this entry stands beside it.
-  REBUILD-PLAN also records that "a lock does not move a head", so a turn gain on the re-pose would be a finding,
+- REBUILD-PLAN also records that "a lock does not move a head", so a turn gain on the re-pose would be a finding,
   not an expectation.
+
+## CH09 follow-on purpose, final (lead, 06:36 UTC): the owner's wording stands
+
+- Age job only (owner 03:55, as her rows read). The lead's 06:31 pose-job recast is withdrawn.
+- Why: her prompt asks 27; her comparator reads 34.75. Clearing the 28 floor is not meeting the prompt, so the job is
+  to close 34.75 toward 27.
+- Target the prompt's 27; floor guard at 28 (a read under 28 fails). The two meet: a read that reached 27 would fail
+  the floor, so the best passing read is 28, and the room to close is 34.75 down to 28 (6.75 years).
+- Turn is the vehicle, not the purpose: face-34 and body-34 re-posed on the V4.0 lock, yaw against 22.9 and 25.2,
+  arc against her bar, every frame with yaw beside age (turn confound, no sign).
+- A lock does not move a head (REBUILD-PLAN): a turn gain would be a finding. If she does not turn, the route after is
+  pose control, as for CH10 and CH22.
