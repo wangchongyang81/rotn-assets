@@ -1724,3 +1724,27 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   1 likeness; ladder7 0 identity, 1 likeness; 14 held of 63).
 - Tests: all 19 ladder modes (new: phase7triplike), all 12 turnsweep modes, repose_check_selftest (floor case
   accepted, frontal at coverage 0.60 typed likeness fails).
+
+### Lock rebuild on the older base: pod lockrebuild (2026-12-13)
+
+- Pod kzapvjb0pycif8, RTX PRO 4500 Blackwell, EU-RO-1, volume 39dhm3ia6u, 0.72 dollars an hour, created 05:15:45 UTC,
+  container up 05:17:21. Cap 5 hours: down by 10:15:45, at most 3.60 dollars.
+- Owner's answers: the older base for all six, RealVisXL V4.0; same set and recipe; in lab, no install.
+- Code on the volume, checked by hash against git:
+  - rotn-assets/pipeline/scripts common.py and train.sh at 9f15748 (ROTN_BASE; the both_neg render slot of 6f08610,
+    which had not reached the volume; captions keep the live slot, so the training captions are unchanged).
+  - pairs/src agecheck: ladder.py, repose_check.py, retype_likeness.py, rebuild_v4.sh, rebuild_setcheck.py at 7e93ed4.
+  - The order named 8631ee1; these files are the same at 8631ee1 except ROTN_BASE (9f15748) and the driver (7e93ed4).
+- Base: SG161222/RealVisXL_V4.0, single file RealVisXL_V4.0.safetensors (6938040706 bytes, fp16), saved as
+  RealVisXL_V4.0_fp16.safetensors for train.sh, plus the fp16 diffusers folder. sha256 912c9dc74f585517...
+- Before any render:
+  - 68 locks: the sorted list is identical to locks.phase71418.after (path, inode, links, size, mtime, sha256).
+  - Cast file: CH09 lines 1ba4743f. retype_likeness.py CH26 CH21 applied; the file is now byte-identical to the
+    git copy rows-after-retype.jsonl (sha256 cf5629ac5744...; it was 68cb84294cdd..., rows-after-phase7.jsonl).
+    Row 27 CH26 and row 40 CH21 read hold:likeness; repose_check passes (9 of 10 held so far in its count).
+- Set provenance, from each live lock's kohya metadata (ss_dataset_dirs): stage 2 for CH01 (38 face, 24 body,
+  16 expression, no hero folder), CH06 and CH26 (face, hero, body, expression); stage 1 for CH07 and CH09 (face and
+  hero) and CH08 (40 face, no hero; the volume's dataset now holds 36). rebuild_setcheck.py compares each lab set
+  with that metadata. CH01: match, 38/24/16, tag diff 0.
+- Driver rebuild_v4.sh v4base 01 06 07 08 26 09, started 05:25:11, deadline 10:05 for the last lock's finish,
+  55 minutes allowed a lock. At 52 minutes a lock, five fit; CH09 runs if the first five come in faster.
