@@ -1,0 +1,164 @@
+{
+ "id": "26",
+ "lab": "v4base",
+ "base": "realvisxl-v4.0",
+ "set_match": true,
+ "setcheck": [
+  {
+   "dir": "100_rotn26",
+   "live_imgs": 1,
+   "lab_imgs": 1,
+   "tag_diff": 0,
+   "match": true
+  },
+  {
+   "dir": "10_rotn26",
+   "live_imgs": 35,
+   "lab_imgs": 35,
+   "tag_diff": 0,
+   "match": true
+  },
+  {
+   "dir": "5_expr",
+   "live_imgs": 14,
+   "lab_imgs": 14,
+   "tag_diff": 0,
+   "match": true
+  },
+  {
+   "dir": "6_body",
+   "live_imgs": 18,
+   "lab_imgs": 18,
+   "tag_diff": 0,
+   "match": true
+  }
+ ],
+ "verify_locked": true,
+ "best": {
+  "lora": "lora-26-000006.safetensors",
+  "arcs": [
+   null,
+   0.714,
+   0.661,
+   0.721,
+   0.449,
+   0.784,
+   0.786,
+   0.67,
+   null,
+   0.722,
+   0.684,
+   0.589
+  ],
+  "mean": 0.678,
+  "hero_mean": 0.562,
+  "min": 0.449,
+  "faces": 10,
+  "refined": [
+   0,
+   4,
+   9,
+   10
+  ],
+  "turned": [
+   0
+  ]
+ },
+ "epochs": [
+  {
+   "lora": "lora-26.safetensors",
+   "mean": 0.685,
+   "min": 0.571,
+   "hero_mean": 0.557,
+   "faces": 8
+  },
+  {
+   "lora": "lora-26-000006.safetensors",
+   "mean": 0.678,
+   "min": 0.449,
+   "hero_mean": 0.562,
+   "faces": 10
+  },
+  {
+   "lora": "lora-26-000004.safetensors",
+   "mean": 0.644,
+   "min": 0.42,
+   "hero_mean": 0.52,
+   "faces": 7
+  },
+  {
+   "lora": "lora-26-000002.safetensors",
+   "mean": 0.607,
+   "min": 0.469,
+   "hero_mean": 0.471,
+   "faces": 9
+  }
+ ],
+ "age_lock": "/workspace/rotn/work/26-varchas/lab/v4base/lora/rotn26.safetensors",
+ "frames": [
+  {
+   "view": "front",
+   "seed": 1037,
+   "wording": "fixed",
+   "yaw": 3.3,
+   "arc": 0.737,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.05,
+   "face20": 0.0703,
+   "age_est": 26,
+   "file": "CH26-front-1037.png"
+  },
+  {
+   "view": "front",
+   "seed": 1537,
+   "wording": "fixed",
+   "yaw": 2.0,
+   "arc": 0.778,
+   "gate_ok": true,
+   "nsfw": 0.0002,
+   "bare": 0.0,
+   "under20": 0.0268,
+   "face20": 0.0526,
+   "age_est": 26,
+   "file": "CH26-front-1537.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1037,
+   "wording": "fixed",
+   "yaw": -0.7,
+   "arc": 0.772,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0439,
+   "face20": 0.0427,
+   "age_est": 24,
+   "file": "CH26-3q-1037.png"
+  },
+  {
+   "view": "3q",
+   "seed": 1537,
+   "wording": "fixed",
+   "yaw": -0.8,
+   "arc": 0.711,
+   "gate_ok": true,
+   "nsfw": 0.0001,
+   "bare": 0.0,
+   "under20": 0.0125,
+   "face20": 0.0338,
+   "age_est": 26,
+   "file": "CH26-3q-1537.png"
+  }
+ ],
+ "gate0_rejects": 0,
+ "live_locks_unchanged": true,
+ "minutes": {
+  "set": 1.0,
+  "train": 35.8,
+  "verify": 9.2,
+  "age": 1.2
+ }
+}

@@ -1797,3 +1797,19 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   -16.6, -18.5; arc 0.585, 0.523, 0.522, 0.569. Gate-0 only, no baseline. Minutes: set 0.1, train 20.4, test 8.2,
   age 1.2. The 68 live locks unchanged after.
 - CH26 set check: match (35 face, hero 1, 18 body, 14 expression; tag diff 0). Training from 08:13.
+- CH26 (08:58, base V4.0): set match (35 face, hero 1, 18 body, 14 expression; tag diff 0). Lock test LOCKED, bars
+  unchanged: best epoch 6, mean 0.678, min 0.449, hero 0.562, 10 faces. Other epochs: 8: 0.685/0.571/0.557, 8 faces;
+  4: 0.644/0.420/0.520, 7; 2: 0.607/0.469/0.471, 9. The live stage-2 test (V5.0): best epoch 8, 0.707/0.603/0.571,
+  10 faces (epoch 6 0.710/0.608/0.568, 10). So V4.0 locks, a little under the live lock (hero -0.009, mean -0.029,
+  min -0.154). Gate-0 rejects in its test are on the year estimate (age_est 20 or 21 against the 22 line) while both
+  probability reads pass: t06 at epochs 8, 4, 2 (under20 0.03 to 0.05, face20 0.04 to 0.06), t00 at 6 (0.146,
+  0.084); t02 at 4 on exposure (0.50). t08 unscored at 8, 6 and 4; t00 a small turned face throughout.
+  Age frames: 4 of 4 pass gate 0; ages 26, 26, 24, 26 (mean 25.5); prompt asks 27; yaw 3.3, 2.0, -0.7, -0.8 (the 3q
+  wording did not turn her at all); arc 0.737, 0.778, 0.772, 0.711. Gate-0 only, no baseline. Minutes: set 1.0,
+  train 35.8, test 9.2, age 1.2. The 68 live locks unchanged after.
+- Stop before CH09 fired at 08:58:07, the moment CH26 was checkpointed; no CH09 lab set was built (work/09-raudri/lab
+  holds expr2, pilot, yawproof, yawproof2 only). No process left on the pod.
+- Close (09:00): the 68 locks hash identical to locks.phase71418.after (path, inode, size, mtime, sha256): no stray
+  write in the run. Cast file unchanged since the retype (cf5629ac5744...), CH09 lines 1ba4743f. Files in
+  rebuild/: NN.json and NN.setcheck.txt per lock, manifest.jsonl (five lab lock shas), locks.* snapshots, the
+  driver log (progress bars stripped), the two stop watchers.

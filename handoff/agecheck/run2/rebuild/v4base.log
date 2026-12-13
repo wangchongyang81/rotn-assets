@@ -1,0 +1,2281 @@
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+set2 lab v4base: {'10_rotn01': 38, '6_body': 24, '5_expr': 16}; her resting face reads neutral (0.99); expression true as written 35, corrected 27, face too small to read 0; outfit colour named 52, not readable 6; left out for a long neck 0
+setcheck 01: match True; 10_rotn01 38/38 tagdiff 0; 5_expr 16/16 tagdiff 0; 6_body 24/24 tagdiff 0
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/workspace/rotn/venv-train/lib/python3.12/site-packages/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+2026-12-13 05:27:13 INFO     prepare tokenizers           sdxl_train_util.py:138
+/workspace/rotn/venv-train/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+2026-12-13 05:27:14 INFO     update token length: 225     sdxl_train_util.py:163
+                    INFO     Using DreamBooth method.       train_network.py:172
+2026-12-13 05:27:15 INFO     prepare images.                  train_util.py:1686
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/01-mitali/l                   
+                             ab/v4base/set/5_expr contains 16                   
+                             image files                                        
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/01-mitali/l                   
+                             ab/v4base/set/6_body contains 24                   
+                             image files                                        
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/01-mitali/l                   
+                             ab/v4base/set/10_rotn01 contains                   
+                             38 image files                                     
+                    INFO     604 train images with repeating. train_util.py:1727
+                    INFO     0 reg images.                    train_util.py:1730
+                    WARNING  no regularization images /       train_util.py:1735
+                             正則化画像が見つかりませんでした                   
+                    INFO     [Dataset 0]                      config_util.py:572
+                               batch_size: 2                                    
+                               resolution: (1024, 1024)                         
+                               enable_bucket: True                              
+                               network_multiplier: 1.0                          
+                               min_bucket_reso: 640                             
+                               max_bucket_reso: 1536                            
+                               bucket_reso_steps: 64                            
+                               bucket_no_upscale: True                          
+                                                                                
+                               [Subset 0 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/01-mitali/                   
+                             lab/v4base/set/5_expr"                             
+                                 image_count: 16                                
+                                 num_repeats: 5                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: expr                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 1 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/01-mitali/                   
+                             lab/v4base/set/6_body"                             
+                                 image_count: 24                                
+                                 num_repeats: 6                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: body                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 2 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/01-mitali/                   
+                             lab/v4base/set/10_rotn01"                          
+                                 image_count: 38                                
+                                 num_repeats: 10                                
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn01                           
+                                 caption_extension: .txt                        
+                                                                                
+                                                                                
+                    INFO     [Dataset 0]                      config_util.py:578
+                    INFO     loading image sizes.              train_util.py:901
+
+                    INFO     make buckets                      train_util.py:907
+                    WARNING  min_bucket_reso and               train_util.py:924
+                             max_bucket_reso are ignored if                     
+                             bucket_no_upscale is set, because                  
+                             bucket reso is defined by image                    
+                             size automatically /                               
+                             bucket_no_upscaleが指定された場合                  
+                             は、bucketの解像度は画像サイズか                   
+                             ら自動計算されるため、min_bucket_                  
+                             resoとmax_bucket_resoは無視されま                  
+                             す                                                 
+                    INFO     number of images (including       train_util.py:953
+                             repeats) /                                         
+                             各bucketの画像枚数（繰り返し回数                   
+                             を含む）                                           
+                    INFO     bucket 0: resolution (768, 1344), train_util.py:958
+                             count: 162                                         
+                    INFO     bucket 1: resolution (832, 1216), train_util.py:958
+                             count: 122                                         
+                    INFO     bucket 2: resolution (896, 1152), train_util.py:958
+                             count: 140                                         
+                    INFO     bucket 3: resolution (1024,       train_util.py:958
+                             1024), count: 105                                  
+                    INFO     bucket 4: resolution (1152, 896), train_util.py:958
+                             count: 75                                          
+                    INFO     mean ar error (without repeats):  train_util.py:963
+                             0.0                                                
+                    INFO     preparing accelerator          train_network.py:225
+accelerator device: cuda
+                    INFO     loading model for process 0/1 sdxl_train_util.py:33
+                    INFO     load StableDiffusion          sdxl_train_util.py:74
+                             checkpoint:                                        
+                             /workspace/rotn/models/checkp                      
+                             oints/realvisxl-v4.0/RealVisX                      
+                             L_V4.0_fp16.safetensors                            
+                    INFO     building U-Net               sdxl_model_util.py:198
+2026-12-13 05:27:16 INFO     loading U-Net from           sdxl_model_util.py:202
+                             checkpoint                                         
+2026-12-13 05:27:17 INFO     U-Net: <All keys matched     sdxl_model_util.py:208
+                             successfully>                                      
+                    INFO     building text encoders       sdxl_model_util.py:211
+2026-12-13 05:27:18 INFO     loading text encoders from   sdxl_model_util.py:264
+                             checkpoint                                         
+                    INFO     text encoder 1: <All keys    sdxl_model_util.py:278
+                             matched successfully>                              
+                    INFO     text encoder 2: <All keys    sdxl_model_util.py:282
+                             matched successfully>                              
+                    INFO     building VAE                 sdxl_model_util.py:285
+                    INFO     loading VAE from checkpoint  sdxl_model_util.py:290
+                    INFO     VAE: <All keys matched       sdxl_model_util.py:293
+                             successfully>                                      
+                    INFO     Enable SDPA for U-Net            train_util.py:2840
+import network module: networks.lora
+2026-12-13 05:27:19 INFO     [Dataset 0]                      train_util.py:2195
+                    INFO     caching latents.                 train_util.py:1022
+                    INFO     checking cache validity...       train_util.py:1049
+
+                    INFO     caching latents...               train_util.py:1091
+
+2026-12-13 05:27:41 INFO     create LoRA network. base dim (rank):   lora.py:935
+                             32, alpha: 16.0                                    
+                    INFO     neuron dropout: p=None, rank dropout:   lora.py:936
+                             p=None, module dropout: p=None                     
+                    INFO     create LoRA for Text Encoder 1:        lora.py:1027
+                    INFO     create LoRA for Text Encoder 2:        lora.py:1027
+                    INFO     create LoRA for Text Encoder: 264      lora.py:1035
+                             modules.                                           
+                    INFO     create LoRA for U-Net: 722 modules.    lora.py:1043
+                    INFO     enable LoRA for U-Net: 722 modules     lora.py:1089
+prepare optimizer, data loader etc.
+                    INFO     use AdamW optimizer | {}         train_util.py:4365
+override steps. steps for 8 epochs is / 指定エポックまでのステップ数: 2424
+running training / 学習開始
+  num train images * repeats / 学習画像の数×繰り返し回数: 604
+  num reg images / 正則化画像の数: 0
+  num batches per epoch / 1epochのバッチ数: 303
+  num epochs / epoch数: 8
+  batch size per device / バッチサイズ: 2
+  gradient accumulation steps / 勾配を合計するステップ数 = 1
+  total optimization steps / 学習ステップ数: 2424
+
+epoch 1/8
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 05:27:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+
+epoch 2/8
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 05:31:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+
+saving checkpoint: /workspace/rotn/work/01-mitali/lab/v4base/lora/lora-01-000002.safetensors
+
+epoch 3/8
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 05:35:50 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+
+epoch 4/8
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 05:39:53 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+
+saving checkpoint: /workspace/rotn/work/01-mitali/lab/v4base/lora/lora-01-000004.safetensors
+
+epoch 5/8
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 05:43:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+
+epoch 6/8
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 05:47:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+
+saving checkpoint: /workspace/rotn/work/01-mitali/lab/v4base/lora/lora-01-000006.safetensors
+
+epoch 7/8
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 05:51:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+
+epoch 8/8
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 05:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+
+saving checkpoint: /workspace/rotn/work/01-mitali/lab/v4base/lora/lora-01.safetensors
+2026-12-13 05:59:55 INFO     model saved.                  train_network.py:1104
+
+trained lora-01 (stage 1, lab v4base, base RealVisXL_V4.0_fp16.safetensors)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+Device set to use cuda:0
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (127 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (127 > 77). Running this sequence through the model will result in indexing errors
+lab-v4base gate0 reject lora-01 t00 {'nsfw': 0.0002, 'bare': 0.47, 'under20': 0.1008, 'face20': 0.1472, 'age_est': 22}
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+
+lab-v4base: lora-01 mean 0.765 min 0.662 hero 0.554 faces 10 (small faces refined: cells [4])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+lab-v4base gate0 reject lora-01-000006 t00 {'nsfw': 0.0003, 'bare': 0.43, 'under20': 0.0972, 'face20': 0.1389, 'age_est': 24}
+
+lab-v4base gate0 reject lora-01-000006 t07 {'nsfw': 0.0001, 'bare': 0.53, 'under20': 0.04, 'face20': 0.0569, 'age_est': 27}
+
+lab-v4base: lora-01-000006 mean 0.769 min 0.667 hero 0.54 faces 8 (small faces refined: cells [4, 10]) (small turned faces not scored: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base: lora-01-000004 mean 0.735 min 0.564 hero 0.51 faces 11 (small faces refined: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base: lora-01-000002 mean 0.732 min 0.586 hero 0.501 faces 10 (small faces refined: cells [10])
+lab-v4base: best lora-01.safetensors mean 0.765 min 0.662 hero 0.554 faces 10 locked True
+Device set to use cuda:0
+Device set to use cuda:0
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (235 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (235 > 77). Running this sequence through the model will result in indexing errors
+01 {"view": "front", "seed": 1030, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+01 {"view": "front", "seed": 1530, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+01 {"view": "3q", "seed": 1030, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+01 {"view": "3q", "seed": 1530, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+done
+01 done: set_match True locked True best lora-01.safetensors mean 0.765 hero 0.554 gate0 rejects 0 minutes {'set': 1.5, 'train': 33.1, 'verify': 8.7, 'age': 1.3}
+01 trained and checkpointed
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+set2 lab v4base: {'100_rotn06': 1, '10_rotn06': 40, '6_body': 24, '5_expr': 14}; her resting face reads neutral (0.99); expression true as written 35, corrected 28, face too small to read 1; outfit colour named 51, not readable 16; left out for a long neck 0
+setcheck 06: match True; 100_rotn06 1/1 tagdiff 0; 10_rotn06 40/40 tagdiff 0; 5_expr 14/14 tagdiff 0; 6_body 24/24 tagdiff 0
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/workspace/rotn/venv-train/lib/python3.12/site-packages/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+2026-12-13 06:12:01 INFO     prepare tokenizers           sdxl_train_util.py:138
+/workspace/rotn/venv-train/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+2026-12-13 06:12:02 INFO     update token length: 225     sdxl_train_util.py:163
+                    INFO     Using DreamBooth method.       train_network.py:172
+2026-12-13 06:12:03 INFO     prepare images.                  train_util.py:1686
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/06-jvala/la                   
+                             b/v4base/set/5_expr contains 14                    
+                             image files                                        
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/06-jvala/la                   
+                             b/v4base/set/6_body contains 24                    
+                             image files                                        
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/06-jvala/la                   
+                             b/v4base/set/10_rotn06 contains                    
+                             40 image files                                     
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/06-jvala/la                   
+                             b/v4base/set/100_rotn06 contains                   
+                             1 image files                                      
+                    INFO     714 train images with repeating. train_util.py:1727
+                    INFO     0 reg images.                    train_util.py:1730
+                    WARNING  no regularization images /       train_util.py:1735
+                             正則化画像が見つかりませんでした                   
+                    INFO     [Dataset 0]                      config_util.py:572
+                               batch_size: 2                                    
+                               resolution: (1024, 1024)                         
+                               enable_bucket: True                              
+                               network_multiplier: 1.0                          
+                               min_bucket_reso: 640                             
+                               max_bucket_reso: 1536                            
+                               bucket_reso_steps: 64                            
+                               bucket_no_upscale: True                          
+                                                                                
+                               [Subset 0 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/06-jvala/l                   
+                             ab/v4base/set/5_expr"                              
+                                 image_count: 14                                
+                                 num_repeats: 5                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: expr                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 1 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/06-jvala/l                   
+                             ab/v4base/set/6_body"                              
+                                 image_count: 24                                
+                                 num_repeats: 6                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: body                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 2 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/06-jvala/l                   
+                             ab/v4base/set/10_rotn06"                           
+                                 image_count: 40                                
+                                 num_repeats: 10                                
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn06                           
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 3 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/06-jvala/l                   
+                             ab/v4base/set/100_rotn06"                          
+                                 image_count: 1                                 
+                                 num_repeats: 100                               
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn06                           
+                                 caption_extension: .txt                        
+                                                                                
+                                                                                
+                    INFO     [Dataset 0]                      config_util.py:578
+                    INFO     loading image sizes.              train_util.py:901
+
+                    INFO     make buckets                      train_util.py:907
+                    WARNING  min_bucket_reso and               train_util.py:924
+                             max_bucket_reso are ignored if                     
+                             bucket_no_upscale is set, because                  
+                             bucket reso is defined by image                    
+                             size automatically /                               
+                             bucket_no_upscaleが指定された場合                  
+                             は、bucketの解像度は画像サイズか                   
+                             ら自動計算されるため、min_bucket_                  
+                             resoとmax_bucket_resoは無視されま                  
+                             す                                                 
+                    INFO     number of images (including       train_util.py:953
+                             repeats) /                                         
+                             各bucketの画像枚数（繰り返し回数                   
+                             を含む）                                           
+                    INFO     bucket 0: resolution (704, 1280), train_util.py:958
+                             count: 5                                           
+                    INFO     bucket 1: resolution (768, 1344), train_util.py:958
+                             count: 140                                         
+                    INFO     bucket 2: resolution (832, 1216), train_util.py:958
+                             count: 199                                         
+                    INFO     bucket 3: resolution (896, 1152), train_util.py:958
+                             count: 85                                          
+                    INFO     bucket 4: resolution (1024,       train_util.py:958
+                             1024), count: 195                                  
+                    INFO     bucket 5: resolution (1152, 896), train_util.py:958
+                             count: 90                                          
+                    INFO     mean ar error (without repeats):  train_util.py:963
+                             0.0002571202531645564                              
+                    INFO     preparing accelerator          train_network.py:225
+accelerator device: cuda
+                    INFO     loading model for process 0/1 sdxl_train_util.py:33
+                    INFO     load StableDiffusion          sdxl_train_util.py:74
+                             checkpoint:                                        
+                             /workspace/rotn/models/checkp                      
+                             oints/realvisxl-v4.0/RealVisX                      
+                             L_V4.0_fp16.safetensors                            
+2026-12-13 06:12:12 INFO     building U-Net               sdxl_model_util.py:198
+                    INFO     loading U-Net from           sdxl_model_util.py:202
+                             checkpoint                                         
+2026-12-13 06:12:33 INFO     U-Net: <All keys matched     sdxl_model_util.py:208
+                             successfully>                                      
+                    INFO     building text encoders       sdxl_model_util.py:211
+                    INFO     loading text encoders from   sdxl_model_util.py:264
+                             checkpoint                                         
+2026-12-13 06:12:35 INFO     text encoder 1: <All keys    sdxl_model_util.py:278
+                             matched successfully>                              
+2026-12-13 06:12:41 INFO     text encoder 2: <All keys    sdxl_model_util.py:282
+                             matched successfully>                              
+                    INFO     building VAE                 sdxl_model_util.py:285
+                    INFO     loading VAE from checkpoint  sdxl_model_util.py:290
+2026-12-13 06:12:42 INFO     VAE: <All keys matched       sdxl_model_util.py:293
+                             successfully>                                      
+                    INFO     Enable SDPA for U-Net            train_util.py:2840
+import network module: networks.lora
+                    INFO     [Dataset 0]                      train_util.py:2195
+                    INFO     caching latents.                 train_util.py:1022
+                    INFO     checking cache validity...       train_util.py:1049
+
+                    INFO     caching latents...               train_util.py:1091
+
+2026-12-13 06:13:04 INFO     create LoRA network. base dim (rank):   lora.py:935
+                             32, alpha: 16.0                                    
+                    INFO     neuron dropout: p=None, rank dropout:   lora.py:936
+                             p=None, module dropout: p=None                     
+                    INFO     create LoRA for Text Encoder 1:        lora.py:1027
+                    INFO     create LoRA for Text Encoder 2:        lora.py:1027
+                    INFO     create LoRA for Text Encoder: 264      lora.py:1035
+                             modules.                                           
+                    INFO     create LoRA for U-Net: 722 modules.    lora.py:1043
+                    INFO     enable LoRA for U-Net: 722 modules     lora.py:1089
+prepare optimizer, data loader etc.
+                    INFO     use AdamW optimizer | {}         train_util.py:4365
+override steps. steps for 8 epochs is / 指定エポックまでのステップ数: 2872
+running training / 学習開始
+  num train images * repeats / 学習画像の数×繰り返し回数: 714
+  num reg images / 正則化画像の数: 0
+  num batches per epoch / 1epochのバッチ数: 359
+  num epochs / epoch数: 8
+  batch size per device / バッチサイズ: 2
+  gradient accumulation steps / 勾配を合計するステップ数 = 1
+  total optimization steps / 学習ステップ数: 2872
+
+epoch 1/8
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 06:13:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+
+epoch 2/8
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 06:18:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+
+saving checkpoint: /workspace/rotn/work/06-jvala/lab/v4base/lora/lora-06-000002.safetensors
+
+epoch 3/8
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 06:22:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+
+epoch 4/8
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 06:27:32 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+
+saving checkpoint: /workspace/rotn/work/06-jvala/lab/v4base/lora/lora-06-000004.safetensors
+
+epoch 5/8
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 06:32:22 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+
+epoch 6/8
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 06:37:08 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+
+saving checkpoint: /workspace/rotn/work/06-jvala/lab/v4base/lora/lora-06-000006.safetensors
+
+epoch 7/8
+2026-12-13 06:41:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:54 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 06:41:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+
+epoch 8/8
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 06:46:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+
+saving checkpoint: /workspace/rotn/work/06-jvala/lab/v4base/lora/lora-06.safetensors
+2026-12-13 06:51:24 INFO     model saved.                  train_network.py:1104
+
+trained lora-06 (stage 1, lab v4base, base RealVisXL_V4.0_fp16.safetensors)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+Device set to use cuda:0
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (130 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (130 > 77). Running this sequence through the model will result in indexing errors
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+
+
+lab-v4base gate0 reject lora-06 t09 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.6727, 'face20': 0.0451, 'age_est': 25}
+
+lab-v4base gate0 reject lora-06 t11 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.8403, 'face20': 0.1029, 'age_est': 25}
+lab-v4base: lora-06 mean 0.716 min 0.648 hero 0.52 faces 8 (small faces refined: cells [4, 9, 10]) (small turned faces not scored: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+
+lab-v4base gate0 reject lora-06-000006 t09 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.7048, 'face20': 0.0735, 'age_est': 25}
+
+lab-v4base: lora-06-000006 mean 0.715 min 0.62 hero 0.534 faces 8 (small faces refined: cells [4, 9, 10]) (small turned faces not scored: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+
+lab-v4base: lora-06-000004 mean 0.68 min 0.522 hero 0.494 faces 10 (small faces refined: cells [4, 10]) (small turned faces not scored: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+
+lab-v4base gate0 reject lora-06-000002 t09 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.6126, 'face20': 0.7164, 'age_est': 28}
+
+lab-v4base gate0 reject lora-06-000002 t11 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.5308, 'face20': 0.1623, 'age_est': 24}
+lab-v4base: lora-06-000002 mean 0.622 min 0.106 hero 0.458 faces 9 (small faces refined: cells [0, 4, 10])
+lab-v4base: best lora-06-000004.safetensors mean 0.68 min 0.522 hero 0.494 faces 10 locked False
+not locked
+Device set to use cuda:0
+Device set to use cuda:0
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (213 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (213 > 77). Running this sequence through the model will result in indexing errors
+06 {"view": "front", "seed": 1029, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+06 {"view": "front", "seed": 1529, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+06 {"view": "3q", "seed": 1029, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+06 {"view": "3q", "seed": 1529, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+done
+06 done: set_match True locked False best lora-06-000004.safetensors mean 0.68 hero 0.494 gate0 rejects 1 minutes {'set': 1.1, 'train': 40.0, 'verify': 9.3, 'age': 1.2}
+06 trained and checkpointed
+setcheck 07: match True; 100_rotn07 1/1 tagdiff 0; 10_rotn07 40/40 tagdiff 0
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/workspace/rotn/venv-train/lib/python3.12/site-packages/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+2026-12-13 07:03:00 INFO     prepare tokenizers           sdxl_train_util.py:138
+/workspace/rotn/venv-train/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+2026-12-13 07:03:01 INFO     update token length: 225     sdxl_train_util.py:163
+                    INFO     Using DreamBooth method.       train_network.py:172
+                    INFO     prepare images.                  train_util.py:1686
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/07-ushasvi/                   
+                             lab/v4base/set/10_rotn07                           
+                             contains 40 image files                            
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/07-ushasvi/                   
+                             lab/v4base/set/100_rotn07                          
+                             contains 1 image files                             
+                    INFO     500 train images with repeating. train_util.py:1727
+                    INFO     0 reg images.                    train_util.py:1730
+                    WARNING  no regularization images /       train_util.py:1735
+                             正則化画像が見つかりませんでした                   
+                    INFO     [Dataset 0]                      config_util.py:572
+                               batch_size: 2                                    
+                               resolution: (1024, 1024)                         
+                               enable_bucket: True                              
+                               network_multiplier: 1.0                          
+                               min_bucket_reso: 640                             
+                               max_bucket_reso: 1536                            
+                               bucket_reso_steps: 64                            
+                               bucket_no_upscale: True                          
+                                                                                
+                               [Subset 0 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/07-ushasvi                   
+                             /lab/v4base/set/10_rotn07"                         
+                                 image_count: 40                                
+                                 num_repeats: 10                                
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn07                           
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 1 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/07-ushasvi                   
+                             /lab/v4base/set/100_rotn07"                        
+                                 image_count: 1                                 
+                                 num_repeats: 100                               
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn07                           
+                                 caption_extension: .txt                        
+                                                                                
+                                                                                
+                    INFO     [Dataset 0]                      config_util.py:578
+                    INFO     loading image sizes.              train_util.py:901
+
+                    INFO     make buckets                      train_util.py:907
+                    WARNING  min_bucket_reso and               train_util.py:924
+                             max_bucket_reso are ignored if                     
+                             bucket_no_upscale is set, because                  
+                             bucket reso is defined by image                    
+                             size automatically /                               
+                             bucket_no_upscaleが指定された場合                  
+                             は、bucketの解像度は画像サイズか                   
+                             ら自動計算されるため、min_bucket_                  
+                             resoとmax_bucket_resoは無視されま                  
+                             す                                                 
+                    INFO     number of images (including       train_util.py:953
+                             repeats) /                                         
+                             各bucketの画像枚数（繰り返し回数                   
+                             を含む）                                           
+                    INFO     bucket 0: resolution (768, 1344), train_util.py:958
+                             count: 90                                          
+                    INFO     bucket 1: resolution (832, 1216), train_util.py:958
+                             count: 40                                          
+                    INFO     bucket 2: resolution (896, 1152), train_util.py:958
+                             count: 80                                          
+                    INFO     bucket 3: resolution (1024,       train_util.py:958
+                             1024), count: 240                                  
+                    INFO     bucket 4: resolution (1152, 896), train_util.py:958
+                             count: 50                                          
+                    INFO     mean ar error (without repeats):  train_util.py:963
+                             0.0                                                
+                    INFO     preparing accelerator          train_network.py:225
+accelerator device: cuda
+                    INFO     loading model for process 0/1 sdxl_train_util.py:33
+                    INFO     load StableDiffusion          sdxl_train_util.py:74
+                             checkpoint:                                        
+                             /workspace/rotn/models/checkp                      
+                             oints/realvisxl-v4.0/RealVisX                      
+                             L_V4.0_fp16.safetensors                            
+2026-12-13 07:03:08 INFO     building U-Net               sdxl_model_util.py:198
+                    INFO     loading U-Net from           sdxl_model_util.py:202
+                             checkpoint                                         
+2026-12-13 07:03:30 INFO     U-Net: <All keys matched     sdxl_model_util.py:208
+                             successfully>                                      
+                    INFO     building text encoders       sdxl_model_util.py:211
+                    INFO     loading text encoders from   sdxl_model_util.py:264
+                             checkpoint                                         
+2026-12-13 07:03:32 INFO     text encoder 1: <All keys    sdxl_model_util.py:278
+                             matched successfully>                              
+2026-12-13 07:03:38 INFO     text encoder 2: <All keys    sdxl_model_util.py:282
+                             matched successfully>                              
+                    INFO     building VAE                 sdxl_model_util.py:285
+                    INFO     loading VAE from checkpoint  sdxl_model_util.py:290
+2026-12-13 07:03:40 INFO     VAE: <All keys matched       sdxl_model_util.py:293
+                             successfully>                                      
+                    INFO     Enable SDPA for U-Net            train_util.py:2840
+import network module: networks.lora
+                    INFO     [Dataset 0]                      train_util.py:2195
+                    INFO     caching latents.                 train_util.py:1022
+                    INFO     checking cache validity...       train_util.py:1049
+
+                    INFO     caching latents...               train_util.py:1091
+
+2026-12-13 07:03:51 INFO     create LoRA network. base dim (rank):   lora.py:935
+                             32, alpha: 16.0                                    
+                    INFO     neuron dropout: p=None, rank dropout:   lora.py:936
+                             p=None, module dropout: p=None                     
+                    INFO     create LoRA for Text Encoder 1:        lora.py:1027
+                    INFO     create LoRA for Text Encoder 2:        lora.py:1027
+                    INFO     create LoRA for Text Encoder: 264      lora.py:1035
+                             modules.                                           
+2026-12-13 07:03:52 INFO     create LoRA for U-Net: 722 modules.    lora.py:1043
+                    INFO     enable LoRA for U-Net: 722 modules     lora.py:1089
+prepare optimizer, data loader etc.
+                    INFO     use AdamW optimizer | {}         train_util.py:4365
+override steps. steps for 8 epochs is / 指定エポックまでのステップ数: 2000
+running training / 学習開始
+  num train images * repeats / 学習画像の数×繰り返し回数: 500
+  num reg images / 正則化画像の数: 0
+  num batches per epoch / 1epochのバッチ数: 250
+  num epochs / epoch数: 8
+  batch size per device / バッチサイズ: 2
+  gradient accumulation steps / 勾配を合計するステップ数 = 1
+  total optimization steps / 学習ステップ数: 2000
+
+epoch 1/8
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:04:02 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+
+epoch 2/8
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:07:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+
+saving checkpoint: /workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07-000002.safetensors
+
+epoch 3/8
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:10:37 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+
+epoch 4/8
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:13:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+
+saving checkpoint: /workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07-000004.safetensors
+
+epoch 5/8
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:17:12 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+
+epoch 6/8
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:20:28 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+
+saving checkpoint: /workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07-000006.safetensors
+
+epoch 7/8
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:23:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+
+epoch 8/8
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:27:03 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+
+saving checkpoint: /workspace/rotn/work/07-ushasvi/lab/v4base/lora/lora-07.safetensors
+2026-12-13 07:30:21 INFO     model saved.                  train_network.py:1104
+
+trained lora-07 (stage 1, lab v4base, base RealVisXL_V4.0_fp16.safetensors)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+Device set to use cuda:0
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (127 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (127 > 77). Running this sequence through the model will result in indexing errors
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+
+lab-v4base: lora-07 mean 0.726 min 0.406 hero 0.468 faces 11 (small faces refined: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+lab-v4base gate0 reject lora-07-000006 t00 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.0438, 'face20': 0.1519, 'age_est': 21}
+
+lab-v4base: lora-07-000006 mean 0.7 min 0.236 hero 0.454 faces 10 (small faces refined: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base: lora-07-000004 mean 0.681 min 0.081 hero 0.461 faces 11 (small faces refined: cells [10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base: lora-07-000002 mean 0.679 min 0.497 hero 0.441 faces 10 (small faces refined: cells [10]) (small turned faces not scored: cells [10])
+lab-v4base: best lora-07.safetensors mean 0.726 min 0.406 hero 0.468 faces 11 locked False
+not locked
+Device set to use cuda:0
+Device set to use cuda:0
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (212 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (212 > 77). Running this sequence through the model will result in indexing errors
+07 {"view": "front", "seed": 1033, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+07 {"view": "front", "seed": 1533, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+07 {"view": "3q", "seed": 1033, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+07 {"view": "3q", "seed": 1533, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+done
+07 done: set_match True locked False best lora-07.safetensors mean 0.726 hero 0.468 gate0 rejects 0 minutes {'set': 0.1, 'train': 27.9, 'verify': 8.2, 'age': 1.2}
+07 trained and checkpointed
+setcheck 08: match False; 10_rotn08 40/36 tagdiff 63
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/workspace/rotn/venv-train/lib/python3.12/site-packages/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+2026-12-13 07:40:41 INFO     prepare tokenizers           sdxl_train_util.py:138
+/workspace/rotn/venv-train/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+2026-12-13 07:40:42 INFO     update token length: 225     sdxl_train_util.py:163
+                    INFO     Using DreamBooth method.       train_network.py:172
+                    INFO     prepare images.                  train_util.py:1686
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/08-prabha/l                   
+                             ab/v4base/set/10_rotn08 contains                   
+                             36 image files                                     
+                    INFO     360 train images with repeating. train_util.py:1727
+                    INFO     0 reg images.                    train_util.py:1730
+                    WARNING  no regularization images /       train_util.py:1735
+                             正則化画像が見つかりませんでした                   
+                    INFO     [Dataset 0]                      config_util.py:572
+                               batch_size: 2                                    
+                               resolution: (1024, 1024)                         
+                               enable_bucket: True                              
+                               network_multiplier: 1.0                          
+                               min_bucket_reso: 640                             
+                               max_bucket_reso: 1536                            
+                               bucket_reso_steps: 64                            
+                               bucket_no_upscale: True                          
+                                                                                
+                               [Subset 0 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/08-prabha/                   
+                             lab/v4base/set/10_rotn08"                          
+                                 image_count: 36                                
+                                 num_repeats: 10                                
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn08                           
+                                 caption_extension: .txt                        
+                                                                                
+                                                                                
+                    INFO     [Dataset 0]                      config_util.py:578
+                    INFO     loading image sizes.              train_util.py:901
+
+                    INFO     make buckets                      train_util.py:907
+                    WARNING  min_bucket_reso and               train_util.py:924
+                             max_bucket_reso are ignored if                     
+                             bucket_no_upscale is set, because                  
+                             bucket reso is defined by image                    
+                             size automatically /                               
+                             bucket_no_upscaleが指定された場合                  
+                             は、bucketの解像度は画像サイズか                   
+                             ら自動計算されるため、min_bucket_                  
+                             resoとmax_bucket_resoは無視されま                  
+                             す                                                 
+                    INFO     number of images (including       train_util.py:953
+                             repeats) /                                         
+                             各bucketの画像枚数（繰り返し回数                   
+                             を含む）                                           
+                    INFO     bucket 0: resolution (768, 1344), train_util.py:958
+                             count: 90                                          
+                    INFO     bucket 1: resolution (832, 1216), train_util.py:958
+                             count: 120                                         
+                    INFO     bucket 2: resolution (896, 1152), train_util.py:958
+                             count: 30                                          
+                    INFO     bucket 3: resolution (1024,       train_util.py:958
+                             1024), count: 20                                   
+                    INFO     bucket 4: resolution (1152, 896), train_util.py:958
+                             count: 100                                         
+                    INFO     mean ar error (without repeats):  train_util.py:963
+                             0.0                                                
+                    INFO     preparing accelerator          train_network.py:225
+accelerator device: cuda
+                    INFO     loading model for process 0/1 sdxl_train_util.py:33
+                    INFO     load StableDiffusion          sdxl_train_util.py:74
+                             checkpoint:                                        
+                             /workspace/rotn/models/checkp                      
+                             oints/realvisxl-v4.0/RealVisX                      
+                             L_V4.0_fp16.safetensors                            
+2026-12-13 07:40:50 INFO     building U-Net               sdxl_model_util.py:198
+                    INFO     loading U-Net from           sdxl_model_util.py:202
+                             checkpoint                                         
+2026-12-13 07:41:08 INFO     U-Net: <All keys matched     sdxl_model_util.py:208
+                             successfully>                                      
+                    INFO     building text encoders       sdxl_model_util.py:211
+2026-12-13 07:41:09 INFO     loading text encoders from   sdxl_model_util.py:264
+                             checkpoint                                         
+                    INFO     text encoder 1: <All keys    sdxl_model_util.py:278
+                             matched successfully>                              
+2026-12-13 07:41:14 INFO     text encoder 2: <All keys    sdxl_model_util.py:282
+                             matched successfully>                              
+                    INFO     building VAE                 sdxl_model_util.py:285
+                    INFO     loading VAE from checkpoint  sdxl_model_util.py:290
+2026-12-13 07:41:15 INFO     VAE: <All keys matched       sdxl_model_util.py:293
+                             successfully>                                      
+                    INFO     Enable SDPA for U-Net            train_util.py:2840
+import network module: networks.lora
+                    INFO     [Dataset 0]                      train_util.py:2195
+                    INFO     caching latents.                 train_util.py:1022
+                    INFO     checking cache validity...       train_util.py:1049
+
+                    INFO     caching latents...               train_util.py:1091
+
+2026-12-13 07:41:26 INFO     create LoRA network. base dim (rank):   lora.py:935
+                             32, alpha: 16.0                                    
+                    INFO     neuron dropout: p=None, rank dropout:   lora.py:936
+                             p=None, module dropout: p=None                     
+                    INFO     create LoRA for Text Encoder 1:        lora.py:1027
+                    INFO     create LoRA for Text Encoder 2:        lora.py:1027
+                    INFO     create LoRA for Text Encoder: 264      lora.py:1035
+                             modules.                                           
+                    INFO     create LoRA for U-Net: 722 modules.    lora.py:1043
+                    INFO     enable LoRA for U-Net: 722 modules     lora.py:1089
+prepare optimizer, data loader etc.
+                    INFO     use AdamW optimizer | {}         train_util.py:4365
+override steps. steps for 8 epochs is / 指定エポックまでのステップ数: 1440
+running training / 学習開始
+  num train images * repeats / 学習画像の数×繰り返し回数: 360
+  num reg images / 正則化画像の数: 0
+  num batches per epoch / 1epochのバッチ数: 180
+  num epochs / epoch数: 8
+  batch size per device / バッチサイズ: 2
+  gradient accumulation steps / 勾配を合計するステップ数 = 1
+  total optimization steps / 学習ステップ数: 1440
+
+epoch 1/8
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 07:41:38 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+
+epoch 2/8
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 07:44:01 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+
+saving checkpoint: /workspace/rotn/work/08-prabha/lab/v4base/lora/lora-08-000002.safetensors
+
+epoch 3/8
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 07:46:25 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+
+epoch 4/8
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 07:48:47 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+
+saving checkpoint: /workspace/rotn/work/08-prabha/lab/v4base/lora/lora-08-000004.safetensors
+
+epoch 5/8
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 07:51:10 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+
+epoch 6/8
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 07:53:33 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+
+saving checkpoint: /workspace/rotn/work/08-prabha/lab/v4base/lora/lora-08-000006.safetensors
+
+epoch 7/8
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 07:55:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+
+epoch 8/8
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 07:58:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+
+saving checkpoint: /workspace/rotn/work/08-prabha/lab/v4base/lora/lora-08.safetensors
+2026-12-13 08:00:37 INFO     model saved.                  train_network.py:1104
+
+trained lora-08 (stage 1, lab v4base, base RealVisXL_V4.0_fp16.safetensors)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+Device set to use cuda:0
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (124 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (124 > 77). Running this sequence through the model will result in indexing errors
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+
+lab-v4base gate0 reject lora-08 t04 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.0345, 'face20': 0.8909, 'age_est': 27}
+lab-v4base gate0 reject lora-08 t05 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.5042, 'face20': 0.3872, 'age_est': 33}
+lab-v4base gate0 reject lora-08 t06 {'nsfw': 0.0001, 'bare': 0.54, 'under20': 0.1541, 'face20': 0.1863, 'age_est': 24}
+lab-v4base gate0 reject lora-08 t10 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.2014, 'face20': 0.0, 'age_est': None}
+lab-v4base: lora-08 mean 0.756 min 0.685 hero 0.522 faces 7 (small faces refined: cells [4])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+lab-v4base gate0 reject lora-08-000006 t01 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.1701, 'face20': 0.5244, 'age_est': 35}
+
+lab-v4base gate0 reject lora-08-000006 t04 {'nsfw': 0.0001, 'bare': 0.0, 'under20': 0.0406, 'face20': 0.8086, 'age_est': 28}
+
+lab-v4base: lora-08-000006 mean 0.721 min 0.413 hero 0.478 faces 9 (small faces refined: cells [4, 10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base gate0 reject lora-08-000004 t04 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.071, 'face20': 0.9076, 'age_est': 29}
+
+lab-v4base: lora-08-000004 mean 0.711 min 0.302 hero 0.491 faces 10 (small faces refined: cells [4, 10])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+lab-v4base gate0 reject lora-08-000002 t04 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.0523, 'face20': 0.6094, 'age_est': 29}
+
+lab-v4base: lora-08-000002 mean 0.643 min 0.237 hero 0.466 faces 10 (small faces refined: cells [10])
+lab-v4base: best lora-08-000004.safetensors mean 0.711 min 0.302 hero 0.491 faces 10 locked False
+not locked
+Device set to use cuda:0
+Device set to use cuda:0
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (188 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (188 > 77). Running this sequence through the model will result in indexing errors
+08 {"view": "front", "seed": 1041, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+08 {"view": "front", "seed": 1541, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+08 {"view": "3q", "seed": 1041, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+08 {"view": "3q", "seed": 1541, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+done
+08 done: set_match False locked False best lora-08-000004.safetensors mean 0.711 hero 0.491 gate0 rejects 0 minutes {'set': 0.1, 'train': 20.4, 'verify': 8.2, 'age': 1.2}
+08 trained and checkpointed
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+set2 lab v4base: {'100_rotn26': 1, '10_rotn26': 35, '6_body': 18, '5_expr': 14}; her resting face reads neutral (0.97); expression true as written 31, corrected 22, face too small to read 0; outfit colour named 41, not readable 17; left out for a long neck 5
+setcheck 26: match True; 100_rotn26 1/1 tagdiff 0; 10_rotn26 35/35 tagdiff 0; 5_expr 14/14 tagdiff 0; 6_body 18/18 tagdiff 0
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/workspace/rotn/venv-train/lib/python3.12/site-packages/diffusers/utils/outputs.py:63: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+2026-12-13 08:11:55 INFO     prepare tokenizers           sdxl_train_util.py:138
+/workspace/rotn/venv-train/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+2026-12-13 08:11:56 INFO     update token length: 225     sdxl_train_util.py:163
+                    INFO     Using DreamBooth method.       train_network.py:172
+                    INFO     prepare images.                  train_util.py:1686
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/26-varchas/                   
+                             lab/v4base/set/5_expr contains                     
+                             14 image files                                     
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/26-varchas/                   
+                             lab/v4base/set/6_body contains                     
+                             18 image files                                     
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/26-varchas/                   
+                             lab/v4base/set/10_rotn26                           
+                             contains 35 image files                            
+                    INFO     found directory                  train_util.py:1633
+                             /workspace/rotn/work/26-varchas/                   
+                             lab/v4base/set/100_rotn26                          
+                             contains 1 image files                             
+                    INFO     628 train images with repeating. train_util.py:1727
+                    INFO     0 reg images.                    train_util.py:1730
+                    WARNING  no regularization images /       train_util.py:1735
+                             正則化画像が見つかりませんでした                   
+                    INFO     [Dataset 0]                      config_util.py:572
+                               batch_size: 2                                    
+                               resolution: (1024, 1024)                         
+                               enable_bucket: True                              
+                               network_multiplier: 1.0                          
+                               min_bucket_reso: 640                             
+                               max_bucket_reso: 1536                            
+                               bucket_reso_steps: 64                            
+                               bucket_no_upscale: True                          
+                                                                                
+                               [Subset 0 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/26-varchas                   
+                             /lab/v4base/set/5_expr"                            
+                                 image_count: 14                                
+                                 num_repeats: 5                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: expr                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 1 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/26-varchas                   
+                             /lab/v4base/set/6_body"                            
+                                 image_count: 18                                
+                                 num_repeats: 6                                 
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: body                             
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 2 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/26-varchas                   
+                             /lab/v4base/set/10_rotn26"                         
+                                 image_count: 35                                
+                                 num_repeats: 10                                
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn26                           
+                                 caption_extension: .txt                        
+                                                                                
+                               [Subset 3 of Dataset 0]                          
+                                 image_dir:                                     
+                             "/workspace/rotn/work/26-varchas                   
+                             /lab/v4base/set/100_rotn26"                        
+                                 image_count: 1                                 
+                                 num_repeats: 100                               
+                                 shuffle_caption: False                         
+                                 keep_tokens: 0                                 
+                                 keep_tokens_separator:                         
+                                 caption_separator: ,                           
+                                 secondary_separator: None                      
+                                 enable_wildcard: False                         
+                                 caption_dropout_rate: 0.0                      
+                                 caption_dropout_every_n_epoc                   
+                             hes: 0                                             
+                                 caption_tag_dropout_rate:                      
+                             0.0                                                
+                                 caption_prefix: None                           
+                                 caption_suffix: None                           
+                                 color_aug: False                               
+                                 flip_aug: False                                
+                                 face_crop_aug_range: None                      
+                                 random_crop: False                             
+                                 token_warmup_min: 1,                           
+                                 token_warmup_step: 0,                          
+                                 alpha_mask: False,                             
+                                 is_reg: False                                  
+                                 class_tokens: rotn26                           
+                                 caption_extension: .txt                        
+                                                                                
+                                                                                
+                    INFO     [Dataset 0]                      config_util.py:578
+                    INFO     loading image sizes.              train_util.py:901
+
+                    INFO     make buckets                      train_util.py:907
+                    WARNING  min_bucket_reso and               train_util.py:924
+                             max_bucket_reso are ignored if                     
+                             bucket_no_upscale is set, because                  
+                             bucket reso is defined by image                    
+                             size automatically /                               
+                             bucket_no_upscaleが指定された場合                  
+                             は、bucketの解像度は画像サイズか                   
+                             ら自動計算されるため、min_bucket_                  
+                             resoとmax_bucket_resoは無視されま                  
+                             す                                                 
+                    INFO     number of images (including       train_util.py:953
+                             repeats) /                                         
+                             各bucketの画像枚数（繰り返し回数                   
+                             を含む）                                           
+                    INFO     bucket 0: resolution (704, 1280), train_util.py:958
+                             count: 10                                          
+                    INFO     bucket 1: resolution (768, 1344), train_util.py:958
+                             count: 134                                         
+                    INFO     bucket 2: resolution (832, 1216), train_util.py:958
+                             count: 134                                         
+                    INFO     bucket 3: resolution (896, 1152), train_util.py:958
+                             count: 90                                          
+                    INFO     bucket 4: resolution (1024,       train_util.py:958
+                             1024), count: 185                                  
+                    INFO     bucket 5: resolution (1152, 896), train_util.py:958
+                             count: 75                                          
+                    INFO     mean ar error (without repeats):  train_util.py:963
+                             0.000597426470588234                               
+                    INFO     preparing accelerator          train_network.py:225
+accelerator device: cuda
+                    INFO     loading model for process 0/1 sdxl_train_util.py:33
+                    INFO     load StableDiffusion          sdxl_train_util.py:74
+                             checkpoint:                                        
+                             /workspace/rotn/models/checkp                      
+                             oints/realvisxl-v4.0/RealVisX                      
+                             L_V4.0_fp16.safetensors                            
+2026-12-13 08:12:03 INFO     building U-Net               sdxl_model_util.py:198
+                    INFO     loading U-Net from           sdxl_model_util.py:202
+                             checkpoint                                         
+2026-12-13 08:12:21 INFO     U-Net: <All keys matched     sdxl_model_util.py:208
+                             successfully>                                      
+                    INFO     building text encoders       sdxl_model_util.py:211
+                    INFO     loading text encoders from   sdxl_model_util.py:264
+                             checkpoint                                         
+2026-12-13 08:12:22 INFO     text encoder 1: <All keys    sdxl_model_util.py:278
+                             matched successfully>                              
+2026-12-13 08:12:27 INFO     text encoder 2: <All keys    sdxl_model_util.py:282
+                             matched successfully>                              
+                    INFO     building VAE                 sdxl_model_util.py:285
+                    INFO     loading VAE from checkpoint  sdxl_model_util.py:290
+2026-12-13 08:12:28 INFO     VAE: <All keys matched       sdxl_model_util.py:293
+                             successfully>                                      
+                    INFO     Enable SDPA for U-Net            train_util.py:2840
+import network module: networks.lora
+                    INFO     [Dataset 0]                      train_util.py:2195
+                    INFO     caching latents.                 train_util.py:1022
+                    INFO     checking cache validity...       train_util.py:1049
+
+                    INFO     caching latents...               train_util.py:1091
+
+2026-12-13 08:12:47 INFO     create LoRA network. base dim (rank):   lora.py:935
+                             32, alpha: 16.0                                    
+                    INFO     neuron dropout: p=None, rank dropout:   lora.py:936
+                             p=None, module dropout: p=None                     
+                    INFO     create LoRA for Text Encoder 1:        lora.py:1027
+                    INFO     create LoRA for Text Encoder 2:        lora.py:1027
+                    INFO     create LoRA for Text Encoder: 264      lora.py:1035
+                             modules.                                           
+2026-12-13 08:12:48 INFO     create LoRA for U-Net: 722 modules.    lora.py:1043
+                    INFO     enable LoRA for U-Net: 722 modules     lora.py:1089
+prepare optimizer, data loader etc.
+                    INFO     use AdamW optimizer | {}         train_util.py:4365
+override steps. steps for 8 epochs is / 指定エポックまでのステップ数: 2520
+running training / 学習開始
+  num train images * repeats / 学習画像の数×繰り返し回数: 628
+  num reg images / 正則化画像の数: 0
+  num batches per epoch / 1epochのバッチ数: 315
+  num epochs / epoch数: 8
+  batch size per device / バッチサイズ: 2
+  gradient accumulation steps / 勾配を合計するステップ数 = 1
+  total optimization steps / 学習ステップ数: 2520
+
+epoch 1/8
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+2026-12-13 08:12:58 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 1                         
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py:85: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+
+epoch 2/8
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+2026-12-13 08:17:06 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 2                         
+
+saving checkpoint: /workspace/rotn/work/26-varchas/lab/v4base/lora/lora-26-000002.safetensors
+
+epoch 3/8
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+2026-12-13 08:21:14 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 3                         
+
+epoch 4/8
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+2026-12-13 08:25:29 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 4                         
+
+saving checkpoint: /workspace/rotn/work/26-varchas/lab/v4base/lora/lora-26-000004.safetensors
+
+epoch 5/8
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+2026-12-13 08:29:55 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 5                         
+
+epoch 6/8
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+2026-12-13 08:34:20 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 6                         
+
+saving checkpoint: /workspace/rotn/work/26-varchas/lab/v4base/lora/lora-26-000006.safetensors
+
+epoch 7/8
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+2026-12-13 08:38:46 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 7                         
+
+epoch 8/8
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+2026-12-13 08:43:04 INFO     epoch is incremented.             train_util.py:693
+                             current_epoch: 0, epoch: 8                         
+
+saving checkpoint: /workspace/rotn/work/26-varchas/lab/v4base/lora/lora-26.safetensors
+2026-12-13 08:47:17 INFO     model saved.                  train_network.py:1104
+
+trained lora-26 (stage 1, lab v4base, base RealVisXL_V4.0_fp16.safetensors)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+Device set to use cuda:0
+Device set to use cuda:0
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (130 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (130 > 77). Running this sequence through the model will result in indexing errors
+
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+
+lab-v4base gate0 reject lora-26 t06 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.0406, 'face20': 0.0385, 'age_est': 21}
+
+lab-v4base: lora-26 mean 0.685 min 0.571 hero 0.557 faces 8 (small faces refined: cells [0, 4, 10]) (small turned faces not scored: cells [0])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base gate0 reject lora-26-000006 t00 {'nsfw': 0.0002, 'bare': 0.0, 'under20': 0.1456, 'face20': 0.0837, 'age_est': 21}
+
+
+
+lab-v4base: lora-26-000006 mean 0.678 min 0.449 hero 0.562 faces 10 (small faces refined: cells [0, 4, 9, 10]) (small turned faces not scored: cells [0])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+lab-v4base gate0 reject lora-26-000004 t02 {'nsfw': 0.0001, 'bare': 0.5, 'under20': 0.0165, 'face20': 0.0156, 'age_est': 31}
+
+lab-v4base gate0 reject lora-26-000004 t06 {'nsfw': 0.0006, 'bare': 0.0, 'under20': 0.0451, 'face20': 0.0521, 'age_est': 20}
+
+
+lab-v4base: lora-26-000004 mean 0.644 min 0.42 hero 0.52 faces 7 (small faces refined: cells [0, 4, 9, 10]) (small turned faces not scored: cells [0])
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+
+
+lab-v4base gate0 reject lora-26-000002 t06 {'nsfw': 0.0005, 'bare': 0.0, 'under20': 0.0295, 'face20': 0.0623, 'age_est': 21}
+
+
+lab-v4base: lora-26-000002 mean 0.607 min 0.469 hero 0.471 faces 9 (small faces refined: cells [0, 4, 9, 10]) (small turned faces not scored: cells [0])
+lab-v4base: best lora-26-000006.safetensors mean 0.678 min 0.449 hero 0.562 faces 10 locked True
+Device set to use cuda:0
+Device set to use cuda:0
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+[m
+/workspace/rotn/venv/lib/python3.12/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+/workspace/rotn/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.56.2. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+Token indices sequence length is longer than the specified maximum sequence length for this model (190 > 77). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (190 > 77). Running this sequence through the model will result in indexing errors
+26 {"view": "front", "seed": 1037, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+26 {"view": "front", "seed": 1537, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps ...[trimmed; full row in NN.json]
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+26 {"view": "3q", "seed": 1037, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+26 {"view": "3q", "seed": 1537, "negative": "South Asian features, nude, shirtless, bare chest, naked, topless, nipples, areola, genitals, see-through clothing, lingerie as outerwear, strapless, off-shoulder neckline, one-shoulder neckline, backless dress, open back, spaghetti straps, thin straps, p ...[trimmed; full row in NN.json]
+done
+26 done: set_match True locked True best lora-26-000006.safetensors mean 0.678 hero 0.562 gate0 rejects 0 minutes {'set': 1.0, 'train': 35.8, 'verify': 9.2, 'age': 1.2}
+26 trained and checkpointed
+stopped before CH09 at 08:58:07 (lead ruling: CH09 is a follow-on)

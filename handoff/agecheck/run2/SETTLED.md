@@ -295,3 +295,39 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   (raise its ceiling, or make it advisory in that case). This would loosen gate 0's age floor. The standing rule is
   never to lower the age gate, so it is the owner's decision only; nothing changes in this run or without that word.
   It cannot apply to a no-face image such as t10, where the whole-image read is the only read.
+
+## Run summary: lockrebuild, older base V4.0 (pod kzapvjb0pycif8, 2026-12-13 05:15:45 to about 09:06 UTC)
+
+- Five lab locks trained on RealVisXL V4.0 with each live lock's own set and train.sh's recipe (kohya seed 42). None
+  installed. CH09 not trained here: a named follow-on (her expression set, target 28, comparator fix3q 34.75).
+- Lock test, bars unchanged, against the live V5.0 lock's test:
+  - CH01 (exact set): LOCKED; 0.765/0.662/0.554, 10 faces; live 0.766/0.620/0.554, 11. Match.
+  - CH06 (exact set): NOT LOCKED; no epoch meets faces and hero together (epoch 4: 10 faces, hero 0.494; epochs
+    8, 6: hero 0.520, 0.534, 8 faces); live locked at epoch 2 (10 faces, hero 0.532). Short.
+  - CH07 (exact set): NOT LOCKED on hero alone (0.441 to 0.468); live 0.519. Short by 0.051.
+  - CH08 (SET MISMATCH, 36 against 40): NOT LOCKED; epoch 8 clears mean, min, hero (0.756/0.685/0.522) with 7 faces
+    (two cells, three gate-0 rejects of which two are within 0.004 of the line); live locked at epoch 6 (hero 0.525,
+    11). Short, lower weight.
+  - CH26 (exact set): LOCKED; epoch 6 0.678/0.449/0.562, 10 faces; live 0.707/0.603/0.571, 10. Locks, a little under.
+  - Base tally on exact sets: CH01 match, CH26 locks a little under, CH06 and CH07 short. With CH08 (lower weight):
+    two lock, three do not. V4.0 is not equivalent to V5.0 on these sets; on none is it better.
+- Rows: no held row is addressed. Install-gating keeps the lab locks off the rows, and no V4.0 lock scores higher
+  identity than its live lock, so none could lift an arc if installed (the 07:48 finding and its 07:51 boundary).
+  CH01, CH06, CH07 recorded spent; CH08 and CH26 the same on this evidence.
+- Gate 0: every turned-down image deleted, never sent. Age frames (both_neg, 4 a lock, 20 in all): 19 pass, 1 turned
+  down on exposure (CH06). Ages: CH01 28.0, CH06 24.7 (3 frames), CH07 26.5, CH08 31.25, CH26 25.5. Gate-0 only: no
+  live both_neg baseline exists for these five. One frame reached the band (CH06, yaw 30.8); the 3q wording otherwise
+  left heads frontal (CH26 within 1 degree).
+- Open items for the owner and the age track (none acted on):
+  - Lock-test images: audit the twelve per character (t04 on CH01, CH06, CH07; t08 on CH08 and CH26; t10 on CH06,
+    CH07). The 9-of-12 face bar is not changed.
+  - Age measures diverge both ways: the whole-image under-20 read rejects where both face reads pass (CH06 t09/t11
+    wide; CH08 t05 marginal), and on CH26 the year estimate rejects (20 or 21 against 22) where both probability reads
+    pass (t06, t00). Any change would loosen gate 0: the owner's word only.
+  - The 28 target sits above most prompts (CH01 24, CH06 25, CH07 24, CH08 25) and gate 0 never checks it; CH08 reads
+    over it at 25 asked, CH26 under it at 27 asked.
+  - The 3q age wording does not turn heads: no in-band three-quarter age evidence beyond one CH06 frame.
+- Integrity: the 68 live locks hash identical to phase 7's after-list at pod-up, before and after every lock, and at
+  close (path, inode, size, mtime, sha256). Cast file unchanged since the retype; CH09 1ba4743f.
+- Time and cost: CH01 47, CH06 50, CH07 39, CH08 31, CH26 47 minutes. Pod up about 3 hours 50 minutes at 0.72 dollars
+  an hour: about 2.77 dollars against the 3.60 cap.
