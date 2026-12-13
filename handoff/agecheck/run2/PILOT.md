@@ -1770,3 +1770,8 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
   (front 1529), 25 (3q 1029, yaw 30.8, arc 0.564), 23 (3q 1529, yaw 4.8); gate-0 only, no baseline. One 3q frame
   turned into the band. Minutes: set 1.1, train 40.0 (714 images a epoch against CH01's 604), test 9.3, age 1.2.
   The 68 live locks unchanged after (locks.after-06 = locks.start).
+- Pace after CH06 (07:03): stage-1 sets are smaller (CH07 500, CH08 360 images an epoch against CH06's 714), so
+  CH26 may finish about 09:05, and the driver's deadline check (start plus 55 at or before 10:05) would then let
+  CH09 start on its live-lock set. The lead ruled CH09 out of this pod (a follow-on with its expression set), so a
+  watcher (logs/rebuild/stop_before_09.sh) stops the driver's process group the moment "26 trained and checkpointed"
+  is logged, before CH09's set is built. Nothing live is written between those points.
