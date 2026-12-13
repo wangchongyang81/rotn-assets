@@ -1,0 +1,1 @@
+setcheck 07: match True; 100_rotn07 1/1 tagdiff 0; 10_rotn07 40/40 tagdiff 0

@@ -1759,3 +1759,14 @@ Files: ladder/phase7.log (onnx load noise removed), rows7.jsonl, ladder7.jsonl, 
     2 and 4 passed it. Stable across epochs, so the cell's prompt draws it, not one seed. Noted on the row (lead 06:16).
   - Lead 06:16: the rebuild yielded nothing for CH01 (the old base matches the live lock). CH01 is a draw problem;
     the rebuild is spent and is not run again; the route stays pose control.
+- CH06 (07:02): set match (40 face, hero 1, 24 body, 14 expression; tag diff 0). Lock test NOT locked, bars
+  unchanged. Best epoch 4: mean 0.680, min 0.522, hero 0.494 (under 0.50), 10 faces. Epochs 8 and 6 clear mean,
+  min and hero (0.716/0.648/0.520; 0.715/0.620/0.534) but score 8 faces of the 9 needed: cells t09 and t11 turned
+  down by gate 0 on the age floor (under20 0.673, 0.840 at epoch 8; 0.705 at epoch 6) and t10 a small turned face,
+  unscored. Epoch 2: min 0.106. The live stage-2 test (V5.0): epoch 2, 0.682/0.568/0.532, 10 faces, locked. The
+  live lock's own tests turned down the same cells on the same floor (verify t09 under20 0.75 to 0.86 at all four
+  epochs; verify2 t09 0.38 to 0.55, t11 0.64), so t09 and t11 are cell-driven on both bases.
+  Age frames: 3 of 4 pass gate 0; front 1029 turned down on exposure (bare 0.51), deleted, never sent. Ages 26
+  (front 1529), 25 (3q 1029, yaw 30.8, arc 0.564), 23 (3q 1529, yaw 4.8); gate-0 only, no baseline. One 3q frame
+  turned into the band. Minutes: set 1.1, train 40.0 (714 images a epoch against CH01's 604), test 9.3, age 1.2.
+  The 68 live locks unchanged after (locks.after-06 = locks.start).
