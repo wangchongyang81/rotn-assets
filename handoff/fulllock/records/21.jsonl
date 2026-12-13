@@ -1,0 +1,4 @@
+{"variant": "fa:3:3:100:1e-4:8:2:0", "locked": false, "best": {"mean": 0.613, "min": 0.301, "hero_mean": 0.494, "faces": 11}, "check": {}, "held_new": [], "width": null, "full_lock": false}
+{"variant": "fb:3:3:200:1e-4:8:2:0", "locked": true, "best": {"mean": 0.631, "min": 0.456, "hero_mean": 0.52, "faces": 10}, "check": {"accepted": true, "body_ok": true}, "held_new": ["joy", "laughter"], "width": {"reference": 1.982, "first": 1.994, "new": 2.005, "new_told": 2.002}, "full_lock": false}
+{"variant": "fc:6:5:100:5e-5:12:2:0", "locked": false, "best": {"mean": 0.605, "min": 0.265, "hero_mean": 0.496, "faces": 9}, "check": {}, "held_new": [], "width": null, "full_lock": false}
+{"round2": "21 ga:3:8:200:1e-4:8:1:0 gb:3:10:250:1e-4:8:1:0 gc:6:8:200:7e-5:10:1:0", "why": "face fragile (only hero 200 locked, min 0.456) and 2 expressions held; more hero and expression weight, every epoch saved"}
