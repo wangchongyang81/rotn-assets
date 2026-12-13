@@ -349,3 +349,18 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   change halts. Lab only, no install. Cap and stop armed before start.
 - 28 is the floor: a read under 28 fails, 27 included. Applied per frame and to the mean (the stricter reading). A
   read at or over 28 below the comparator is the close the job asks for, not a pass of a new bar.
+
+## CH09 follow-on: rulings and the pre-create gate (lead, after close)
+
+- Comparators: all three reported. Front pair against 32.5 is primary (V4.0 renders at yaw near 0, no turn confound);
+  3q pair against 37.0 is the confounded one, yaw beside every frame; four-frame against 34.75.
+- Vehicle stays: face-34 and body-34 re-posed on the V4.0 lock, yaw against 22.9 and 25.2, arc against her bar.
+- 28 per frame and on the mean: one frame at 27 fails the set. Success is the close from the comparator toward 28.
+- Pre-create gate, the expression set: the volume can only be read through a pod mounted on it, and none is up. The
+  check that satisfies the gate is the live read on volume 39dhm3ia6u at 05:45:00 today, in pod kzapvjb0pycif8:
+  idset/expr 14 png, 14 txt; idset/expr.json kept 14, expressions 7, source livep; idset/body 24 png, 24 txt.
+  Since then the volume was attached only to that pod, whose driver stopped before CH09 and built no CH09 lab set;
+  the pod was deleted about 09:05 and the volume has had no pod since. That read was a count, not a hash. The plan
+  hashes the 14 at pod-up and halts before any training if the count or a file is off.
+- If the set were absent, the pod would buy a re-run of a known null (base-only change: two of five locked, three
+  did not, better on none); the plan would say so and price it. On the 05:45 read that case does not apply.
