@@ -46,9 +46,24 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
 - The 6 frontal with no rows are separate additions, one each if held: all 10 clear plus all 6 held is 10; 4 clear
   plus 6 held is 16; nothing clears plus 6 held is 20.
 
-## Open before the training pod renders anything
+## Settled before the training pod rendered (owner, 2026-12-13)
 
-- No rebuild recipe is in the record for CH01, CH06, CH07, CH08 or CH26. train.sh's recipe is deterministic
-  (kohya seed 42). Retraining the same set with it was pre-registered and recorded as "retrain adds nothing"
-  (PILOT, the retrain pilot close).
-- CH09's older base (R4 option a) is not named anywhere in the record. The volume's base is RealVisXL V5.0.
+- Recipe: the same set and recipe as each live lock, on the older base, all six. Base: RealVisXL V4.0.
+- In lab, no install (no install before the proof frame). The 68 live locks hash unchanged before and after each lock.
+
+## Lead decisions at 05:36 UTC (pod lockrebuild, kzapvjb0pycif8)
+
+- CH09 is a named follow-on, not in this pod: a short pod after this one, CH09 alone, its own cap. The driver stops
+  before CH09 as built (55-minute allowance against the 10:05 finish).
+  - Its live lock's metadata reads stage 1: 40 face images plus the hero folder, no body or expression set. The
+    follow-on trains that set on V4.0 unless the owner names a different set (adding the expression set would be a
+    recipe change, not the same set).
+  - Her two rows stay held_skipped until it lands.
+- CH08 trains on 36, not the live lock's 40. The 4-image delta goes on its result, and its lock test is read as a
+  set-mismatch comparison, not a clean base comparison. A fail does not count against the rebuild.
+  - The four are 08-002, 08-006, 08-007, 08-019. regate removed them from dataset/ because each fails gate 0
+    (under20 0.249, 0.170, 0.386, 0.099; face20 0.700, 0.635, 0.503, 0.579). They exist nowhere on the volume
+    under work/08-prabha and are not in git. Under the standing rule a gate-0 failure is deleted, never used, so they
+    are not restored: 36 is the gate-0-clean set, and the "re-run when restored" path does not exist.
+- Accepted: 1.26 it/s, 32 minutes of training (41 on record), about 47 minutes a lock, five locks by about 09:20,
+  about 2.82 dollars projected under the 3.60 cap. ONNX on CPU as in phases 6b and 7. The 55-minute guard stays.
