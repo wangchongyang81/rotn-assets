@@ -265,3 +265,9 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   (asks 25) and CH07 (asks 24) read under. The gap is not uniform and the prompt is not the only driver. Not typed as
   a pass on the floor alone.
 - Base tally: exact sets CH01 match, CH06 short, CH07 short; set mismatch (lower weight) CH08 short. CH26 decides.
+- CH08 epoch 8, consequences (lead 08:25, with one correction): both gate-0 rejects that decide its face count are
+  age-floor calls within 0.004 of the line, so the count turns on near-line noise, not on the lock's quality. The
+  test renders at fixed seeds (9000 + cell), so the same run reproduces it; the result is fragile to a seed change,
+  not unreproducible. A run on other seeds that scores 9 would not contradict it.
+- t10 on the audit list: a small turned face at most epochs on CH06 (both bases) and the low cell on CH07; on CH08 it
+  found no face at epoch 8 only (it scored at epochs 6, 4 and 2). Audit list t04, t08, t10, per character.
