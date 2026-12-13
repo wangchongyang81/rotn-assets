@@ -168,3 +168,23 @@ REBUILD-PLAN.md (8631ee1), PILOT.md.
   reads younger than V5.0 is unknown. Four of the six prompts in this rebuild ask under 28: CH01 24, CH06 25, CH07 24,
   CH08 25 (CH26 and CH09 ask 27). A cast-level question for the age track, not this run's.
 - First in-band age frame of the track: CH06 3q seed 1029, yaw 30.8, arc 0.564, age 25.
+
+## CH06's lock test, what the numbers show (lead, 07:13 UTC, with one correction)
+
+- Unscored cells per epoch, V4.0 lab lock: epoch 8 t04, t09, t10, t11 (8 faces, hero 0.520); epoch 6 t04, t08, t09,
+  t10 (8, 0.534); epoch 4 t04, t10 (10, 0.494); epoch 2 t04, t09, t11 (9, hero 0.458, min 0.106).
+  Live V5.0 stage-2 lock: epoch 8 t04, t08, t09, t10 (8); epoch 6 t04, t09, t10, t11 (8); epoch 4 t04, t10 (10);
+  epoch 2 t04, t09 (10, hero 0.532, locked).
+- So on the V4.0 lock the face-count bar and the hero bar pull opposite ways: faces fall at later epochs as the
+  age-floor rejects (t09, t11) come in, hero rises. Epoch 4 is its only 10-face epoch and misses hero by 0.006. No
+  epoch of this lock meets both. The live V5.0 lock met both at epoch 2, so it is this lock, not the character.
+- Correction: the unusable cells are not a fixed 3 of 12. t04 is unscored at every epoch on both bases (no gate-0
+  reject logged, so no scorable face); t10 is a small turned face at 3 of 4 epochs on both; t09 and t11 are age-floor
+  rejects at some epochs only (V4.0: t09 at 8, 6, 2; t11 at 8, 2). At best the bar is 9 of 10 scorable; at the later
+  epochs 9 of 8, out of reach.
+- CH06 route: rebuild spent and not repeated because the lock does not address the row (arc 0.521 at an in-band
+  turn, a draw problem), not because the bar is out of reach. On the row: the V4.0 lock's 0.006 hero near-miss at
+  epoch 4, in case the row route ever needs the lock.
+- Age (cast-level, age track): the 28 floor sits above what most prompts ask (CH01 24, CH06 25, CH07 24, CH08 25).
+  Either the floor or those prompts are wrong for them. Frames under 28 from those characters are not typed as
+  failures on that alone.
