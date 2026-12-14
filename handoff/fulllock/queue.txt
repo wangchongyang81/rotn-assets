@@ -49,3 +49,5 @@
 15 pa:1:8:150:1e-4:8:1:0:0:32:20:sorrow+fear*5 pb:1:8:150:1e-4:8:1:0:0:32:15:sorrow+fear*4
 21 qa:1:5:250:1e-4:8:1:0:0:48:30:fear+anger*5 qb:1:5:250:1e-4:8:1:0:0:48:30:fear+anger+tenderness*4
 21 qc:1:8:250:1e-4:8:1:0:0:48:30:fear+anger*6
+21 ra:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*3 rc:1:10:250:1e-4:8:1:0:0:48:20:sorrow+surprise+tenderness*3
+21 rb:1:12:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*3
