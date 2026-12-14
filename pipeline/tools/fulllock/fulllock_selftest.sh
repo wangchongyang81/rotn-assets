@@ -25,14 +25,22 @@ import json, os, sys, glob
 lab = os.environ["ROTN_LAB"]; d = glob.glob(os.environ["ROTN_ROOT"] + f"/work/{sys.argv[1]}-*")[0] + f"/lab/{lab}"
 locked = lab != "fl-fa"; os.makedirs(d + "/verify", exist_ok=True)
 best = {"lora": "lora-x", "mean": 0.7, "min": 0.5, "hero_mean": 0.52, "faces": 10}
-json.dump({"locked": locked, "best": best, "epochs": [best]}, open(d + "/verify/report.json", "w"))
+eps = [best]
+if lab in ("fl-fs", "fl-fz"):     # sweep: two more epochs pass the face bars, one does not
+    eps += [{"lora": "lora-y", "mean": 0.66, "min": 0.45, "hero_mean": 0.51, "faces": 9},
+            {"lora": "lora-z", "mean": 0.69, "min": 0.30, "hero_mean": 0.51, "faces": 9},
+            {"lora": "lora-w", "mean": 0.60, "min": 0.42, "hero_mean": 0.50, "faces": 9}]
+    for e in eps[1:]: open(d + "/lora/" + e["lora"], "w").write("epoch " + e["lora"])
+json.dump({"locked": locked, "best": best, "epochs": eps}, open(d + "/verify/report.json", "w"))
 if locked: open(d + f"/lora/rotn{sys.argv[1]}.safetensors", "w").write("best " + lab)
 sys.exit(0 if locked else 3)
 EOF
   cat > $S/idcheck.py <<'EOF'
 import json, os, sys, glob
 lab = os.environ["ROTN_LAB"]; d = glob.glob(os.environ["ROTN_ROOT"] + f"/work/{sys.argv[1]}-*")[0] + f"/lab/{lab}"
-held = ["joy", "laughter", "anger", "fear"] + (["sorrow"] if lab in ("fl-fc", "fl-r0") else [])
+now = open(d + f"/lora/rotn{sys.argv[1]}.safetensors").read()
+open(os.environ["ROTN_ROOT"] + "/calls", "a").write(f"idcheck {lab} {now}\n")
+held = ["joy", "laughter", "anger", "fear"] + (["sorrow"] if lab in ("fl-fc", "fl-r0") or (lab == "fl-fs" and now == "epoch lora-w") else [])
 json.dump({"accepted": lab != "fl-fb", "body_ok": True, "neck_ok": True, "expr_ok": True, "age_ok": True, "held_new": held,
            "held_first": ["joy"]}, open(d + "/check-dry.json", "w"))
 EOF
@@ -102,5 +110,15 @@ build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0:0:32 fb:3:3:200:1e-4:8:2:0:0:32 fc:6:5:
   && [ -f $W/R/work/07-c07/lab/fl-fc/expr/x.png ] && ok "expr_n builds one larger expression set and reuses it" || { bad "expr_n $rc"; cat $W/out; }
 build; rc=$(run 07 fc:6:5:100:5e-5:12:2:0)
 ! grep -q "^idset expr" $W/R/calls && ok "no expr_n: the live expression set, nothing built" || bad "expr_n default"
+# sweep: the best epoch holds 4; of the others only y and w pass the face bars (z fails min); w holds 5 -> installed
+build; rc=$(run 07 fs:1:8:150:1e-4:8:1:0)
+[ "$rc" = 0 ] && grep -q "install fl-fs" $W/R/calls && [ "$(cat $W/R/work/07-c07/lora/rotn07.safetensors)" = "epoch lora-w" ] \
+  && ! grep -q "idcheck fl-fs epoch lora-z" $W/R/calls && [ $(grep -c '"sweep"' $W/R/logs/fulllock/07.jsonl) -eq 2 ] \
+  && ok "sweep reads the other face-passing epochs, best mean first, and installs the one that holds 5" || { bad "sweep $rc"; cat $W/out; cat $W/R/calls; }
+build; rc=$(ROTN_FL_SWEEP=0 run 07 fs:1:8:150:1e-4:8:1:0)
+[ "$rc" = 3 ] && ! grep -q '"sweep"' $W/R/logs/fulllock/07.jsonl && ok "ROTN_FL_SWEEP=0 reads the best epoch only" || bad "sweep off $rc"
+build; rc=$(run 07 fz:1:8:150:1e-4:8:1:0)
+[ "$rc" = 3 ] && [ $(grep -c '"sweep"' $W/R/logs/fulllock/07.jsonl) -eq 2 ] && ! grep -q install $W/R/calls \
+  && ok "sweep with no full epoch: exit 3, nothing installed" || bad "sweep none $rc"
 bash -n $HERE/fulllock.sh && ok "syntax" || bad "syntax"
 [ $fail -eq 0 ] && echo "fulllock self-test: all passed" || { echo "fulllock self-test: FAILED"; exit 1; }

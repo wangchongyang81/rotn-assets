@@ -14,6 +14,11 @@
 #   set2.py -> train.sh (live base V5.0) -> verify.py (same 12 cells and bars) -> idcheck.py dry (body, neck, expression,
 #   age; gate 0 on every image) -> accepted and at least 5 expressions held (the stage-2 bar) -> install_lab.py ->
 #   anchors.py (gate 0 inside) -> export.py -> hub copy hashed against the live lock.
+# Epoch sweep (owner, 2026-12-14: every one must reach a full lock): verify.py chooses the epoch with the best face
+# scores and idcheck.py reads only that one. When it is not a full lock, up to ROTN_FL_SWEEP (default 2) other epochs
+# that pass the same face bars on their own (mean 0.55, min 0.40, hero 0.50, faces 9) are read by idcheck.py too,
+# best mean first; the first that is a full lock becomes the lab's lock (lab/lora/rotnNN) and is installed. Bars,
+# checks and gate 0 are unchanged; each epoch read leaves a record ("sweep") and its check-dry-<epoch>.json.
 # Integrity: every lock of the other 33 characters is hashed before and after each step against locks.ref; any
 # change halts (exit 7). Her own lock changes only at install, and the change is logged with both shas.
 # Results: logs/fulllock/<id>.jsonl, one line per variant and one for the install; logs/fulllock/<id>.END.
@@ -98,6 +103,37 @@ print(json.dumps({"variant": V, "locked": rep.get("locked"), "best": {k: rep.get
                   "held_first": chk.get("held_first"), "width": chk.get("width"), "neck": {k: (chk.get("neck") or {}).get(k) for k in ("cap", "first", "new")},
                   "full_lock": full, "verify_rc": vrc, "idcheck_rc": crc, "minutes": round((time.time() - t0) / 60, 1)}))
 EOF
+  if [ $vrc -eq 0 ] && ! tail -1 $J | grep -q '"full_lock": true' && [ "${ROTN_FL_SWEEP:-2}" -gt 0 ]; then
+    BEST=$(python3 -c "import json; print(json.load(open('$L/verify/report.json'))['best']['lora'])")
+    [ -f $L/check-dry.json ] && cp $L/check-dry.json $L/check-dry-${BEST%.safetensors}.json
+    for EPF in $(python3 - $L/verify/report.json "$BEST" ${ROTN_FL_SWEEP:-2} <<'EOF'
+import json, sys
+rep, best, k = json.load(open(sys.argv[1])), sys.argv[2], int(sys.argv[3])
+ok = [e for e in rep.get("epochs", []) if e["lora"] != best and e["mean"] is not None and e["mean"] >= 0.55
+      and (e["min"] or 0) >= 0.40 and (e["hero_mean"] or 0) >= 0.50 and (e["faces"] or 0) >= 9]
+print(" ".join(e["lora"] for e in sorted(ok, key=lambda e: -e["mean"])[:k]))
+EOF
+); do
+      [ -f $L/lora/$EPF ] || continue
+      cp $L/lora/$EPF $L/lora/$TRIG.safetensors.part && mv $L/lora/$TRIG.safetensors.part $L/lora/$TRIG.safetensors
+      rm -f $L/check-dry.json; crc=0; (cd $S && ROTN_LAB=$LAB $PY idcheck.py $ID) || crc=$?; guard sweep-$NAME
+      [ -f $L/check-dry.json ] && cp $L/check-dry.json $L/check-dry-${EPF%.safetensors}.json
+      python3 - $L "$V" "$EPF" $crc >> $J <<'EOF'
+import json, os, sys
+L, V, epf, crc = sys.argv[1:5]
+rep = json.load(open(f"{L}/verify/report.json"))
+e = next(e for e in rep["epochs"] if e["lora"] == epf)
+chk = json.load(open(f"{L}/check-dry.json")) if os.path.exists(f"{L}/check-dry.json") else {}
+held = chk.get("held_new") or []
+full = bool(chk.get("accepted") and len(held) >= 5)
+print(json.dumps({"variant": V, "sweep": epf, "locked": True, "best": {k: e[k] for k in ("lora", "mean", "min", "hero_mean", "faces")},
+                  "check": {k: chk.get(k) for k in ("accepted", "body_ok", "neck_ok", "expr_ok", "age_ok")}, "held_new": held,
+                  "held_first": chk.get("held_first"), "width": chk.get("width"), "neck": {k: (chk.get("neck") or {}).get(k) for k in ("cap", "first", "new")},
+                  "full_lock": full, "idcheck_rc": crc}))
+EOF
+      tail -1 $J | grep -q '"full_lock": true' && break
+    done
+  fi
   if tail -1 $J | grep -q '"full_lock": true'; then
     (cd $S && $PY install_lab.py $ID $LAB) >> $J || end "install refused for $LAB" 9
     INSTALLED=$(sha256sum $L/lora/$TRIG.safetensors | cut -c1-64)
