@@ -17,3 +17,4 @@
 {"variant": "jc:2:4:250:1e-4:8:2:0:0:32", "locked": false, "best": {"mean": 0.636, "min": 0.388, "hero_mean": 0.496, "faces": 11}, "full_lock": false, "note": "face bars missed by 0.012 (min) and 0.004 (hero)"}
 {"end": "round 4", "at": "2026-12-14T02:49", "rc": 3, "text": "no variant reached a full lock; her first lock stands"}
 {"closed": "2026-12-14T03:25", "gap": "face bars: only her first lock and fb (3:3:200, round 1) pass them, and both hold 2 expressions; every heavier expression recipe and the 32-image set lose the face (min 0.19-0.39, hero 0.45-0.50). No round 5 (budget); her first lock stands and her slots keep their current files"}
+{"reopened": "2026-12-14T03:30 by the owner (all must be full locks); round 5 on fl-j, see AUDIT-2026-12-14.md"}
