@@ -41,6 +41,10 @@ HERO_CUT = os.environ.get("ROTN_HERO_CUT", "wide")
 out = cdir(c, "lab", LAB, "set") if LAB else cdir(c, "dataset2")
 REPEATS = {"hero": int(os.environ.get("ROTN_HERO_REPEATS", "100")), "body": int(os.environ.get("ROTN_BODY_REPEATS", "6")),
            "expr": int(os.environ.get("ROTN_EXPR_REPEATS", "5"))}
+# ROTN_FACE_REPEATS (full-lock push, 2026-12-14): the first set's face images train at 10 repeats, as in the first
+# lock. Where the expression and body sets outweigh them (07, 21 lost the face bars on every full-lock recipe) a
+# higher count gives the face back its share. Unset, the set is built as before.
+FACE_REPEATS = int(os.environ.get("ROTN_FACE_REPEATS", "10"))
 READABLE = 80       # px: under this width a face is too small for the classifier to be trusted
 SURE = 0.50
 WORD = {"neutral": "neutral expression", "happy": "smiling", "sad": "sad expression", "angry": "angry expression",
@@ -121,7 +125,7 @@ def truthful(text, path):
 
 if out.exists():
     shutil.rmtree(out)
-out.mkdir(parents=True); made = {}
+out.mkdir(parents=True); made = {}; face_made = False
 def copy(src, name, fix, necks=False):
     dst = out / name; dst.mkdir(); n = 0
     for p in sorted(src.glob("*.png")):
@@ -148,7 +152,7 @@ for d in sorted(cdir(c, "dataset").glob("*_*")):
                 Image.open(cut).convert("RGB").save(q)
             count["hero_cut"] = hero_neck
     elif not is_hero and "face" in parts:
-        copy(d, d.name, True, necks=True)
+        copy(d, f"{FACE_REPEATS}_{d.name.split('_', 1)[1]}", True, necks=True); face_made = True
 for kind in ("body", "expr"):
     src = cdir(c, "idset", kind)
     if LAB and any((cdir(c) / "lab" / LAB / kind).glob("*.png")):      # an audit run with a set of its own
@@ -162,5 +166,5 @@ log(c, f"set2{' lab ' + LAB if LAB else ''}: {made}; her resting face reads {res
           f"{count['unreadable']}; outfit colour named {count['colour_named']}, not readable {count['colour_unread']}; "
           f"left out for a long neck {count['neck_left_out']}" + (f"; the hero's neck reads {count['hero_cut']}, tighter cut used" if "hero_cut" in count else "")
           if TRUTH else "captions copied as written"))
-if not any(k.startswith("10_") for k in made) and "face" in parts:
+if not face_made and "face" in parts:
     sys.exit("no face set")

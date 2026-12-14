@@ -12,7 +12,7 @@ build() {
   S=$R/rotn-assets/pipeline/scripts
   # stubs: behaviour per variant name comes from the lab name (fl-<name>)
   cat > $S/set2.py <<'EOF'
-import os, sys; open(os.environ["ROTN_ROOT"] + "/calls", "a").write(f"set2 {os.environ['ROTN_LAB']} {os.environ['ROTN_EXPR_REPEATS']}\n")
+import os, sys; open(os.environ["ROTN_ROOT"] + "/calls", "a").write(f"set2 {os.environ['ROTN_LAB']} {os.environ['ROTN_EXPR_REPEATS']} face{os.environ['ROTN_FACE_REPEATS']}\n")
 EOF
   cat > $S/train.sh <<'EOF'
 d=$(ls -d $ROTN_ROOT/work/$1-*)/lab/$ROTN_LAB/lora; mkdir -p $d; echo "trained $ROTN_LAB" > $d/lora-$1.safetensors
@@ -120,5 +120,8 @@ build; rc=$(ROTN_FL_SWEEP=0 run 07 fs:1:8:150:1e-4:8:1:0)
 build; rc=$(run 07 fz:1:8:150:1e-4:8:1:0)
 [ "$rc" = 3 ] && [ $(grep -c '"sweep"' $W/R/logs/fulllock/07.jsonl) -eq 2 ] && ! grep -q install $W/R/calls \
   && ok "sweep with no full epoch: exit 3, nothing installed" || bad "sweep none $rc"
+# face_repeats: passed to set2.py; 10 when the field is left out
+build; rc=$(run 07 fa:3:3:100:1e-4:8:2:0 fc:1:8:300:1e-4:8:1:0:0:0:20)
+grep -q "set2 fl-fa 3 face10" $W/R/calls && grep -q "set2 fl-fc 8 face20" $W/R/calls && ok "face_repeats reaches set2.py (default 10)" || { bad "face_repeats"; cat $W/R/calls; }
 bash -n $HERE/fulllock.sh && ok "syntax" || bad "syntax"
 [ $fail -eq 0 ] && echo "fulllock self-test: all passed" || { echo "fulllock self-test: FAILED"; exit 1; }
