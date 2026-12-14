@@ -51,3 +51,4 @@
 21 qc:1:8:250:1e-4:8:1:0:0:48:30:fear+anger*6
 21 ra:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*3 rc:1:10:250:1e-4:8:1:0:0:48:20:sorrow+surprise+tenderness*3
 21 rb:1:12:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*3
+21 sb:1:10:250:1e-4:8:1:0:0:48:30:anger+surprise+tenderness*3 sa:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*4
