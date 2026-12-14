@@ -16,3 +16,4 @@
 {"first_lock": "cand-1020, default set", "verify": {"best": "lora-07", "mean": 0.703, "min": 0.407, "hero_mean": 0.535, "faces": 10, "locked": true}, "sha256": "09cac0f65b72", "done": "2026-12-14T01:49", "next": "newhero_chain: idset body and expr, locks.ref re-baseline of her own lines, full-lock line on fla"}
 {"chain": "2026-12-14T02:13", "locks_ref": "her two lines re-baselined to 09cac0f65b72", "line": "07 fa:3:3:100:1e-4:8:2:0 fb:1:8:150:1e-4:8:1:0 fc:3:3:200:1e-4:8:2:0", "pod": "fla"}
 {"variant": "fa:3:3:100:1e-4:8:2:0", "line": "cand-1020 full lock", "locked": false, "best": {"mean": 0.611, "min": 0.383, "hero_mean": 0.494, "faces": 11}, "full_lock": false}
+{"variant": "fb:1:8:150:1e-4:8:1:0", "line": "cand-1020 full lock", "locked": false, "best": {"mean": 0.622, "min": 0.305, "hero_mean": 0.488, "faces": 10}, "full_lock": false, "note": "face bars missed"}
