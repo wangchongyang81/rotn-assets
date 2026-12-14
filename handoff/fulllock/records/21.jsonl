@@ -18,3 +18,6 @@
 {"end": "round 4", "at": "2026-12-14T02:49", "rc": 3, "text": "no variant reached a full lock; her first lock stands"}
 {"closed": "2026-12-14T03:25", "gap": "face bars: only her first lock and fb (3:3:200, round 1) pass them, and both hold 2 expressions; every heavier expression recipe and the 32-image set lose the face (min 0.19-0.39, hero 0.45-0.50). No round 5 (budget); her first lock stands and her slots keep their current files"}
 {"reopened": "2026-12-14T03:30 by the owner (all must be full locks); round 5 on fl-j, see AUDIT-2026-12-14.md"}
+{"variant": "la:1:3:250:1e-4:8:1:0", "locked": false, "best": {"mean": 0.594, "min": 0.358, "hero_mean": 0.491, "faces": 12}, "full_lock": false}
+{"stopped": "round 5 at lb by the lead, 2026-12-14T04:45: face share is the gap; replaced by the face_repeats line"}
+{"round6": "21 ma:1:3:250:1e-4:8:1:0:0:0:20 mb:1:5:250:1e-4:8:1:0:0:0:30 mc:1:4:300:1e-4:8:1:0:0:32:30", "why": "light body alone did not hold her face (la 0.358/0.491); face images doubled and tripled"}
