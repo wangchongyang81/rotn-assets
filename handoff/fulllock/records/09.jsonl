@@ -14,3 +14,4 @@
 {"stopped": "round 5 during the la sweep by the lead, 2026-12-14T07:34: la and its first sweep epoch held 3 again; switched to the face_repeats line that locked CH07"}
 {"round6": "09 ma:1:8:150:1e-4:8:1:0:0:0:20 mb:1:5:200:1e-4:8:1:0:0:0:20 mc:1:8:150:1e-4:8:1:0:0:32:30", "started": "2026-12-14T07:33 on flh"}
 {"stopped": "by the lead, 2026-12-14T09:45, ma in verify: expression audit; replaced by the expression boost line"}
+{"variant": "na:1:8:150:1e-4:8:1:0:0:32:10:sorrow+surprise+fear+tenderness*3", "locked": false, "best": {"lora": "lora-09-000004.safetensors", "mean": 0.69, "min": 0.504, "hero_mean": 0.484, "faces": 9}, "full_lock": false, "note": "four boosted expressions x3 cost her hero bar (0.484)"}
