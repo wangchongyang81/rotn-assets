@@ -21,3 +21,4 @@
 {"variant": "la:1:3:250:1e-4:8:1:0", "locked": false, "best": {"mean": 0.594, "min": 0.358, "hero_mean": 0.491, "faces": 12}, "full_lock": false}
 {"stopped": "round 5 at lb by the lead, 2026-12-14T04:45: face share is the gap; replaced by the face_repeats line"}
 {"round6": "21 ma:1:3:250:1e-4:8:1:0:0:0:20 mb:1:5:250:1e-4:8:1:0:0:0:30 mc:1:4:300:1e-4:8:1:0:0:32:30", "why": "light body alone did not hold her face (la 0.358/0.491); face images doubled and tripled"}
+{"variant": "ma:1:3:250:1e-4:8:1:0:0:0:20", "locked": true, "best": {"lora": "lora-21-000007.safetensors", "mean": 0.668, "min": 0.434, "hero_mean": 0.54, "faces": 11}, "check": {"accepted": true}, "held_new": ["joy", "laughter", "tenderness"], "full_lock": false, "note": "face images at 20 repeats passed the face bars for the first time on this line (min 0.434, hero 0.54); expressions short; sweep read 3 more"}
