@@ -13,3 +13,4 @@
 {"variant": "la:1:8:150:1e-4:8:1:0:0:32", "sweep": "lora-09.safetensors", "locked": true, "best": {"mean": 0.738, "min": 0.621, "hero_mean": 0.533, "faces": 9}, "held_new": ["anger", "joy", "laughter"], "full_lock": false}
 {"stopped": "round 5 during the la sweep by the lead, 2026-12-14T07:34: la and its first sweep epoch held 3 again; switched to the face_repeats line that locked CH07"}
 {"round6": "09 ma:1:8:150:1e-4:8:1:0:0:0:20 mb:1:5:200:1e-4:8:1:0:0:0:20 mc:1:8:150:1e-4:8:1:0:0:32:30", "started": "2026-12-14T07:33 on flh"}
+{"stopped": "by the lead, 2026-12-14T09:45, ma in verify: expression audit; replaced by the expression boost line"}

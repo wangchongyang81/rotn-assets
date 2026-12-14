@@ -16,3 +16,5 @@
 {"variant": "kc:3:8:150:1e-4:8:1:1:0:32", "locked": true, "best": {"lora": "lora-15.safetensors", "mean": 0.72, "min": 0.618, "hero_mean": 0.511, "faces": 10}, "check": {"accepted": true}, "held_new": ["anger", "joy"], "full_lock": false}
 {"end": "round 4", "at": "2026-12-14T07:10", "rc": 3, "text": "no variant reached a full lock; her first lock stands"}
 {"round5": "15 ma:1:5:200:1e-4:8:1:0:0:0:20 mb:1:8:150:1e-4:8:1:0:0:0:20 mc:1:8:150:1e-4:8:1:0:0:32:30", "why": "face_repeats line; ma is CH07's winning recipe", "started": "2026-12-14T07:33 on fld"}
+{"variant": "ma:1:5:200:1e-4:8:1:0:0:0:20", "locked": true, "best": {"lora": "lora-15.safetensors", "mean": 0.743, "min": 0.598, "hero_mean": 0.513, "faces": 10}, "check": {"accepted": true}, "held_new": ["anger", "joy", "laughter"], "full_lock": false, "sweep": "000006 also 3"}
+{"stopped": "by the lead, 2026-12-14T09:45, at mb: expression audit; replaced by the expression boost line"}

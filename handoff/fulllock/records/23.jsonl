@@ -17,3 +17,5 @@
 {"end": "round 4", "at": "2026-12-14T06:20", "rc": 3, "text": "no variant reached a full lock; her first lock stands"}
 {"round5": "23 la:1:8:150:1e-4:8:1:0:0:32 lb:1:8:150:1e-4:8:1:0:0:0:20 lc:1:10:150:1e-4:8:1:0:0:32:20", "why": "stuck at 4 held on every recipe; CH07 went from 2 to 6 held once her face images doubled, so two variants add face_repeats 20; all get the sweep", "started": "2026-12-14T06:50 on flc"}
 {"variant": "la:1:8:150:1e-4:8:1:0:0:32", "locked": false, "best": {"lora": "lora-23-000004.safetensors", "mean": 0.607, "min": 0.348, "hero_mean": 0.505, "faces": 10}, "full_lock": false, "note": "face failed min; lb adds face_repeats 20"}
+{"variant": "lb:1:8:150:1e-4:8:1:0:0:0:20", "locked": true, "best": {"lora": "lora-23-000005.safetensors", "mean": 0.709, "min": 0.572, "hero_mean": 0.601, "faces": 9}, "check": {"accepted": false, "body_ok": false}, "held_new": ["anger", "fear", "joy", "laughter"], "full_lock": false, "note": "face_repeats 20 gave her strongest face but lost her body"}
+{"stopped": "by the lead, 2026-12-14T09:45, at lc: expression audit; replaced by the expression boost line"}
