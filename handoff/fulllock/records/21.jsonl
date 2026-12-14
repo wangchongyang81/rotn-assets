@@ -13,3 +13,4 @@
 {"end": "round 3", "at": "2026-12-13T23:40", "rc": 3, "text": "no variant reached a full lock; her first lock stands"}
 {"round4": "21 ja:3:3:200:1e-4:8:2:0:0:32 jb:3:5:200:1e-4:8:2:0:0:32 jc:2:4:250:1e-4:8:2:0:0:32", "why": "only fb (3:3:200, 2 saves) and her first lock pass the face bars, both hold 2; once-a-epoch saves and heavier expression repeats lose the face; back to fb's shape with a 32-image expression set (expr_n 32)"}
 {"variant": "ja:3:3:200:1e-4:8:2:0:0:32", "locked": false, "best": {"mean": 0.613, "min": 0.304, "hero_mean": 0.498, "faces": 9}, "full_lock": false, "note": "face bars missed with the 32-image expression set"}
+{"variant": "jb:3:5:200:1e-4:8:2:0:0:32", "locked": false, "best": {"mean": 0.586, "min": 0.36, "hero_mean": 0.463, "faces": 10}, "full_lock": false, "note": "face bars missed"}
