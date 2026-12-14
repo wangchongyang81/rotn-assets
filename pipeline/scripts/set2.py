@@ -45,6 +45,12 @@ REPEATS = {"hero": int(os.environ.get("ROTN_HERO_REPEATS", "100")), "body": int(
 # lock. Where the expression and body sets outweigh them (07, 21 lost the face bars on every full-lock recipe) a
 # higher count gives the face back its share. Unset, the set is built as before.
 FACE_REPEATS = int(os.environ.get("ROTN_FACE_REPEATS", "10"))
+# ROTN_EXPR_BOOST (full-lock push, 2026-12-14), "sorrow+surprise*3": those expressions' images go to a folder of
+# their own at that many times the expression repeats. The audit of 09, 15, 21 and 23 found her face held in every
+# expression read (arc 0.6-0.8) but sorrow, surprise and contempt drawn as her calm face (shown 0.00-0.04): the
+# calm face and hero images outweigh four images of each. Unset, the set is built as before.
+BOOST, MULT = (lambda b: (set(b.split("*")[0].split("+")) - {""}, int(b.split("*")[1]) if "*" in b else 3))(
+    os.environ.get("ROTN_EXPR_BOOST", ""))
 READABLE = 80       # px: under this width a face is too small for the classifier to be trusted
 SURE = 0.50
 WORD = {"neutral": "neutral expression", "happy": "smiling", "sad": "sad expression", "angry": "angry expression",
@@ -126,9 +132,13 @@ def truthful(text, path):
 if out.exists():
     shutil.rmtree(out)
 out.mkdir(parents=True); made = {}; face_made = False
-def copy(src, name, fix, necks=False):
+def boosted(p):
+    return any(f"-expr-{e}-" in p.name for e in BOOST)
+def copy(src, name, fix, necks=False, only=None):
     dst = out / name; dst.mkdir(); n = 0
     for p in sorted(src.glob("*.png")):
+        if only is not None and not only(p):
+            continue
         t = p.with_suffix(".txt")
         if not t.exists():
             continue
@@ -158,7 +168,11 @@ for kind in ("body", "expr"):
     if LAB and any((cdir(c) / "lab" / LAB / kind).glob("*.png")):      # an audit run with a set of its own
         src = cdir(c) / "lab" / LAB / kind; count[f"{kind}_from"] = f"lab/{LAB}/{kind}"
     if kind in parts and any(src.glob("*.png")):
-        copy(src, f"{REPEATS[kind]}_{kind}", True)      # an expression caption has no word to correct; its outfit's colour is named
+        if kind == "expr" and BOOST and any(boosted(p) for p in src.glob("*.png")):
+            copy(src, f"{REPEATS[kind]}_{kind}", True, only=lambda p: not boosted(p))
+            copy(src, f"{REPEATS[kind] * MULT}_exprboost", True, only=boosted); count["boost"] = sorted(BOOST)
+        else:
+            copy(src, f"{REPEATS[kind]}_{kind}", True)      # an expression caption has no word to correct; its outfit's colour is named
 (out / "set2.json").write_text(json.dumps({"parts": parts, "folders": made, "truthful": TRUTH, "resting": resting,
                                            "resting_read": {k: round(v, 3) for k, v in rest.items()}, "captions": count}, indent=1))
 log(c, f"set2{' lab ' + LAB if LAB else ''}: {made}; her resting face reads {resting} ({rest[resting]:.2f}); "
