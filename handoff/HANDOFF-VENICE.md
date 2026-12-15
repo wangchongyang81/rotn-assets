@@ -67,7 +67,7 @@ volume and check both sha256 values match.
   workflows/                                       the pipeline scripts
   registry.json                                    every lock with its sha256
   ```
-- `rotn-backup`: the close-out backup (section 5): every lock version, the support models, pins,
+- `rotn-backup`: the close-out backup (2.5): every lock version, the support models, pins,
   and the records needed to rerun any step.
 
 ### 2.3 A character's work folder (`work/NN-name/`)
@@ -98,6 +98,45 @@ done, done2, kept-v1     stage markers (first lock done, retrain closed, retrain
   `src/game/assets.ts`, portrait lists `src/game/lock-portraits.ts`, requests
   `docs/continuity/REQUESTS.md`.
 - `rotn-content`: prose by slug (section 8).
+
+### 2.5 Backups (close-out, 2026-12-15)
+Two private Hugging Face model repos (account wangchongyang81) hold everything needed to rebuild or
+rerun any step, made from one manifest of the volume (35,111 files, 97.2 GiB, each with its size,
+sha256 and git blob id):
+
+- `rotn-anchors`: a mirror of `hub/` (8,296 files, 19.3 GiB): the base checkpoint, every live lock,
+  anchor set, dataset, review sheet, delivery and card, `registry.json`, `workflows/`.
+- `rotn-backup`, laid out exactly as the volume:
+  - `work/` (25,297 files, 54.1 GiB): every character's working folder: all lock versions (live,
+    `-v1`, retrain epochs), datasets, body and expression sets, verify and idcheck records, every
+    full-lock lab's records and the installed labs whole, anchors and deliveries; `work/_retired/`
+    (5,319 files, 8.1 GiB) holds the versions superseded during the rollouts, which are no longer on
+    the volume.
+  - `models/` (284 files, 23.4 GiB): every model the pipeline loads: RealVisXL V5.0 as diffusers
+    folders (its single file is in `rotn-anchors/base/`), the fp16-fix VAE, CLIP, ControlNet,
+    InstantID, IP-Adapter, InsightFace, LivePortrait, the gate classifiers (age, NSFW,
+    expression) and the torch hub weights. Left out: `.hf-cache` (a download cache the scripts refill)
+    and the RealVisXL V4.0 checkpoint (no live step loads it; its hashes are in the pins).
+  - `logs/` (1,234 files, 0.4 GiB): run logs, the full-lock queue and per-character jsonl,
+    `logs/pins/` (the same pins as `handoff/pins/`), and `logs/cleanup/` (the file list of every
+    folder removed at close-out; see `handoff/cleanup-2026-12-15.md`).
+- Not backed up: `venv/`, `venv-train/`, `sd-scripts/`, `vendor/` (rebuilt from the pins in
+  `handoff/pins/`), and the volume's `rotn-assets/` copy (git is the source).
+
+How it was made, and how to make it again after more work:
+1. On a small CPU pod with the volume (`python:3.12-slim`, port 8000 over HTTP, start command
+   `cd /workspace/rotn/serve && exec python3 -m http.server 8000`), run
+   `ROTN_VIEW_TOKEN=<random> python3 /workspace/rotn/rotn-assets/pipeline/tools/backup_view.py`.
+   It links `hub`, `work`, `models` and `logs` under `serve/<token>/` and writes the manifest
+   (about 10 minutes for 97 GiB).
+2. Run `pipeline/tools/backup_job.py` as a Hugging Face Job (`uv`, cpu-basic, timeout 8h) with the
+   secrets `HF_TOKEN` and `SRC=https://<pod id>-8000.proxy.runpod.net/<token>`. It sends only files
+   whose hash the repo does not have yet, in parts of at most 6 GB and 1,500 files, checks every file
+   against its sha256, and removes from each repo what the volume no longer holds (`base/` excepted).
+3. Remove `serve/<token>` and delete the pod. Never leave a view up.
+
+To restore a file: `hf download wangchongyang81/rotn-backup <path> --local-dir /workspace/rotn`
+(the paths are the volume's, so it lands where it was).
 
 ## 3. Pins
 
