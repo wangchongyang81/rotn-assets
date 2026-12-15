@@ -63,3 +63,4 @@
 21 vc:1:10:250:1e-4:8:1:0:0:48:20:fear*2/surprise*6 (queued 11:32 for the next free pod, ROTN_FL_SWEEP=7)
 21 wa:1:10:250:1e-4:8:1:0:0:48:30:fear*2/surprise*6 (flj 13:19, replaces vc)
 21 wb:1:10:250:1e-4:8:1:0:0:48:40:fear*3/surprise*6 (queued 13:20 for flc after vb)
+21 done: vb full lock installed 13:55:42 (7bf6d958); wb dropped

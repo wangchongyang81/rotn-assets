@@ -65,3 +65,9 @@
 {"lead_read": "2026-12-15T13:20 va (fear*3/surprise*6, FR 20) ended rc 3 holding joy, surprise: only epoch 7 of 8 passed the face bars; the heavy boost pulled her face at FR 20. vb (same boost, FR 30) verify is the best face yet: epochs 6, 7, 5, 4 and final pass, best mean 0.693 min 0.606 hero 0.556; its idcheck is running."}
 {"stopped": "by the lead, 2026-12-15T13:19, vc in training on flj: FR 20 with this boost loses the face (va); replaced by wa, the same weights at FR 30"}
 {"round16": "2026-12-15T13:19:11 flj start 21 wa:1:10:250:1e-4:8:1:0:0:48:30:fear*2/surprise*6; queued wb:1:10:250:1e-4:8:1:0:0:48:40:fear*3/surprise*6 for flc after vb. Balance 11.99 dollars."}
+{"owner": "2026-12-15T13:25 owner: if this round (vb, wa) does not clear, stop and draw CH21 portraits from what there is, then the close-out. wb taken off the queue."}
+{"result": "vb sweep lora-21-000007: locked (mean 0.683, min 0.565, hero 0.546, faces 9); check accepted (body, neck 0.595 under cap 0.68, expressions, age); held fear, joy, laughter, surprise, tenderness; full_lock true"}
+{"id": "21", "lab": "fl-vb", "sha256_new": "7bf6d9586d27528609d46f98fcdac860350cb43d28a81d89c16927b6b925f9ce", "held_new": ["fear", "joy", "laughter", "surprise", "tenderness"], "recipe": "vb:1:10:250:1e-4:8:1:0:0:48:30:fear*3/surprise*6 (epoch 7 of 8, found by ROTN_FL_SWEEP=7)"}
+{"stopped": "by the lead, 2026-12-15T13:55, wa in training on flj: vb reached the full lock"}
+{"installed": "fl-vb", "sha256": "7bf6d9586d27528609d46f98fcdac860350cb43d28a81d89c16927b6b925f9ce", "anchors_rc": 0, "at": "2026-12-15T13:55:42", "first_lock_kept_as": "-v1"}
+{"lead_read": "2026-12-15T13:58 anchor portraits viewed: npc-21-lock (ca1b683b) gold lace, closed crew neck, clearly her; npc-21-bond seed 7080 (3d0dc105) a deep V neckline, so bond trials on seeds 2180-2199 run on flj."}
