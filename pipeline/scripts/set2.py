@@ -49,8 +49,11 @@ FACE_REPEATS = int(os.environ.get("ROTN_FACE_REPEATS", "10"))
 # their own at that many times the expression repeats. The audit of 09, 15, 21 and 23 found her face held in every
 # expression read (arc 0.6-0.8) but sorrow, surprise and contempt drawn as her calm face (shown 0.00-0.04): the
 # calm face and hero images outweigh four images of each. Unset, the set is built as before.
-BOOST, MULT = (lambda b: (set(b.split("*")[0].split("+")) - {""}, int(b.split("*")[1]) if "*" in b else 3))(
-    os.environ.get("ROTN_EXPR_BOOST", ""))
+# Groups split by "/" take a multiplier each (2026-12-15, CH21): "fear*2/surprise*5". Boosting fear with surprise
+# at one multiplier drew her surprise as her calm face (shown 0.00) on every fear-boosted epoch, so surprise needs
+# more weight than fear. A single group reads as before.
+BOOST = {e: (int(g.split("*")[1]) if "*" in g else 3)
+         for g in os.environ.get("ROTN_EXPR_BOOST", "").split("/") for e in g.split("*")[0].split("+") if e}
 READABLE = 80       # px: under this width a face is too small for the classifier to be trusted
 SURE = 0.50
 WORD = {"neutral": "neutral expression", "happy": "smiling", "sad": "sad expression", "angry": "angry expression",
@@ -170,7 +173,10 @@ for kind in ("body", "expr"):
     if kind in parts and any(src.glob("*.png")):
         if kind == "expr" and BOOST and any(boosted(p) for p in src.glob("*.png")):
             copy(src, f"{REPEATS[kind]}_{kind}", True, only=lambda p: not boosted(p))
-            copy(src, f"{REPEATS[kind] * MULT}_exprboost", True, only=boosted); count["boost"] = sorted(BOOST)
+            for m in sorted(set(BOOST.values())):
+                copy(src, f"{REPEATS[kind] * m}_exprboost{m if len(set(BOOST.values())) > 1 else ''}", True,
+                     only=lambda p, m=m: any(f"-expr-{e}-" in p.name for e, k in BOOST.items() if k == m))
+            count["boost"] = {e: BOOST[e] for e in sorted(BOOST)}
         else:
             copy(src, f"{REPEATS[kind]}_{kind}", True)      # an expression caption has no word to correct; its outfit's colour is named
 (out / "set2.json").write_text(json.dumps({"parts": parts, "folders": made, "truthful": TRUTH, "resting": resting,

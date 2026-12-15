@@ -58,3 +58,5 @@
 21 uc:1:10:250:1e-4:8:1:0:0:48:30:fear+surprise+tenderness*4 (queued 06:55 for the next free pod, ROTN_FL_SWEEP=7)
 21 uc started on flc 07:44:47 after sa ended rc 3
 21 va:1:10:250:1e-4:8:1:0:0:48:20:fear+surprise*4 (queued 09:02 for the next free pod, ROTN_FL_SWEEP=7)
+21 va:1:10:250:1e-4:8:1:0:0:48:20:fear*3/surprise*6 (replaces the equal-weight va, 10:47, ROTN_FL_SWEEP=7)
+21 vb:1:10:250:1e-4:8:1:0:0:48:30:fear*3/surprise*6 (queued 10:47 for the second free pod)
