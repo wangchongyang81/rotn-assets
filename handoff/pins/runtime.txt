@@ -1,0 +1,6 @@
+pod image: runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404
+python: 3.12.3
+torch: 2.8.0+cu128 (CUDA 12.8)
+GPU driver seen: 595.112.07 (RTX PRO 4500 Blackwell)
+sd-scripts: kohya-ss/sd-scripts 8f4ee8fc343b047965cd8976fca65c3a35b7593a (2025-03-21)
+LivePortrait: 9b294b3d0536135442ea73cb01e6cb3ca7029dd3 (2026-06-02)
