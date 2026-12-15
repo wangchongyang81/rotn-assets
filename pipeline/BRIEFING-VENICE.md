@@ -97,14 +97,17 @@ watermark, gate 0 passed, wardrobe true to the dossier (art-bible 13a–d) unles
 The locks were extended on 2026-12-10 and 11. Each character was retrained once on her face set
 plus a body set (about 24 whole figures in fitted, covering clothes) and an expression set (about
 16 close-ups of eight expressions). A retrained lock replaced the first only if it cleared the same
-face bars and the body, neck, age and expression checks. 21 characters are on a retrained lock and
-13 keep their first lock; `registry.json` and each `card.md` say which, and
-`pipeline/AUDIT-IDENTITY-2026-12-10.md` section 9 gives every number.
+face bars and the body, neck, age and expression checks. 21 characters got their full lock that way
+(`pipeline/AUDIT-IDENTITY-2026-12-10.md` section 9 gives every number).
 
 Retrained locks (21): 00, 01, 02, 03, 04, 05, 06, 10, 11, 13, 14, 17, 19, 20, 24, 26, 27, 28, 30,
 31, 33.
-First locks (13): 07, 08, 09, 12, 15, 16, 18, 21, 22, 23, 25, 29, 32. (16 and 32 passed the checks
-and were put back on their first locks by the owner because the retrain reads older.)
+
+Update 2026-12-15: the other 13 (07, 08, 09, 12, 15, 16, 18, 21, 22, 23, 25, 29, 32) kept their first
+locks until the full-lock push of 2026-12-13 to 15, which gave each of them a full lock (locked,
+accepted, five or more of the eight expressions held). All 34 are now on a full lock. The recipes,
+the backups and everything else of the close-out are in `handoff/HANDOFF-VENICE.md`, which is newer
+than this file wherever they differ. The first locks of the 13 are kept as `rotnNN-v1.safetensors`.
 
 ### 7.1 Body
 - Always name her build. Copy the build words from her `pos` line into every prompt that shows the

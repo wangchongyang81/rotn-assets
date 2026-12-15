@@ -1,5 +1,8 @@
 # Rotn anchor-lock handoff
 
+Newer: `HANDOFF-VENICE.md` (2026-12-15) is the close-out handoff. Since this export, the 13 `approved_legacy`
+characters below got full locks, and every character is on a full lock. Read that file first.
+
 Export of the anchor-lock and LoRA pipeline as it stood on 2026-12-11. State only: nothing here is new work.
 
 ## State
