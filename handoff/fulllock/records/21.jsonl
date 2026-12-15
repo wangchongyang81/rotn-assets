@@ -62,3 +62,6 @@
 {"stopped": "by the lead, 2026-12-15T10:39, ub in training on flj: equal fear and surprise weights failed surprise in ua and uc; replaced by va (fear*3/surprise*6)"}
 {"round15": "2026-12-15T10:39:48 flj start 21 va:1:10:250:1e-4:8:1:0:0:48:20:fear*3/surprise*6 with ROTN_FL_SWEEP=7; vb (FR 30) queued for flc after uc. Balance 16.10 dollars."}
 {"lead_read": "2026-12-15T11:32 va set confirmed (10_expr 14, 30_exprboost3 fear 5, 60_exprboost6 surprise 6), training at epoch 4. uc ended rc 3: best epoch joy, laughter, tenderness; epoch 6 added fear; surprise never. vb started on flc 10:44:26. Queued vc (fear*2/surprise*6, FR 20) for the next free pod. Balance 14.82 dollars."}
+{"lead_read": "2026-12-15T13:20 va (fear*3/surprise*6, FR 20) ended rc 3 holding joy, surprise: only epoch 7 of 8 passed the face bars; the heavy boost pulled her face at FR 20. vb (same boost, FR 30) verify is the best face yet: epochs 6, 7, 5, 4 and final pass, best mean 0.693 min 0.606 hero 0.556; its idcheck is running."}
+{"stopped": "by the lead, 2026-12-15T13:19, vc in training on flj: FR 20 with this boost loses the face (va); replaced by wa, the same weights at FR 30"}
+{"round16": "2026-12-15T13:19:11 flj start 21 wa:1:10:250:1e-4:8:1:0:0:48:30:fear*2/surprise*6; queued wb:1:10:250:1e-4:8:1:0:0:48:40:fear*3/surprise*6 for flc after vb. Balance 11.99 dollars."}
