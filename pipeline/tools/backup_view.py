@@ -17,7 +17,7 @@ for name in ("hub", "work", "models", "logs"):
         link.symlink_to(R / name)
 SKIP = ("models/.hf-cache/", "models/checkpoints/realvisxl-v4.0/", "models/checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors")
 def skip(rel):
-    return rel.startswith(SKIP) or ("/expression-vit2/checkpoint-" in rel) or rel.startswith("logs/cleanup/")
+    return rel.startswith(SKIP) or ("/expression-vit2/checkpoint-" in rel)
 out = []
 for name in ("hub", "work", "models", "logs"):
     for d, _, fs in os.walk(R / name):
