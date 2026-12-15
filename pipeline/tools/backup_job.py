@@ -4,8 +4,12 @@
 """Close-out backup, job side (task 44, 2026-12-15). Runs as a Hugging Face Job with the secrets HF_TOKEN and
 SRC (https://<fl-serve>-8000.proxy.runpod.net/<token>, the view backup_view.py builds). Reads the view's manifest
 and makes two repos match it:
-  hub/<path>                    -> wangchongyang81/rotn-anchors/<path>   (the mirror; base/ is kept as it is)
-  work/, models/, logs/<path>   -> wangchongyang81/rotn-backup/<path>    (private; created beforehand)
+  hub/<path>                         -> wangchongyang81/rotn-anchors/<path>  (the mirror; base/ is kept as it is)
+  work/30-* and after (30 to 33, _demo, _retired)
+                                     -> wangchongyang81/rotn-backup-2/<path>
+  logs/, models/, work/00 to 29      -> wangchongyang81/rotn-backup/<path>
+A Hub git repo holds at most 20,000 files (refused at 20,164 on 2026-12-15), so the backup is split by path
+at work/30; both are private and were created beforehand.
 Files the repo already holds with the same hash are skipped, so a second run only sends what changed. The rest
 is pulled in parts of at most PART_GB and PART_N files, every file checked against the manifest's sha256, then
 committed and deleted from the job's disk, so the job never holds more than one part. Last, each repo loses
@@ -14,7 +18,11 @@ import hashlib, os, pathlib, shutil, time, requests
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi
 SRC = os.environ["SRC"].rstrip("/"); PART_GB, PART_N = 6, 1500
-REPOS = {"hub": "wangchongyang81/rotn-anchors", "rest": "wangchongyang81/rotn-backup"}
+ROUTES = [("wangchongyang81/rotn-anchors", lambda p: p.startswith("hub/"), lambda p: p[4:]),
+          ("wangchongyang81/rotn-backup-2", lambda p: p >= "work/30", lambda p: p),
+          ("wangchongyang81/rotn-backup", lambda p: True, lambda p: p)]
+def route(p):
+    return next(r for r in ROUTES if r[1](p))
 api = HfApi(); tmp = pathlib.Path("/tmp/part")
 
 def get(path, **kw):
@@ -73,9 +81,8 @@ def same(f, m):
 
 want = get("manifest.json", timeout=300).json()
 print(f"manifest: {len(want)} files, {sum(m['size'] for m in want) / 2**30:.1f} GiB", flush=True)
-for key, repo in REPOS.items():
-    mine = [dict(m, dest=m["path"][4:] if key == "hub" else m["path"]) for m in want
-            if (m["path"].startswith("hub/")) == (key == "hub")]
+for repo, _, dest in ROUTES:
+    mine = [dict(m, dest=dest(m["path"])) for m in want if route(m["path"])[0] == repo]
     have = {f.path: f for f in api.list_repo_tree(repo, recursive=True) if hasattr(f, "size")}
     todo = [m for m in mine if not same(have.get(m["dest"]), m)]
     print(f"{repo}: {len(mine)} files, {len(todo)} to send ({sum(m['size'] for m in todo) / 2**30:.1f} GiB)", flush=True)
@@ -96,7 +103,7 @@ for key, repo in REPOS.items():
         print(f"  part {i}/{len(parts)}: {len(part)} files {gib:.2f} GiB, pull {t1 - t0:.0f} s, commit {time.time() - t1:.0f} s", flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
     keep = {m["dest"] for m in mine} | {".gitattributes"}
-    gone = sorted(p for p in set(have) - keep if not (key == "hub" and p.startswith("base/")))
+    gone = sorted(p for p in set(have) - keep if not (repo.endswith("rotn-anchors") and p.startswith("base/")))
     if gone:
         for j in range(0, len(gone), 1000):
             api.create_commit(repo_id=repo, repo_type="model", commit_message="Remove files the volume no longer holds",
