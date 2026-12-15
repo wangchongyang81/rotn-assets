@@ -67,7 +67,7 @@ volume and check both sha256 values match.
   workflows/                                       the pipeline scripts
   registry.json                                    every lock with its sha256
   ```
-- `rotn-backup`: the close-out backup (2.5): every lock version, the support models, pins,
+- `rotn-backup` and `rotn-backup-2`: the close-out backup (2.5): every lock version, the support models, pins,
   and the records needed to rerun any step.
 
 ### 2.3 A character's work folder (`work/NN-name/`)
@@ -100,26 +100,32 @@ done, done2, kept-v1     stage markers (first lock done, retrain closed, retrain
 - `rotn-content`: prose by slug (section 8).
 
 ### 2.5 Backups (close-out, 2026-12-15)
-Two private Hugging Face model repos (account wangchongyang81) hold everything needed to rebuild or
-rerun any step, made from one manifest of the volume (35,111 files, 97.2 GiB, each with its size,
-sha256 and git blob id):
+Three private Hugging Face model repos (account wangchongyang81) hold everything needed to rebuild or
+rerun any step, made from one manifest of the volume (35,014 files, 97.2 GiB, each with its size,
+sha256 and git blob id). A Hub repo holds at most 20,000 files, so the backup is split by path at
+`work/30`; every path in the two backup repos is the volume's path under `/workspace/rotn`.
 
-- `rotn-anchors`: a mirror of `hub/` (8,296 files, 19.3 GiB): the base checkpoint, every live lock,
-  anchor set, dataset, review sheet, delivery and card, `registry.json`, `workflows/`.
-- `rotn-backup`, laid out exactly as the volume:
-  - `work/` (25,297 files, 54.1 GiB): every character's working folder: all lock versions (live,
-    `-v1`, retrain epochs), datasets, body and expression sets, verify and idcheck records, every
-    full-lock lab's records and the installed labs whole, anchors and deliveries; `work/_retired/`
-    (5,319 files, 8.1 GiB) holds the versions superseded during the rollouts, which are no longer on
-    the volume.
-  - `models/` (284 files, 23.4 GiB): every model the pipeline loads: RealVisXL V5.0 as diffusers
-    folders (its single file is in `rotn-anchors/base/`), the fp16-fix VAE, CLIP, ControlNet,
-    InstantID, IP-Adapter, InsightFace, LivePortrait, the gate classifiers (age, NSFW,
-    expression) and the torch hub weights. Left out: `.hf-cache` (a download cache the scripts refill)
-    and the RealVisXL V4.0 checkpoint (no live step loads it; its hashes are in the pins).
-  - `logs/` (1,234 files, 0.4 GiB): run logs, the full-lock queue and per-character jsonl,
-    `logs/pins/` (the same pins as `handoff/pins/`), and `logs/cleanup/` (the file list of every
-    folder removed at close-out; see `handoff/cleanup-2026-12-15.md`).
+- `rotn-anchors` (8,297 files, 19.3 GiB): a mirror of `hub/`: the base checkpoint, every live lock,
+  anchor set, dataset, review sheet, delivery and card, `registry.json`, `workflows/`, this handoff
+  and `BRIEFING-VENICE.md`.
+- `rotn-backup` (19,286 files, 64.7 GiB): `logs/`, `models/` and `work/00-player` to `work/29-takshi`.
+- `rotn-backup-2` (7,431 files, 13.2 GiB): `work/30-vaishnavi` to `work/33-vasha`, `work/_demo` and
+  `work/_retired` (the versions superseded during the rollouts, 5,319 files, 8.1 GiB, no longer on
+  the volume).
+
+What the backup repos hold:
+  - `work/NN-name/`: every lock version (live, `-v1`, retrain epochs), datasets, body and expression
+    sets, verify and idcheck records, every full-lock lab's records and the installed labs whole,
+    anchors and deliveries.
+  - `models/` (23.4 GiB): every model the pipeline loads: RealVisXL V5.0 as diffusers folders (its
+    single file is in `rotn-anchors/base/`), the fp16-fix VAE, CLIP, ControlNet, InstantID,
+    IP-Adapter, InsightFace, LivePortrait, the gate classifiers (age, NSFW, expression) and the torch
+    hub weights. Left out: `.hf-cache` and the `.cache` folders of downloads (caches the scripts
+    refill; the Hub refuses `.cache` paths) and the RealVisXL V4.0 checkpoint (no live step loads it;
+    its hashes are in the pins).
+  - `logs/`: run logs, the full-lock queue and per-character jsonl, `logs/pins/` (the same pins as
+    `handoff/pins/`), and `logs/cleanup/` (the file list of every folder removed at close-out; see
+    `handoff/cleanup-2026-12-15.md`).
 - Not backed up: `venv/`, `venv-train/`, `sd-scripts/`, `vendor/` (rebuilt from the pins in
   `handoff/pins/`), and the volume's `rotn-assets/` copy (git is the source).
 
@@ -132,11 +138,14 @@ How it was made, and how to make it again after more work:
 2. Run `pipeline/tools/backup_job.py` as a Hugging Face Job (`uv`, cpu-basic, timeout 8h) with the
    secrets `HF_TOKEN` and `SRC=https://<pod id>-8000.proxy.runpod.net/<token>`. It sends only files
    whose hash the repo does not have yet, in parts of at most 6 GB and 1,500 files, checks every file
-   against its sha256, and removes from each repo what the volume no longer holds (`base/` excepted).
+   against its sha256, routes each path to its repo (`ROUTES`), and removes from each repo what the
+   volume no longer holds (`base/` excepted). A part the Hub refuses is split down to the files it
+   refuses, which are listed as SKIPPED at the end. When `rotn-backup` nears 20,000 files, move the
+   split point (or add a repo) in `ROUTES`.
 3. Remove `serve/<token>` and delete the pod. Never leave a view up.
 
 To restore a file: `hf download wangchongyang81/rotn-backup <path> --local-dir /workspace/rotn`
-(the paths are the volume's, so it lands where it was).
+(`rotn-backup-2` for `work/30` and after; the paths are the volume's, so it lands where it was).
 
 ## 3. Pins
 
