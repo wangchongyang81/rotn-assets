@@ -53,3 +53,4 @@
 21 rb:1:12:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*3
 21 sb:1:10:250:1e-4:8:1:0:0:48:30:anger+surprise+tenderness*3 sa:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*4
 21 ta:1:10:250:1e-4:8:1:0:0:48:20:sorrow+surprise+tenderness*3 tb:1:10:250:1e-4:8:1:0:0:48:25:sorrow+surprise+tenderness*3 (ROTN_FL_SWEEP=7)
+21 sa:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*4 (flc, ROTN_FL_SWEEP=7, 03:36)
