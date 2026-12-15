@@ -44,6 +44,27 @@ def pull(m):
             return
     raise SystemExit(f"{m['path']} does not match its manifest hash after three tries")
 
+skipped = []
+def commit(repo, files, msg, depth=0):
+    """Commits files; a part the Hub refuses is split in halves down to the single files it refuses, which are
+    skipped and listed at the end (2026-12-15: part 18 of rotn-backup was refused with BadRequestError)."""
+    ops = [CommitOperationAdd(path_in_repo=m["dest"], path_or_fileobj=str(tmp / m["path"])) for m in files]
+    err = None
+    for attempt in range(2 if depth else 3):
+        try:
+            api.create_commit(repo_id=repo, repo_type="model", operations=ops, commit_message=f"{msg} ({len(files)} files)")
+            return
+        except Exception as e:      # the Hub's message names the path or rule; it never holds the token
+            err = f"{type(e).__name__}: {str(e)[:400]}"
+            print(f"  commit refused ({len(files)} files): {err}", flush=True); time.sleep(5 if depth else 30 * (attempt + 1))
+    if len(files) == 1:
+        skipped.append((files[0]["dest"], err))
+        if len(skipped) > 40:     # a refusal of everything is not a few bad files: stop rather than crawl
+            raise SystemExit("more than 40 files refused; read the messages above")
+        return
+    half = len(files) // 2
+    commit(repo, files[:half], msg, depth + 1); commit(repo, files[half:], msg, depth + 1)
+
 def same(f, m):
     if f is None:
         return False
@@ -70,16 +91,7 @@ for key, repo in REPOS.items():
         with ThreadPoolExecutor(8) as pool:
             list(pool.map(pull, part))
         t1 = time.time()
-        ops = [CommitOperationAdd(path_in_repo=m["dest"], path_or_fileobj=str(tmp / m["path"])) for m in part]
-        for attempt in range(4):
-            try:
-                api.create_commit(repo_id=repo, repo_type="model", operations=ops,
-                                  commit_message=f"Back up part {i} of {len(parts)} ({len(part)} files)")
-                break
-            except Exception as e:      # a busy Hub answers 429 or 5xx; the uploaded blobs stay, so a retry is cheap
-                print(f"  commit retry {attempt + 1}: {type(e).__name__}", flush=True); time.sleep(60 * (attempt + 1))
-        else:
-            raise SystemExit(f"{repo}: part {i} would not commit")
+        commit(repo, part, f"Back up part {i} of {len(parts)}")
         gib = sum(m["size"] for m in part) / 2**30
         print(f"  part {i}/{len(parts)}: {len(part)} files {gib:.2f} GiB, pull {t1 - t0:.0f} s, commit {time.time() - t1:.0f} s", flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
@@ -90,4 +102,6 @@ for key, repo in REPOS.items():
             api.create_commit(repo_id=repo, repo_type="model", commit_message="Remove files the volume no longer holds",
                               operations=[CommitOperationDelete(path_in_repo=p) for p in gone[j:j + 1000]])
     print(f"{repo}: sent {len(todo)}, removed {len(gone)}", flush=True)
-print("backup done", flush=True)
+for path, err in skipped:
+    print(f"SKIPPED {path}: {err}", flush=True)
+print(f"backup done, {len(skipped)} skipped", flush=True)
