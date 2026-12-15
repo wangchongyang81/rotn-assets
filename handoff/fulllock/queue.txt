@@ -55,3 +55,4 @@
 21 ta:1:10:250:1e-4:8:1:0:0:48:20:sorrow+surprise+tenderness*3 tb:1:10:250:1e-4:8:1:0:0:48:25:sorrow+surprise+tenderness*3 (ROTN_FL_SWEEP=7)
 21 sa:1:10:250:1e-4:8:1:0:0:48:30:sorrow+surprise+tenderness*4 (flc, ROTN_FL_SWEEP=7, 03:36)
 21 ua:1:10:250:1e-4:8:1:0:0:48:20:fear+surprise+tenderness*3 ub:1:10:250:1e-4:8:1:0:0:48:30:fear+surprise+tenderness*3 (flj, ROTN_FL_SWEEP=7, 05:37; replaces tb)
+21 uc:1:10:250:1e-4:8:1:0:0:48:30:fear+surprise+tenderness*4 (queued 06:55 for the next free pod, ROTN_FL_SWEEP=7)
