@@ -97,6 +97,9 @@ for lora in sorted(cdir(c, *LORA).glob("lora-*.safetensors"), reverse=True):
            + (f" (small faces refined: cells {refined})" if refined else "")
            + (f" (small turned faces not scored: cells {turned})" if turned else ""))
 del pipe; torch.cuda.empty_cache()
+if not report["epochs"]:     # a kit pod's light pull carries only the live lock, not a training's epochs
+    sys.exit(f"no lora-*.safetensors epochs in {pathlib.Path(*LORA)}: verify.py tests a training's epochs "
+             "(on a kit pod: kit.sh pull <id> --full)")
 best = max(report["epochs"], key=lambda r: (locks(r), r["faces"] >= 9, r["hero_mean"]))
 report["best"] = best; report["dataset_faces"] = len(embs)
 report["locked"] = locks(best)
