@@ -20,7 +20,7 @@ for LFS files, the git blob id for the rest) and the model weights against hando
 Commands (run by kit.sh with the kit's own Python; HF_TOKEN in the environment):
   boot render|full          environment, models and code (render: about 15 GB; full: about 40 GB)
   pull <id>... [--full]     a character's work folder (light: no lab/, lora2/, candidates/, epochs, check images;
-                            lora/ keeps rotnNN and rotnNN-v1)
+                            lora/ keeps rotnNN and rotnNN-v1); refused while the pod has unpushed changes (--discard)
   push [-m message]         every new or changed file under work/, logs/ and hub/ since the pull
   status                    what was pulled and what push would send
   publish-code <repo-dir>   (a machine with a git checkout) git's pipeline/ to rotn-runtime/pipeline/
@@ -293,8 +293,18 @@ def fetch(prefixes, skip, keep, gone):
     return exp
 
 
-def pull(ids, full):
-    st = load_state(); gone = deleted_list()
+def pull(ids, full, discard=False):
+    st = load_state()
+    if st["files"] and not discard:
+        # A pull rewrites the pulled folders, logs/fulllock and hub/registry.json from the Hub, so unpushed work
+        # there would be lost without a word. Push first (or pull every character you need before working).
+        new, gone = changes(st)
+        if new or gone:
+            for rel in sorted(new)[:10] + sorted(gone)[:5]:
+                say(("  + " if rel in new else "  - ") + rel)
+            raise SystemExit(f"{len(new)} changed and {len(gone)} removed file(s) not pushed: push first, "
+                             "or pull --discard to drop them")
+    gone = deleted_list()
     for cid in ids:
         t = time.time(); slug = slug_of(cid); pre = f"work/{slug}"
         skip = [] if full else [f"{pre}/{p}" for p in LIGHT_SKIP] + [f"{pre}/lora/*"]
@@ -500,6 +510,7 @@ if __name__ == "__main__":
     sp = ap.add_subparsers(dest="cmd", required=True)
     b = sp.add_parser("boot"); b.add_argument("profile", choices=sorted(ENVS))
     p = sp.add_parser("pull"); p.add_argument("ids", nargs="+"); p.add_argument("--full", action="store_true")
+    p.add_argument("--discard", action="store_true", help="pull even though this pod has unpushed changes (they are lost)")
     u = sp.add_parser("push"); u.add_argument("-m", "--message", default="")
     sp.add_parser("status")
     c = sp.add_parser("publish-code"); c.add_argument("repo_dir")
@@ -507,6 +518,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if not os.environ.get("HF_TOKEN"):
         raise SystemExit("HF_TOKEN is not set (a RunPod secret: see HANDOFF-VENICE.md 6.1)")
-    {"boot": lambda: boot(a.profile), "pull": lambda: pull([i.zfill(2) for i in a.ids], a.full),
+    {"boot": lambda: boot(a.profile), "pull": lambda: pull([i.zfill(2) for i in a.ids], a.full, a.discard),
      "push": lambda: push(a.message), "status": status, "publish-code": lambda: publish_code(a.repo_dir),
      "publish-env": lambda: publish_env(a.name)}[a.cmd]()
