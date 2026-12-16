@@ -16,8 +16,9 @@ this file is newer.
 
 - 34 characters: CH00 the player, CH01 to CH33 the companions. Every one has a master anchor lock
   (an SDXL LoRA on RealVisXL V5.0) and an anchor set.
-- Every lock is a full identity lock: it passed the face bars and the body, neck, age and
-  expression checks, and holds at least five of the eight expressions.
+- Every lock was accepted as a full identity lock: it passed the face bars and the body, neck, age
+  and expression checks, holding at least five of the eight expressions when it was checked (see
+  the re-measure below for the 21 retrained locks under today's check).
   - 21 got there with the identity-extension retrain (2026-12-10 and 11): 00, 01, 02, 03, 04, 05,
     06, 10, 11, 13, 14, 17, 19, 20, 24, 26, 27, 28, 30, 31, 33.
   - 13 got there in the full-lock push (2026-12-13 to 15): 07, 08, 09, 12, 15, 16, 18, 21, 22, 23,
