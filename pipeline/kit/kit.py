@@ -29,6 +29,7 @@ import argparse, fnmatch, hashlib, json, os, pathlib, shutil, subprocess, sys, t
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import HfApi, snapshot_download, hf_hub_download, CommitOperationAdd, CommitOperationDelete
 from huggingface_hub.hf_api import RepoFolder
+from huggingface_hub.errors import EntryNotFoundError
 
 O = "wangchongyang81"
 RUNTIME, ANCHORS, WORK = f"{O}/rotn-runtime", f"{O}/rotn-anchors", f"{O}/rotn-work"
@@ -240,10 +241,12 @@ def tree_dirs(repo, prefix):
 
 
 def deleted_list():
+    """Work paths removed since the backups. Only a missing file means none: any other failure stops the kit,
+    because push rewrites this list from what it read and must not drop earlier removals."""
     try:
         return set(pathlib.Path(hf_hub_download(WORK, "kit/deleted.txt", local_dir=KIT / "dl",
                                                 force_download=True)).read_text().split())
-    except Exception:
+    except EntryNotFoundError:
         return set()
 
 
