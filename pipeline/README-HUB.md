@@ -19,4 +19,5 @@ workflows/                    the pipeline that made this (scripts, configs)
 registry.json
 ```
 
-The same tree lives on the RunPod EU-RO-1 volume `rotn-vol` at `/workspace/rotn/hub/`.
+A pod booted with the kit (`pipeline/kit/`) holds the pulled characters of this tree at `/workspace/rotn/hub/`; `kit.sh push` sends
+changes back. (Until 2026-12-16 the whole tree lived on the RunPod volume `rotn-vol`, now retired.)

@@ -1,5 +1,10 @@
 # PODS
 
+Superseded (2026-12-16): the volume `rotn-vol` this runbook mounts was retired, and the ComfyUI era it
+describes ended before the identity pipeline. The pod recipe is `handoff/HANDOFF-VENICE.md` section 6.1
+(the kit, no volume). The volume's old files are archived in the Hugging Face repo `rotn-legacy`. Kept
+for the record only.
+
 Bring-up runbook. Fastest correct path first, long form after.
 Region EU-RO-1 only. RTX 4090 @ $0.89/hr. One pod, one name, `PODNAME`.
 

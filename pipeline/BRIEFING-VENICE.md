@@ -6,7 +6,7 @@ use them.
 
 ## 1. What is here
 
-| Thing | Hugging Face (`wangchongyang81/rotn-anchors`, private) | RunPod EU-RO-1 volume `rotn-vol` |
+| Thing | Hugging Face (`wangchongyang81/rotn-anchors`, private) | On a pod booted with the kit (no volume since 2026-12-16) |
 |---|---|---|
 | Base checkpoint (RealVisXL V5.0, SDXL, openrail++) | `base/RealVisXL_V5.0_fp16.safetensors` | `/workspace/rotn/models/checkpoints/realvisxl-v5.0/` |
 | Master anchor lock per character (identity LoRA) | `characters/NN-name/lora/rotnNN.safetensors` | `/workspace/rotn/hub/characters/NN-name/lora/` |
@@ -16,9 +16,12 @@ use them.
 | Index of every lock with hashes | `registry.json` | `/workspace/rotn/hub/registry.json` |
 | The scripts that made all of it | `workflows/` | `/workspace/rotn/rotn-assets/pipeline/` |
 
-`NN` is the companion number (01–33); `00` is the player. The volume's `hub/` folder is a byte-for-byte
-mirror of the HF repo. Working files (candidates, every epoch, logs) stay on the volume under
-`/workspace/rotn/work/` and `/workspace/rotn/logs/`.
+`NN` is the companion number (01–33); `00` is the player. The RunPod volume was retired on 2026-12-16:
+a pod now boots with the kit (`pipeline/kit/`, HANDOFF-VENICE.md 6.1), which fetches the models, the
+environments and the characters you pull into the same `/workspace/rotn` paths. A pod's `hub/` holds the
+characters pulled (from rotn-anchors); working files (candidates, every epoch, logs) are under
+`/workspace/rotn/work/` and `/workspace/rotn/logs/`, and `kit.sh push` sends them to the Hub
+(`rotn-work`, and `hub/` to rotn-anchors) before the pod is deleted.
 
 ## 2. Hard rules (no exceptions)
 
