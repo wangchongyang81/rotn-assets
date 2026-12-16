@@ -1,15 +1,16 @@
 # /// script
 # dependencies = ["huggingface_hub>=1.0", "requests"]
 # ///
-"""rotn-runtime's first fill (2026-12-16), job side. Runs as a Hugging Face Job with the secrets HF_TOKEN and
+"""Files from a pod with no token to a Hub repo (2026-12-16): rotn-runtime's first fill, rotn-legacy, late backup
+files. REPO names the repo (default rotn-runtime). Runs as a Hugging Face Job with the secrets HF_TOKEN and
 SRC (https://<pod>-8000.proxy.runpod.net/<token>, a view of the files on the volume). Reads SRC/MANIFEST
-(lines "sha256 size path"), pulls each file, checks its sha256, and commits them to wangchongyang81/rotn-runtime
+(lines "sha256 size path"), pulls each file, checks its sha256, and commits them to REPO
 at the same paths; files already on the Hub with that hash are skipped. Under pipeline/ the repo ends up holding
 exactly the manifest's files. Later code goes up with `kit.py publish-code` and environments with
 `kit.py publish-env`; this job is only needed while the files sit on a pod with no token."""
 import hashlib, os, pathlib, time, requests
 from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi
-SRC = os.environ["SRC"].rstrip("/"); REPO = "wangchongyang81/rotn-runtime"; tmp = pathlib.Path("/tmp/rt")
+SRC = os.environ["SRC"].rstrip("/"); REPO = os.environ.get("REPO", "wangchongyang81/rotn-runtime"); tmp = pathlib.Path("/tmp/rt")
 api = HfApi()
 
 def get(path):
@@ -48,9 +49,10 @@ for sha, size, path in man:
     ops.append(CommitOperationAdd(path, str(data_path)))
     print(f"ok {path} {size}", flush=True)
 names = {p for _, _, p in man}
-ops += [CommitOperationDelete(p) for p in have if p.startswith("pipeline/") and p not in names]
+if REPO.endswith("/rotn-runtime"):                # the code mirror holds exactly the manifest's pipeline/
+    ops += [CommitOperationDelete(p) for p in have if p.startswith("pipeline/") and p not in names]
 if ops:
-    api.create_commit(REPO, operations=ops, commit_message="rotn-runtime: environments and pipeline from the volume")
+    api.create_commit(REPO, operations=ops, commit_message=os.environ.get("MSG", "files from the volume (runtime_job.py)"))
 print(f"committed {len(ops)} operation(s); {len(man)} files in the manifest", flush=True)
 after = {}                                       # read back: every file on the Hub with the manifest's hash
 for f in api.list_repo_tree(REPO, recursive=True):

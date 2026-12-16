@@ -160,17 +160,25 @@ def boot(profile):
                 os.replace(src, dst)
             b = tree(ANCHORS, "base")[f"base/{dst.name}"]; exp[f"models/{BASE_FILE}"] = b
         got = check(ROOT, exp)
-        pin = pins(); n = 0
+        # Every fetched weight must match its pin. The pins were written before the close-out cleanup, which
+        # removed RealVisXL V4.0 and the expression-vit2 training checkpoints (handoff/cleanup-2026-12-15.md):
+        # those pins name files the backup does not hold, and are listed, not fetched.
+        pin = pins(); n = 0; retired = []
         for path, want in pin.items():
             if path in got:
                 n += 1
                 if got[path] != want:
                     raise SystemExit(f"{path} differs from handoff/pins/models.sha256")
-            elif any(path.startswith(f"models/{m}/") for m in MODELS[profile]) and "realvisxl-v4.0" not in path \
+            elif any(path.startswith(f"models/{m}/") for m in MODELS[profile]) \
                     and (profile == "full" or not path.endswith(pathlib.Path(BASE_FILE).name)):
-                raise SystemExit(f"{path} is pinned but was not fetched")
+                retired.append(path)
+        unexpected = [p for p in retired if "realvisxl-v4.0" not in p and "/checkpoint-" not in p]
+        if unexpected:
+            raise SystemExit(f"pinned but not in the backup: {unexpected[:5]}")
         report["steps"]["models"] = round(time.time() - t); report["models_files"] = len(got); report["pinned_ok"] = n
-        say(f"models: {len(got)} files hash-checked, {n} against the pins, in {time.time() - t:.0f}s")
+        report["pins_retired_at_closeout"] = len(retired)
+        say(f"models: {len(got)} files hash-checked, {n} against the pins ({len(retired)} pins name files retired "
+            f"at close-out), in {time.time() - t:.0f}s")
 
     def code_part():
         t = time.time(); dst = ROOT / "rotn-assets"
