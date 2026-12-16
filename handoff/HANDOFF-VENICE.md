@@ -30,8 +30,9 @@ this file is newer.
   1 to 4 expressions fewer than at acceptance (the locks themselves are byte-identical to the registry):
   13 still hold five or more (00, 01, 03, 06, 11, 14, 17, 19, 20, 24, 28, 30, 33); eight hold fewer:
   02 (4), 04 (4), 05 (3), 10 (4), 13 (2), 26 (4), 27 (4), 31 (3). The 13 full-lock characters were
-  measured under today's check when installed. Whether to run full-lock rounds (4.3) for the eight is
-  the owner's decision; until then treat their weaker expressions as prompt-led, not lock-led.
+  measured under today's check when installed. Owner's ruling, 2026-12-16: no more full-lock rounds,
+  for these eight or any lock. The locks stand as they are; treat the eight's weaker expressions as
+  prompt-led, not lock-led, and do not retrain to chase them.
 - Every companion's ages read 24 or more (the art bible's floor); the player is 25.
 - Clothed game portraits drawn from the live lock are linked for every companion (section 7).
   The player's class portraits are linked too.
@@ -243,6 +244,8 @@ captions, the hero, body at 6 repeats, expressions at 5); `train.sh` stage 2 int
 if both pass; otherwise `kept-v1` names why and the first lock stands.
 
 ### 4.3 Full lock (the 13, `tools/fulllock/`)
+Kept as the record of how the 13 were made. The owner ruled on 2026-12-16 that no more full-lock rounds run.
+
 A variant is one line, `name:BR:ER:HR:lr:epochs:save_every:fit[:keep[:expr_n[:face_repeats[:boost]]]]`:
 
 - BR, ER, HR: repeats of the body set, the expression set and the hero.
