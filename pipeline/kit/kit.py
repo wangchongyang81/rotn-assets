@@ -19,7 +19,8 @@ for LFS files, the git blob id for the rest) and the model weights against hando
 
 Commands (run by kit.sh with the kit's own Python; HF_TOKEN in the environment):
   boot render|full          environment, models and code (render: about 15 GB; full: about 40 GB)
-  pull <id>... [--full]     a character's work folder (light: no lab/, lora2/, candidates/, epochs, check images)
+  pull <id>... [--full]     a character's work folder (light: no lab/, lora2/, candidates/, epochs, check images;
+                            lora/ keeps rotnNN and rotnNN-v1)
   push [-m message]         every new or changed file under work/, logs/ and hub/ since the pull
   status                    what was pulled and what push would send
   publish-code <repo-dir>   (a machine with a git checkout) git's pipeline/ to rotn-runtime/pipeline/
@@ -294,7 +295,9 @@ def pull(ids, full):
     for cid in ids:
         t = time.time(); slug = slug_of(cid); pre = f"work/{slug}"
         skip = [] if full else [f"{pre}/{p}" for p in LIGHT_SKIP] + [f"{pre}/lora/*"]
-        keep = {f"{pre}/lora/rotn{cid}.safetensors"}
+        # The live lock and, where a retrain replaced it, the first lock: idcheck reads -v1 to tell a retrained lock
+        # from a first one (stage.live_is_v1), so without it a light pull would apply the first-lock rule.
+        keep = {f"{pre}/lora/rotn{cid}.safetensors", f"{pre}/lora/rotn{cid}-v1.safetensors"}
         exp = fetch([pre], skip, keep, gone)
         exp.update(fetch(["logs/fulllock"], [], set(), gone))
         exp.update({p: v for p, v in fetch_files([f"logs/{cid}.log"]).items()})
