@@ -1,4 +1,8 @@
-# Handoff to Venice: the rotn identity pipeline (2026-12-15)
+# Handoff to Venice: the rotn identity pipeline (2026-12-15, no-volume update 2026-12-16)
+
+2026-12-16: the network volume is gone. Hugging Face holds everything and a pod fetches what it needs
+with the kit (`pipeline/kit/`). Sections 2, 3 and 6 say how; every recipe and check in sections 4 and 5
+runs unchanged, at the same paths. The test of every protocol on the kit is `handoff/kit-2026-12-16.md`.
 
 The lead (Claude) is closing the lock work. This is everything you need to run the pipeline yourself:
 where every file is, how each lock was made, the checks a lock and an image must pass, the
@@ -19,6 +23,14 @@ this file is newer.
   - 13 got there in the full-lock push (2026-12-13 to 15): 07, 08, 09, 12, 15, 16, 18, 21, 22, 23,
     25, 29, 32. Their recipes are in section 4.3. Their first locks are kept beside the live lock
     as `rotnNN-v1.safetensors`.
+- Re-measured 2026-12-16 (`handoff/expr-live-2026-12-16.json`): the 21 retrained locks were accepted
+  on 2026-12-10 and 11, before the cast-wide negative-prompt fix of 2026-12-12 (6f08610) changed the
+  expression check's draws. Run again under today's check on an RTX PRO 4500, every one of the 21 reads
+  1 to 4 expressions fewer than at acceptance (the locks themselves are byte-identical to the registry):
+  13 still hold five or more (00, 01, 03, 06, 11, 14, 17, 19, 20, 24, 28, 30, 33); eight hold fewer:
+  02 (4), 04 (4), 05 (3), 10 (4), 13 (2), 26 (4), 27 (4), 31 (3). The 13 full-lock characters were
+  measured under today's check when installed. Whether to run full-lock rounds (4.3) for the eight is
+  the owner's decision; until then treat their weaker expressions as prompt-led, not lock-led.
 - Every companion's ages read 24 or more (the art bible's floor); the player is 25.
 - Clothed game portraits drawn from the live lock are linked for every companion (section 7).
   The player's class portraits are linked too.
@@ -28,47 +40,63 @@ this file is newer.
 
 ## 2. Where everything is
 
-### 2.1 RunPod network volume
-Volume `39dhm3ia6u` (`rotn-vol`, EU-RO-1), mounted at `/workspace` on any pod in EU-RO-1.
-The root is `/workspace/rotn`:
+### 2.1 No volume: Hugging Face is the store, pods are disposable (since 2026-12-16)
+The network volume `rotn-vol` (39dhm3ia6u, EU-RO-1) was retired on 2026-12-16. Nothing lives on a pod between
+jobs. A pod fetches what its job needs from Hugging Face into `/workspace/rotn` (the same paths the scripts
+always used, so no script changed), works there, and pushes what it made back before it is deleted. The tool
+that does this is the kit, `pipeline/kit/` (kit.sh and kit.py); section 6.1 is the recipe.
+
+On a booted pod, `/workspace/rotn` looks exactly as the volume did:
 
 ```
 models/          every model the pipeline loads (section 3 lists them with hashes)
-  checkpoints/realvisxl-v5.0/RealVisXL_V5.0_fp16.safetensors   the base checkpoint
-  vae-fp16-fix/  clip/  gate/  controlnet/  instantid/  ...     support models
-  .hf-cache/     HF_HOME for the scripts (set HF_HOME to it)
-venv/            Python for every script except training (torch 2.8, diffusers, insightface, ...)
-venv-train/      Python for kohya sd-scripts (training only)
-sd-scripts/      kohya-ss sd-scripts, pinned (section 3)
-vendor/          LivePortrait and other vendored code
-rotn-assets/     a copy of the rotn-assets repo's pipeline (no .git; git is the source of truth)
-  pipeline/scripts/          every pipeline step (run.sh, train.sh, verify.py, idcheck.py, anchors.py, ...)
-  pipeline/tools/fulllock/   the full-lock workflow (fulllock.sh, fl_queue.sh)
-  pipeline/config/           characters.json (every character's words), variations.json
-work/NN-name/    one folder per character, the working record (2.3)
-hub/             the export tree, a mirror of the Hugging Face repo rotn-anchors (2.2)
-logs/            run logs; logs/fulllock/ holds the full-lock queue, pods.log and per-character jsonl
-serve/           files staged for download through the serve pod (empty between transfers)
+  checkpoints/realvisxl-v5.0/   the base checkpoint as diffusers fp16 folders (the single file: full profile only)
+  vae-fp16-fix/  clip/  gate/  insightface/  torch/            render profile
+  controlnet/  instantid/  ipadapter/  liveportrait/           full profile adds these
+  .hf-cache/     HF_HOME for the scripts (full profile; set HF_HOME to it)
+venv/            Python for every script except training (torch 2.8 from the image, diffusers, insightface, ...)
+venv-train/      Python for kohya sd-scripts (full profile)
+sd-scripts/      kohya-ss sd-scripts, pinned (full profile)
+vendor/          LivePortrait and other vendored code (full profile)
+rotn-assets/pipeline/   git's pipeline/ at the commit in rotn-runtime pipeline/KIT-COMMIT
+work/NN-name/    the characters pulled for this job (2.3)
+hub/             those characters' hub folders and registry.json (a slice of rotn-anchors)
+logs/            logs/fulllock/ and logs/NN.log of the characters pulled, plus what this pod writes
+.kit/            the kit's state (what was pulled, with hashes) and boot.json
 ```
 
-The volume has no git. When you change a script, change it in git first, then copy it to the
-volume and check both sha256 values match.
+Two profiles:
+- `render`: venv and the models for rendering and checking (portraits, anchors, verify.py, idcheck.py,
+  gate 0, export.py). About 15 GB; boots in about 2 to 3 minutes.
+- `full`: everything, for training and building sets (train.sh, stage2.sh, fulllock.sh, idset.py,
+  instantid.py, dataset.py, LivePortrait). About 40 GB.
 
 ### 2.2 Hugging Face (private, account wangchongyang81)
-- `rotn-anchors`: the record of the locks, a byte-for-byte mirror of the volume's `hub/`:
+- `rotn-anchors`: the record of the locks (the hub). The kit pushes `hub/` here; export.py still writes it.
   ```
   base/RealVisXL_V5.0_fp16.safetensors
   characters/NN-name/lora/rotnNN.safetensors       the live master anchor lock (trigger rotnNN)
   characters/NN-name/anchors/                      hero, face x3, body x3, evening or class portraits
   characters/NN-name/dataset/                      training images and captions
+  characters/NN-name/idset/                        body and expression sets
   characters/NN-name/review/                       contact sheets
   characters/NN-name/deliver/                      game-ready files by slug path
   characters/NN-name/report.json, card.md          lock scores; how to prompt her
   workflows/                                       the pipeline scripts
   registry.json                                    every lock with its sha256
   ```
-- `rotn-backup` and `rotn-backup-2`: the close-out backup (2.5): every lock version, the support models, pins,
-  and the records needed to rerun any step.
+- `rotn-runtime`: what a pod needs to run. `env/venv.tar.zst`, `env/venv-train.tar.zst`,
+  `env/vendor.tar.zst`, `env/sd-scripts.tar.zst`, `env/hf-cache.tar.zst` (packed from the volume, so
+  the environments are byte for byte the ones every lock was made with) with `env/SHA256SUMS`, and
+  `pipeline/` (git's pipeline/ at the commit in `pipeline/KIT-COMMIT`).
+- `rotn-backup` and `rotn-backup-2`: the close-out backup of the volume (2.5). Frozen: nothing writes to
+  them any more; the kit reads models and work from them.
+- `rotn-work`: everything made after the volume, by the volume's paths (`work/...`, `logs/...`), and
+  `kit/deleted.txt` (work paths removed since). It overlays the backups: a pull reads a file from the
+  backup repo that holds its path, then rotn-work's copy replaces it, and a path in deleted.txt is removed.
+- `rotn-legacy`: the volume's files outside `/workspace/rotn` (the pre-pipeline ComfyUI era, 5,301 files)
+  as a split zstd tar with a per-file sha256 list. Its README says how to restore. The volume's
+  `.hf_token` and `.civitai` were deliberately not archived.
 
 ### 2.3 A character's work folder (`work/NN-name/`)
 ```
@@ -89,6 +117,13 @@ train-logs/, review/     training logs and contact sheets
 done, done2, kept-v1     stage markers (first lock done, retrain closed, retrain not taken and why)
 ```
 
+`kit.sh pull NN` fetches a light folder: everything above except `lab/`, `lora2/`, `candidates/`,
+`train-logs/`, the images in `verify*/` and any epoch in `lora/` (it keeps `rotnNN.safetensors` and, where a
+retrain replaced the first lock, `rotnNN-v1.safetensors`, which idcheck needs to pick its rule). That is
+enough for portraits, anchors, verify.py, idcheck.py (live mode) and export.py (CH02: 843 files,
+0.4 GB, under a minute). `kit.sh pull NN --full` fetches the whole folder, for training, full-lock
+rounds and anything that reads a lab or an earlier epoch.
+
 ### 2.4 Git
 - `rotn-assets` (branch `claude/great-edison-t5igty`): `pipeline/` (scripts, tools, config,
   audits, this briefing's companion `BRIEFING-VENICE.md`), `handoff/` (state exports, full-lock
@@ -98,6 +133,11 @@ done, done2, kept-v1     stage markers (first lock done, retrain closed, retrain
   `src/game/assets.ts`, portrait lists `src/game/lock-portraits.ts`, requests
   `docs/continuity/REQUESTS.md`.
 - `rotn-content`: prose by slug (section 8).
+
+Git is the source of truth for code. To change a script: commit and push it in rotn-assets, then from
+any machine with a checkout of that commit run `kit.sh publish-code /path/to/rotn-assets` (it refuses
+uncommitted changes and records the commit in rotn-runtime `pipeline/KIT-COMMIT`). Every later boot
+gets it. A pod that is already up gets it with `kit.sh boot render` again (only changed files move).
 
 ### 2.5 Backups (close-out, 2026-12-15)
 Three private Hugging Face model repos (account wangchongyang81) hold everything needed to rebuild or
@@ -126,26 +166,22 @@ What the backup repos hold:
   - `logs/`: run logs, the full-lock queue and per-character jsonl, `logs/pins/` (the same pins as
     `handoff/pins/`), and `logs/cleanup/` (the file list of every folder removed at close-out; see
     `handoff/cleanup-2026-12-15.md`).
-- Not backed up: `venv/`, `venv-train/`, `sd-scripts/`, `vendor/` (rebuilt from the pins in
-  `handoff/pins/`), and the volume's `rotn-assets/` copy (git is the source).
+- Not in the backup repos: `venv/`, `venv-train/`, `sd-scripts/`, `vendor/` and `models/.hf-cache` (since
+  2026-12-16 they are in `rotn-runtime` `env/`, packed from the volume as they were), and the volume's
+  `rotn-assets/` copy (git is the source; rotn-runtime `pipeline/` is git's).
 
-How it was made, and how to make it again after more work:
-1. On a small CPU pod with the volume (`python:3.12-slim`, port 8000 over HTTP, start command
-   `cd /workspace/rotn/serve && exec python3 -m http.server 8000`), run
-   `ROTN_VIEW_TOKEN=<random> python3 /workspace/rotn/rotn-assets/pipeline/tools/backup_view.py`.
-   It links `hub`, `work`, `models` and `logs` under `serve/<token>/` and writes the manifest
-   (about 10 minutes for 97 GiB).
-2. Run `pipeline/tools/backup_job.py` as a Hugging Face Job (`uv`, cpu-basic, timeout 8h) with the
-   secrets `HF_TOKEN` and `SRC=https://<pod id>-8000.proxy.runpod.net/<token>`. It sends only files
-   whose hash the repo does not have yet, in parts of at most 6 GB and 1,500 files, checks every file
-   against its sha256, routes each path to its repo (`ROUTES`), and removes from each repo what the
-   volume no longer holds (`base/` excepted). A part the Hub refuses is split down to the files it
-   refuses, which are listed as SKIPPED at the end. When `rotn-backup` nears 20,000 files, move the
-   split point (or add a repo) in `ROUTES`.
-3. Remove `serve/<token>` and delete the pod. Never leave a view up.
+Since 2026-12-16 there is no volume to back up: every pod pushes its new work to `rotn-work` (and
+`hub/` to `rotn-anchors`) before it is deleted, so the Hub is always the whole record. The close-out
+tools `pipeline/tools/backup_view.py` and `backup_job.py` and the serve pod (`scripts/serve.py`) are
+kept for the record only; they read a volume.
 
-To restore a file: `hf download wangchongyang81/rotn-backup <path> --local-dir /workspace/rotn`
-(`rotn-backup-2` for `work/30` and after; the paths are the volume's, so it lands where it was).
+To restore a file by hand: the newest copy is in `rotn-work` if it is there, else in `rotn-backup`
+(`rotn-backup-2` for `work/30` and after); a path listed in `rotn-work` `kit/deleted.txt` was removed
+on purpose. The kit's pull does this for you. Paths are the volume's, so
+`hf download wangchongyang81/<repo> <path> --local-dir /workspace/rotn` lands a file where it was.
+
+When `rotn-work` nears 20,000 files (the push warns), make `rotn-work-2` and route by path in kit.py
+the way `backup_of` does.
 
 ## 3. Pins
 
@@ -157,8 +193,18 @@ To restore a file: `hf download wangchongyang81/rotn-backup <path> --local-dir /
   LoRA weight, training recipe, set bars).
 - Python packages of both venvs, the sd-scripts commit, every model file's sha256 and the pod
   image: `handoff/pins/` (written at close-out from the volume; the same files are in `rotn-backup`).
-- Pod image: `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`. GPU used: RTX PRO 4500 Blackwell
-  (32 GB) at 0.72 dollars an hour; any 24 GB or larger card runs every step.
+- Pod image: `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404` (python 3.12.3, torch 2.8.0+cu128). The
+  venvs use the image's torch, so this image is required: kit.sh refuses any other. GPU used: RTX PRO
+  4500 Blackwell (32 GB) at 0.72 dollars an hour; any 24 GB or larger card runs every step (the kit was
+  proved on an RTX PRO 4000 Blackwell, 24 GB).
+- The kit enforces the pins on every boot: each model file fetched must equal its line in
+  `handoff/pins/models.sha256`, every file is checked against the Hub's own hash, and each env tarball
+  against `env/SHA256SUMS`. Seven pins name files removed at close-out (the RealVisXL V4.0 checkpoint and
+  the expression classifier's training checkpoints, `checkpoint-*`): boot lists them as retired and
+  fails on any other pin with no file.
+- onnxruntime's CUDA provider has never loaded on this image (it wants libcublasLt 13): InsightFace
+  and NudeNet run on the CPU, as they did for every lock. The red `libcublasLt.so.13` lines in a log are
+  that, not a fault.
 
 ## 4. Recipes
 
@@ -270,17 +316,70 @@ under `anchors/v-bond-<HHMM>/`, and note the pick in `anchors.json`.
 
 ## 6. The workflow that ran it (optimised)
 
-### 6.1 Pods
-- Create: image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, SECURE cloud, data centre
-  EU-RO-1, 40 GB container disk, one RTX PRO 4500 Blackwell, network volume `39dhm3ia6u` at
-  `/workspace`. Nothing to install: the venvs and models are on the volume. Exec can answer 409 for
-  about 30 seconds after create.
-- A small CPU pod running `scripts/serve.py` over `serve/` is how files leave the volume (the
-  Hugging Face job and the lead's downloads read it through the RunPod proxy, with a token in the
-  path). Stage files there with a `SHA256SUMS`, check the sums after download, and empty it after.
-- `PODS.md` (repo root) has the longer setup notes.
+### 6.1 Pods (no volume, since 2026-12-16)
+Create (RunPod console or API):
+- Image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404` (required: section 3).
+- SECURE cloud (the pod holds a token that can write to the repos; keep it off community hosts).
+- Any data centre with stock: there is no volume to tie a pod to one. One 24 GB or larger GPU: RTX PRO
+  4000 Blackwell (24 GB, 0.57 dollars an hour) for portraits and other renders; RTX PRO 4500 Blackwell
+  (32 GB, 0.72) for training rounds and for any check that decides something, as the locks were made.
+- Container disk: 60 GB for render, 120 GB for full with training (sets, epochs and labs live there).
+- No network volume. Environment variable `HF_TOKEN` = `{{ RUNPOD_SECRET_hf_token }}` (the RunPod secret
+  `hf_token`: a fine-grained Hugging Face token with read and write on rotn-runtime, rotn-work,
+  rotn-anchors, rotn-backup, rotn-backup-2 and rotn-legacy). Never type the token itself anywhere.
+- Exec can answer 409 for about 30 seconds after create.
+
+The loop on the pod (exec or the web terminal):
+
+```
+curl -fsSL -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/wangchongyang81/rotn-runtime/resolve/main/pipeline/kit/kit.sh -o /root/kit.sh
+bash /root/kit.sh boot render            # or: boot full (training, sets, LivePortrait, InstantID)
+K=/workspace/rotn/rotn-assets/pipeline/kit/kit.sh
+bash $K pull 02                          # light; add --full for training or anything reading lab/ or lora2/
+...run the step exactly as on the volume (sections 4 and 5)...
+bash $K status                           # what push would send
+bash $K push -m "02: bond portrait redrawn"
+```
+
+Pull every character the job needs at the start (`pull 02 03`), or push before pulling more: a pull
+rewrites the pulled folders, `logs/fulllock` and `hub/registry.json` from the Hub, so it refuses while the
+pod has unpushed changes (`pull --discard` drops them on purpose).
+
+Then delete the pod. Push before deleting: a pod's disk is gone with it, and nothing it made exists
+anywhere else until push says so. Push sends every new or changed file under `work/`, `logs/` and `hub/`
+since the pull (hashes, not dates), merges the pod's rows of `hub/registry.json` into the Hub's current
+one, mirrors a hub folder export.py rebuilt (files it dropped are removed from rotn-anchors), and records
+removed work files in rotn-work `kit/deleted.txt`. Run `status` after push: it should say nothing to push.
+
+Boot checks every file it fetches (section 3), smoke-tests the environment (imports, CUDA; in full also
+kohya's train_util with venv-train) and writes `.kit/boot.json`. A failed check stops the boot: do not
+work around it, find which file moved.
+
+Several pods at once: each pod has its own disk, so there is no shared queue, HALT file or lock between
+them. Give each pod different characters. Two pods must never work on the same character at the same
+time: the second push would overwrite the first. Registry rows of different characters merge.
+
+Times measured in EU-RO-1 on 2026-12-16 (the full record is `handoff/kit-2026-12-16.md`):
+- `boot render` from an empty disk: 39 s. `boot full`: 2 minutes from empty. Booting again after a code
+  change: 14 s.
+- `pull NN` light: about 45 s (0.6 GB). `pull NN --full`: about 3 minutes (1.6 GB for 21).
+- A lock portrait: under a minute; a bond portrait: up to 7 minutes (neckline tries). idcheck live: 3 minutes.
+- Training: 1.18 s a step on the RTX PRO 4000; a full-lock round as in 6.2 on the RTX PRO 4500.
+
+Which card: the RTX PRO 4500 Blackwell reproduces the volume's records exactly (CH21's lock test, every
+cell identical). Another card draws slightly different pictures (single scores move by up to 0.06), so make
+any decision that sits near a bar (a lock test, an idcheck that decides an install) on an RTX PRO 4500.
+Portraits and other renders are fine on the cheaper 4000.
+
+Working from Singapore: the pod pulls from Hugging Face's CDN, so where you sit does not change boot
+time; it only changes the web terminal's lag. Pick the data centre by GPU stock and price. Files you
+want to look at (portraits, sheets) are faster to fetch from the Hub (rotn-anchors or rotn-work) than
+from the pod.
 
 ### 6.2 The queue
+Boot full and `pull NN --full` for every character the pod will run first. The queue, its lock and
+HALT now live on the pod's own disk, so they coordinate only the drivers on that pod.
+
 One driver per GPU pod, `fl_queue.sh <tag>`, takes lines (`<id> <variant> [<variant> ...]`) from
 `logs/fulllock/queue.txt` under `flock queue.lock` and runs `fulllock.sh` on them:
 
@@ -290,11 +389,12 @@ ROTN_FL_SWEEP=7 nohup setsid bash /workspace/rotn/rotn-assets/pipeline/tools/ful
 ```
 
 - Keep the queue one line ahead of the pods: a driver with an empty queue idles at full price.
-- Two pods may run variants of the same character. The first to install wins; the guard in
-  fulllock.sh halts the other (rc 7, `logs/fulllock/HALT`) when her lock changes under it.
-  Clear HALT after checking no other lock moved.
+- One character per pod. (On the volume two pods could share a character and the guard settled it;
+  with no shared disk they cannot see each other.) The guard in fulllock.sh still halts a driver
+  (rc 7, `logs/fulllock/HALT`) when a lock changes under it on the same pod. Clear HALT after checking
+  no other lock moved.
 - Training runs on the pod's own disk (`/root/fl`, linked into `lab/`); `settle` copies the records
-  (and the installed lock) back to the volume and drops the epochs. Read an epoch you want before
+  (and the installed lock) back into `work/` and drops the epochs. Read an epoch you want before
   its variant ends, or run with `ROTN_FL_SWEEP=7`.
 - To stop a pod's work, run the kill set in an exec call of its own (a call whose command line
   contains the fl_queue.sh path kills itself):
@@ -302,13 +402,15 @@ ROTN_FL_SWEEP=7 nohup setsid bash /workspace/rotn/rotn-assets/pipeline/tools/ful
   then append a `{"stopped": ...}` row to the character's jsonl and a line to `pods.log`.
 - Logs: `logs/fulllock/pods.log` (read with `tr -d '\000'`), `<id>.jsonl` (one row per check),
   `<id>.log`, `<id>.END` (written when a character finishes).
+- When a character ends (`<id>.END`), `kit.sh push -m "<id>: full-lock round"` at once; a pod that
+  dies before a push loses the round.
 - Times on one RTX PRO 4500: a variant trains in about 1 h 50 min (8 epochs), each idcheck about
   12 minutes; a whole round with a sweep of 5 epochs about 3 h.
 
 ### 6.3 Records
 After every step the lead copies the result rows into `handoff/fulllock/records/NN.jsonl` in git
-with a `lead_read` row saying what was learned, and pushes. Do the same: the volume's logs are
-not backed up between close-outs.
+with a `lead_read` row saying what was learned, and pushes. Do the same: git holds the reading, the
+Hub (after `kit.sh push`) holds the files.
 
 ## 7. Portraits in the game
 

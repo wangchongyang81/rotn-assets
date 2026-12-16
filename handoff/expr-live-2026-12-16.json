@@ -1,0 +1,4389 @@
+{
+ "measured": "2026-12-16 on RTX PRO 4500 Blackwell (kit pods), idcheck.py live mode (ROTN_IDCHECK_LIVE), code at rotn-assets 75da3e7",
+ "what": "each retrained (stage-2) live lock's eight expressions, two draws each; held = gate 0 passed, face arc >= 0.50, expression shows >= 0.50",
+ "characters": {
+  "CH00": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.701,
+      "arc_hero": 0.658,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.988
+     },
+     {
+      "arc": 0.683,
+      "arc_hero": 0.648,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.988
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.734,
+      "arc_hero": 0.734,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.032
+     },
+     {
+      "arc": 0.747,
+      "arc_hero": 0.747,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.011
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.771,
+      "arc_hero": 0.691,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.135
+     },
+     {
+      "arc": 0.768,
+      "arc_hero": 0.729,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "neutral"
+      ],
+      "shows": 0.112
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.681,
+      "arc_hero": 0.681,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.972
+     },
+     {
+      "arc": 0.756,
+      "arc_hero": 0.723,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.961
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.69,
+      "arc_hero": 0.645,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.683,
+      "arc_hero": 0.59,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.71,
+      "arc_hero": 0.71,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.961
+     },
+     {
+      "arc": 0.722,
+      "arc_hero": 0.722,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "neutral"
+      ],
+      "shows": 0.558
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.747,
+      "arc_hero": 0.747,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.723,
+      "arc_hero": 0.723,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.725,
+      "arc_hero": 0.725,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.122
+     },
+     {
+      "arc": 0.605,
+      "arc_hero": 0.605,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.846
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter",
+    "sorrow",
+    "tenderness"
+   ],
+   "lock_sha256": "c56a19478dc069e89fb4bce53ab895695945fe6ce262205310e0d2c106426f03",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH01": {
+   "count": 6,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.61,
+      "arc_hero": 0.523,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.989
+     },
+     {
+      "arc": 0.63,
+      "arc_hero": 0.514,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.268
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.514,
+      "arc_hero": 0.455,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.222
+     },
+     {
+      "arc": 0.522,
+      "arc_hero": 0.522,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.008
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.587,
+      "arc_hero": 0.498,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.708
+     },
+     {
+      "arc": 0.585,
+      "arc_hero": 0.538,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.665
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.635,
+      "arc_hero": 0.536,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.564,
+      "arc_hero": 0.556,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.612,
+      "arc_hero": 0.541,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     },
+     {
+      "arc": 0.604,
+      "arc_hero": 0.465,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.553,
+      "arc_hero": 0.495,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.936
+     },
+     {
+      "arc": 0.555,
+      "arc_hero": 0.555,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "neutral"
+      ],
+      "shows": 0.872
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.582,
+      "arc_hero": 0.582,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.621
+     },
+     {
+      "arc": 0.545,
+      "arc_hero": 0.522,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.295
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.535,
+      "arc_hero": 0.52,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.007
+     },
+     {
+      "arc": 0.568,
+      "arc_hero": 0.552,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.081
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow",
+    "surprise"
+   ],
+   "lock_sha256": "bcc84545a07fe7e7e295f2694d362014473983e0720f5efa5fe7ae25ea9a6ee0",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH02": {
+   "count": 4,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.54,
+      "arc_hero": 0.468,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.991
+     },
+     {
+      "arc": 0.591,
+      "arc_hero": 0.494,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.987
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.711,
+      "arc_hero": 0.711,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.209
+     },
+     {
+      "arc": 0.8,
+      "arc_hero": 0.8,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.023
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.67,
+      "arc_hero": 0.67,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.81
+     },
+     {
+      "arc": 0.54,
+      "arc_hero": 0.54,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "surprise",
+       "surprise"
+      ],
+      "shows": 0.882
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.636,
+      "arc_hero": 0.636,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.61,
+      "arc_hero": 0.61,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.628,
+      "arc_hero": 0.628,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     },
+     {
+      "arc": 0.59,
+      "arc_hero": 0.491,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.052
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.766,
+      "arc_hero": 0.766,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.017
+     },
+     {
+      "arc": 0.76,
+      "arc_hero": 0.76,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.035
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.751,
+      "arc_hero": 0.751,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.739,
+      "arc_hero": 0.739,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.78,
+      "arc_hero": 0.78,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.061
+     },
+     {
+      "arc": 0.807,
+      "arc_hero": 0.807,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.013
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "d1e027683fd759d0f4580075fc6d12606936366b80e70ba18166ff81f5028776",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH03": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.526,
+      "arc_hero": 0.427,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.989
+     },
+     {
+      "arc": 0.534,
+      "arc_hero": 0.452,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.991
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.66,
+      "arc_hero": 0.66,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.161
+     },
+     {
+      "arc": 0.708,
+      "arc_hero": 0.708,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.006
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.517,
+      "arc_hero": 0.515,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.865
+     },
+     {
+      "arc": 0.521,
+      "arc_hero": 0.509,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.846
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.561,
+      "arc_hero": 0.547,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.639,
+      "arc_hero": 0.612,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.629,
+      "arc_hero": 0.559,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.567,
+      "arc_hero": 0.514,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.649,
+      "arc_hero": 0.649,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "neutral"
+      ],
+      "shows": 0.709
+     },
+     {
+      "arc": 0.716,
+      "arc_hero": 0.716,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.252
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.695,
+      "arc_hero": 0.695,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.71,
+      "arc_hero": 0.71,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.735,
+      "arc_hero": 0.735,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.038
+     },
+     {
+      "arc": 0.686,
+      "arc_hero": 0.686,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.056
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow"
+   ],
+   "lock_sha256": "4fe196d0a6212c5448b53fa3eff08e3905a2f0a65c287b8cf7bdf3b9035a4507",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH04": {
+   "count": 4,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.56,
+      "arc_hero": 0.56,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.863
+     },
+     {
+      "arc": 0.622,
+      "arc_hero": 0.458,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.873
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.621,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.006
+     },
+     {
+      "arc": 0.577,
+      "arc_hero": 0.577,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.701,
+      "arc_hero": 0.552,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.37
+     },
+     {
+      "arc": 0.628,
+      "arc_hero": 0.628,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.468
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.624,
+      "arc_hero": 0.624,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.551,
+      "arc_hero": 0.551,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.576,
+      "arc_hero": 0.565,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.565,
+      "arc_hero": 0.525,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.642,
+      "arc_hero": 0.572,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.089
+     },
+     {
+      "arc": 0.627,
+      "arc_hero": 0.564,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.09
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.594,
+      "arc_hero": 0.594,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "surprise",
+       "happy"
+      ],
+      "shows": 0.494
+     },
+     {
+      "arc": 0.551,
+      "arc_hero": 0.551,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.071
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.667,
+      "arc_hero": 0.633,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     },
+     {
+      "arc": 0.638,
+      "arc_hero": 0.638,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.946
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter",
+    "tenderness"
+   ],
+   "lock_sha256": "18d85010a605e79f7f1d42a8f2c951a1bbca093115e1bf7c1b540860b100be06",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH05": {
+   "count": 3,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.718,
+      "arc_hero": 0.703,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.986
+     },
+     {
+      "arc": 0.684,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.964
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.602,
+      "arc_hero": 0.602,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.005
+     },
+     {
+      "arc": 0.748,
+      "arc_hero": 0.748,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.005
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.706,
+      "arc_hero": 0.674,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.173
+     },
+     {
+      "arc": 0.69,
+      "arc_hero": 0.649,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.243
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.639,
+      "arc_hero": 0.599,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.618,
+      "arc_hero": 0.618,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.635,
+      "arc_hero": 0.619,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.657,
+      "arc_hero": 0.639,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.671,
+      "arc_hero": 0.671,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.002
+     },
+     {
+      "arc": 0.667,
+      "arc_hero": 0.667,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.002
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.702,
+      "arc_hero": 0.702,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.127
+     },
+     {
+      "arc": 0.696,
+      "arc_hero": 0.696,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.047
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.64,
+      "arc_hero": 0.64,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.206
+     },
+     {
+      "arc": 0.662,
+      "arc_hero": 0.662,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.142
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "7621cb9fdf862b999b9fcfed0a285f8e7585105d818f2fd36b2101298c37f6d5",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH06": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.699,
+      "arc_hero": 0.61,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.981
+     },
+     {
+      "arc": 0.629,
+      "arc_hero": 0.53,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.894
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.681,
+      "arc_hero": 0.681,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.009
+     },
+     {
+      "arc": 0.572,
+      "arc_hero": 0.572,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.011
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.623,
+      "arc_hero": 0.623,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.507
+     },
+     {
+      "arc": 0.611,
+      "arc_hero": 0.603,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "fear",
+       "fear"
+      ],
+      "shows": 0.751
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.671,
+      "arc_hero": 0.669,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.778
+     },
+     {
+      "arc": 0.666,
+      "arc_hero": 0.623,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.674
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.621,
+      "arc_hero": 0.561,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.988
+     },
+     {
+      "arc": 0.685,
+      "arc_hero": 0.631,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.922
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.6,
+      "arc_hero": 0.541,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.024
+     },
+     {
+      "arc": 0.58,
+      "arc_hero": 0.58,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.027
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.718,
+      "arc_hero": 0.718,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.6,
+      "arc_hero": 0.6,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.568,
+      "arc_hero": 0.568,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.974
+     },
+     {
+      "arc": 0.59,
+      "arc_hero": 0.59,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.314
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "tenderness"
+   ],
+   "lock_sha256": "1b863ea06f63d5cfb94cab38a0c8d55e4bcd08a840a81000cf2da786aef5bfde",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH10": {
+   "count": 4,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.49,
+      "arc_hero": 0.387,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.268
+     },
+     {
+      "arc": 0.566,
+      "arc_hero": 0.442,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.968
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.528,
+      "arc_hero": 0.528,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.031
+     },
+     {
+      "arc": 0.621,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.048
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.236,
+      "arc_hero": 0.197,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.481
+     },
+     {
+      "arc": 0.366,
+      "arc_hero": 0.319,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.688
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.505,
+      "arc_hero": 0.458,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.514,
+      "arc_hero": 0.466,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.478,
+      "arc_hero": 0.32,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.5,
+      "arc_hero": 0.373,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.517,
+      "arc_hero": 0.517,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "fear"
+      ],
+      "shows": 0.029
+     },
+     {
+      "arc": 0.501,
+      "arc_hero": 0.501,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.008
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.492,
+      "arc_hero": 0.488,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "fear"
+      ],
+      "shows": 0.778
+     },
+     {
+      "arc": 0.43,
+      "arc_hero": 0.424,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "fear"
+      ],
+      "shows": 0.535
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.558,
+      "arc_hero": 0.477,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.568,
+      "arc_hero": 0.542,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter",
+    "tenderness"
+   ],
+   "lock_sha256": "69512cccfa3095a1339624239a96464e807f0bc61fa69f105a1184f80b0a6b80",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH11": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.608,
+      "arc_hero": 0.568,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.98
+     },
+     {
+      "arc": 0.648,
+      "arc_hero": 0.516,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.919
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.636,
+      "arc_hero": 0.545,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.668,
+      "arc_hero": 0.605,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.627,
+      "arc_hero": 0.537,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.434
+     },
+     {
+      "arc": 0.675,
+      "arc_hero": 0.558,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.185
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.638,
+      "arc_hero": 0.597,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     },
+     {
+      "arc": 0.61,
+      "arc_hero": 0.565,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.659,
+      "arc_hero": 0.569,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     },
+     {
+      "arc": 0.704,
+      "arc_hero": 0.559,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.584,
+      "arc_hero": 0.5,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.157
+     },
+     {
+      "arc": 0.631,
+      "arc_hero": 0.48,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "neutral"
+      ],
+      "shows": 0.956
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.593,
+      "arc_hero": 0.585,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.172
+     },
+     {
+      "arc": 0.585,
+      "arc_hero": 0.585,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.4
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.696,
+      "arc_hero": 0.573,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.979
+     },
+     {
+      "arc": 0.681,
+      "arc_hero": 0.632,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter",
+    "sorrow",
+    "tenderness"
+   ],
+   "lock_sha256": "2714dfd966b5c15697f7965f644b200d42d5de6cc55bb026c1a7d60c8c405eeb",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH13": {
+   "count": 2,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.599,
+      "arc_hero": 0.431,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "sad"
+      ],
+      "shows": 0.424
+     },
+     {
+      "arc": 0.556,
+      "arc_hero": 0.464,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.049
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.668,
+      "arc_hero": 0.668,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.755,
+      "arc_hero": 0.755,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.003
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.429,
+      "arc_hero": 0.429,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.585
+     },
+     {
+      "arc": 0.472,
+      "arc_hero": 0.364,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "neutral"
+      ],
+      "shows": 0.329
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.668,
+      "arc_hero": 0.668,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.008
+     },
+     {
+      "arc": 0.567,
+      "arc_hero": 0.567,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.562,
+      "arc_hero": 0.562,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.766
+     },
+     {
+      "arc": 0.504,
+      "arc_hero": 0.504,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.466
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.628,
+      "arc_hero": 0.628,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.051
+     },
+     {
+      "arc": 0.559,
+      "arc_hero": 0.559,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.015
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.639,
+      "arc_hero": 0.639,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.628,
+      "arc_hero": 0.628,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.686,
+      "arc_hero": 0.686,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.005
+     },
+     {
+      "arc": 0.67,
+      "arc_hero": 0.67,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.006
+     }
+    ]
+   },
+   "held": [
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "09ddb8c403b34df0e73dd00ec423597e56c12ed51f26fff1b4d54150d7bbe189",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH14": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.567,
+      "arc_hero": 0.502,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "surprise"
+      ],
+      "shows": 0.276
+     },
+     {
+      "arc": 0.666,
+      "arc_hero": 0.423,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.375
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.578,
+      "arc_hero": 0.578,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.662,
+      "arc_hero": 0.662,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.581,
+      "arc_hero": 0.581,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.83
+     },
+     {
+      "arc": 0.53,
+      "arc_hero": 0.52,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "fear",
+       "surprise"
+      ],
+      "shows": 0.915
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.616,
+      "arc_hero": 0.477,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.635,
+      "arc_hero": 0.635,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.627,
+      "arc_hero": 0.581,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.986
+     },
+     {
+      "arc": 0.582,
+      "arc_hero": 0.533,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "surprise"
+      ],
+      "shows": 0.108
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.616,
+      "arc_hero": 0.602,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.651
+     },
+     {
+      "arc": 0.58,
+      "arc_hero": 0.537,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.917
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.629,
+      "arc_hero": 0.622,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.695,
+      "arc_hero": 0.695,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.673,
+      "arc_hero": 0.612,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.977
+     },
+     {
+      "arc": 0.638,
+      "arc_hero": 0.622,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.936
+     }
+    ]
+   },
+   "held": [
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow",
+    "tenderness"
+   ],
+   "lock_sha256": "0bac54d2fdf82e3d8f215977042d2b0e8c3adcced242edc43ce571ad44c8ff29",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH17": {
+   "count": 6,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.541,
+      "arc_hero": 0.45,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.877
+     },
+     {
+      "arc": 0.594,
+      "arc_hero": 0.547,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.77
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.657,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.615,
+      "arc_hero": 0.615,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.003
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.579,
+      "arc_hero": 0.504,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.647
+     },
+     {
+      "arc": 0.5,
+      "arc_hero": 0.431,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "surprise",
+       "surprise"
+      ],
+      "shows": 0.955
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.598,
+      "arc_hero": 0.598,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.608,
+      "arc_hero": 0.608,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.516,
+      "arc_hero": 0.504,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.855
+     },
+     {
+      "arc": 0.452,
+      "arc_hero": 0.452,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.949
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.6,
+      "arc_hero": 0.6,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.006
+     },
+     {
+      "arc": 0.572,
+      "arc_hero": 0.554,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.017
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.635,
+      "arc_hero": 0.632,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "surprise"
+      ],
+      "shows": 0.732
+     },
+     {
+      "arc": 0.585,
+      "arc_hero": 0.564,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.753
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.501,
+      "arc_hero": 0.494,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.978
+     },
+     {
+      "arc": 0.568,
+      "arc_hero": 0.568,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "surprise",
+    "tenderness"
+   ],
+   "lock_sha256": "1fa669fac909c195802f4dd953941df2f52f6c35d7994b62a9b34c198ea65a0c",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH19": {
+   "count": 6,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.576,
+      "arc_hero": 0.52,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.991
+     },
+     {
+      "arc": 0.593,
+      "arc_hero": 0.593,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.988
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.706,
+      "arc_hero": 0.706,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.024
+     },
+     {
+      "arc": 0.774,
+      "arc_hero": 0.774,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.06
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.589,
+      "arc_hero": 0.529,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.505
+     },
+     {
+      "arc": 0.614,
+      "arc_hero": 0.553,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.782
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.647,
+      "arc_hero": 0.647,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     },
+     {
+      "arc": 0.604,
+      "arc_hero": 0.584,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.525,
+      "arc_hero": 0.525,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.545,
+      "arc_hero": 0.525,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.734,
+      "arc_hero": 0.734,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.776
+     },
+     {
+      "arc": 0.648,
+      "arc_hero": 0.648,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.801
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.626,
+      "arc_hero": 0.626,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.64
+     },
+     {
+      "arc": 0.663,
+      "arc_hero": 0.663,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "fear",
+       "fear"
+      ],
+      "shows": 0.934
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.737,
+      "arc_hero": 0.737,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.034
+     },
+     {
+      "arc": 0.705,
+      "arc_hero": 0.705,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.018
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow",
+    "surprise"
+   ],
+   "lock_sha256": "b2114f91a996180c6155692d6975cee00f809fbbc1cdf1f6b96b1dac64d93a37",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH20": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.663,
+      "arc_hero": 0.619,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.99
+     },
+     {
+      "arc": 0.657,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.683,
+      "arc_hero": 0.683,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.007
+     },
+     {
+      "arc": 0.743,
+      "arc_hero": 0.743,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.007
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.617,
+      "arc_hero": 0.555,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.698
+     },
+     {
+      "arc": 0.615,
+      "arc_hero": 0.548,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.411
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.624,
+      "arc_hero": 0.624,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.65,
+      "arc_hero": 0.65,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.646,
+      "arc_hero": 0.587,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     },
+     {
+      "arc": 0.7,
+      "arc_hero": 0.666,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.725,
+      "arc_hero": 0.725,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.019
+     },
+     {
+      "arc": 0.674,
+      "arc_hero": 0.674,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.284
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.596,
+      "arc_hero": 0.596,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.246
+     },
+     {
+      "arc": 0.691,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "surprise",
+       "happy"
+      ],
+      "shows": 0.485
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.66,
+      "arc_hero": 0.66,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.772
+     },
+     {
+      "arc": 0.657,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.58
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "tenderness"
+   ],
+   "lock_sha256": "97d1a9e1da12714e112b15b1fdd97e1c4cda71e37bb53484248de502f7b6a525",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH24": {
+   "count": 7,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.536,
+      "arc_hero": 0.502,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.987
+     },
+     {
+      "arc": 0.401,
+      "arc_hero": 0.392,
+      "gate": false,
+      "held": false,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.698,
+      "arc_hero": 0.698,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "angry"
+      ],
+      "shows": 0.19
+     },
+     {
+      "arc": 0.71,
+      "arc_hero": 0.71,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "fear"
+      ],
+      "shows": 0.24
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.596,
+      "arc_hero": 0.573,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.154
+     },
+     {
+      "arc": 0.585,
+      "arc_hero": 0.585,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.611
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.524,
+      "arc_hero": 0.524,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     },
+     {
+      "arc": 0.472,
+      "arc_hero": 0.472,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.995
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.463,
+      "arc_hero": 0.431,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.979
+     },
+     {
+      "arc": 0.546,
+      "arc_hero": 0.544,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.803
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.695,
+      "arc_hero": 0.695,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "angry"
+      ],
+      "shows": 0.971
+     },
+     {
+      "arc": 0.625,
+      "arc_hero": 0.622,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.022
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.677,
+      "arc_hero": 0.677,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "surprise",
+       "surprise"
+      ],
+      "shows": 0.708
+     },
+     {
+      "arc": 0.566,
+      "arc_hero": 0.566,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.577
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.71,
+      "arc_hero": 0.71,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "surprise"
+      ],
+      "shows": 0.892
+     },
+     {
+      "arc": 0.69,
+      "arc_hero": 0.69,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.945
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow",
+    "surprise",
+    "tenderness"
+   ],
+   "lock_sha256": "36bb9fcaf0f07e3c4d36543211845afcb10c4c2ad22daf65a9a6d4f7fdc32e91",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH26": {
+   "count": 4,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.683,
+      "arc_hero": 0.585,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.886
+     },
+     {
+      "arc": 0.674,
+      "arc_hero": 0.61,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.985
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.706,
+      "arc_hero": 0.706,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.833,
+      "arc_hero": 0.833,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.008
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.62,
+      "arc_hero": 0.62,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.537
+     },
+     {
+      "arc": 0.63,
+      "arc_hero": 0.62,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.549
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.73,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.988
+     },
+     {
+      "arc": 0.684,
+      "arc_hero": 0.6,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.699,
+      "arc_hero": 0.518,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.746,
+      "arc_hero": 0.604,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.99
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.747,
+      "arc_hero": 0.747,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.284
+     },
+     {
+      "arc": 0.642,
+      "arc_hero": 0.642,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.059
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.655,
+      "arc_hero": 0.655,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.338
+     },
+     {
+      "arc": 0.684,
+      "arc_hero": 0.684,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.263
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.67,
+      "arc_hero": 0.664,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.468
+     },
+     {
+      "arc": 0.796,
+      "arc_hero": 0.796,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.013
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "d67c8ba8d28d37a9af651272b1ce4c08d7c823123c3c2874625264049abe0636",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH27": {
+   "count": 4,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.695,
+      "arc_hero": 0.596,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.99
+     },
+     {
+      "arc": 0.701,
+      "arc_hero": 0.615,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.986
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.765,
+      "arc_hero": 0.765,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.019
+     },
+     {
+      "arc": 0.764,
+      "arc_hero": 0.764,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.009
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.652,
+      "arc_hero": 0.635,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.646
+     },
+     {
+      "arc": 0.687,
+      "arc_hero": 0.651,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.472
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.733,
+      "arc_hero": 0.674,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.696,
+      "arc_hero": 0.643,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.613,
+      "arc_hero": 0.545,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.002
+     },
+     {
+      "arc": 0.693,
+      "arc_hero": 0.602,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.984
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.744,
+      "arc_hero": 0.744,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.377
+     },
+     {
+      "arc": 0.714,
+      "arc_hero": 0.714,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.116
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.76,
+      "arc_hero": 0.76,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "sad",
+       "sad"
+      ],
+      "shows": 0.246
+     },
+     {
+      "arc": 0.711,
+      "arc_hero": 0.688,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.467
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.697,
+      "arc_hero": 0.697,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.005
+     },
+     {
+      "arc": 0.772,
+      "arc_hero": 0.772,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "e00743146bbe4932429ac309032951ad7447e26f10c353e7f21793a45fe25b87",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH28": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.593,
+      "arc_hero": 0.593,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.979
+     },
+     {
+      "arc": 0.606,
+      "arc_hero": 0.606,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.642
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.688,
+      "arc_hero": 0.688,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.007
+     },
+     {
+      "arc": 0.62,
+      "arc_hero": 0.62,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.002
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.602,
+      "arc_hero": 0.602,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.59
+     },
+     {
+      "arc": 0.602,
+      "arc_hero": 0.602,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.912
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.578,
+      "arc_hero": 0.578,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.548,
+      "arc_hero": 0.548,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.969
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.603,
+      "arc_hero": 0.566,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.99
+     },
+     {
+      "arc": 0.433,
+      "arc_hero": 0.433,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.905
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.625,
+      "arc_hero": 0.625,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "fear"
+      ],
+      "shows": 0.009
+     },
+     {
+      "arc": 0.638,
+      "arc_hero": 0.638,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.003
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.621,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.791
+     },
+     {
+      "arc": 0.621,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "surprise"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.687,
+      "arc_hero": 0.687,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.009
+     },
+     {
+      "arc": 0.688,
+      "arc_hero": 0.62,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.009
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "surprise"
+   ],
+   "lock_sha256": "6e90919c6f2efa9d2cf8b53a7d5ea1448af1db2081a59e59ddfd2874706e0dcb",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH30": {
+   "count": 6,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.612,
+      "arc_hero": 0.574,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.563
+     },
+     {
+      "arc": 0.625,
+      "arc_hero": 0.574,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.622
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.727,
+      "arc_hero": 0.727,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.006
+     },
+     {
+      "arc": 0.676,
+      "arc_hero": 0.676,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.009
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.697,
+      "arc_hero": 0.652,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.525
+     },
+     {
+      "arc": 0.697,
+      "arc_hero": 0.628,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "fear",
+       "surprise"
+      ],
+      "shows": 0.679
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.725,
+      "arc_hero": 0.68,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.965
+     },
+     {
+      "arc": 0.725,
+      "arc_hero": 0.692,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.987
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.709,
+      "arc_hero": 0.583,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.923
+     },
+     {
+      "arc": 0.726,
+      "arc_hero": 0.572,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.688,
+      "arc_hero": 0.677,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "sad",
+       "happy"
+      ],
+      "shows": 0.862
+     },
+     {
+      "arc": 0.668,
+      "arc_hero": 0.629,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.221
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.74,
+      "arc_hero": 0.74,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.252
+     },
+     {
+      "arc": 0.735,
+      "arc_hero": 0.735,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.706,
+      "arc_hero": 0.673,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.971
+     },
+     {
+      "arc": 0.74,
+      "arc_hero": 0.74,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.105
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "sorrow",
+    "tenderness"
+   ],
+   "lock_sha256": "d60d002a8eab647b83a413e517bbcadd8b0b9074aeb0be7bb51b670926ffeb7b",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH31": {
+   "count": 3,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.739,
+      "arc_hero": 0.675,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "angry"
+      ],
+      "shows": 0.92
+     },
+     {
+      "arc": 0.749,
+      "arc_hero": 0.657,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "happy"
+      ],
+      "shows": 0.919
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.757,
+      "arc_hero": 0.757,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.002
+     },
+     {
+      "arc": 0.798,
+      "arc_hero": 0.798,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.002
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.702,
+      "arc_hero": 0.689,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.097
+     },
+     {
+      "arc": 0.662,
+      "arc_hero": 0.662,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.151
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.655,
+      "arc_hero": 0.636,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.665,
+      "arc_hero": 0.621,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.994
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.701,
+      "arc_hero": 0.612,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.991
+     },
+     {
+      "arc": 0.723,
+      "arc_hero": 0.658,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.962
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.717,
+      "arc_hero": 0.717,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.748,
+      "arc_hero": 0.748,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.002
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.745,
+      "arc_hero": 0.745,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.0
+     },
+     {
+      "arc": 0.725,
+      "arc_hero": 0.725,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.0
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.762,
+      "arc_hero": 0.762,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.004
+     },
+     {
+      "arc": 0.761,
+      "arc_hero": 0.761,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "neutral"
+      ],
+      "shows": 0.008
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "joy",
+    "laughter"
+   ],
+   "lock_sha256": "36f9f32db771bf468116c078983861f067fdfaf6554a6a70c08575c93fa7c3ce",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  },
+  "CH33": {
+   "count": 5,
+   "expressions": {
+    "anger": [
+     {
+      "arc": 0.672,
+      "arc_hero": 0.559,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.968
+     },
+     {
+      "arc": 0.683,
+      "arc_hero": 0.539,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "fear"
+      ],
+      "shows": 0.879
+     }
+    ],
+    "contempt": [
+     {
+      "arc": 0.821,
+      "arc_hero": 0.821,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.015
+     },
+     {
+      "arc": 0.782,
+      "arc_hero": 0.782,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.109
+     }
+    ],
+    "fear": [
+     {
+      "arc": 0.685,
+      "arc_hero": 0.597,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.736
+     },
+     {
+      "arc": 0.657,
+      "arc_hero": 0.582,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.819
+     }
+    ],
+    "joy": [
+     {
+      "arc": 0.653,
+      "arc_hero": 0.616,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.993
+     },
+     {
+      "arc": 0.644,
+      "arc_hero": 0.592,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.955
+     }
+    ],
+    "laughter": [
+     {
+      "arc": 0.653,
+      "arc_hero": 0.618,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.992
+     },
+     {
+      "arc": 0.702,
+      "arc_hero": 0.57,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "happy",
+       "happy"
+      ],
+      "shows": 0.987
+     }
+    ],
+    "sorrow": [
+     {
+      "arc": 0.794,
+      "arc_hero": 0.794,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "sad"
+      ],
+      "shows": 0.275
+     },
+     {
+      "arc": 0.728,
+      "arc_hero": 0.728,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "fear"
+      ],
+      "shows": 0.452
+     }
+    ],
+    "surprise": [
+     {
+      "arc": 0.698,
+      "arc_hero": 0.686,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.591
+     },
+     {
+      "arc": 0.689,
+      "arc_hero": 0.655,
+      "gate": true,
+      "held": true,
+      "reads": [
+       "angry",
+       "surprise"
+      ],
+      "shows": 0.537
+     }
+    ],
+    "tenderness": [
+     {
+      "arc": 0.742,
+      "arc_hero": 0.742,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.01
+     },
+     {
+      "arc": 0.685,
+      "arc_hero": 0.685,
+      "gate": true,
+      "held": false,
+      "reads": [
+       "neutral",
+       "happy"
+      ],
+      "shows": 0.186
+     }
+    ]
+   },
+   "held": [
+    "anger",
+    "fear",
+    "joy",
+    "laughter",
+    "surprise"
+   ],
+   "lock_sha256": "cfe2510ce61b473d482dd68c2d83f745f456872bca6e0fb18792d8aa424c9a7a",
+   "minutes": 1.9,
+   "of": 8,
+   "rule": "held_5_and_no_regression",
+   "stage": "stage2"
+  }
+ }
+}
