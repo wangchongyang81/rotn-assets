@@ -1,8 +1,8 @@
 name: mirror-hf
+# Manual only: its target, the Hugging Face repo rotn-pilot, no longer exists (the files live on
+# GitHub, and the lock work moved to rotn-anchors, rotn-runtime and rotn-legacy). Point R in
+# tools/mirror_hf.sh at a live repo before running it again.
 on:
-  push:
-    branches: [main]
-    paths: ['art/**', 'docs/**', 'tools/runpod/**', '.github/workflows/**']
   workflow_dispatch:
 jobs:
   mirror:
