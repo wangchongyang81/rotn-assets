@@ -73,6 +73,21 @@ STINGERS = [
 ]
 
 
+# Cues whose first takes came back mostly silent: the sparse moods ("boundless", "solo ... mysterious") let the
+# model leave long rests. The extra words ask for a full ensemble from the first bar.
+DENSER = {
+    "realm-23": "constant rolling rhythm from the first bar, full ensemble playing throughout, tabla and santoor ostinato",
+    "title": "full ensemble playing throughout, steady tabla pulse under the melody, no pauses",
+}
+# A caption that replaces the cue's own: the title's "solo ... over tanpura drone ... mysterious" came back as
+# long rests in six takes of six.
+RECAPTION = {
+    "title": "main title theme of an epic fantasy RPG, heroic and mysterious, full orchestra with strings and brass, "
+             "bansuri lead melody, sitar countermelody, tabla and dhol rhythm driving every bar, a journey across "
+             "thirty-three worlds, full ensemble playing throughout, no pauses",
+}
+
+
 def bar_seconds(bpm: int) -> float:
     return 240.0 / bpm
 
@@ -93,6 +108,10 @@ def cues() -> list[dict]:
     for cue, cap, bpm, key in STINGERS:
         out.append({"cue": cue, "caption": f"{cap}, instrumental, no vocals, video game jingle", "bpm": bpm, "key": key, "bars": 0, "loop": False})
     for c in out:
+        if c["cue"] in RECAPTION:
+            c["caption"] = f"{RECAPTION[c['cue']]}, {STYLE}"[:510]
+        elif c["cue"] in DENSER:
+            c["caption"] = f"{DENSER[c['cue']]}, {c['caption']}"[:510]
         # Room for a skipped opening and a search margin around the loop's end.
         c["duration"] = 12.0 if not c["loop"] else round(c["bars"] * bar_seconds(c["bpm"]) + 10 * bar_seconds(c["bpm"]) + 4, 1)
     return out

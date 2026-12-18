@@ -27,6 +27,9 @@ from acestep.inference import GenerationParams, GenerationConfig, generate_music
 
 CUES = json.loads(%r)
 ONLY = [c for c in os.environ.get("ONLY", "").split(",") if c]
+# A rerun takes new seeds and new file numbers, so it never overwrites the takes already in the dataset.
+SEED_BASE = int(os.environ.get("SEED_BASE", "1000"))
+TAKE_OFFSET = int(os.environ.get("TAKE_OFFSET", "0"))
 TAKES = int(os.environ.get("TAKES", "2"))
 repo = os.environ["RAW_REPO"]
 api = HfApi()
@@ -53,7 +56,7 @@ for i, c in enumerate(CUES):
                              keyscale=c["key"], timesignature="4", duration=c["duration"], inference_steps=8, shift=3.0,
                              thinking=True, use_cot_caption=False, use_cot_metas=False, use_cot_language=False,
                              vocal_language="unknown")
-        seeds = [1000 + 17 * i + k for k in range(TAKES)]
+        seeds = [SEED_BASE + 17 * i + k for k in range(TAKES)]
         cfg = GenerationConfig(batch_size=TAKES, use_random_seed=False, seeds=seeds, audio_format="flac")
         r = generate_music(dit, lm, p, cfg, save_dir="/tmp/ace-save")
         if not r.success:
@@ -61,9 +64,9 @@ for i, c in enumerate(CUES):
             continue
         for k, a in enumerate(r.audios):
             wav = a["tensor"].float().clamp(-1, 1).numpy().T
-            sf.write(f"{out}/{c['cue']}-{k}.flac", wav, a["sample_rate"], subtype="PCM_16")
+            sf.write(f"{out}/{c['cue']}-{k + TAKE_OFFSET}.flac", wav, a["sample_rate"], subtype="PCM_16")
             meta = {"cue": c, "seed": a["params"].get("seed"), "sample_rate": a["sample_rate"]}
-            json.dump(meta, open(f"{out}/{c['cue']}-{k}.json", "w"), indent=1, default=str)
+            json.dump(meta, open(f"{out}/{c['cue']}-{k + TAKE_OFFSET}.json", "w"), indent=1, default=str)
         done += 1
         print("OK", c["cue"], round(time.time() - t0, 1), "s", flush=True)
     except Exception:
