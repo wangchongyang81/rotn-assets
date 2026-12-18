@@ -73,11 +73,14 @@ STINGERS = [
 ]
 
 
-# Cues whose first takes came back mostly silent: the sparse moods ("boundless", "solo ... mysterious") let the
+# Cues whose first takes came back mostly silent or with long rests: the sparse moods ("boundless", "solo ... mysterious") let the
 # model leave long rests. The extra words ask for a full ensemble from the first bar.
 DENSER = {
     "realm-23": "constant rolling rhythm from the first bar, full ensemble playing throughout, tabla and santoor ostinato",
     "title": "full ensemble playing throughout, steady tabla pulse under the melody, no pauses",
+    "realm-07": "steady rhythm from the first bar, full ensemble playing throughout, no pauses",
+    "realm-32": "steady rhythm from the first bar, full ensemble playing throughout, no pauses",
+    "realm-33": "steady rhythm from the first bar, full ensemble playing throughout, no pauses",
 }
 # A caption that replaces the cue's own: the title's "solo ... over tanpura drone ... mysterious" came back as
 # long rests in six takes of six.
@@ -85,6 +88,9 @@ RECAPTION = {
     "title": "main title theme of an epic fantasy RPG, heroic and mysterious, full orchestra with strings and brass, "
              "bansuri lead melody, sitar countermelody, tabla and dhol rhythm driving every bar, a journey across "
              "thirty-three worlds, full ensemble playing throughout, no pauses",
+    # "gentle awakening" with the holy palette came back near-silent or full of rests in eight takes of eight.
+    "realm-07": "sunrise in a sacred forest, warm and uplifting, veena melody over strings, temple bells, soft choir pads, "
+                "gentle tabla rhythm in every bar, full ensemble playing throughout, no pauses",
 }
 
 
