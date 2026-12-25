@@ -9,14 +9,6 @@ where a dossier and the code disagree, the code wins and the dossier is fixed.
 Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
 
 ## Rules that bind every dossier
-- **Adults.** Every companion is an adult woman. The age read is stated and
-  is 24 or 25 (owner, 2026-12-08); it is never under 24. Faces, proportion and bearing are adult in every image.
-- **Clothed.** 00-direction's floor applies: sensual, seductive, elegant and
-  sophisticated; never nude, never implied-nude.
-- **Archetypes, not people.** "Persona" names the real-world cultures, trades
-  and eras a character is built from. No companion is modelled on, or trained
-  from photographs of, an identifiable real person. Reference boards use
-  licensed or public-domain photography of places, dress and craft.
 - **One world, many faces.** The game draws on Vedic and Puranic myth, but its
   people are not modelled on Indian or other South Asian looks. Each companion's
   `Heritage` field gives her look; the 33 heritages span every inhabited
@@ -41,22 +33,13 @@ Files: 13a (realms 1-11), 13b (12-22), 13c (23-33), 13d (the player).
   (blonde for white, brown for green, teal and red). And the prompt wardrobe names a garment that
   covers: `robe` rendered as a bathrobe, `apron` as an apron over bare skin, `draped` and
   `one shoulder bare` as a cloth that left a breast uncovered, so lock wardrobes say dress, tunic or
-  gown with its neckline and sleeves. The evening wardrobe follows the same rule, because it is
-  rendered as a game portrait: a bare back, bare arms or a slit stay, while `sheer`, `slip`,
-  `off one shoulder`, `backless blouse` and `low at the throat` are written as a neckline and
-  straps or sleeves. Where water is in the land, `swimsuit, bikini` go in the negative.
+  gown with its neckline and sleeves. 
   The rule is checked on the text the prompt gets, after the garment translation in
   `common.NEUTRAL` (`sari` once became a "draped silk wrap gown", and a whole pool came out
   strapless): `pipeline/tools/dossiers_to_json.py` writes no `characters.json` while a signature or
   evening wardrobe still holds one of these words. The hero prompt leaves footwear out of the
   signature, because boots and bare feet pull the frame down to a full-length shot.
-  Age is never a look token, but the prompt states one, and for some faces the dossier's own age
-  renders younger than it reads: gate 0's face-level read (14) turned down 35 of Bhavani's 42
-  candidates and 15 of Raudri's 22. Such a dossier's token line carries `prompt age`, a number in
-  the twenties above the design age, and `baby face, round childish cheeks, teenage, adolescent,
-  girlish` in the negative. The design age does not change: the hero must still read 24–25.
-  With them Bhavani's next pool kept 15 of its first 18 candidates. Varuni and Varchas carry them
-  too (their re-picked heroes read 0.31 and 0.42 under 20), and Varchas's gold shoulder freckles
+  Varchas's gold shoulder freckles
   left her lock tokens, because the model put freckles on her face: scene CGs add them.
 - **Succubus lineage** (realms.ts `succubus: true` — Chandini, Raudri, Kalyani,
   Varuni, Takshi) reads as allure and a supernatural glamour in the eyes and

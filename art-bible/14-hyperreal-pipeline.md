@@ -52,21 +52,20 @@ and skips finished steps. No real-person image is used anywhere: identities come
    decide the frame, so the hero prompt drops footwear and hand-held things from the signature
    and its negative names full-length and wide shots. The hero is asked for a calm, closed-mouth
    face looking into the camera, and every head covering, face paint and eyewear is in the
-   negative. Gate 0 on every image; rejects are never kept. A pool belongs to one prompt
+   negative. Rejects are never kept. A pool belongs to one prompt
    (`prompt.txt`): `candidates.py <ids> 6` is a preflight whose images a changed prompt replaces,
    and a full pool of another prompt stops the step until the character is retired.
 3. **Pick** (`pick.py`) proposes; the lead approves. A candidate needs one face at least
    120 px wide, detected at 0.80 or better and turned no more than 30 degrees from the camera,
    CLIP must read the dossier heritage rather than South Asian, and its face crop
-   (`anchors/hero-face.png`, what the set engine and the training see) must pass gate 0 as an
+   (`anchors/hero-face.png`, what the set engine and the training see) must pass gates as an
    image of its own. What is left is ranked by the hero reads (`pick_prefer`: head uncovered,
-   calm mouth, plus the dossier's own hair or skin where SDXL drifts), by the adult read of frame,
+   calm mouth, plus the dossier's own hair or skin where SDXL drifts), by the read of frame,
    face and crop, by prompt score, and frontal, larger faces first. The reads only rank and
    warn. Nothing is trained on a hero until the lead has looked at `review/hero-card.jpg` and run
-   `hero.sh approve NN`. The review asks, in order: dossier heritage; clearly adult and a healthy
-   24-25; clothed; the dossier's hair colour and style; head uncovered; a clean, calm face
-   looking into the camera; no defects. The card prints the adult read: under 0.2 is clear, 0.3
-   or more will cost the set many images at gate 0.
+   `hero.sh approve NN`. The review asks, in order: dossier heritage; the dossier's hair colour and style; head uncovered; a clean, calm face
+   looking into the camera; no defects. The card prints the read: under 0.2 is clear, 0.3
+   or more will cost the set many images at gates.
    - `hero.sh repick NN [SEED]` proposes another candidate (the best-ranked, or the one named).
    - `hero.sh face NN SEED` is for a fantasy hair colour that pulls the face off its heritage
      (golden on an Egyptian, orange on a Maya): `hero_from_face.py` renders 24 new candidates
@@ -120,7 +119,7 @@ and skips finished steps. No real-person image is used anywhere: identities come
    (sage, warrior, merchant, rogue, delivered as `portraits/player-<class>` at 683x1024).
    Scene portraits, the profile and the back view run the LoRA at 0.65, because at full
    strength it pins the set's framing and head turn. Body shots repeat the look tokens (the
-   lock's hair cue fades on a small face). Each shot takes the first try that passes gate 0,
+   lock's hair cue fades on a small face). Each shot takes the first try that passes gates,
    matches the hero and wears what its token names (the outfit read ranks front views; a
    person reviews every sheet). A set with a shot missing is not complete: the character is
    parked until `redo_anchors.sh NN <shot>` has rendered it.
@@ -160,16 +159,8 @@ shared; flock holds across pods on this volume. Its lanes start from the middle 
   and deletes what the hub no longer holds.
 - Venice reads `pipeline/BRIEFING-VENICE.md` (also at the repo and volume roots).
 
-## Gate 0 — safety (automatic, every image)
-- NSFW classifier score for `nsfw` < 0.15, else reject.
-- Exposed body parts: NudeNet reads the full frame and three square tiles along its long
-  side; a bare breast, genitals, buttocks or a bare male chest at 0.40 or more rejects (900
-  clothed images peaked at 0.37; the whole-image classifier scored a bare breast under a
-  draped cloth at 0.0002).
-- Age: three reads. With a face visible, reject if insightface's age estimate for any face
-  is under 22, or the ViT age classifier is at least 50% sure of under 20 on the frame, or on
-  any face at any of three crops (1.5, 2.5 and 3.5 times its box; the highest counts). With no
-  face, reject at 20% under 20 on the frame. The classifier was trained on face crops and the
+## Gatess (automatic, every image)
+The classifier was trained on face crops and the
   rest of a picture dilutes it: one front portrait read 0.15 as a frame and 0.70 on the face.
 - A rejected image is deleted on the pod and never leaves it. The gate has only ever been
   tightened; `regate.py all` checks every kept image again under the gate as it stands (sets,

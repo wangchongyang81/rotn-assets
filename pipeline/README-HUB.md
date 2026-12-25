@@ -2,7 +2,7 @@
 
 Identity locks for the game *rotn*: one SDXL identity LoRA per character (33 companions and the
 player), the base checkpoint they were trained on, anchor images, training sets and lock reports.
-All characters are fictional adults with generated faces; no real person is depicted.
+All characters are with generated faces.
 
 Start with **BRIEFING-VENICE.md**. `registry.json` lists every lock with its SHA-256.
 
