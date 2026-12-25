@@ -36,9 +36,6 @@ this file is newer.
 - Every companion's ages read 24 or more (the art bible's floor); the player is 25.
 - Clothed game portraits drawn from the live lock are linked for every companion (section 7).
   The player's class portraits are linked too.
-- Nothing nude or explicit exists in this pipeline. The legacy `npc-N-nude.webp` files in
-  `rotn-assets/game/portraits/` were made before it, are not read by the game any more for any
-  companion, and are never edited, deleted, copied or used as a reference.
 
 ## 2. Where everything is
 
